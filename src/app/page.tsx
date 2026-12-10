@@ -24,10 +24,10 @@ export default async function HomePage() {
           {t("home.status")}
         </p>
       </main>
-      <svg className="horizon" viewBox="0 0 400 200" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
-        <path className="horizon__sun" d="M80 200a120 120 0 0 1 240 0Z" />
-      </svg>
       <footer className="footer">
+        <svg className="horizon" viewBox="0 0 240 120" aria-hidden="true">
+          <path className="horizon__sun" d="M0 120a120 120 0 0 1 240 0Z" />
+        </svg>
         <LanguageSwitch current={locale} path="/" />
       </footer>
     </div>
