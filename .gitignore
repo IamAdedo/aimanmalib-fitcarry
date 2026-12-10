@@ -1,0 +1,20 @@
+# Internal working notes and local state (never committed)
+/NEXT.md
+/CLAUDE.md
+/CLAUDE.local.md
+/PELAN-*.md
+/PASTE-*.md
+/dalaman/
+/state/
+.env*
+!.env.example
+
+# Build output and dependencies
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.DS_Store

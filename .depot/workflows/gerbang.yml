@@ -1,0 +1,20 @@
+# Gate workflow for FitCarry on Depot CI (manual dispatch only).
+# Runs lint, typecheck, unit tests, build and browser tests via scripts/gerbang-ujian.sh.
+# No real secrets: synthetic values only in env.
+name: gerbang
+on: workflow_dispatch
+jobs:
+  gerbang:
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 30
+    env:
+      NO_COLOR: "1"
+      CI: "1"
+      TERM: dumb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: bash scripts/gerbang-ujian.sh
