@@ -1,0 +1,21 @@
+{
+  "_doc": "AI model settings (ADR 0003-0007). Changing the model = change one value here and rerun the extraction eval.",
+  "model": "claude-opus-5-5",
+  "thinking": "adaptive",
+  "maxTokens": 16000,
+  "timeoutMs": 90000,
+  "retries": 1,
+  "fallback": {
+    "beta": "server-side-fallback-2026-07-01",
+    "fallbacks": "default"
+  },
+  "tasks": {
+    "extract": { "effort": "medium" },
+    "ask": { "effort": "low", "maxToolCalls": 3 }
+  },
+  "priceUsdPerMillionTokens": {
+    "_verify": "Confirm against the official Anthropic pricing page before AI calls ship (ADR 0003).",
+    "input": 4,
+    "output": 20
+  }
+}

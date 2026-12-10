@@ -1,0 +1,5 @@
+{
+  "_doc": "Engine thresholds and factors. Every check reads its numbers from here; the engine stores none of its own.",
+  "version": 1,
+  "checks": {}
+}

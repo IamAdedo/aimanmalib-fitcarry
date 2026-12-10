@@ -1,0 +1,23 @@
+{
+  "_doc": "Usage, cost and upload limits. Reaching any limit keeps samples and manual entry working.",
+  "aiEnabled": true,
+  "perIpPerDay": {
+    "extract": 6,
+    "ask": 12
+  },
+  "costUsd": {
+    "daily": 3,
+    "total": 40,
+    "build": 10,
+    "totalUntil": "2027-01-31"
+  },
+  "upload": {
+    "maxBytes": 10485760,
+    "maxPdfPages": 5,
+    "maxTextChars": 6000
+  },
+  "retentionDays": {
+    "share": 30,
+    "extractCache": 30
+  }
+}

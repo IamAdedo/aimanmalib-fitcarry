@@ -1,5 +1,6 @@
 {
   "_lalai": {
+    "_nota_vendor_diterima": "D84 (kelas AP-T5545): lejar kerusi teknikal (relatif kepada folder pagar). Fail vendor BAHARU di laluan abai > had_baris diterima hanya bila lejar memadan repo + laluan + sha256 DAN vendor_sah.py semak lulus semula pada komit. Kosongkan = penerimaan MATI (pengetatan). Diubah = PINTAS; ditambah dalam config repo = PINTAS.",
     "abai": [
       "**/node_modules/**",
       "**/vendor/**",
@@ -113,15 +114,13 @@
       ".ps1"
     ],
     "sasaran_baris": 400,
+    "vendor_diterima": "state/vendor-diterima.jsonl",
     "vendor_pin": "SUMBER.json"
   },
   "metrik": {
     "baris": {},
     "dijana": {},
-    "meta": {
-      "tiada_readme": 1,
-      "tiada_rekod_keputusan": 1
-    },
+    "meta": {},
     "pendua": {}
   },
   "versi": 1

@@ -1,0 +1,65 @@
+import { describe, expect, it } from "vitest";
+import site from "@config/site.json";
+import brand from "@config/brand.json";
+import limits from "@config/limits.json";
+import model from "@config/model.json";
+
+// These tests lock the SHAPE of the configuration, not the values an operator may tune.
+describe("config/site.json", () => {
+  it("lists the default locale among the locales", () => {
+    expect(site.locales).toContain(site.defaultLocale);
+  });
+
+  it("has a boolean search-index switch", () => {
+    expect(typeof site.seo.index).toBe("boolean");
+  });
+
+  it("has an absolute https URL", () => {
+    expect(new URL(site.url).protocol).toBe("https:");
+  });
+});
+
+describe("config/brand.json", () => {
+  it("defines every colour as a 6-digit hex value", () => {
+    for (const value of Object.values(brand.color)) expect(value).toMatch(/^#[0-9A-Fa-f]{6}$/);
+  });
+});
+
+describe("config/limits.json", () => {
+  it("keeps every limit a positive number", () => {
+    const numbers = [
+      limits.perIpPerDay.extract,
+      limits.perIpPerDay.ask,
+      limits.costUsd.daily,
+      limits.costUsd.total,
+      limits.costUsd.build,
+      limits.upload.maxBytes,
+      limits.upload.maxPdfPages,
+      limits.upload.maxTextChars,
+      limits.retentionDays.share,
+      limits.retentionDays.extractCache,
+    ];
+    for (const n of numbers) expect(n).toBeGreaterThan(0);
+  });
+
+  it("keeps the daily cost cap at or below the total cap", () => {
+    expect(limits.costUsd.daily).toBeLessThanOrEqual(limits.costUsd.total);
+    expect(limits.costUsd.build).toBeLessThanOrEqual(limits.costUsd.total);
+  });
+
+  it("has a valid end date for the total cap", () => {
+    expect(Number.isNaN(Date.parse(limits.costUsd.totalUntil))).toBe(false);
+  });
+});
+
+describe("config/model.json", () => {
+  it("names a model and an effort for each AI task", () => {
+    expect(model.model).toMatch(/\S/);
+    expect(model.tasks.extract.effort).toMatch(/\S/);
+    expect(model.tasks.ask.effort).toMatch(/\S/);
+  });
+
+  it("uses adaptive thinking", () => {
+    expect(model.thinking).toBe("adaptive");
+  });
+});

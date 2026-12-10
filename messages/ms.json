@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "FitCarry: semak sebut harga solar anda sebelum bayar",
+    "description": "Adakah sebut harga solar anda mampu menanggung rumah anda? FitCarry menyemak sebut harga pemasang dengan peralatan rumah anda dan cahaya matahari bandar anda."
+  },
+  "brand": {
+    "name": "FitCarry",
+    "home": "Laman utama FitCarry"
+  },
+  "home": {
+    "title": "Adakah sebut harga solar anda mampu menanggung rumah anda?",
+    "subtitle": "Semak sebelum anda bayar.",
+    "lead": "FitCarry membaca sebut harga pemasang, menyemaknya dengan peralatan rumah anda dan cahaya matahari bandar anda, lalu memberitahu sama ada sistem itu mampu menyalakan lampu anda sepanjang malam.",
+    "status": "Penyemak ini sedang dibina. Kembali sebentar lagi."
+  },
+  "footer": {
+    "language": "Bahasa",
+    "en": "English",
+    "ms": "Bahasa Melayu"
+  }
+}
