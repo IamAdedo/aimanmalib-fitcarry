@@ -55,6 +55,9 @@ icon + word together, never colour alone.
 - **Buttons:** one filled `sun` primary per screen; secondary buttons outlined in ink. Labels are verbs.
 - **Appliance picker:** grouped rows (group icon + name), each row name, watts and a − count + stepper; a chosen row is
   tinted with `sun`.
+- **Quote reader** (step 1, ADR 0020): one flat panel tinted with `sun`, three outlined ways in (photo, upload, paste);
+  its messages sit inside the panel with no box of their own. A read line it was unsure about has a full `warn` border,
+  "Check this" with the warning icon, the words from the quote and a "This line is right" button.
 - **Check card:** title, status badge (icon + word), one sentence with the numbers, notes from related checks, and a
   "How we checked" disclosure with the formula and its sources.
 - **Year chart:** hand-drawn SVG (ADR 0013): twelve bars, a dashed need line, the dullest month outlined and named in the

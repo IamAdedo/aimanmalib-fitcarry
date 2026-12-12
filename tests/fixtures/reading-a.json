@@ -1,0 +1,60 @@
+{
+  "currency": "NGN",
+  "items": [
+    {
+      "category": "inverter",
+      "description": "5KVA 48V hybrid inverter",
+      "brand": null,
+      "model": null,
+      "quantity": 1,
+      "spec": { "w": 4000, "kva": 5, "kw": null, "v": 48, "ah": null, "kwh": null, "chemistry": null, "mppt_max_pv_w": null, "surge_w": null, "idle_w": null },
+      "unit_price": 650000,
+      "line_total": 650000,
+      "warranty_years": 1,
+      "confidence": "high",
+      "source_text": "1 x 5KVA/48V Hybrid Inverter (4000W) - N650,000"
+    },
+    {
+      "category": "battery",
+      "description": "12V 200AH tubular battery",
+      "brand": null,
+      "model": null,
+      "quantity": 2,
+      "spec": { "w": null, "kva": null, "kw": null, "v": 12, "ah": 200, "kwh": null, "chemistry": "tubular", "mppt_max_pv_w": null, "surge_w": null, "idle_w": null },
+      "unit_price": null,
+      "line_total": 560000,
+      "warranty_years": 1,
+      "confidence": "high",
+      "source_text": "2 x 12V 200AH Tubular Battery - N560,000"
+    },
+    {
+      "category": "panel",
+      "description": "550W mono panel",
+      "brand": null,
+      "model": null,
+      "quantity": 2,
+      "spec": { "w": 550, "kva": null, "kw": null, "v": null, "ah": null, "kwh": null, "chemistry": null, "mppt_max_pv_w": null, "surge_w": null, "idle_w": null },
+      "unit_price": 190000,
+      "line_total": 380000,
+      "warranty_years": null,
+      "confidence": "low",
+      "source_text": "2 x 55?W Mono Panel - N380,000"
+    },
+    {
+      "category": "labour",
+      "description": "Installation and accessories",
+      "brand": null,
+      "model": null,
+      "quantity": null,
+      "spec": { "w": null, "kva": null, "kw": null, "v": null, "ah": null, "kwh": null, "chemistry": null, "mppt_max_pv_w": null, "surge_w": null, "idle_w": null },
+      "unit_price": null,
+      "line_total": 210000,
+      "warranty_years": null,
+      "confidence": "medium",
+      "source_text": "Installation & accessories - N210,000"
+    }
+  ],
+  "quote_total": 1800000,
+  "vat_included": null,
+  "unreadable": ["A handwritten note at the bottom of the page"]
+}

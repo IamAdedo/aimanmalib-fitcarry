@@ -30,6 +30,9 @@ const PATHS: Record<string, string> = {
   copy: "M8 8h12v12H8zM4 16V4h12",
   chat: "M4 20l1.4-4A8 8 0 1 1 8 18.6Z M9 10h6M9 13h4",
   sun: "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  camera: "M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z",
+  upload: "M6 3h8l4 4v14H6zM14 3v4h4M12 18v-7M9 13.5l3-3 3 3",
+  paste: "M8 5H6v16h12V5h-2M9 3h6v4H9zM9 12h6M9 15.5h6M9 19h3",
   moon: "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z",
 };
 

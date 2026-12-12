@@ -161,6 +161,35 @@
       "next": "Continue to your home",
       "empty": "Add at least one line from the quote to continue."
     },
+    "reader": {
+      "title": "Read my quote",
+      "lead": "Take a photo of the quote, upload it, or paste its text. FitCarry fills in the lines below; you check them before anything is judged.",
+      "photo": "Take a photo",
+      "upload": "Upload PDF or photo",
+      "paste": "Paste text",
+      "fine": "Up to {maxMb} MB or {maxPages} PDF pages. Your file is read once and not kept.",
+      "pasteLabel": "Quote text",
+      "pasteSend": "Read this text",
+      "busy": "Reading your quote. This can take up to a minute.",
+      "done": "Read {count} lines from your quote. Check each one against the paper; fix or remove anything that is wrong.",
+      "doneLow": "Lines marked Check this were hard to read.",
+      "notes": "Parts we could not read:",
+      "manual": "Enter items yourself",
+      "onQuote": "On the quote: “{text}”",
+      "checkThis": "Check this",
+      "confirm": "This line is right",
+      "needConfirm": "Lines marked Check this are still waiting. Fix them, remove them, or tap This line is right on each.",
+      "error": {
+        "empty": "That file or text was empty. Try again, or enter the items yourself.",
+        "type": "That file is not a photo or a PDF. Use a JPG, PNG, WebP or PDF.",
+        "size": "That quote is too big to read: up to {maxMb} MB, {maxPages} PDF pages or {maxChars} characters of text.",
+        "unreadable": "We could not find quote lines in that. Try a sharper photo in good light, or enter the items yourself.",
+        "limit": "You have used today’s quote reads. Enter the items yourself, or come back tomorrow.",
+        "resting": "The quote reader is off right now. Enter the items yourself; every check still works.",
+        "api": "The quote reader did not answer. Try again in a minute, or enter the items yourself.",
+        "network": "Could not reach FitCarry. Check your connection and try again."
+      }
+    },
     "home": {
       "title": "What will it power?",
       "lead": "Start from a house like yours, then change the counts. Hours are for a normal day.",

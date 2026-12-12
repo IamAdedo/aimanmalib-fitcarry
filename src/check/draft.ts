@@ -4,6 +4,14 @@ import checkConfig from "@config/check.json";
 import type { Category, Chemistry, EngineInput, Grid, Load, ProtectionKind, QuoteItem } from "@/engine";
 import type { Appliance, Catalog } from "./catalog";
 
+/** How a line read from the buyer's quote was read; "low" lines wait for the buyer to confirm, fix or remove them. */
+export interface ReadMark {
+  confidence: "high" | "medium" | "low";
+  /** The words on the quote this line came from (long digit runs masked by the server). */
+  source: string;
+  confirmed: boolean;
+}
+
 export interface ItemRow {
   key: string;
   category: Category;
@@ -19,6 +27,8 @@ export interface ItemRow {
   chemistry?: Chemistry | null;
   kind?: ProtectionKind | null;
   label?: string;
+  /** Set when the line came from the quote reader rather than being typed. */
+  read?: ReadMark;
 }
 
 export interface LoadRow {
