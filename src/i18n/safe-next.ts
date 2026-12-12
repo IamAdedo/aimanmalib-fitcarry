@@ -6,6 +6,9 @@ const PROBE_ORIGIN = "http://fitcarry.invalid";
  * from a Location header, which would turn "/\t/evil.example" into "//evil.example".
  * The remaining value is parsed against a fixed probe origin and accepted only if the
  * origin survives, so any scheme-relative or absolute form falls back to "/".
+ * URL parsing normalises dot segments ("/.//x", "/%2e//x", "/a/..//x" all become "//x"),
+ * so the final string is checked again: a result that a browser would read as
+ * scheme-relative also falls back to "/".
  */
 export function safeNextPath(value: string | null | undefined): string {
   if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return "/";
@@ -17,5 +20,7 @@ export function safeNextPath(value: string | null | undefined): string {
     return "/";
   }
   if (parsed.origin !== PROBE_ORIGIN) return "/";
-  return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  const result = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  if (!result.startsWith("/") || result.startsWith("//") || result.startsWith("/\\")) return "/";
+  return result;
 }

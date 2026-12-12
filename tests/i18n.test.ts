@@ -46,23 +46,42 @@ describe("translate", () => {
   });
 });
 
+const SAFE_NEXT_CASES: [string | null, string][] = [
+  ["/", "/"],
+  ["/how-it-works?step=2", "/how-it-works?step=2"],
+  ["//evil.example", "/"],
+  ["https://evil.example", "/"],
+  ["/\\evil.example", "/"],
+  ["/\t/evil.example", "/"],
+  ["/\n/evil.example", "/"],
+  ["/\r/evil.example", "/"],
+  ["/ /evil.example", "/"],
+  ["/\u00a0/evil.example", "/"],
+  ["/\u0000/evil.example", "/"],
+  ["/about#credits", "/about#credits"],
+  [null, "/"],
+  ["", "/"],
+  ["/.//evil.example", "/"],
+  ["/%2e//evil.example", "/"],
+  ["/%2E//evil.example", "/"],
+  ["/a/..//evil.example", "/"],
+  ["/./%2e//evil.example", "/"],
+  ["/a/%2e%2e//evil.example", "/"],
+  ["/./\\evil.example", "/"],
+  ["/a/../how-it-works", "/how-it-works"],
+];
+
 describe("safeNextPath", () => {
-  it.each([
-    ["/", "/"],
-    ["/how-it-works?step=2", "/how-it-works?step=2"],
-    ["//evil.example", "/"],
-    ["https://evil.example", "/"],
-    ["/\\evil.example", "/"],
-    ["/\t/evil.example", "/"],
-    ["/\n/evil.example", "/"],
-    ["/\r/evil.example", "/"],
-    ["/ /evil.example", "/"],
-    ["/\u00a0/evil.example", "/"],
-    ["/\u0000/evil.example", "/"],
-    ["/about#credits", "/about#credits"],
-    [null, "/"],
-    ["", "/"],
-  ])("%s -> %s", (input, expected) => {
+  it.each(SAFE_NEXT_CASES)("%s -> %s", (input, expected) => {
     expect(safeNextPath(input)).toBe(expected);
+  });
+
+  it("never returns a scheme-relative or backslash-led path", () => {
+    for (const [input] of SAFE_NEXT_CASES) {
+      const out = safeNextPath(input);
+      expect(out.startsWith("/")).toBe(true);
+      expect(out.startsWith("//")).toBe(false);
+      expect(out.startsWith("/\\")).toBe(false);
+    }
   });
 });
