@@ -1,12 +1,18 @@
 #!/bin/bash
 # Deploy FitCarry to https://fitcarry.sasateguh.com (ADR 0011): compose + own route file + current/previous tag.
-#   deploy/deploy.sh             build from a CLEAN tree (git archive HEAD) with the host image builder (bina-imej.sh), run, install the route,
+#   deploy/deploy.sh             build from a CLEAN tree (git archive HEAD) with $FITCARRY_IMAGE_BUILDER, run, install the route,
 #                                check /api/health and / publicly; on failure it rolls back to the previous image by itself
 #   deploy/deploy.sh --rollback  back to the previous image (deploy/PREVIOUS_TAG, held by the stopped `fitcarry-server-undur`)
 #   deploy/deploy.sh --status    container, tags, rollback image, public /api/health
 # CURRENT_TAG/PREVIOUS_TAG are host state (gitignored). Secrets never enter the image (.dockerignore).
+# Host-specific settings come from the environment or from deploy/host.env (gitignored; see host.env.example):
+#   FITCARRY_IMAGE_BUILDER  command that builds and tags the image (default: docker build)
+#   FITCARRY_ALIAS_CHECK    optional command run before `up` to catch network alias clashes on a shared Docker network
 set -eu
 cd "$(dirname "$0")"
+# shellcheck disable=SC1091
+[ -f host.env ] && . ./host.env
+BUILDER="${FITCARRY_IMAGE_BUILDER:-docker build}"
 NAMA=fitcarry-server
 IMEJ=fitcarry
 DC="docker compose -p fitcarry -f compose.yaml"
@@ -57,7 +63,9 @@ awam() {
   done
 }
 jalan() {  # start $FITCARRY_TAG and install the route
-  python3 "$HOME/ops/rangkaian/semak-alias.py" >/dev/null 2>&1 || echo "note: semak-alias.py did not pass — check aliases" >&2
+  if [ -n "${FITCARRY_ALIAS_CHECK:-}" ]; then
+    $FITCARRY_ALIAS_CHECK >/dev/null 2>&1 || echo "note: alias check did not pass — check network aliases" >&2
+  fi
   $DC up -d --force-recreate fitcarry-server
   docker cp fitcarry.traefik.yaml "coolify-proxy:$ROUTE"
   for _ in $(seq 30); do [ "$(docker inspect -f '{{.State.Health.Status}}' "$NAMA")" = healthy ] && break; sleep 3; done
@@ -86,7 +94,7 @@ df -h / | awk 'NR==2 && $4+0 < 8 {print "less than 8G free on /, stopping"; f=1}
 FITCARRY_TAG=$(git -C .. rev-parse --short HEAD)-$(date -u +%Y%m%d%H%M)
 ctx=$(mktemp -d); trap 'rm -rf "$ctx"' EXIT
 git -C .. archive HEAD | tar -x -C "$ctx"   # clean clone: ignored files (.env, state/, dalaman/) never reach the image
-"$HOME/bin/bina-imej.sh" -t "$IMEJ:$FITCARRY_TAG" -f "$ctx/deploy/Dockerfile" "$ctx"
+$BUILDER -t "$IMEJ:$FITCARRY_TAG" -f "$ctx/deploy/Dockerfile" "$ctx"
 
 pulih_nama
 lama_tag=$(cat CURRENT_TAG 2>/dev/null || true)

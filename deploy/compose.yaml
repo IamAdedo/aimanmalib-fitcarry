@@ -11,7 +11,7 @@ services:
       TZ: UTC
       GIT_SHA: ${FITCARRY_TAG:-unknown}
     volumes:
-      - ${HOME}/fitcarry/state:/app/state
+      - ../state:/app/state
     labels:
       entri: 2026-zura-hack-beta-edition
     cpus: 1
