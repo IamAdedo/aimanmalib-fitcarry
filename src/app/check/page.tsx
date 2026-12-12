@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Link from "next/link";
-import { BrandMark } from "@/components/BrandMark";
+import { SheetBar } from "@/components/SheetBar";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { CheckFlow } from "@/components/check/CheckFlow";
 import { readerAvailable } from "@/ai/available";
@@ -12,6 +11,7 @@ import "./check.css";
 import "./result.css";
 import "./reader.css";
 import "./ask.css";
+import "./share.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -24,12 +24,7 @@ export default async function CheckPage() {
   const catalog = loadCatalog();
   return (
     <div className="sheet">
-      <header className="sheet__bar">
-        <Link className="wordmark" href="/" aria-label={t("brand.home")}>
-          <BrandMark className="wordmark__mark" />
-          <span>{t("brand.name")}</span>
-        </Link>
-      </header>
+      <SheetBar name={t("brand.name")} homeLabel={t("brand.home")} />
       <main className="sheet__paper">
         <Suspense>
           <CheckFlow catalog={catalog} locale={locale} readerOn={readerAvailable()} />

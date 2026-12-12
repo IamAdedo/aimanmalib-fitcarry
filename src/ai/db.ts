@@ -39,6 +39,14 @@ CREATE TABLE IF NOT EXISTS read_cache (
   model TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS share (
+  id TEXT PRIMARY KEY,
+  draft TEXT NOT NULL,
+  locale TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS share_expires ON share(expires_at);
 `;
 
 export function openDb(file: string): Db {

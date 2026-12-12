@@ -573,5 +573,36 @@
       "api": "Tanya FitCarry tidak menjawab. Cuba lagi sebentar lagi.",
       "network": "Tidak dapat menghubungi FitCarry. Semak sambungan anda dan cuba lagi."
     }
+  },
+  "share": {
+    "title": "Kongsi dengan keluarga",
+    "lead": "Buat pautan ke keputusan ini untuk orang yang membantu anda membuat keputusan. Mereka melihat keputusan, semakan dan angka yang sama, dan tidak boleh mengubah apa-apa.",
+    "make": "Buat pautan kongsi",
+    "busy": "Membuat pautan…",
+    "linkLabel": "Pautan kongsi",
+    "ready": "Pautan sedia. Ia berfungsi hingga {date}.",
+    "whatsapp": "Hantar pautan melalui WhatsApp",
+    "copy": "Salin pautan",
+    "copied": "Pautan disalin",
+    "whatsappText": "Saya menyemak sebut harga solar dengan FitCarry: {verdict}. Lihat semakannya: {url}",
+    "fine": "Pautan menyimpan jawapan anda pada borang ini selama {days} hari. Ia tidak pernah menyimpan foto sebut harga anda atau perkataan yang dibaca daripadanya.",
+    "error": {
+      "ip": "Anda sudah membuat pautan kongsi hari ini. Cuba lagi esok, atau hantar soalan di atas sebagai ganti.",
+      "invalid": "Semakan ini tidak dapat disimpan. Kembali satu langkah, semak jawapan dan cuba lagi.",
+      "network": "Pautan tidak dibuat. Semak sambungan anda dan cuba lagi."
+    }
+  },
+  "shared": {
+    "metaTitle": "{verdict}: semakan sebut harga solar yang dikongsi",
+    "metaDescription": "Sebut harga solar yang disemak di FitCarry: {total} di {city}. Lihat semakan dan angka di sebaliknya.",
+    "note": "Semakan dikongsi, baca sahaja. Dibuat pada {made}; pautan berfungsi hingga {until}.",
+    "cta": "Semak sebut harga saya",
+    "ctaTitle": "Ada sebut harga sendiri?",
+    "ctaLead": "FitCarry menyemaknya dengan cara yang sama, dalam kira-kira dua minit.",
+    "missingTitle": "Pautan ini tidak lagi dibuka",
+    "missingText": "Pautan kongsi bertahan {days} hari. Pautan ini sudah tamat, atau alamatnya terpotong semasa disalin.",
+    "ogTotal": "Sebut harga {total}, {city}",
+    "ogAlt": "Semakan FitCarry bagi sebut harga solar: {verdict}",
+    "noTotal": "Tiada jumlah diberi"
   }
 }

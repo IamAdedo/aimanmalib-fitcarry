@@ -1,0 +1,108 @@
+/* Share with family (under the result) and the read-only shared page /s/<id> (PRD 5.6, ADR 0022).
+   One flat paper panel with a hairline: the night panel above belongs to Ask, so sharing stays quiet and plain. */
+
+.share {
+  margin-top: calc(var(--space) * 5);
+  padding: calc(var(--space) * 3);
+  border: 1.5px solid var(--sheet-line);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.share__lead {
+  margin: 0;
+  max-width: 40rem;
+}
+
+.share__ready {
+  margin-top: calc(var(--space) * 2);
+  min-width: 0;
+}
+
+.share__label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: calc(var(--space) * 0.75);
+}
+
+.share__url {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 calc(var(--space) * 1.5);
+  border: 1.5px solid color-mix(in srgb, var(--color-night) 32%, var(--color-paper));
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--sheet-ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+}
+
+.share__url:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 0;
+  border-color: var(--sheet-ink);
+}
+
+.share__until {
+  margin: var(--space) 0 0;
+  color: var(--sheet-ink-soft);
+}
+
+.share__error {
+  margin-top: calc(var(--space) * 2);
+}
+
+.share__fine {
+  margin: calc(var(--space) * 2) 0 0;
+  max-width: 40rem;
+  font-size: 0.9375rem;
+  color: var(--sheet-ink-soft);
+}
+
+/* The shared page: a plain line saying whose check this is not, then the same result, then the way to check your own. */
+.shared__note {
+  display: flex;
+  align-items: center;
+  margin: 0 0 calc(var(--space) * 3);
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border: 1.5px solid var(--sheet-line);
+  border-radius: var(--radius);
+  background: var(--sheet-fill);
+}
+
+.shared__own {
+  margin-top: calc(var(--space) * 6);
+  padding-top: calc(var(--space) * 4);
+  border-top: 1.5px solid var(--sheet-line);
+  max-width: 40rem;
+}
+
+.shared__own p {
+  margin: 0 0 calc(var(--space) * 2.5);
+}
+
+.shared--missing {
+  max-width: 40rem;
+}
+
+.shared__title {
+  margin: calc(var(--space) * 2) 0 calc(var(--space) * 1.5);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 750;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.shared--missing p {
+  margin: 0 0 calc(var(--space) * 3);
+}
+
+@media print {
+  .share {
+    display: none;
+  }
+}

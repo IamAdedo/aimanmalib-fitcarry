@@ -1,10 +1,14 @@
 {
   "name": "FitCarry",
   "url": "https://fitcarry.sasateguh.com",
-  "locales": ["en", "ms"],
+  "locales": [
+    "en",
+    "ms"
+  ],
   "defaultLocale": "en",
   "localeCookie": "fitcarry_lang",
   "localeCookieMaxAgeDays": 365,
+  "timeZone": "Africa/Lagos",
   "event": "Zura Hack: Beta Edition",
   "seo": {
     "index": false

@@ -9,12 +9,14 @@ import { emptyDraft, isBlankItem, readyForResult, toEngineInput, type Draft } fr
 import { readDraft, writeDraft } from "@/check/storage";
 import { sampleDraft } from "@/check/samples";
 import { unconfirmed } from "@/check/from-reading";
+import { cityOf, monthNamesFor, resultLead, resultSources } from "@/check/result-context";
 import { formatMessage } from "@/i18n/format";
 import { Icon } from "@/components/Icon";
 import { HomeStep } from "./HomeStep";
 import { ItemsStep } from "./ItemsStep";
 import { ResultView } from "./ResultView";
 import { AskPanel } from "./AskPanel";
+import { ShareBlock } from "./ShareBlock";
 
 const STEPS = ["items", "home", "result"] as const;
 type Step = (typeof STEPS)[number];
@@ -100,17 +102,9 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
   );
 
   const result = useMemo(() => (step === "result" && ready ? runCheck(toEngineInput(draft, catalog)) : null), [step, ready, draft, catalog]);
-  const city = catalog.cities.find((c) => c.id === draft.cityId) ?? catalog.cities[0];
-  const monthNames = useMemo(() => {
-    const f = new Intl.DateTimeFormat(locale === "ms" ? "ms-MY" : "en-NG", { month: "long", timeZone: "UTC" });
-    return Array.from({ length: 12 }, (_, m) => f.format(new Date(Date.UTC(2026, m, 15))));
-  }, [locale]);
-
+  const city = cityOf(catalog, draft);
+  const monthNames = useMemo(() => monthNamesFor(locale), [locale]);
   const stepIndex = STEPS.indexOf(step);
-  const resultLead = city
-    ? t("check.result.lead", { loads: draft.loads.reduce((s, l) => s + l.qty, 0), city: city.name, nightHours: draft.nightHours })
-    : "";
-
   return (
     <div className="flow" data-step={step} data-ready={loaded ? "yes" : "no"}>
       <nav className="steps" aria-label={t("check.steps.label")}>
@@ -167,15 +161,11 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
             result={result}
             t={t}
             monthNames={monthNames}
-            lead={draft.sampleId ? t("samples.resultLead", { lead: resultLead }) : resultLead}
-            sources={{
-              sun: t("how.sourceSun", { city: city.name }),
-              appliances: t("how.sourceAppliances"),
-              petrol: t("how.sourcePetrol", { publisher: catalog.petrol.publisher, period: catalog.petrol.period }),
-              rules: t("how.sourceRules"),
-            }}
+            lead={resultLead(t, draft, city)}
+            sources={resultSources(t, catalog, city)}
           />
           {readerOn ? <AskPanel draft={draft} catalog={catalog} t={t} update={update} /> : null}
+          <ShareBlock draft={draft} locale={locale} verdict={t(`verdict.${result.verdict}`)} t={t} />
           {draft.sampleId ? (
             <div className="sample-note" role="note">
               <p>{t("samples.notice")}</p>
