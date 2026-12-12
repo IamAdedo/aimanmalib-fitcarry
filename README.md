@@ -46,7 +46,7 @@ The worst status sets the answer: *Looks right*, *Check before you pay* or *Don'
 - The price check appears only where there are enough dated public prices to compare with. Without them it is hidden, not guessed.
 - Sunshine is a long-term monthly average on a one-degree grid, so a shaded roof or a bad year can do worse.
 - Appliance watts are typical figures from published charts. Your own fridge or pump may draw more.
-- The site is in English and Bahasa Melayu. Pidgin, Hausa, Yoruba and Igbo are not there yet.
+- The site is in English and Bahasa Melayu. Pidgin (beta) covers the verdict, the questions for the installer and the main buttons; longer text stays in English. Hausa, Yoruba and Igbo are not there yet.
 
 ## Data and sources
 
@@ -60,7 +60,7 @@ Every number the engine uses lives in a data file with the page it came from and
 ## Tests
 
 - **Golden cases:** 37 quotes in [`tests/golden/`](tests/golden/), each with its expected numbers worked out by hand or with a separate calculator, not by running the engine. [`tests/golden.test.ts`](tests/golden.test.ts) compares the engine with every one.
-- **Unit tests** (Vitest) cover the engine, the config files, the samples, the English and Malay text, and the submission texts.
+- **Unit tests** (Vitest) cover the engine, the config files, the samples, the English, Malay and Pidgin text, and the submission texts.
 - **Browser tests** (Playwright) run every flow on WebKit as an iPhone 13 and on Chromium at 1440 px, including each sample from the landing page and from step 1, and check that no page scrolls sideways.
 
 ## Run it locally

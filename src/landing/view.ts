@@ -1,18 +1,17 @@
 // Formatting for the landing page: the figures from facts.ts turned into the strings the messages expect.
 import landing from "@config/landing.json";
-import type { Locale } from "@/config/site";
+import { localeTag, type Locale } from "@/config/site";
 import type { LandingFacts } from "./facts";
 
 export const landingConfig = landing;
 
-const localeTag: Record<Locale, string> = { en: "en-NG", ms: "ms-MY" };
 
 export function shotSrc(kind: keyof typeof landing.shots, locale: Locale): string {
   return landing.shots[kind].file.replace("{locale}", locale);
 }
 
 export function factParams(facts: LandingFacts, locale: Locale) {
-  const tag = localeTag[locale];
+  const tag = localeTag(locale);
   const n = (value: number, digits: number) =>
     new Intl.NumberFormat(tag, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
   const month = (index: number) => new Intl.DateTimeFormat(tag, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, index, 15)));

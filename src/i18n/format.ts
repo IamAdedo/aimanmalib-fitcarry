@@ -1,16 +1,19 @@
-import type { Locale } from "@/config/site";
+import { localeTag, type Locale } from "@/config/site";
 import { translate } from "./translate";
 
 export type FormatParams = Record<string, number | string | string[] | null>;
 
-const numberFormat: Record<Locale, Intl.NumberFormat> = {
-  en: new Intl.NumberFormat("en-NG", { maximumFractionDigits: 2 }),
-  ms: new Intl.NumberFormat("ms-MY", { maximumFractionDigits: 2 }),
-};
+const numberFormat = new Map<Locale, Intl.NumberFormat>();
+
+function numbers(locale: Locale): Intl.NumberFormat {
+  let format = numberFormat.get(locale);
+  if (!format) numberFormat.set(locale, (format = new Intl.NumberFormat(localeTag(locale), { maximumFractionDigits: 2 })));
+  return format;
+}
 
 function show(locale: Locale, value: FormatParams[string]): string {
   if (value === null) return "?";
-  if (typeof value === "number") return numberFormat[locale].format(value);
+  if (typeof value === "number") return numbers(locale).format(value);
   if (Array.isArray(value)) return value.join(", ");
   return value;
 }

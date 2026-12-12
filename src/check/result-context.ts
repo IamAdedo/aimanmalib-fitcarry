@@ -1,13 +1,13 @@
 // What the result page shows around the engine result: the lead line, month names and source lines. Shared by the
 // check flow and the read-only shared page (/s/<id>) so both read the same.
-import type { Locale } from "@/config/site";
+import { localeTag, type Locale } from "@/config/site";
 import type { Catalog, City } from "./catalog";
 import type { Draft } from "./draft";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
 export function monthNamesFor(locale: Locale): string[] {
-  const f = new Intl.DateTimeFormat(locale === "ms" ? "ms-MY" : "en-NG", { month: "long", timeZone: "UTC" });
+  const f = new Intl.DateTimeFormat(localeTag(locale), { month: "long", timeZone: "UTC" });
   return Array.from({ length: 12 }, (_, m) => f.format(new Date(Date.UTC(2026, m, 15))));
 }
 

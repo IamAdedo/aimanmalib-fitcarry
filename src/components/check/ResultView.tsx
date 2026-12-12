@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { EngineResult } from "@/engine";
-import type { Locale } from "@/config/site";
+import { localeTag, type Locale } from "@/config/site";
 import { cardViews, leadCard, questionTexts, toneOf, type CardView } from "@/check/present";
 import { Icon } from "@/components/Icon";
 import { MonthChart } from "./MonthChart";
@@ -124,7 +124,7 @@ export function ResultView({
   const cards = cardViews(locale, result);
   const top = leadCard(cards);
   const tone = VERDICT_TONE[result.verdict];
-  const nf = new Intl.NumberFormat(locale === "ms" ? "ms-MY" : "en-NG", { maximumFractionDigits: 1 });
+  const nf = new Intl.NumberFormat(localeTag(locale), { maximumFractionDigits: 1 });
   const format = (n: number) => nf.format(n);
   const worstMonth = result.checks.panelsWorstMonth.values.worstMonth;
   const cardSources: Record<string, string[]> = {

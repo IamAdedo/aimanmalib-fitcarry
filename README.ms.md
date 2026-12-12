@@ -46,7 +46,7 @@ Status paling teruk menentukan jawapan: *Nampak betul*, *Semak sebelum bayar* at
 - Semakan harga muncul hanya bila ada cukup harga awam bertarikh untuk dibandingkan. Tanpanya ia disembunyikan, bukan diteka.
 - Cahaya matahari ialah purata bulanan jangka panjang pada grid satu darjah, jadi bumbung teduh atau tahun buruk boleh jadi lebih teruk.
 - Watt perkakas ialah angka biasa dari carta yang diterbitkan. Peti sejuk atau pam anda mungkin menarik lebih.
-- Laman ini dalam bahasa Inggeris dan Bahasa Melayu. Pidgin, Hausa, Yoruba dan Igbo belum ada.
+- Laman ini dalam bahasa Inggeris dan Bahasa Melayu. Pidgin (beta) meliputi keputusan, soalan untuk pemasang dan butang utama; teks yang lebih panjang kekal dalam bahasa Inggeris. Hausa, Yoruba dan Igbo belum ada.
 
 ## Data dan sumber
 
@@ -60,7 +60,7 @@ Setiap angka yang enjin pakai ada dalam fail data bersama halaman asalnya dan ta
 ## Ujian
 
 - **Kes emas:** 37 sebut harga dalam [`tests/golden/`](tests/golden/), setiap satu dengan angka jangkaan yang dikira tangan atau dengan kalkulator berasingan, bukan dengan menjalankan enjin. [`tests/golden.test.ts`](tests/golden.test.ts) membandingkan enjin dengan setiap satu.
-- **Ujian unit** (Vitest) meliputi enjin, fail config, sampel, teks bahasa Inggeris dan Melayu, dan teks penyertaan.
+- **Ujian unit** (Vitest) meliputi enjin, fail config, sampel, teks bahasa Inggeris, Melayu dan Pidgin, dan teks penyertaan.
 - **Ujian pelayar** (Playwright) menjalankan setiap aliran pada WebKit sebagai iPhone 13 dan Chromium pada 1440 px, termasuk setiap sampel dari halaman utama dan dari langkah 1, dan memastikan tiada halaman menatal ke sisi.
 
 ## Jalankan di komputer sendiri

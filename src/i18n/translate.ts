@@ -1,10 +1,12 @@
 import en from "@messages/en.json";
 import ms from "@messages/ms.json";
+import pcm from "@messages/pcm.json";
 import { defaultLocale, type Locale } from "@/config/site";
 
 type Tree = { [key: string]: string | Tree };
 
-const catalogs: Record<Locale, Tree> = { en, ms };
+// Pidgin (pcm) is partial: it carries the short strings only, and every other key falls back to English.
+const catalogs: Record<Locale, Tree> = { en, ms, pcm };
 
 /** Looks up a dotted key ("home.title"). Falls back to the default locale, then to the key itself. */
 export function translate(locale: Locale, key: string): string {
