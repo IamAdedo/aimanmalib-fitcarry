@@ -47,7 +47,8 @@ icon + word together, never colour alone.
 - Form steps are one column, at most 46 rem wide. Results use two columns from 60 rem: the eight checks on the left;
   chart, fix and installer questions on the right.
 - Cards are flat: one border, no shadow, never a card inside a card.
-- Touch targets at least 44 px; inputs 48 px.
+- Touch targets at least 44 px; inputs 48 px. Locked by `e2e/touch.spec.ts` (every control on `/`, `/check` steps 1–2 and the result, with every details panel open).
+- On phones (below 40rem) the forward button of steps 1 and 2 sticks to the bottom of the screen on a paper strip with a hairline above it (`StepActions`); a focused field is scrolled clear of it in script, because WebKit ignores `scroll-margin`.
 
 ## Components
 

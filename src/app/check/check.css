@@ -352,6 +352,20 @@
   flex: 1 1 14rem;
 }
 
+/* Phones: the step's one forward button rides the bottom edge of the screen on a strip of the same paper, so a long
+   quote never hides it. StepActions scrolls a focused field clear of the strip (WebKit ignores scroll-margin). */
+@media (max-width: 39.99rem) {
+  .step__actions--stick {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-inline: calc(var(--space) * -2);
+    padding: calc(var(--space) * 1.5) calc(var(--space) * 2) calc(var(--space) * 1.5 + env(safe-area-inset-bottom, 0px));
+    background: var(--color-paper);
+    border-top: 1px solid var(--sheet-line);
+  }
+}
+
 .icon-btn {
   display: inline-grid;
   place-items: center;

@@ -8,6 +8,7 @@ import { linesFromReading, unconfirmed } from "@/check/from-reading";
 import type { Catalog } from "@/check/catalog";
 import { emptyItem, type Draft, type ItemRow } from "@/check/draft";
 import { Icon } from "@/components/Icon";
+import { StepActions } from "./StepActions";
 import { SampleChoices } from "@/components/SampleChoices";
 import type { Locale } from "@/config/site";
 import { NumberField, SelectField, TextField } from "./fields";
@@ -204,12 +205,12 @@ export function ItemsStep({
           {t("check.reader.needConfirm")}
         </p>
       ) : null}
-      <div className="step__actions">
+      <StepActions>
         <button type="button" className="btn btn--primary" onClick={next}>
           {t("check.items.next")}
           <Icon name="next" />
         </button>
-      </div>
+      </StepActions>
     </section>
   );
 }

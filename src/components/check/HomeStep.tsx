@@ -6,6 +6,7 @@ import type { Grid } from "@/engine";
 import type { Catalog } from "@/check/catalog";
 import { loadFromAppliance, newKey, presetLoads, type Draft, type FuelAnswer, type LoadRow } from "@/check/draft";
 import { Icon } from "@/components/Icon";
+import { StepActions } from "./StepActions";
 import { NumberField, SelectField, Stepper, TextField } from "./fields";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
@@ -230,12 +231,12 @@ export function HomeStep({ draft, catalog, t, update, onNext }: { draft: Draft; 
         <FuelFields draft={draft} catalog={catalog} t={t} update={update} />
       </div>
 
-      <div className="step__actions">
+      <StepActions>
         <button type="button" className="btn btn--primary" onClick={onNext}>
           {t("check.home.next")}
           <Icon name="next" />
         </button>
-      </div>
+      </StepActions>
     </section>
   );
 }
