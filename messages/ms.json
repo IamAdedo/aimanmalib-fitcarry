@@ -267,7 +267,7 @@
     "sourceSun": "Cahaya matahari bulanan: NASA Prediction Of Worldwide Energy Resources, purata bulanan jangka panjang cahaya matahari yang sampai ke tanah di {city}.",
     "sourceAppliances": "Watt peralatan: halaman spesifikasi pengeluar dan peruncit, disenaraikan dalam fail data projek.",
     "sourcePetrol": "Harga petrol: {publisher}, {period}.",
-    "sourceRules": "Setiap ambang di atas ialah tetapan dalam fail peraturan projek, bukan bahagian tetap kod."
+    "sourceRules": "Setiap ambang di atas ialah tetapan dalam fail peraturan projek, bukan bahagian tetap kod. Semakan harga hanya muncul bila ada cukup harga awam bertarikh untuk membandingkan sesuatu bahagian."
   },
   "chart": {
     "title": "Hasil solar sepanjang tahun",

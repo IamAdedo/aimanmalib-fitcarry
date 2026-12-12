@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { runCheck, type EngineInput } from "@/engine";
+import { defaultRules, runCheck, type EngineInput } from "@/engine";
 import { appliances, buildCatalog, type Catalog } from "@/check/catalog";
 import { emptyDraft, emptyItem, isBlankItem, presetLoads, readyForResult, toEngineInput, type Draft } from "@/check/draft";
-import { CARD_ORDER, cardViews, displayParams, leadCard, questionTexts, worst } from "@/check/present";
+import { CARD_ORDER, cardViews, isShown, displayParams, leadCard, questionTexts, worst } from "@/check/present";
 import { translate } from "@/i18n/translate";
 import presets from "@config/presets.json";
 import cities from "@data/cities.json";
@@ -111,6 +111,42 @@ describe("result cards", () => {
       for (const q of questionTexts(locale, result)) expect(q, g.name).not.toMatch(/[{}]|questions\.|NaN/);
       expect(leadCard(cards)).toBeDefined();
     }
+  });
+
+  describe("price check card", () => {
+    const golden = (name: string) => goldens.find((g) => g.name === name)!;
+    const ids = (input: EngineInput, rules = defaultRules) => cardViews("en", runCheck(input, rules), rules).map((c) => c.id);
+
+    it("is left out when no part has a dated price band", () => {
+      const withoutBands = goldens.find((g) => !g.input.priceBands)!;
+      expect(ids(withoutBands.input)).not.toContain("priceCheck");
+      expect(ids(withoutBands.input)).toHaveLength(CARD_ORDER.length - 1);
+    });
+
+    it("is left out when the bands have too few sources", () => {
+      const thin = golden("price-band-too-few-sources");
+      expect(runCheck(thin.input).checks.priceCheck.reason).toBe("metrics_only");
+      expect(ids(thin.input)).not.toContain("priceCheck");
+    });
+
+    it("is shown when a part was compared with a band", () => {
+      const above = golden("price-band-above");
+      expect(ids(above.input)).toContain("priceCheck");
+      expect(isShown("priceCheck", runCheck(above.input))).toBe(true);
+    });
+
+    it("comes back when the rules file says to show it without bands", () => {
+      const thin = golden("price-band-too-few-sources");
+      const rules = { ...defaultRules, priceCheck: { ...defaultRules.priceCheck, showWithoutBands: true } };
+      expect(ids(thin.input, rules)).toContain("priceCheck");
+    });
+
+    it("never hides another card", () => {
+      for (const g of goldens) {
+        const result = runCheck(g.input);
+        for (const id of CARD_ORDER.filter((c) => c !== "priceCheck")) expect(isShown(id, result), `${g.name} ${id}`).toBe(true);
+      }
+    });
   });
 
   it("round numbers by kind and name listed items", () => {
