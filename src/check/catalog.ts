@@ -7,6 +7,7 @@ import citiesData from "@data/cities.json";
 import presetsData from "@config/presets.json";
 import rules from "@config/rules.json";
 import type { Chemistry, Load, ProtectionKind } from "@/engine";
+import type { Sample } from "./samples";
 
 export interface Appliance {
   id: string;
@@ -46,6 +47,8 @@ export interface Catalog {
   protectionKinds: ProtectionKind[];
   nightHoursDefault: number;
   grids: string[];
+  /** Made-up quotes for the "Try a made-up quote" buttons, in the order config/check.json lists them. */
+  samples: Sample[];
 }
 
 export const appliances: Appliance[] = appliancesData.appliances.map((a) => ({
@@ -60,7 +63,11 @@ export const appliances: Appliance[] = appliancesData.appliances.map((a) => ({
 }));
 
 /** Builds the catalog from the data files plus a lookup for each city's monthly sunshine. */
-export function buildCatalog(pshFor: (cityId: string) => number[] | null, defaultCityId: string): Catalog {
+export function buildCatalog(
+  pshFor: (cityId: string) => number[] | null,
+  defaultCityId: string,
+  samples: Sample[] = [],
+): Catalog {
   const cities = citiesData.cities
     .map((c) => ({ id: c.id, name: c.name, state: c.state, psh: pshFor(c.id) }))
     .filter((c): c is City => Array.isArray(c.psh) && c.psh.length === 12)
@@ -82,5 +89,6 @@ export function buildCatalog(pshFor: (cityId: string) => number[] | null, defaul
     protectionKinds: rules.checks.safety.expected as ProtectionKind[],
     nightHoursDefault: rules.inputs.nightHoursDefault,
     grids: rules.inputs.gridOptions,
+    samples: samples.filter((x) => cities.some((c) => c.id === x.cityId)),
   };
 }

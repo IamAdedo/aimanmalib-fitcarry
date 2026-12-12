@@ -14,6 +14,24 @@
     "status": "Enter the items on your quote and the appliances in your home. The check runs in your browser.",
     "enterItems": "Enter items yourself"
   },
+  "samples": {
+    "heading": "No quote to hand?",
+    "lead": "Try a made-up quote. It opens on the result, and you can change any line afterwards.",
+    "madeUp": "Made-up quote",
+    "notice": "This is a made-up quote, not a real installer's. Change any line to see the result move, or start your own.",
+    "resultLead": "Made-up quote. {lead}",
+    "startOwn": "Enter my own quote",
+    "total": "Total {total}",
+    "a": {
+      "title": "5 kVA for a family house in Lagos"
+    },
+    "b": {
+      "title": "5 kVA lithium system in Abuja"
+    },
+    "c": {
+      "title": "3.5 kVA for a small flat in Ibadan"
+    }
+  },
   "footer": {
     "language": "Language",
     "en": "English",

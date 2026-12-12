@@ -1,8 +1,9 @@
 {
-  "_doc": "Check form settings: the city picked first, the starting lines of a quote entered by hand, the hour limits on appliance rows, and how many decimals each number shows on the results page (by parameter name; anything unlisted shows up to 2).",
+  "_doc": "Check form settings: the city picked first, the starting lines of a quote entered by hand, the made-up sample quotes the 'Try a made-up quote' buttons offer (data/samples/<id>.json, in this order), the hour limits on appliance rows, and how many decimals each number shows on the results page (by parameter name; anything unlisted shows up to 2).",
   "version": 1,
   "defaultCity": "lagos",
   "startingItems": ["inverter", "battery", "panel"],
+  "samples": ["a", "b", "c"],
   "categories": ["inverter", "battery", "panel", "protection", "other"],
   "maxQty": 99,
   "maxHoursPerDay": 24,

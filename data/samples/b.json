@@ -1,0 +1,163 @@
+{
+  "_doc": "A made-up quote that opens straight on the results page from the 'Try a made-up quote' buttons. Never a real installer's quote. 'verdict' is the answer this quote is meant to show; a unit test runs the engine on it and fails when they disagree. The button text lives in messages/*.json under samples.<id>.",
+  "version": 1,
+  "id": "b",
+  "madeUp": true,
+  "verdict": "looks_right",
+  "cityId": "abuja",
+  "nightHours": 12,
+  "grid": "some",
+  "fuel": {
+    "mode": "spend",
+    "weeklySpend": 40000
+  },
+  "presetId": "family_house",
+  "quoteTotal": 4760000,
+  "items": [
+    {
+      "category": "inverter",
+      "qty": 1,
+      "unitPrice": 1100000,
+      "warrantyYears": 2,
+      "kva": 5,
+      "watts": 5000,
+      "systemVolts": 48,
+      "mpptMaxPvWatts": 6500
+    },
+    {
+      "category": "battery",
+      "qty": 2,
+      "unitPrice": 1250000,
+      "warrantyYears": 5,
+      "volts": 51.2,
+      "ah": 100,
+      "chemistry": "lifepo4"
+    },
+    {
+      "category": "panel",
+      "qty": 8,
+      "unitPrice": 120000,
+      "warrantyYears": 10,
+      "watts": 550
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "kind": "pv_dc_breaker"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "kind": "battery_dc_breaker"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "kind": "ac_breaker"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "kind": "spd"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "kind": "earthing"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "kind": "cables"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "kind": "mounting"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 200000,
+      "warrantyYears": null,
+      "kind": "labour"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "kind": "commissioning"
+    }
+  ],
+  "loads": [
+    {
+      "id": "led_bulb",
+      "qty": 10,
+      "dayHours": 0,
+      "nightHours": 6
+    },
+    {
+      "id": "standing_fan",
+      "qty": 3,
+      "dayHours": 6,
+      "nightHours": 8
+    },
+    {
+      "id": "tv_32",
+      "qty": 1,
+      "dayHours": 3,
+      "nightHours": 4
+    },
+    {
+      "id": "decoder",
+      "qty": 1,
+      "dayHours": 3,
+      "nightHours": 4
+    },
+    {
+      "id": "router",
+      "qty": 1,
+      "dayHours": 12,
+      "nightHours": 12
+    },
+    {
+      "id": "phone_charger",
+      "qty": 4,
+      "dayHours": 2,
+      "nightHours": 2
+    },
+    {
+      "id": "fridge",
+      "qty": 1,
+      "dayHours": 12,
+      "nightHours": 12
+    },
+    {
+      "id": "freezer",
+      "qty": 1,
+      "dayHours": 12,
+      "nightHours": 12
+    },
+    {
+      "id": "pump_half_hp",
+      "qty": 1,
+      "dayHours": 0.5,
+      "nightHours": 0
+    }
+  ]
+}

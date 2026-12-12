@@ -14,6 +14,24 @@
     "status": "Masukkan item dalam sebut harga anda dan peralatan di rumah anda. Semakan berjalan dalam pelayar anda.",
     "enterItems": "Masukkan item sendiri"
   },
+  "samples": {
+    "heading": "Tiada sebut harga di tangan?",
+    "lead": "Cuba sebut harga rekaan. Ia terus membuka keputusan, dan anda boleh mengubah mana-mana baris selepas itu.",
+    "madeUp": "Sebut harga rekaan",
+    "notice": "Ini sebut harga rekaan, bukan dari pemasang sebenar. Ubah mana-mana baris untuk melihat keputusan berubah, atau mulakan sebut harga anda sendiri.",
+    "resultLead": "Sebut harga rekaan. {lead}",
+    "startOwn": "Masukkan sebut harga saya",
+    "total": "Jumlah {total}",
+    "a": {
+      "title": "5 kVA untuk rumah keluarga di Lagos"
+    },
+    "b": {
+      "title": "Sistem litium 5 kVA di Abuja"
+    },
+    "c": {
+      "title": "3.5 kVA untuk flat kecil di Ibadan"
+    }
+  },
   "footer": {
     "language": "Bahasa",
     "en": "English",

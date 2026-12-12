@@ -5,6 +5,8 @@ import type { Category } from "@/engine";
 import type { Catalog } from "@/check/catalog";
 import { emptyItem, type Draft, type ItemRow } from "@/check/draft";
 import { Icon } from "@/components/Icon";
+import { SampleChoices } from "@/components/SampleChoices";
+import type { Locale } from "@/config/site";
 import { NumberField, SelectField, TextField } from "./fields";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
@@ -57,12 +59,14 @@ function ItemFields({ row, catalog, t, set }: { row: ItemRow; catalog: Catalog; 
 export function ItemsStep({
   draft,
   catalog,
+  locale,
   t,
   update,
   onNext,
 }: {
   draft: Draft;
   catalog: Catalog;
+  locale: Locale;
   t: T;
   update: (fn: (d: Draft) => Draft) => void;
   onNext: () => void;
@@ -77,6 +81,9 @@ export function ItemsStep({
     <section className="step" aria-labelledby="step-title">
       <h1 id="step-title" className="step__title">{t("check.items.title")}</h1>
       <p className="step__lead">{t("check.items.lead")}</p>
+      <div className="group">
+        <SampleChoices samples={catalog.samples} locale={locale} t={t} />
+      </div>
 
       {categories.map((category) => {
         const rows = draft.items.filter((r) => r.category === category);

@@ -7,8 +7,13 @@ const robotsHeader = site.seo.index ? [] : [{ key: "X-Robots-Tag", value: "noind
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
-  // The check page reads each city's monthly sunshine from data/irradiance at run time; the quote reader reads its prompt.
-  outputFileTracingIncludes: { "/check": ["./data/irradiance/*.json"], "/api/extract": ["./prompts/*.md"] },
+  // The landing and check pages read each city's monthly sunshine and the sample quotes from data/ at run time;
+  // the quote reader reads its prompt.
+  outputFileTracingIncludes: {
+    "/": ["./data/irradiance/*.json", "./data/samples/*.json"],
+    "/check": ["./data/irradiance/*.json", "./data/samples/*.json"],
+    "/api/extract": ["./prompts/*.md"],
+  },
   async headers() {
     return robotsHeader.length ? [{ source: "/:path*", headers: robotsHeader }] : [];
   },

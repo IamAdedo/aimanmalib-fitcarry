@@ -36,6 +36,8 @@ export type FuelAnswer =
 
 export interface Draft {
   version: 1;
+  /** Set while the form still holds a made-up sample quote unchanged (data/samples); cleared on the first edit. */
+  sampleId?: string;
   items: ItemRow[];
   quoteTotal: number | null;
   loads: LoadRow[];
