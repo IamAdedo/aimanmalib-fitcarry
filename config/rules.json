@@ -1,5 +1,151 @@
 {
-  "_doc": "Engine thresholds and factors. Every check reads its numbers from here; the engine stores none of its own.",
-  "version": 1,
-  "checks": {}
+  "_doc": "Engine thresholds and factors (product spec section 5.2). Every check reads its numbers from here; the engine stores none of its own. Ratios are 'pass at or above' unless the key says otherwise.",
+  "version": 2,
+  "inputs": {
+    "nightHoursDefault": 12,
+    "gridOptions": [
+      "almost_never",
+      "some",
+      "most_of_the_day"
+    ]
+  },
+  "inverter": {
+    "powerFactor": 0.8,
+    "idleWattsDefault": 40,
+    "efficiency": 0.9,
+    "surgeMultiplierDefault": 2.0
+  },
+  "checks": {
+    "carry": {
+      "pass": 1.25,
+      "tight": 1.0
+    },
+    "surge": {
+      "tightShareOfCapacity": 0.9
+    },
+    "nightBattery": {
+      "pass": 1.0,
+      "tight": 0.8
+    },
+    "panelsWorstMonth": {
+      "pass": 1.0,
+      "tight": 0.7,
+      "gridDowngrade": {
+        "grid": "most_of_the_day",
+        "from": "fail",
+        "to": "tight"
+      }
+    },
+    "panelRatio": {
+      "warnBelow": 0.5
+    },
+    "mppt": {
+      "maxPvOverRating": 1.2
+    },
+    "safety": {
+      "expected": [
+        "pv_dc_breaker",
+        "battery_dc_breaker",
+        "ac_breaker",
+        "spd",
+        "earthing",
+        "cables",
+        "mounting",
+        "labour",
+        "commissioning"
+      ],
+      "checkWhenMissing": [
+        "spd",
+        "pv_dc_breaker",
+        "earthing"
+      ]
+    },
+    "warranty": {
+      "askWhenMissing": [
+        "inverter",
+        "battery",
+        "panel"
+      ]
+    }
+  },
+  "battery": {
+    "depthOfDischarge": {
+      "lifepo4": 0.9,
+      "lithium": 0.8,
+      "lead_acid": 0.5,
+      "tubular": 0.5,
+      "agm": 0.5,
+      "gel": 0.5
+    },
+    "roundTripEfficiency": {
+      "lifepo4": 0.95,
+      "lithium": 0.95,
+      "lead_acid": 0.8,
+      "tubular": 0.8,
+      "agm": 0.8,
+      "gel": 0.8
+    },
+    "voltageFamilies": [
+      [
+        12,
+        12.8
+      ],
+      [
+        24,
+        25.6
+      ],
+      [
+        48,
+        51.2
+      ]
+    ],
+    "leadReplacementYears": 2.5
+  },
+  "pv": {
+    "performanceRatio": 0.75,
+    "defaultPanelWatts": 550
+  },
+  "payback": {
+    "weeksPerMonth": 4.3333,
+    "horizonMonths": 60,
+    "inflation": 0
+  },
+  "priceCheck": {
+    "minSourcesPerCategory": 3
+  },
+  "fix": {
+    "inverterSizesKva": [
+      1,
+      1.5,
+      2.5,
+      3.5,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+    ],
+    "lifepo4Unit": {
+      "48": {
+        "volts": 51.2,
+        "ah": 100
+      },
+      "24": {
+        "volts": 25.6,
+        "ah": 100
+      },
+      "12": {
+        "volts": 12.8,
+        "ah": 100
+      }
+    }
+  },
+  "verdict": {
+    "order": [
+      "looks_right",
+      "check_before_you_pay",
+      "dont_pay_yet"
+    ]
+  }
 }

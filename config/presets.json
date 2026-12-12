@@ -1,0 +1,171 @@
+{
+  "_doc": "House presets offered in step 2. Each load names an appliance id from data/appliances.json; quantities and hours are starting points the buyer edits.",
+  "version": 1,
+  "presets": [
+    {
+      "id": "small_flat",
+      "loads": [
+        {
+          "id": "led_bulb",
+          "qty": 6,
+          "dayHours": 0,
+          "nightHours": 6
+        },
+        {
+          "id": "standing_fan",
+          "qty": 2,
+          "dayHours": 6,
+          "nightHours": 8
+        },
+        {
+          "id": "tv_32",
+          "qty": 1,
+          "dayHours": 3,
+          "nightHours": 4
+        },
+        {
+          "id": "decoder",
+          "qty": 1,
+          "dayHours": 3,
+          "nightHours": 4
+        },
+        {
+          "id": "router",
+          "qty": 1,
+          "dayHours": 12,
+          "nightHours": 12
+        },
+        {
+          "id": "phone_charger",
+          "qty": 2,
+          "dayHours": 2,
+          "nightHours": 2
+        },
+        {
+          "id": "fridge",
+          "qty": 1,
+          "dayHours": 12,
+          "nightHours": 12
+        }
+      ]
+    },
+    {
+      "id": "family_house",
+      "loads": [
+        {
+          "id": "led_bulb",
+          "qty": 10,
+          "dayHours": 0,
+          "nightHours": 6
+        },
+        {
+          "id": "standing_fan",
+          "qty": 3,
+          "dayHours": 6,
+          "nightHours": 8
+        },
+        {
+          "id": "tv_32",
+          "qty": 1,
+          "dayHours": 3,
+          "nightHours": 4
+        },
+        {
+          "id": "decoder",
+          "qty": 1,
+          "dayHours": 3,
+          "nightHours": 4
+        },
+        {
+          "id": "router",
+          "qty": 1,
+          "dayHours": 12,
+          "nightHours": 12
+        },
+        {
+          "id": "phone_charger",
+          "qty": 4,
+          "dayHours": 2,
+          "nightHours": 2
+        },
+        {
+          "id": "fridge",
+          "qty": 1,
+          "dayHours": 12,
+          "nightHours": 12
+        },
+        {
+          "id": "freezer",
+          "qty": 1,
+          "dayHours": 12,
+          "nightHours": 12
+        },
+        {
+          "id": "pump_half_hp",
+          "qty": 1,
+          "dayHours": 0.5,
+          "nightHours": 0
+        }
+      ]
+    },
+    {
+      "id": "home_office",
+      "loads": [
+        {
+          "id": "led_bulb",
+          "qty": 6,
+          "dayHours": 2,
+          "nightHours": 6
+        },
+        {
+          "id": "standing_fan",
+          "qty": 2,
+          "dayHours": 8,
+          "nightHours": 6
+        },
+        {
+          "id": "laptop",
+          "qty": 2,
+          "dayHours": 8,
+          "nightHours": 2
+        },
+        {
+          "id": "desktop_pc",
+          "qty": 1,
+          "dayHours": 8,
+          "nightHours": 0
+        },
+        {
+          "id": "router",
+          "qty": 1,
+          "dayHours": 12,
+          "nightHours": 12
+        },
+        {
+          "id": "phone_charger",
+          "qty": 3,
+          "dayHours": 2,
+          "nightHours": 2
+        },
+        {
+          "id": "tv_32",
+          "qty": 1,
+          "dayHours": 2,
+          "nightHours": 3
+        },
+        {
+          "id": "decoder",
+          "qty": 1,
+          "dayHours": 2,
+          "nightHours": 3
+        },
+        {
+          "id": "fridge",
+          "qty": 1,
+          "dayHours": 12,
+          "nightHours": 12
+        }
+      ]
+    }
+  ]
+}

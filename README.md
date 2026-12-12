@@ -37,7 +37,10 @@ bash scripts/gerbang-ujian.sh   # lint, typecheck, tests, build
   [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) fonts (SIL Open Font License), via
   [Fontsource](https://fontsource.org/)
 - [Vitest](https://vitest.dev/) and [Playwright](https://playwright.dev/) for testing
-- Solar irradiance data: NASA's [Prediction of Worldwide Energy Resources](https://power.larc.nasa.gov/) project (planned)
+- Solar irradiance data: obtained from NASA Langley Research Center's [Prediction Of Worldwide Energy Resources](https://power.larc.nasa.gov/)
+  project, funded through the NASA Earth Science Division; Climatology API v2.10.2, read 2026-12-12
+- City coordinates from [Wikidata](https://www.wikidata.org/); petrol price from the National Bureau of Statistics; appliance and
+  generator figures from the makers' published charts (sources per row in [`docs/DATA.md`](docs/DATA.md))
 - Claude API by [Anthropic](https://www.anthropic.com/) for reading quotes (planned)
 - Built with [Claude Code](https://claude.com/claude-code)
 
