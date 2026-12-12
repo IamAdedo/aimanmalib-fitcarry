@@ -267,7 +267,7 @@
     "sourceSun": "Monthly sunshine: NASA Prediction Of Worldwide Energy Resources, long-term monthly average of sunlight reaching the ground in {city}.",
     "sourceAppliances": "Appliance watts: manufacturer and retailer specification pages, listed in the project's data files.",
     "sourcePetrol": "Petrol price: {publisher}, {period}.",
-    "sourceRules": "Every threshold above is a setting in the project's rules file, not a fixed part of the code."
+    "sourceRules": "Every threshold above is a setting in the project's rules file, not a fixed part of the code. The price check only appears when there are enough dated public prices to compare a part with."
   },
   "chart": {
     "title": "Solar output through the year",

@@ -1,7 +1,7 @@
-// Turns an engine result into what the results page shows: eight cards in a fixed order, each with one status,
+// Turns an engine result into what the results page shows: up to eight cards in a fixed order, each with one status,
 // one sentence and its numbers, plus the notes from related checks. Pure, so it is unit-tested.
 import checkConfig from "@config/check.json";
-import type { CheckId, CheckResult, EngineResult, Params, Status } from "@/engine";
+import { defaultRules, type CheckId, type CheckResult, type EngineResult, type Params, type Rules, type Status } from "@/engine";
 import type { Locale } from "@/config/site";
 import { formatMessage, type FormatParams } from "@/i18n/format";
 import { translate } from "@/i18n/translate";
@@ -108,8 +108,21 @@ function priceParts(locale: Locale, params: FormatParams): string {
     .replace(/^./, (c) => c.toLocaleUpperCase(locale));
 }
 
-export function cardViews(locale: Locale, result: EngineResult): CardView[] {
-  return CARD_ORDER.map((id) => {
+/** Price check reasons that come from a comparison with a dated price band (the others only restate the quote). */
+const BANDED_REASONS = ["within_band", "above_band", "below_band"];
+
+/**
+ * Whether a card belongs on the page. The price check is left out unless some part was compared with a price band
+ * built from enough dated public listings (rules.priceCheck.minSourcesPerCategory); rules.priceCheck.showWithoutBands
+ * brings it back.
+ */
+export function isShown(id: CardId, result: EngineResult, rules: Rules = defaultRules): boolean {
+  if (id !== "priceCheck" || rules.priceCheck.showWithoutBands) return true;
+  return BANDED_REASONS.includes(result.checks.priceCheck.reason);
+}
+
+export function cardViews(locale: Locale, result: EngineResult, rules: Rules = defaultRules): CardView[] {
+  return CARD_ORDER.filter((id) => isShown(id, result, rules)).map((id) => {
     const [main, ...extra] = CARDS[id];
     const status = worst(CARDS[id].map((c) => result.checks[c].status));
     const notes = extra

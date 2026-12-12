@@ -41,7 +41,9 @@ test("hand-entered case A gives Don't pay yet", async ({ page }) => {
 
   await expect(page).toHaveURL(/step=result/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(en.verdict.dont_pay_yet);
-  await expect(page.locator("article.card")).toHaveCount(8);
+  // No prices were typed, so there is nothing to compare with a dated price band: seven cards, no price check.
+  await expect(page.locator("article.card")).toHaveCount(7);
+  await expect(page.getByRole("heading", { level: 3, name: en.card.priceCheck })).toHaveCount(0);
   await expect(page.locator("article.card--fail")).not.toHaveCount(0);
   await expect(page.getByRole("heading", { name: en.fix.title })).toBeVisible();
   await expect(page.getByRole("heading", { name: en.questionsBlock.title })).toBeVisible();
