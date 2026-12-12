@@ -42,7 +42,7 @@ test("a suggested question gets an answer, and Apply this change adds the AC to 
   // The applied change is the buyer's own quote now: the made-up note is gone and the appliance list has the AC.
   await expect(page.locator(".sample-note")).toHaveCount(0);
   await page.getByRole("button", { name: en.check.result.editHome }).click();
-  await expect(page.getByText(en.appliance.ac_1hp, { exact: true }).first()).toBeVisible();
+  await expect(page.locator(".selected__name").filter({ hasText: en.appliance.ac_1hp })).toContainText("1 ×");
 });
 
 test("a typed question that is refused for today's limit gets a plain message, and the checks stay", async ({ page }) => {
@@ -50,7 +50,7 @@ test("a typed question that is refused for today's limit gets a plain message, a
   await page.route("**/api/ask", (route) => route.fulfill({ status: 429, json: { ok: false, reason: "ip" } }));
   await page.getByLabel(a.label).fill("What if I only need 8 hours at night?");
   await page.getByRole("button", { name: a.send, exact: true }).click();
-  await expect(page.getByRole("alert")).toHaveText(a.error.limit);
+  await expect(page.locator(".ask [role=alert]")).toHaveText(a.error.limit);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(en.verdict.dont_pay_yet);
   await noSideScroll(page);
 });
