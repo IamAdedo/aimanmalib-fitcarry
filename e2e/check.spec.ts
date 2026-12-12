@@ -17,7 +17,7 @@ async function fillLine(page: Page, category: string, values: Record<string, str
 
 test("hand-entered case A gives Don't pay yet", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: en.home.enterItems }).click();
+  await page.getByRole("link", { name: en.landing.hero.check }).first().click();
   await expect(page).toHaveURL(/\/check\?step=items/);
   await expect(page.locator(".flow")).toHaveAttribute("data-ready", "yes");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.check.items.title);
