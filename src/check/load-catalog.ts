@@ -31,3 +31,12 @@ export function loadCatalog(): Catalog {
   cached ??= buildCatalog(readPsh, checkConfig.defaultCity, readSamples());
   return cached;
 }
+
+/** Where a city's sunshine figures came from (the NASA POWER request and its averaging period), for source links. */
+export function readIrradianceSource(cityId: string): { source: string; period: string } {
+  const file = readJson("irradiance", cityId) as { source?: unknown; period?: unknown } | null;
+  return {
+    source: typeof file?.source === "string" ? file.source : "https://power.larc.nasa.gov/",
+    period: typeof file?.period === "string" ? file.period : "",
+  };
+}

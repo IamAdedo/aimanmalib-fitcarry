@@ -2,39 +2,87 @@ import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { SampleChoices } from "@/components/SampleChoices";
-import { loadCatalog } from "@/check/load-catalog";
+import { DeviceFrame } from "@/components/landing/DeviceFrame";
+import { DataWeUse, HonestLimits, HowItWorks, Questions, WhatYouGet, WhyItMatters } from "@/components/landing/Sections";
+import { loadCatalog, readIrradianceSource } from "@/check/load-catalog";
 import { formatMessage } from "@/i18n/format";
 import { getLocale } from "@/i18n/locale";
-import { translator } from "@/i18n/translate";
+import { landingFacts } from "@/landing/facts";
+import { landingConfig, shotSrc } from "@/landing/view";
+import "./landing.css";
 
 export default async function HomePage() {
   const locale = await getLocale();
-  const t = translator(locale);
-  const { samples } = loadCatalog();
+  const t = (key: string, params?: Record<string, string | number>) => formatMessage(locale, key, params);
+  const catalog = loadCatalog();
+  const facts = landingFacts(
+    catalog,
+    { cityId: landingConfig.facts.city, generatorKva: landingConfig.facts.generatorKva },
+    readIrradianceSource(landingConfig.facts.city),
+  );
+  const sampleHref = `/check?sample=${encodeURIComponent(landingConfig.heroSample)}`;
+  const phone = landingConfig.shots.phone;
+  const actions = (
+    <div className="actions">
+      <Link className="button button--primary" href={sampleHref} data-sample={landingConfig.heroSample}>
+        {t("landing.hero.trySample")}
+      </Link>
+      <Link className="button button--secondary" href="/check?step=items">
+        {t("landing.hero.check")}
+      </Link>
+    </div>
+  );
   return (
-    <div className="shell">
+    <div className="landing">
       <header className="masthead">
         <Link className="wordmark" href="/" aria-label={t("brand.home")}>
           <BrandMark className="wordmark__mark" />
           <span>{t("brand.name")}</span>
         </Link>
+        <nav className="masthead__nav" aria-label={t("landing.nav.label")}>
+          <a href="#how">{t("landing.nav.how")}</a>
+          <a href="#samples-title">{t("landing.nav.samples")}</a>
+          <a href="#faq">{t("landing.nav.faq")}</a>
+        </nav>
       </header>
-      <main className="hero">
-        <h1 className="hero__title">{t("home.title")}</h1>
-        <p className="hero__subtitle">{t("home.subtitle")}</p>
-        <p className="hero__lead">{t("home.lead")}</p>
-        <div className="hero__actions">
-          <Link className="hero__cta" href="/check?step=items">
-            {t("home.enterItems")}
-          </Link>
-          <p className="hero__status">{t("home.status")}</p>
+      <main>
+        <section className="hero">
+          <h1 className="hero__title">{t("home.title")}</h1>
+          <p className="hero__subtitle">{t("home.subtitle")}</p>
+          <div className="hero__actions">{actions}</div>
+          <div className="hero__more">
+            <p className="hero__lead">{t("home.lead")}</p>
+            <p className="hero__status">{t("home.status")}</p>
+          </div>
+          <figure className="stage">
+            <svg className="stage__sun" viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="100" r="100" />
+            </svg>
+            <DeviceFrame kind="phone" src={shotSrc("phone", locale)} width={phone.width} height={phone.height} alt={t("landing.hero.phoneAlt")} priority />
+            <figcaption className="stage__caption">{t("landing.hero.phoneCaption")}</figcaption>
+          </figure>
+        </section>
+        <div className="paper">
+          <HowItWorks t={t} />
+          <div className="block" id="samples">
+            <SampleChoices samples={catalog.samples} locale={locale} t={t} />
+          </div>
+          <WhatYouGet t={t} locale={locale} />
+          <WhyItMatters t={t} facts={facts} locale={locale} />
+          <DataWeUse t={t} facts={facts} locale={locale} />
+          <Questions t={t} />
+          <HonestLimits t={t} />
         </div>
-        <SampleChoices samples={samples} locale={locale} t={(key, p) => formatMessage(locale, key, p)} />
+        <section className="end" aria-labelledby="end-title">
+          <h2 className="end__title" id="end-title">{t("landing.end.title")}</h2>
+          <p className="end__text">{t("landing.end.text")}</p>
+          {actions}
+          <svg className="horizon" viewBox="0 0 240 120" aria-hidden="true">
+            <path className="horizon__sun" d="M0 120a120 120 0 0 1 240 0Z" />
+          </svg>
+        </section>
       </main>
       <footer className="footer">
-        <svg className="horizon" viewBox="0 0 240 120" aria-hidden="true">
-          <path className="horizon__sun" d="M0 120a120 120 0 0 1 240 0Z" />
-        </svg>
         <LanguageSwitch current={locale} path="/" />
       </footer>
     </div>

@@ -1,0 +1,18 @@
+{
+  "_doc": "Landing page settings. The hero phone and the 'What you get' browser show real screenshots of the live result (taken by scripts/readme-shots.ts into public/landing, one per language). 'Why it matters' figures are computed from data/ files; this file only picks which city, generator size and sample they use. Each list names the message keys under landing.* in messages/<locale>.json, in display order.",
+  "version": 1,
+  "heroSample": "a",
+  "shots": {
+    "phone": { "file": "/landing/result-phone-{locale}.png", "width": 780, "height": 1328 },
+    "desktop": { "file": "/landing/result-desktop-{locale}.png", "width": 1280, "height": 860 }
+  },
+  "facts": {
+    "city": "lagos",
+    "generatorKva": 5
+  },
+  "steps": ["quote", "home", "result"],
+  "gets": ["verdict", "checks", "year", "fix"],
+  "data": ["sun", "petrol", "generators", "appliances"],
+  "faq": ["cost", "stored", "installer", "accuracy", "photo", "grid"],
+  "limits": ["visit", "photo", "price", "sun", "watts"]
+}

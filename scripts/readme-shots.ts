@@ -1,5 +1,6 @@
-// Take the README screenshots from the live site: made-up sample A opened on its result, on a desktop browser and on
-// an iPhone 13 (WebKit). The script clicks through the real path (landing page -> sample button -> result), so the
+// Take the README and landing-page screenshots from the live site: made-up sample A opened on its result, on a desktop
+// browser and on an iPhone 13 (WebKit). README pictures go to docs/media; the landing page's device frames read one
+// picture per language from public/landing (paths in config/landing.json). The script clicks through the real path (landing page -> sample button -> result), so the
 // pictures show what a judge sees. Run by hand after a deploy that changes the result page:
 //   node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/readme-shots.ts [base-url]
 import { mkdir } from "node:fs/promises";
@@ -9,14 +10,16 @@ import { chromium, devices, webkit, type Browser, type BrowserContextOptions } f
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const base = process.argv[2] ?? "https://fitcarry.sasateguh.com";
-const outDir = join(root, "docs", "media");
+const docsDir = join(root, "docs", "media");
+const landingDir = join(root, "public", "landing");
+const locales = ["en", "ms"] as const;
 const sample = "a";
 // The verdict banner fades in over about half a second; wait past it so the picture is not caught mid-fade.
 const settleMs = 900;
 
-type Shot = { file: string; launch: () => Promise<Browser>; context: BrowserContextOptions; fullPage: boolean };
+type Shot = { file: string; launch: () => Promise<Browser>; context: BrowserContextOptions; fullPage: boolean; locale?: string };
 
-const shots: Shot[] = [
+const devicesShots: Shot[] = [
   {
     file: "result-desktop.png",
     launch: () => chromium.launch(),
@@ -31,16 +34,26 @@ const shots: Shot[] = [
   },
 ];
 
+// The README keeps English pictures; the landing page gets one picture per language.
+const shots: Shot[] = [
+  ...devicesShots.map((s) => ({ ...s, file: join(docsDir, s.file) })),
+  ...locales.flatMap((locale) =>
+    devicesShots.map((s) => ({ ...s, locale, file: join(landingDir, s.file.replace(".png", `-${locale}.png`)) })),
+  ),
+];
+
 async function take(shot: Shot): Promise<void> {
   const browser = await shot.launch();
   try {
-    const page = await (await browser.newContext(shot.context)).newPage();
+    const context = await browser.newContext(shot.context);
+    if (shot.locale) await context.addCookies([{ name: "fitcarry_lang", value: shot.locale, url: base }]);
+    const page = await context.newPage();
     await page.goto(base, { waitUntil: "networkidle" });
     await page.locator(`a[data-sample="${sample}"]`).first().click();
     await page.waitForURL(/\/check\?step=result$/);
     await page.locator("article.card").first().waitFor();
     await page.waitForTimeout(settleMs);
-    const path = join(outDir, shot.file);
+    const path = shot.file;
     await page.screenshot({ path, fullPage: shot.fullPage });
     console.log(`saved ${path}`);
   } finally {
@@ -48,5 +61,6 @@ async function take(shot: Shot): Promise<void> {
   }
 }
 
-await mkdir(outDir, { recursive: true });
+await mkdir(docsDir, { recursive: true });
+await mkdir(landingDir, { recursive: true });
 for (const shot of shots) await take(shot);

@@ -395,5 +395,122 @@
         "no_price": "Tiada harga pada baris sebut harga."
       }
     }
+  },
+  "landing": {
+    "nav": {
+      "label": "Dalam halaman ini",
+      "how": "Cara ia berfungsi",
+      "samples": "Contoh",
+      "faq": "Soalan"
+    },
+    "hero": {
+      "trySample": "Cuba contoh",
+      "check": "Semak sebut harga",
+      "phoneAlt": "FitCarry pada telefon: keputusan untuk contoh rekaan A, dengan jalur keputusan dan semakan pertama.",
+      "phoneCaption": "Contoh rekaan A, disemak di laman sebenar."
+    },
+    "how": {
+      "title": "Cara ia berfungsi",
+      "lead": "Tiga langkah pada satu telefon. Tiada akaun, tiada apa perlu dipasang.",
+      "quote": {
+        "title": "Taip sebut harga anda",
+        "text": "Inverter, bateri, panel dan harga, baris demi baris, seperti yang ditulis pemasang."
+      },
+      "home": {
+        "title": "Ceritakan tentang rumah anda",
+        "text": "Pilih bandar anda dan peralatan yang anda guna, dengan jam ia berjalan pada waktu malam."
+      },
+      "result": {
+        "title": "Baca keputusannya",
+        "text": "{a}, {b} atau {c}, dengan kiraan di sebaliknya."
+      }
+    },
+    "gets": {
+      "title": "Apa yang anda dapat",
+      "lead": "Satu jawapan yang boleh dibaca sekali pandang, kemudian kiraan di sebaliknya.",
+      "browserAlt": "FitCarry pada komputer riba: keputusan untuk contoh rekaan A, dengan lapan semakan di sebelah carta setahun.",
+      "verdict": {
+        "title": "Keputusan dalam satu baris",
+        "text": "Jalur di atas menyatakan sama ada perlu bayar, dan sebab utamanya dalam satu ayat."
+      },
+      "checks": {
+        "title": "Lapan semakan bersama kiraannya",
+        "text": "Dari saiz inverter hingga jam bateri pada waktu malam. Buka {how} pada mana-mana kad untuk melihat formula, nombor anda dan sumbernya."
+      },
+      "year": {
+        "title": "Matahari anda, bulan demi bulan",
+        "text": "Apa yang panel hasilkan setiap bulan berbanding apa yang rumah anda guna, dengan bulan paling suram dinamakan. {table} menukar carta menjadi jadual."
+      },
+      "fix": {
+        "title": "Apa perlu diubah, apa perlu ditanya",
+        "text": "Perubahan paling kecil yang membolehkan sebut harga itu menampung rumah anda, dan soalan untuk pemasang."
+      }
+    },
+    "why": {
+      "title": "Kenapa ia penting",
+      "lead": "Sistem yang kehabisan kuasa sebelum pagi menghantar keluarga kembali kepada janakuasa.",
+      "petrol": {
+        "value": "₦{price} seliter",
+        "text": "Purata harga petrol pada {period}.",
+        "source": "{publisher}"
+      },
+      "generator": {
+        "value": "₦{cost} sejam",
+        "text": "Petrol untuk janakuasa {kva} kVA pada separuh beban: kira-kira {litres} liter sejam pada harga {period}.",
+        "source": "Penggunaan bahan api dari {models} helaian spesifikasi pengilang"
+      },
+      "season": {
+        "value": "{drop}% kurang matahari",
+        "text": "Di {city} pada bulan {dull} berbanding {bright}. Sistem yang disaiz ikut purata setahun tidak cukup pada bulan hujan.",
+        "source": "NASA POWER, purata bulanan {years}"
+      }
+    },
+    "data": {
+      "title": "Data yang kami guna",
+      "lead": "Setiap angka dalam semakan datang dari sumber awam yang bertarikh.",
+      "sun": "Cahaya matahari untuk {cities} bandar, 36 ibu negeri dan Abuja, dari NASA POWER: purata bulanan bagi {years}.",
+      "petrol": "Harga petrol dari {publisher}, {period}.",
+      "generators": "Penggunaan bahan api janakuasa dibaca dari {models} helaian spesifikasi pengilang.",
+      "appliances": "Watt biasa untuk {appliances} peralatan rumah, dari carta watt yang diterbitkan."
+    },
+    "faq": {
+      "title": "Soalan",
+      "cost": {
+        "q": "Adakah ia berbayar?",
+        "a": "Tidak. Tiada akaun dan tiada bayaran."
+      },
+      "stored": {
+        "q": "Adakah anda menyimpan sebut harga saya?",
+        "a": "Tidak. Apabila anda menaip sebut harga, semakan berjalan pada telefon anda dan jawapan kekal dalam tab pelayar itu. Tutup tab dan ia hilang."
+      },
+      "installer": {
+        "q": "Adakah keputusan merah bermakna pemasang bersalah?",
+        "a": "Tidak semestinya. FitCarry menyemak nombor berbanding rumah anda. Sebut harga yang kurang selalunya tekaan jujur tanpa senarai peralatan anda, jadi keputusan memberi soalan untuk ditanya."
+      },
+      "accuracy": {
+        "q": "Sejauh mana ia tepat?",
+        "a": "Ia menggunakan purata cahaya matahari bulanan jangka panjang dan watt peralatan biasa. Anggap ia semakan awal yang teliti sebelum anda membayar deposit, bukan tinjauan tapak."
+      },
+      "photo": {
+        "q": "Bolehkah saya muat naik foto sebut harga?",
+        "a": "Belum di laman sebenar. Buat masa ini anda menaip barisnya, atau mula dari contoh dan ubah."
+      },
+      "grid": {
+        "q": "Adakah ia menyemak sistem bersambung grid?",
+        "a": "Tidak. Ia menyemak sistem sandaran yang menampung rumah sepanjang malam: inverter, bateri dan panel."
+      }
+    },
+    "limits": {
+      "title": "Had yang jujur",
+      "visit": "FitCarry tidak menggantikan lawatan tapak pemasang. Ia menyemak sebut harga yang anda ada; ia tidak mereka bentuk sistem.",
+      "photo": "Hari ini anda menaip sebut harga, atau mula dari contoh. Membaca foto atau PDF sebut harga belum dihidupkan.",
+      "price": "Semakan harga hanya muncul apabila ada cukup harga awam bertarikh untuk dibandingkan. Tanpanya ia disembunyikan, bukan diteka.",
+      "sun": "Cahaya matahari ialah purata bulanan jangka panjang, jadi bumbung yang teduh atau tahun yang buruk boleh jadi lebih teruk.",
+      "watts": "Watt peralatan ialah angka biasa. Peti sejuk atau pam anda sendiri mungkin menarik lebih."
+    },
+    "end": {
+      "title": "Ada sebut harga di tangan?",
+      "text": "Semak sebelum anda membayar deposit."
+    }
   }
 }
