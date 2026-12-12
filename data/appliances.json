@@ -1,0 +1,464 @@
+{
+  "_doc": "Appliances offered as tiles. watts = running watts; duty = share of switched-on time the appliance actually draws watts; class continuous = can run alongside everything else, one_at_a_time = heavy load the buyer runs one at a time; surge = starting watts ÷ running watts for motors. Every row names the page it was read from (source), the date (retrieved) and the exact figure read (readAs). Tile hours are defaults the buyer changes.",
+  "version": 1,
+  "appliances": [
+    {
+      "id": "led_bulb",
+      "group": "lighting",
+      "watts": 10,
+      "duty": 1.0,
+      "class": "continuous",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 0,
+        "night": 6
+      },
+      "source": "https://www.championpowerequipment.com/generator-wattage-chart/",
+      "retrieved": "2026-12-12",
+      "readAs": "LED lights (per bulb) 8–15 W running, no extra starting watts"
+    },
+    {
+      "id": "standing_fan",
+      "group": "cooling",
+      "watts": 60,
+      "duty": 1.0,
+      "class": "continuous",
+      "motor": true,
+      "surge": 1.5,
+      "defaultHours": {
+        "day": 6,
+        "night": 8
+      },
+      "source": "https://www.championpowerequipment.com/generator-wattage-chart/",
+      "retrieved": "2026-12-12",
+      "readAs": "Window fan 50–200 W running; Honda Canada lists a 20-inch box/table fan at 120 W running, 180 W starting (1.5×)"
+    },
+    {
+      "id": "ceiling_fan",
+      "group": "cooling",
+      "watts": 75,
+      "duty": 1.0,
+      "class": "continuous",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 6,
+        "night": 8
+      },
+      "source": "https://www.championpowerequipment.com/generator-wattage-chart/",
+      "retrieved": "2026-12-12",
+      "readAs": "Ceiling fan 15–75 W running, no extra starting watts"
+    },
+    {
+      "id": "tv_32",
+      "group": "entertainment",
+      "watts": 80,
+      "duty": 1.0,
+      "class": "continuous",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 3,
+        "night": 4
+      },
+      "source": "https://www.championpowerequipment.com/wp-content/uploads/2021/03/Generators-WattageChartFlyer-web.pdf",
+      "retrieved": "2026-12-12",
+      "readAs": "Television (LED) 80 W running, no starting watts"
+    },
+    {
+      "id": "tv_43",
+      "group": "entertainment",
+      "watts": 120,
+      "duty": 1.0,
+      "class": "continuous",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 3,
+        "night": 4
+      },
+      "source": "https://powerequipment.honda.com/generators/generator-wattage-estimation-guide",
+      "retrieved": "2026-12-12",
+      "readAs": "Flat screen television (20\") 120 W; Champion lists 32\"–55\" TVs at 80–400 W",
+      "note": "Mid-size set; check the label on the back of the TV."
+    },
+    {
+      "id": "tv_55",
+      "group": "entertainment",
+      "watts": 190,
+      "duty": 1.0,
+      "class": "continuous",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 3,
+        "night": 4
+      },
+      "source": "https://powerequipment.honda.com/generators/generator-wattage-estimation-guide",
+      "retrieved": "2026-12-12",
+      "readAs": "Flat screen television (46\") 190 W running and starting",
+      "note": "Large set; check the label on the back of the TV."
+    },
+    {
+      "id": "decoder",
+      "group": "entertainment",
+      "watts": 20,
+      "duty": 1.0,
+      "class": "continuous",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 3,
+        "night": 4
+      },
+      "source": "https://wattsback.com/tools/appliance-energy-use-chart",
+      "retrieved": "2026-12-12",
+      "readAs": "Television set-top box 20 W (DOE Energy Saver calculator sample wattage)"
+    },
+    {
+      "id": "router",
+      "group": "office",
+      "watts": 10,
+      "duty": 1.0,
+      "class": "continuous",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 12,
+        "night": 12
+      },
+      "source": "https://www.championpowerequipment.com/generator-wattage-chart/",
+      "retrieved": "2026-12-12",
+      "readAs": "Internet router/modem 10–20 W running"
+    },
+    {
+      "id": "phone_charger",
+      "group": "office",
+      "watts": 10,
+      "duty": 1.0,
+      "class": "continuous",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 2,
+        "night": 2
+      },
+      "source": "https://dam.generac.com/ImConvServlet/imconv/b807fd2cc096c5464d1d28bc6f16d391f505a6b5/original",
+      "retrieved": "2026-12-12",
+      "readAs": "Cell phone charger 10 W running"
+    },
+    {
+      "id": "laptop",
+      "group": "office",
+      "watts": 75,
+      "duty": 1.0,
+      "class": "continuous",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 6,
+        "night": 2
+      },
+      "source": "https://dam.generac.com/ImConvServlet/imconv/b807fd2cc096c5464d1d28bc6f16d391f505a6b5/original",
+      "retrieved": "2026-12-12",
+      "readAs": "Laptop computer 75 W running"
+    },
+    {
+      "id": "desktop_pc",
+      "group": "office",
+      "watts": 150,
+      "duty": 1.0,
+      "class": "continuous",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 6,
+        "night": 1
+      },
+      "source": "https://cdnmedia.endeavorsuite.com/images/organizations/931b606a-1b3e-4a99-950d-499e6c345f2b/Honda_Generator_Wattage_Chart_En.pdf",
+      "retrieved": "2026-12-12",
+      "readAs": "Computer 150 W running and starting (plus LCD monitor 30 W in the same chart)"
+    },
+    {
+      "id": "fridge",
+      "group": "kitchen",
+      "watts": 150,
+      "duty": 0.4,
+      "class": "continuous",
+      "motor": true,
+      "surge": 3,
+      "defaultHours": {
+        "day": 12,
+        "night": 12
+      },
+      "source": "https://www.championpowerequipment.com/generator-wattage-chart/",
+      "retrieved": "2026-12-12",
+      "readAs": "Refrigerator 150–400 W running, 800–1,200 W starting (starting ÷ running at the top of the range = 3×)",
+      "dutyNote": "The source says a refrigerator cycles and to count about a third of its plugged-in hours (https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/2901/2901-9014/2901-9014.html); FitCarry rounds up to 0.4 for a tropical kitchen."
+    },
+    {
+      "id": "freezer",
+      "group": "kitchen",
+      "watts": 200,
+      "duty": 0.5,
+      "class": "continuous",
+      "motor": true,
+      "surge": 3,
+      "defaultHours": {
+        "day": 12,
+        "night": 12
+      },
+      "source": "https://www.championpowerequipment.com/generator-wattage-chart/",
+      "retrieved": "2026-12-12",
+      "readAs": "Freezer 100–500 W running, 500–1,000 W starting (2–5×; FitCarry uses 3×)",
+      "dutyNote": "A chest freezer's compressor runs longer than a fridge's in a hot room; 0.5 is FitCarry's working figure, shown to the buyer as an assumption."
+    },
+    {
+      "id": "water_dispenser",
+      "group": "kitchen",
+      "watts": 550,
+      "duty": 0.2,
+      "class": "continuous",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 12,
+        "night": 0
+      },
+      "source": "https://www.thermocoolstore.com/wp-content/uploads/2020/05/85cv.html",
+      "retrieved": "2026-12-12",
+      "readAs": "Thermocool HD-85C: heating 550 W, cooling 85 W",
+      "dutyNote": "The heater switches on only to keep the hot tank at temperature; 0.2 is FitCarry's working figure, shown as an assumption."
+    },
+    {
+      "id": "microwave",
+      "group": "kitchen",
+      "watts": 1300,
+      "duty": 1.0,
+      "class": "one_at_a_time",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 0.25,
+        "night": 0
+      },
+      "source": "https://powerequipment.honda.com/generators/generator-wattage-estimation-guide",
+      "retrieved": "2026-12-12",
+      "readAs": "Microwave oven, 800 watts (cooking power): 1,300 W running and starting"
+    },
+    {
+      "id": "kettle",
+      "group": "kitchen",
+      "watts": 2200,
+      "duty": 1.0,
+      "class": "one_at_a_time",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 0.25,
+        "night": 0
+      },
+      "source": "https://www.documents.philips.com/assets/20220122/56ceb5f2c7254b42a024ae25008035c5.pdf",
+      "retrieved": "2026-12-12",
+      "readAs": "Philips HD9318 1.7 L kettle: power 1,850–2,200 W"
+    },
+    {
+      "id": "iron",
+      "group": "laundry",
+      "watts": 1200,
+      "duty": 1.0,
+      "class": "one_at_a_time",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 0.5,
+        "night": 0
+      },
+      "source": "https://cdnmedia.endeavorsuite.com/images/organizations/931b606a-1b3e-4a99-950d-499e6c345f2b/Honda_Generator_Wattage_Chart_En.pdf",
+      "retrieved": "2026-12-12",
+      "readAs": "Clothes iron 1,200 W running and starting"
+    },
+    {
+      "id": "blender",
+      "group": "kitchen",
+      "watts": 400,
+      "duty": 1.0,
+      "class": "one_at_a_time",
+      "motor": true,
+      "surge": 2.1,
+      "defaultHours": {
+        "day": 0.1,
+        "night": 0
+      },
+      "source": "https://powerequipment.honda.com/generators/generator-wattage-estimation-guide",
+      "retrieved": "2026-12-12",
+      "readAs": "Blender 400 W running, 850 W starting (2.1×)"
+    },
+    {
+      "id": "washing_machine",
+      "group": "laundry",
+      "watts": 1150,
+      "duty": 1.0,
+      "class": "one_at_a_time",
+      "motor": true,
+      "surge": 2,
+      "defaultHours": {
+        "day": 1,
+        "night": 0
+      },
+      "source": "https://cdnmedia.endeavorsuite.com/images/organizations/931b606a-1b3e-4a99-950d-499e6c345f2b/Honda_Generator_Wattage_Chart_En.pdf",
+      "retrieved": "2026-12-12",
+      "readAs": "Automatic washer 1,150 W running, 2,300 W starting (2×)"
+    },
+    {
+      "id": "pump_half_hp",
+      "group": "water",
+      "watts": 750,
+      "duty": 1.0,
+      "class": "one_at_a_time",
+      "motor": true,
+      "surge": 2,
+      "defaultHours": {
+        "day": 0.5,
+        "night": 0
+      },
+      "source": "https://www.championpowerequipment.com/generator-wattage-chart/",
+      "retrieved": "2026-12-12",
+      "readAs": "Well pump (1/2 HP) 750–1,000 W running, 1,500–2,000 W starting (2×)"
+    },
+    {
+      "id": "pump_1hp",
+      "group": "water",
+      "watts": 1000,
+      "duty": 1.0,
+      "class": "one_at_a_time",
+      "motor": true,
+      "surge": 2,
+      "defaultHours": {
+        "day": 0.5,
+        "night": 0
+      },
+      "source": "https://www.championpowerequipment.com/generator-wattage-chart/",
+      "retrieved": "2026-12-12",
+      "readAs": "Well pump (1 HP) 1,000–2,000 W running, 2,000–4,000 W starting (2×)"
+    },
+    {
+      "id": "ac_1hp",
+      "group": "cooling",
+      "watts": 830,
+      "duty": 0.7,
+      "class": "one_at_a_time",
+      "motor": true,
+      "surge": 2,
+      "defaultHours": {
+        "day": 4,
+        "night": 4
+      },
+      "source": "https://www.hisense.com.my/wp-content/uploads/2020/02/Hisense-Air-Conditioner-Catalogue-2023.pdf",
+      "retrieved": "2026-12-12",
+      "readAs": "Hisense 1.0 HP non-inverter split (9,000 BTU): rated input 830 W; Champion lists window ACs at 2× running watts to start",
+      "dutyNote": "A fixed-speed compressor cycles off when the room reaches the set temperature; 0.7 is FitCarry's working figure for a Nigerian afternoon, shown as an assumption."
+    },
+    {
+      "id": "ac_1_5hp",
+      "group": "cooling",
+      "watts": 1050,
+      "duty": 0.7,
+      "class": "one_at_a_time",
+      "motor": true,
+      "surge": 2,
+      "defaultHours": {
+        "day": 4,
+        "night": 4
+      },
+      "source": "https://www.hisense.com.my/wp-content/uploads/2020/02/Hisense-Air-Conditioner-Catalogue-2023.pdf",
+      "retrieved": "2026-12-12",
+      "readAs": "Hisense 1.5 HP non-inverter split (12,000 BTU): rated input 1,050 W; Champion lists window ACs at 2× running watts to start",
+      "dutyNote": "Same working figure as the 1 HP unit."
+    },
+    {
+      "id": "ac_1hp_inverter",
+      "group": "cooling",
+      "watts": 750,
+      "duty": 0.6,
+      "class": "one_at_a_time",
+      "motor": true,
+      "surge": 1.2,
+      "defaultHours": {
+        "day": 4,
+        "night": 4
+      },
+      "source": "https://www.hisense.com.my/wp-content/uploads/2020/02/Hisense-Air-Conditioner-Catalogue-2023.pdf",
+      "retrieved": "2026-12-12",
+      "readAs": "Hisense 1.0 HP inverter split (9,600 BTU): rated input 750 W",
+      "note": "Inverter compressors ramp up gently instead of starting at full speed; 1.2× is FitCarry's allowance.",
+      "dutyNote": "An inverter unit slows down rather than switching off; 0.6 is FitCarry's working figure, shown as an assumption."
+    },
+    {
+      "id": "ac_1_5hp_inverter",
+      "group": "cooling",
+      "watts": 876,
+      "duty": 0.6,
+      "class": "one_at_a_time",
+      "motor": true,
+      "surge": 1.2,
+      "defaultHours": {
+        "day": 4,
+        "night": 4
+      },
+      "source": "https://www.thermocool.com.ng/product/air-conditioners/inverter/1-5hp-hsu-12cirm-qw01",
+      "retrieved": "2026-12-12",
+      "readAs": "Haier Thermocool HSU-12CIRM 1.5 HP inverter: power input (cooling) 876 W",
+      "note": "Same start allowance as the 1 HP inverter unit."
+    },
+    {
+      "id": "sound_system",
+      "group": "entertainment",
+      "watts": 100,
+      "duty": 1.0,
+      "class": "continuous",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 2,
+        "night": 2
+      },
+      "source": "https://powerequipment.honda.com/generators/generator-wattage-estimation-guide",
+      "retrieved": "2026-12-12",
+      "readAs": "Radio 50–200 W running and starting (FitCarry uses the middle)"
+    },
+    {
+      "id": "cctv",
+      "group": "security",
+      "watts": 30,
+      "duty": 1.0,
+      "class": "continuous",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 12,
+        "night": 12
+      },
+      "source": "https://www.championpowerequipment.com/generator-wattage-chart/",
+      "retrieved": "2026-12-12",
+      "readAs": "Home security system 15–40 W running"
+    },
+    {
+      "id": "hair_dryer",
+      "group": "personal",
+      "watts": 1500,
+      "duty": 1.0,
+      "class": "one_at_a_time",
+      "motor": false,
+      "surge": 1.0,
+      "defaultHours": {
+        "day": 0.2,
+        "night": 0
+      },
+      "source": "https://dam.generac.com/ImConvServlet/imconv/b807fd2cc096c5464d1d28bc6f16d391f505a6b5/original",
+      "retrieved": "2026-12-12",
+      "readAs": "Hair dryer 1,500 W running"
+    }
+  ]
+}

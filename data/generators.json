@@ -1,0 +1,84 @@
+{
+  "_doc": "Petrol generator fuel use at half load, read from manufacturer specification pages (tank size ÷ run time at 50% load). FitCarry estimates a generator's litres per hour as kVA × litresPerHourPerKva, the median across the models below; the buyer can type their own weekly fuel spend instead.",
+  "version": 1,
+  "basis": "half load",
+  "litresPerHourPerKva": 0.403,
+  "sizesKva": [
+    1,
+    1.5,
+    2.5,
+    3.5,
+    5,
+    6.5,
+    8,
+    10
+  ],
+  "models": [
+    {
+      "model": "Champion 201213 (3,500 W)",
+      "kva": 3.5,
+      "tankL": 17.79,
+      "hoursAtHalfLoad": 14,
+      "source": "https://www.championpowerequipment.com/product/201213-3500w-dual-fuel-generator/",
+      "readAs": "3500 running watts; gasoline capacity 4.7 gal; gasoline run time at 1/2 load 14 h",
+      "litresPerHour": 1.271,
+      "litresPerHourPerKva": 0.363,
+      "retrieved": "2026-12-12"
+    },
+    {
+      "model": "Champion 201223 (4,000 W)",
+      "kva": 4.0,
+      "tankL": 18.93,
+      "hoursAtHalfLoad": 14,
+      "source": "https://www.championpowerequipment.com/product/201223-4000w-electric-start-tri-fuel-generator/",
+      "readAs": "4000 running watts; gasoline capacity 5 gal; gasoline run time at 1/2 load 14 h",
+      "litresPerHour": 1.352,
+      "litresPerHourPerKva": 0.338,
+      "retrieved": "2026-12-12"
+    },
+    {
+      "model": "Champion 201281 (7,500 W)",
+      "kva": 7.5,
+      "tankL": 29.15,
+      "hoursAtHalfLoad": 10,
+      "source": "https://www.championpowerequipment.com/product/201281-7500w-electric-start-dual-fuel-generator/",
+      "readAs": "7500 running watts; gasoline capacity 7.7 gal; gasoline run time at 1/2 load 10 h",
+      "litresPerHour": 2.915,
+      "litresPerHourPerKva": 0.389,
+      "retrieved": "2026-12-12"
+    },
+    {
+      "model": "Sumec Firman SPG3600E2 (2.5 kVA)",
+      "kva": 2.5,
+      "tankL": 15,
+      "hoursAtHalfLoad": 14,
+      "source": "https://sumecfirmanonline.com/product/firman-2-5kva-key-start-generaor-spg3600e2",
+      "readAs": "2.5kVA; fuel tank capacity 15L; run time 14HRS @ 50% load",
+      "litresPerHour": 1.071,
+      "litresPerHourPerKva": 0.428,
+      "retrieved": "2026-12-12"
+    },
+    {
+      "model": "Firman AC8000E2 (4 kVA)",
+      "kva": 4.0,
+      "tankL": 15,
+      "hoursAtHalfLoad": 9,
+      "source": "https://www.sumecplaza.com/",
+      "readAs": "4kVA; fuel tank 15L; approximately 9.0 hours at 50% load",
+      "litresPerHour": 1.667,
+      "litresPerHourPerKva": 0.417,
+      "retrieved": "2026-12-12"
+    },
+    {
+      "model": "Sumec Firman SPG8800E2 (6 kVA)",
+      "kva": 6.0,
+      "tankL": 25,
+      "hoursAtHalfLoad": 10,
+      "source": "https://electromart.com.ng/product/sumec-firman-generator-electric-spg-8800e2-6kva-max/",
+      "readAs": "rated 6.0 kVA; fuel tank 25 litres; runtime @ 50% load approximately 10 hours",
+      "litresPerHour": 2.5,
+      "litresPerHourPerKva": 0.417,
+      "retrieved": "2026-12-12"
+    }
+  ]
+}
