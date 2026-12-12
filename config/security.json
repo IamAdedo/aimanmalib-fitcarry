@@ -1,0 +1,18 @@
+{
+  "_note": "Content-Security-Policy sent on every page (ADR 0015). {nonce} is replaced per request; devOnly sources are added only under `next dev`.",
+  "csp": {
+    "default-src": ["'self'"],
+    "script-src": ["'self'", "'nonce-{nonce}'", "'strict-dynamic'"],
+    "style-src": ["'self'", "'unsafe-inline'"],
+    "img-src": ["'self'", "data:", "blob:"],
+    "font-src": ["'self'"],
+    "connect-src": ["'self'"],
+    "object-src": ["'none'"],
+    "base-uri": ["'self'"],
+    "form-action": ["'self'"],
+    "frame-ancestors": ["'none'"]
+  },
+  "devOnly": {
+    "script-src": ["'unsafe-eval'"]
+  }
+}

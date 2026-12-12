@@ -57,3 +57,17 @@ test("link previews get an absolute og:image under 300 KB", async ({ page, reque
   expect(res.headers()["content-type"]).toContain("image/png");
   expect((await res.body()).byteLength).toBeLessThan(300 * 1024);
 });
+
+test("pages send a strict CSP and the home page breaks none of it", async ({ page }) => {
+  const violations: string[] = [];
+  page.on("console", (message) => {
+    if (/Content Security Policy|Content-Security-Policy/i.test(message.text())) violations.push(message.text());
+  });
+  const response = await page.goto("/");
+  const csp = response?.headers()["content-security-policy"] ?? "";
+  expect(csp).toMatch(/default-src 'self'/);
+  expect(csp).toMatch(/script-src 'self' 'nonce-[A-Za-z0-9+/=]+'/);
+  expect(csp).toMatch(/frame-ancestors 'none'/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(violations).toEqual([]);
+});
