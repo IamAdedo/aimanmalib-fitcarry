@@ -63,3 +63,25 @@ describe("config/model.json", () => {
     expect(model.thinking).toBe("adaptive");
   });
 });
+
+describe("content security policy", async () => {
+  const { buildCsp } = await import("@/security/csp");
+
+  it("puts the request nonce into script-src and never allows inline scripts", () => {
+    const csp = buildCsp("abc123");
+    const script = csp.split("; ").find((d) => d.startsWith("script-src "));
+    expect(script).toContain("'nonce-abc123'");
+    expect(script).not.toContain("'unsafe-inline'");
+    expect(script).not.toContain("'unsafe-eval'");
+  });
+
+  it("denies framing and plugins", () => {
+    const csp = buildCsp("n");
+    expect(csp).toMatch(/frame-ancestors 'none'/);
+    expect(csp).toMatch(/object-src 'none'/);
+  });
+
+  it("adds dev-only sources only in development", () => {
+    expect(buildCsp("n", true)).toContain("'unsafe-eval'");
+  });
+});
