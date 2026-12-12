@@ -1,0 +1,252 @@
+{
+  "name": "mppt-unknown",
+  "note": "Charge controller limit not stated: a question, not a warning.",
+  "input": {
+    "items": [
+      {
+        "category": "inverter",
+        "qty": 1,
+        "kva": 5,
+        "watts": 5000,
+        "systemVolts": 48,
+        "mpptMaxPvWatts": null,
+        "unitPrice": 1100000,
+        "warrantyYears": 2
+      },
+      {
+        "category": "battery",
+        "qty": 2,
+        "volts": 51.2,
+        "ah": 100,
+        "chemistry": "lifepo4",
+        "unitPrice": 1250000,
+        "warrantyYears": 5
+      },
+      {
+        "category": "panel",
+        "qty": 8,
+        "watts": 550,
+        "unitPrice": 120000,
+        "warrantyYears": 10
+      },
+      {
+        "category": "protection",
+        "kind": "pv_dc_breaker",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "battery_dc_breaker",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "ac_breaker",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "spd",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "earthing",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "cables",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "mounting",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "labour",
+        "qty": 1,
+        "unitPrice": 200000
+      },
+      {
+        "category": "protection",
+        "kind": "commissioning",
+        "qty": 1
+      }
+    ],
+    "loads": [
+      {
+        "id": "led_bulb",
+        "qty": 10,
+        "watts": 10,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 0,
+        "nightHours": 6
+      },
+      {
+        "id": "standing_fan",
+        "qty": 3,
+        "watts": 60,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": true,
+        "surge": 1.5,
+        "dayHours": 6,
+        "nightHours": 8
+      },
+      {
+        "id": "tv_32",
+        "qty": 1,
+        "watts": 80,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 3,
+        "nightHours": 4
+      },
+      {
+        "id": "decoder",
+        "qty": 1,
+        "watts": 20,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 3,
+        "nightHours": 4
+      },
+      {
+        "id": "router",
+        "qty": 1,
+        "watts": 10,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 12,
+        "nightHours": 12
+      },
+      {
+        "id": "phone_charger",
+        "qty": 4,
+        "watts": 10,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 2,
+        "nightHours": 2
+      },
+      {
+        "id": "fridge",
+        "qty": 1,
+        "watts": 150,
+        "duty": 0.4,
+        "class": "continuous",
+        "motor": true,
+        "surge": 3,
+        "dayHours": 12,
+        "nightHours": 12
+      },
+      {
+        "id": "freezer",
+        "qty": 1,
+        "watts": 200,
+        "duty": 0.5,
+        "class": "continuous",
+        "motor": true,
+        "surge": 3,
+        "dayHours": 12,
+        "nightHours": 12
+      },
+      {
+        "id": "pump_1hp",
+        "qty": 1,
+        "watts": 750,
+        "duty": 1.0,
+        "class": "one_at_a_time",
+        "motor": true,
+        "surge": 3,
+        "dayHours": 0.5,
+        "nightHours": 0
+      }
+    ],
+    "psh": [
+      4.92,
+      4.79,
+      4.98,
+      5.03,
+      4.68,
+      3.95,
+      3.82,
+      4.11,
+      4.2,
+      4.65,
+      5.02,
+      4.96
+    ],
+    "nightHours": 12,
+    "grid": "some"
+  },
+  "expect": {
+    "verdict": "looks_right",
+    "checks": {
+      "mppt": {
+        "status": "question",
+        "reason": "no_data"
+      }
+    },
+    "numbers": {
+      "energy.peakWatts": [
+        1530,
+        2
+      ],
+      "energy.surgeWatts": [
+        3030,
+        2
+      ],
+      "energy.nightKwh": [
+        5.04,
+        3
+      ],
+      "energy.dayKwh": [
+        4.355,
+        3
+      ],
+      "energy.needKwh": [
+        9.6603,
+        3
+      ],
+      "checks.carry.values.ratio": [
+        3.268,
+        3
+      ],
+      "checks.nightBattery.values.ratio": [
+        1.6457,
+        3
+      ],
+      "checks.nightBattery.values.usableKwh": [
+        8.2944,
+        3
+      ],
+      "checks.nightBattery.values.hours": [
+        19.7486,
+        3
+      ],
+      "checks.panelsWorstMonth.values.ratio": [
+        1.3049,
+        3
+      ],
+      "checks.panelsWorstMonth.values.pvKwh": [
+        12.606,
+        3
+      ]
+    }
+  }
+}

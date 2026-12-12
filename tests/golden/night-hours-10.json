@@ -1,0 +1,189 @@
+{
+  "name": "night-hours-10",
+  "note": "Case C with a 10-hour night window.",
+  "input": {
+    "items": [
+      {
+        "category": "inverter",
+        "qty": 1,
+        "kva": 3.5,
+        "watts": 2800,
+        "systemVolts": 24,
+        "warrantyYears": 1
+      },
+      {
+        "category": "battery",
+        "qty": 4,
+        "volts": 12,
+        "ah": 200,
+        "chemistry": "gel",
+        "warrantyYears": 1
+      },
+      {
+        "category": "panel",
+        "qty": 4,
+        "watts": 450,
+        "warrantyYears": 10
+      },
+      {
+        "category": "protection",
+        "kind": "labour",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "cables",
+        "qty": 1
+      }
+    ],
+    "loads": [
+      {
+        "id": "led_bulb",
+        "qty": 6,
+        "watts": 10,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 0,
+        "nightHours": 6
+      },
+      {
+        "id": "standing_fan",
+        "qty": 2,
+        "watts": 60,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": true,
+        "surge": 1.5,
+        "dayHours": 6,
+        "nightHours": 8
+      },
+      {
+        "id": "tv_32",
+        "qty": 1,
+        "watts": 80,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 3,
+        "nightHours": 4
+      },
+      {
+        "id": "decoder",
+        "qty": 1,
+        "watts": 20,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 3,
+        "nightHours": 4
+      },
+      {
+        "id": "router",
+        "qty": 1,
+        "watts": 10,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 12,
+        "nightHours": 12
+      },
+      {
+        "id": "phone_charger",
+        "qty": 2,
+        "watts": 10,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 2,
+        "nightHours": 2
+      },
+      {
+        "id": "fridge",
+        "qty": 1,
+        "watts": 150,
+        "duty": 0.4,
+        "class": "continuous",
+        "motor": true,
+        "surge": 3,
+        "dayHours": 12,
+        "nightHours": 12
+      }
+    ],
+    "psh": [
+      4.92,
+      4.79,
+      4.98,
+      5.03,
+      4.68,
+      3.95,
+      3.82,
+      4.11,
+      4.2,
+      4.65,
+      5.02,
+      4.96
+    ],
+    "nightHours": 10,
+    "grid": "some"
+  },
+  "expect": {
+    "verdict": "check_before_you_pay",
+    "checks": {
+      "nightBattery": {
+        "status": "pass"
+      }
+    },
+    "numbers": {
+      "energy.peakWatts": [
+        460,
+        2
+      ],
+      "energy.surgeWatts": [
+        760,
+        2
+      ],
+      "energy.nightKwh": [
+        3.0,
+        3
+      ],
+      "energy.dayKwh": [
+        2.46,
+        3
+      ],
+      "energy.needKwh": [
+        6.21,
+        3
+      ],
+      "checks.carry.values.ratio": [
+        6.087,
+        3
+      ],
+      "checks.nightBattery.values.ratio": [
+        1.44,
+        3
+      ],
+      "checks.nightBattery.values.usableKwh": [
+        4.32,
+        3
+      ],
+      "checks.nightBattery.values.hours": [
+        14.4,
+        3
+      ],
+      "checks.panelsWorstMonth.values.ratio": [
+        0.8304,
+        3
+      ],
+      "checks.panelsWorstMonth.values.pvKwh": [
+        5.157,
+        3
+      ]
+    }
+  }
+}

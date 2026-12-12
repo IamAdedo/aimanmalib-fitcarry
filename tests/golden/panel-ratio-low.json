@@ -1,0 +1,187 @@
+{
+  "name": "panel-ratio-low",
+  "note": "10 kVA inverter with 2 panels for a tiny load: everything carries, but the panel array is unusually small.",
+  "input": {
+    "items": [
+      {
+        "category": "inverter",
+        "qty": 1,
+        "kva": 10,
+        "watts": 8000,
+        "systemVolts": 48,
+        "mpptMaxPvWatts": 6500,
+        "unitPrice": 1100000,
+        "warrantyYears": 2
+      },
+      {
+        "category": "battery",
+        "qty": 1,
+        "volts": 51.2,
+        "ah": 100,
+        "chemistry": "lifepo4",
+        "unitPrice": 1250000,
+        "warrantyYears": 5
+      },
+      {
+        "category": "panel",
+        "qty": 2,
+        "watts": 550,
+        "unitPrice": 120000,
+        "warrantyYears": 10
+      },
+      {
+        "category": "protection",
+        "kind": "pv_dc_breaker",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "battery_dc_breaker",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "ac_breaker",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "spd",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "earthing",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "cables",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "mounting",
+        "qty": 1
+      },
+      {
+        "category": "protection",
+        "kind": "labour",
+        "qty": 1,
+        "unitPrice": 200000
+      },
+      {
+        "category": "protection",
+        "kind": "commissioning",
+        "qty": 1
+      }
+    ],
+    "loads": [
+      {
+        "id": "router",
+        "qty": 1,
+        "watts": 10,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 12,
+        "nightHours": 12
+      },
+      {
+        "id": "led_bulb",
+        "qty": 4,
+        "watts": 10,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 0,
+        "nightHours": 6
+      }
+    ],
+    "psh": [
+      4.92,
+      4.79,
+      4.98,
+      5.03,
+      4.68,
+      3.95,
+      3.82,
+      4.11,
+      4.2,
+      4.65,
+      5.02,
+      4.96
+    ],
+    "nightHours": 12,
+    "grid": "some"
+  },
+  "expect": {
+    "verdict": "check_before_you_pay",
+    "checks": {
+      "carry": {
+        "status": "pass"
+      },
+      "surge": {
+        "status": "pass"
+      },
+      "nightBattery": {
+        "status": "pass"
+      },
+      "panelsWorstMonth": {
+        "status": "pass"
+      },
+      "panelRatio": {
+        "status": "warn",
+        "reason": "low"
+      }
+    },
+    "numbers": {
+      "energy.peakWatts": [
+        50,
+        2
+      ],
+      "energy.surgeWatts": [
+        50,
+        2
+      ],
+      "energy.nightKwh": [
+        0.84,
+        3
+      ],
+      "energy.dayKwh": [
+        0.6,
+        3
+      ],
+      "energy.needKwh": [
+        1.4842,
+        3
+      ],
+      "checks.carry.values.ratio": [
+        160.0,
+        3
+      ],
+      "checks.nightBattery.values.ratio": [
+        4.9371,
+        3
+      ],
+      "checks.nightBattery.values.usableKwh": [
+        4.1472,
+        3
+      ],
+      "checks.nightBattery.values.hours": [
+        59.2457,
+        3
+      ],
+      "checks.panelsWorstMonth.values.ratio": [
+        2.1234,
+        3
+      ],
+      "checks.panelsWorstMonth.values.pvKwh": [
+        3.1515,
+        3
+      ]
+    }
+  }
+}
