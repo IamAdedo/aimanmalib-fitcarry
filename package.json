@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "data:irradiance": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-irradiance.ts"
   },
   "dependencies": {
     "@fontsource/bricolage-grotesque": "^5.3.1",

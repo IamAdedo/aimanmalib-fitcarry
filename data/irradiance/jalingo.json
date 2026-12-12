@@ -1,0 +1,29 @@
+{
+  "city": "jalingo",
+  "lat": 8.9,
+  "lon": 11.3667,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.87,
+    5.9,
+    6,
+    5.88,
+    5.54,
+    5.1,
+    4.52,
+    4.26,
+    4.8,
+    5.49,
+    5.96,
+    5.83
+  ],
+  "annual": 5.42,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=8.9&longitude=11.3667&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

@@ -1,0 +1,29 @@
+{
+  "city": "lokoja",
+  "lat": 7.8019,
+  "lon": 6.7442,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.09,
+    4.94,
+    5.16,
+    5.2,
+    5.13,
+    4.72,
+    4.3,
+    4.1,
+    4.41,
+    4.88,
+    5.25,
+    5.12
+  ],
+  "annual": 4.86,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=7.8019&longitude=6.7442&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

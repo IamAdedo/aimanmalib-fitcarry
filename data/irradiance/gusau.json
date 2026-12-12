@@ -1,0 +1,29 @@
+{
+  "city": "gusau",
+  "lat": 12.1628,
+  "lon": 6.6745,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.45,
+    5.8,
+    6.19,
+    6.34,
+    6.21,
+    6.07,
+    5.66,
+    5.26,
+    5.93,
+    6.01,
+    5.8,
+    5.46
+  ],
+  "annual": 5.85,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=12.1628&longitude=6.6745&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

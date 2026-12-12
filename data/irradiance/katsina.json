@@ -1,0 +1,29 @@
+{
+  "city": "katsina",
+  "lat": 12.9889,
+  "lon": 7.6008,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.47,
+    5.84,
+    6.24,
+    6.42,
+    6.33,
+    6.08,
+    5.72,
+    5.36,
+    6,
+    6.05,
+    5.79,
+    5.45
+  ],
+  "annual": 5.89,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=12.9889&longitude=7.6008&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

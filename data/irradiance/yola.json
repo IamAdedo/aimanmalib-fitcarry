@@ -1,0 +1,29 @@
+{
+  "city": "yola",
+  "lat": 9.2,
+  "lon": 12.4833,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.9,
+    6.05,
+    6.29,
+    6.25,
+    5.91,
+    5.58,
+    5.12,
+    4.73,
+    5.24,
+    5.82,
+    6.03,
+    5.84
+  ],
+  "annual": 5.73,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=9.2&longitude=12.4833&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

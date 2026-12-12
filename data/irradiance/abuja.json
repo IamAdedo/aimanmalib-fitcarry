@@ -1,0 +1,29 @@
+{
+  "city": "abuja",
+  "lat": 9.0556,
+  "lon": 7.4914,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.52,
+    5.6,
+    5.87,
+    5.81,
+    5.48,
+    5,
+    4.53,
+    4.08,
+    4.83,
+    5.38,
+    5.83,
+    5.58
+  ],
+  "annual": 5.29,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=9.0556&longitude=7.4914&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

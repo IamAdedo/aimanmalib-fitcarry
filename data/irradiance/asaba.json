@@ -1,0 +1,29 @@
+{
+  "city": "asaba",
+  "lat": 6.1833,
+  "lon": 6.7333,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    4.96,
+    4.7,
+    4.81,
+    4.87,
+    4.77,
+    4.34,
+    3.91,
+    3.85,
+    4.12,
+    4.56,
+    4.97,
+    4.98
+  ],
+  "annual": 4.57,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=6.1833&longitude=6.7333&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

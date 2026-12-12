@@ -1,0 +1,29 @@
+{
+  "city": "gombe",
+  "lat": 10.2833,
+  "lon": 11.1667,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.81,
+    6.02,
+    6.31,
+    6.34,
+    6.14,
+    5.82,
+    5.35,
+    4.93,
+    5.49,
+    5.94,
+    6.02,
+    5.78
+  ],
+  "annual": 5.83,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=10.2833&longitude=11.1667&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

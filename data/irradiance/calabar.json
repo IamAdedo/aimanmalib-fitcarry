@@ -1,0 +1,29 @@
+{
+  "city": "calabar",
+  "lat": 4.95,
+  "lon": 8.325,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.01,
+    4.84,
+    4.53,
+    4.58,
+    4.44,
+    3.73,
+    3.23,
+    3.12,
+    3.54,
+    4.01,
+    4.41,
+    4.87
+  ],
+  "annual": 4.19,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=4.95&longitude=8.325&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}
