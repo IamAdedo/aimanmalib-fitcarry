@@ -1,0 +1,32 @@
+# fitcarry.sasateguh.com → fitcarry-server:3000. Installed by deploy/deploy.sh into the proxy's dynamic folder.
+# Own file, ONE host name: an HTTP-01 certificate for a router fails for every name when one name does not resolve.
+# DNS is grey (not proxied), so compression happens here; HTML is sent with no-transform elsewhere.
+http:
+  routers:
+    fitcarry:
+      entryPoints: [https]
+      service: fitcarry-svc
+      rule: Host(`fitcarry.sasateguh.com`)
+      middlewares: [fitcarry-compress]
+      tls:
+        certResolver: letsencrypt
+      priority: 100
+    fitcarry-http:
+      entryPoints: [http]
+      service: fitcarry-svc
+      rule: Host(`fitcarry.sasateguh.com`)
+      middlewares: [fitcarry-https]
+      priority: 100
+  middlewares:
+    fitcarry-compress:
+      compress:
+        excludedContentTypes: [text/event-stream, image/png, image/jpeg, image/webp]
+    fitcarry-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+  services:
+    fitcarry-svc:
+      loadBalancer:
+        servers:
+          - url: http://fitcarry-server:3000

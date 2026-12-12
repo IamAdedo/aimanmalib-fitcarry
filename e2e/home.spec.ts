@@ -45,3 +45,15 @@ test("brand link meets the 44px touch target", async ({ page }) => {
   const box = await page.locator(".wordmark").boundingBox();
   expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
 });
+
+test("link previews get an absolute og:image under 300 KB", async ({ page, request }) => {
+  await page.goto("/");
+  const og = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(og).toMatch(/^https:\/\//);
+  expect(await page.locator('meta[name="twitter:card"]').getAttribute("content")).toBe("summary_large_image");
+  // The absolute URL points at the public host; fetch the same path from the server under test.
+  const res = await request.get(new URL(og!).pathname + new URL(og!).search);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("image/png");
+  expect((await res.body()).byteLength).toBeLessThan(300 * 1024);
+});

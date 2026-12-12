@@ -1,0 +1,14 @@
+# Never in the image: secrets, local state, internal notes, build output, dependencies.
+.env*
+!.env.example
+state/
+dalaman/
+node_modules/
+.next/
+test-results/
+playwright-report/
+coverage/
+*.tsbuildinfo
+.git/
+deploy/CURRENT_TAG
+deploy/PREVIOUS_TAG
