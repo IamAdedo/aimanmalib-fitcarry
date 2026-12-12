@@ -7,3 +7,4 @@ One line per slice, newest last.
 - 2026-12-12: Language-switch redirect re-checks the parsed path, so dot segments (`/.//`, `/%2e//`, `/a/..//`) can no longer normalise into a scheme-relative target; regression cases added.
 - 2026-12-12: First deploy to fitcarry.sasateguh.com (DNS not proxied): standalone Docker image, 1 CPU / 768 MB container, own Traefik route, deploy script with tag history and automatic rollback; generated 1200x630 link-preview card (47 KB).
 - 2026-12-12: Deploy script header names the image builder without a machine-specific path.
+- 2026-12-12: Strict Content-Security-Policy with a per-request script nonce (ADR 0015); deploy script reads the image builder and alias check from host settings; link-preview card drawn in Bricolage Grotesque Bold and Atkinson Hyperlegible (51 KB). Deployed f8e09f7, end-to-end 16/16 against the live site.
