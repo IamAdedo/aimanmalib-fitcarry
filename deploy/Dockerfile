@@ -4,6 +4,9 @@ FROM node:22-bookworm-slim AS bina
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json package-lock.json ./
+# better-sqlite3 (quote reader cache and spend caps) compiles from source when no prebuilt binary matches this Node;
+# the tools stay in this build stage only. Both stages are bookworm, so the compiled addon runs in the runtime stage.
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
 RUN npm ci --no-audit --no-fund
 COPY . .
 # public/ may be empty (and so absent from git); the runtime stage copies it either way.
