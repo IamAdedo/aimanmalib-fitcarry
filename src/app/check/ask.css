@@ -1,0 +1,219 @@
+/* Ask FitCarry under the result: the one night-coloured panel on the paper sheet, so the conversation with the engine reads
+   as its own place. Colours come from the brand tokens; motion is a status pulse only, off with reduced motion. */
+
+.ask {
+  --ask-ink: var(--color-paper);
+  --ask-soft: color-mix(in srgb, var(--color-paper) 82%, var(--color-night));
+  --ask-line: color-mix(in srgb, var(--color-paper) 38%, var(--color-night));
+  margin-top: calc(var(--space) * 5);
+  padding: calc(var(--space) * 3);
+  border-radius: var(--radius);
+  background: var(--color-night);
+  color: var(--ask-ink);
+  min-width: 0;
+}
+
+.ask__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  margin: 0;
+  font-weight: 750;
+  font-size: clamp(1.5rem, 3.4vw, 2.1875rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.ask__title svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--color-sun);
+}
+
+.ask__lead {
+  margin: var(--space) 0 0;
+  max-width: 40rem;
+  color: var(--ask-soft);
+}
+
+.ask__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  margin-top: calc(var(--space) * 2.5);
+}
+
+.ask__chip {
+  min-height: 44px;
+  max-width: 100%;
+  padding: calc(var(--space) * 1) calc(var(--space) * 2);
+  border: 1.5px solid var(--ask-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ask-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.ask__chip:hover:not(:disabled) {
+  border-color: var(--color-sun);
+  background: color-mix(in srgb, var(--color-sun) 12%, var(--color-night));
+}
+
+.ask__chip:disabled,
+.ask__send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ask :focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 2px;
+}
+
+.ask__form {
+  margin-top: calc(var(--space) * 3);
+}
+
+.ask__form label {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.ask__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  margin-top: var(--space);
+}
+
+.ask__row input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 calc(var(--space) * 2);
+  border: 1.5px solid var(--ask-line);
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--color-night);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.ask__row input::placeholder {
+  color: color-mix(in srgb, var(--color-night) 62%, var(--color-paper));
+}
+
+.ask .ask__send {
+  flex: 0 0 auto;
+  border-color: var(--ask-ink);
+  color: var(--ask-ink);
+}
+
+.ask .ask__send:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-paper) 10%, var(--color-night));
+}
+
+.ask__fine {
+  margin: var(--space) 0 0;
+  font-size: 0.875rem;
+  color: var(--ask-soft);
+}
+
+.ask__out:empty {
+  display: none;
+}
+
+.ask__out {
+  margin-top: calc(var(--space) * 3);
+}
+
+.ask__busy {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.25);
+  margin: 0;
+  color: var(--ask-soft);
+}
+
+.ask__pulse {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-sun);
+  animation: ask-pulse 1.1s var(--ease-out) infinite alternate;
+}
+
+@keyframes ask-pulse {
+  from { transform: scale(0.6); opacity: 0.5; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask__pulse { animation: none; }
+}
+
+.ask__answer {
+  padding-top: calc(var(--space) * 2.5);
+  border-top: 1.5px solid var(--ask-line);
+}
+
+.ask__q {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ask-soft);
+  overflow-wrap: anywhere;
+}
+
+.ask__q span {
+  font-weight: 700;
+  color: var(--ask-ink);
+}
+
+.ask__a {
+  margin: calc(var(--space) * 1.5) 0 0;
+  max-width: 42rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ask__apply {
+  margin-top: calc(var(--space) * 2.5);
+}
+
+.ask__applied {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  margin: calc(var(--space) * 2.5) 0 0;
+  font-weight: 700;
+}
+
+.ask__applied svg {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--color-sun);
+}
+
+.ask .hint--alert {
+  color: var(--color-night);
+}
+
+@media (max-width: 480px) {
+  .ask {
+    padding: calc(var(--space) * 2.5) calc(var(--space) * 2);
+  }
+  .ask .ask__send,
+  .ask__apply {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}

@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "FitCarry: semak sebut harga solar anda sebelum bayar",
-    "description": "Adakah sebut harga solar anda mampu menanggung rumah anda? FitCarry menyemak sebut harga pemasang dengan peralatan rumah anda dan cahaya matahari bandar anda."
+    "description": "Adakah sebut harga solar anda mampu menanggung rumah anda? FitCarry menyemak sebut harga pemasang dengan peralatan rumah anda dan cahaya matahari bandar anda.",
+    "languageName": "Bahasa Melayu"
   },
   "brand": {
     "name": "FitCarry",
@@ -540,6 +541,37 @@
     "end": {
       "title": "Ada sebut harga di tangan?",
       "text": "Semak sebelum anda membayar deposit."
+    }
+  },
+  "ask": {
+    "title": "Tanya FitCarry",
+    "lead": "Tanya apa yang akan berubah. FitCarry menjalankan semakannya semula dengan perubahan anda dan menjawab daripada angka itu.",
+    "chips": {
+      "ac": "Bagaimana jika saya tambah AC 1 HP?",
+      "battery": "Apa yang boleh membaiki bateri malam?",
+      "panels": "Kenapa semakan panel merah?"
+    },
+    "label": "Soalan anda",
+    "placeholder": "Bagaimana jika saya tambah peti sejuk?",
+    "send": "Tanya",
+    "busy": "Menjalankan semakan semula…",
+    "you": "Anda bertanya",
+    "apply": "Guna perubahan ini",
+    "applied": "Perubahan digunakan. Semakan di atas kini mengambil kiranya.",
+    "fine": "Sehingga {max} aksara. Jawapan anda dipakai untuk balasan ini sahaja dan tidak disimpan.",
+    "fallback": {
+      "run": "Dengan perubahan itu, semakan FitCarry berkata: {verdict}. Gunakannya untuk melihat setiap angka.",
+      "fix": "Bahagian “Supaya sebut harga ini berfungsi” menunjukkan apa yang semakan kata boleh membaikinya.",
+      "none": "FitCarry tidak dapat menjawabnya daripada semakannya. Cuba salah satu soalan di atas."
+    },
+    "error": {
+      "empty": "Taip soalan dahulu.",
+      "long": "Pastikan soalan kurang daripada {max} aksara.",
+      "limit": "Anda sudah menggunakan soalan hari ini. Setiap semakan di halaman ini masih berfungsi.",
+      "resting": "Tanya FitCarry ditutup buat masa ini. Setiap semakan di halaman ini masih berfungsi.",
+      "unclear": "FitCarry tidak dapat menjawabnya. Cuba salah satu soalan di atas.",
+      "api": "Tanya FitCarry tidak menjawab. Cuba lagi sebentar lagi.",
+      "network": "Tidak dapat menghubungi FitCarry. Semak sambungan anda dan cuba lagi."
     }
   }
 }
