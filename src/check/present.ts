@@ -1,0 +1,130 @@
+// Turns an engine result into what the results page shows: eight cards in a fixed order, each with one status,
+// one sentence and its numbers, plus the notes from related checks. Pure, so it is unit-tested.
+import checkConfig from "@config/check.json";
+import type { CheckId, CheckResult, EngineResult, Params, Status } from "@/engine";
+import type { Locale } from "@/config/site";
+import { formatMessage, type FormatParams } from "@/i18n/format";
+import { translate } from "@/i18n/translate";
+
+export type CardId = "carry" | "surge" | "nightBattery" | "panels" | "voltage" | "safety" | "payback" | "priceCheck";
+
+/** Card → the checks it shows. The first check gives the card's sentence; the rest add notes when they did not pass. */
+export const CARDS: Record<CardId, CheckId[]> = {
+  carry: ["carry"],
+  surge: ["surge"],
+  nightBattery: ["nightBattery"],
+  panels: ["panelsWorstMonth", "panelRatio", "mppt"],
+  voltage: ["voltage"],
+  safety: ["safety", "warranty"],
+  payback: ["payback"],
+  priceCheck: ["priceCheck"],
+};
+
+export const CARD_ORDER = Object.keys(CARDS) as CardId[];
+
+/** Higher = worse. A card takes the worst status among its checks. */
+const SEVERITY: Record<Status, number> = { na: 0, info: 1, pass: 2, question: 3, warn: 4, check: 4, tight: 5, fail: 6 };
+
+export type Tone = "pass" | "warn" | "fail" | "neutral";
+
+export function toneOf(status: Status): Tone {
+  if (status === "fail") return "fail";
+  if (status === "tight" || status === "warn" || status === "check" || status === "question") return "warn";
+  if (status === "pass") return "pass";
+  return "neutral";
+}
+
+export function worst(statuses: Status[]): Status {
+  return statuses.reduce<Status>((w, s) => (SEVERITY[s] > SEVERITY[w] ? s : w), "na");
+}
+
+const decimals = checkConfig.decimals as Record<string, number>;
+const kinds = checkConfig.paramKinds as Record<string, string>;
+
+/** Rounds by parameter kind (config/check.json) and names list items (protection kinds, categories, appliances). */
+export function displayParams(locale: Locale, params: Params): FormatParams {
+  const out: FormatParams = {};
+  for (const [name, value] of Object.entries(params)) {
+    if (typeof value === "number") {
+      const kind = kinds[name];
+      const d = kind === undefined ? undefined : decimals[kind];
+      out[name] = kind === "share" ? Math.round(value * 100) : d === undefined ? value : roundTo(value, d);
+    } else if (Array.isArray(value)) {
+      out[name] = value.map((v) => nameOf(locale, v));
+    } else {
+      out[name] = value;
+    }
+  }
+  return out;
+}
+
+function roundTo(value: number, places: number): number {
+  const f = 10 ** places;
+  return Math.round(value * f) / f;
+}
+
+/** A list value can be a protection kind, a quote category or an appliance id; each has a name in the catalog. */
+export function nameOf(locale: Locale, id: string): string {
+  for (const group of ["protection", "categoryPlural", "appliance"]) {
+    const key = `${group}.${id}`;
+    const name = translate(locale, key);
+    if (name !== key) return name;
+  }
+  return id;
+}
+
+export interface CardNote {
+  check: CheckId;
+  text: string;
+}
+
+export interface CardView {
+  id: CardId;
+  status: Status;
+  tone: Tone;
+  text: string;
+  notes: CardNote[];
+}
+
+export function reasonText(locale: Locale, check: CheckId, result: CheckResult): string {
+  const key = `result.reason.${check}.${result.reason}`;
+  if (translate(locale, key) === key) return translate(locale, "result.reason.fallback");
+  const params = displayParams(locale, result.values);
+  if (check === "priceCheck") params.parts = priceParts(locale, params);
+  return formatMessage(locale, key, params);
+}
+
+/** Only the price metrics the quote allows (a part without a price is left out, not shown as "?"). */
+function priceParts(locale: Locale, params: FormatParams): string {
+  const parts: [string, string][] = [
+    ["panel", "panelPerWatt"],
+    ["battery", "batteryPerUsableKwh"],
+    ["inverter", "inverterPerKva"],
+  ];
+  return parts
+    .filter(([, param]) => typeof params[param] === "number")
+    .map(([part]) => formatMessage(locale, `priceParts.${part}`, params))
+    .join(", ")
+    .replace(/^./, (c) => c.toLocaleUpperCase(locale));
+}
+
+export function cardViews(locale: Locale, result: EngineResult): CardView[] {
+  return CARD_ORDER.map((id) => {
+    const [main, ...extra] = CARDS[id];
+    const status = worst(CARDS[id].map((c) => result.checks[c].status));
+    const notes = extra
+      .filter((c) => !["pass", "na", "info"].includes(result.checks[c].status))
+      .map((c) => ({ check: c, text: reasonText(locale, c, result.checks[c]) }));
+    return { id, status, tone: toneOf(status), text: reasonText(locale, main as CheckId, result.checks[main as CheckId]), notes };
+  });
+}
+
+/** The verdict banner's one-line reason: the first card, in page order, with the worst status. */
+export function leadCard(cards: CardView[]): CardView | undefined {
+  const top = worst(cards.map((c) => c.status));
+  return cards.find((c) => c.status === top);
+}
+
+export function questionTexts(locale: Locale, result: EngineResult): string[] {
+  return result.questions.map((q) => formatMessage(locale, q.key, displayParams(locale, q.params)));
+}

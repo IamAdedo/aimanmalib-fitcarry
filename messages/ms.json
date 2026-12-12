@@ -11,7 +11,8 @@
     "title": "Adakah sebut harga solar anda mampu menanggung rumah anda?",
     "subtitle": "Semak sebelum anda bayar.",
     "lead": "FitCarry membaca sebut harga pemasang, menyemaknya dengan peralatan rumah anda dan cahaya matahari bandar anda, lalu memberitahu sama ada sistem itu mampu menyalakan lampu anda sepanjang malam.",
-    "status": "Penyemak ini sedang dibina. Kembali sebentar lagi."
+    "status": "Masukkan item dalam sebut harga anda dan peralatan di rumah anda. Semakan berjalan dalam pelayar anda.",
+    "enterItems": "Masukkan item sendiri"
   },
   "footer": {
     "language": "Bahasa",
@@ -109,6 +110,272 @@
     "priceCheck": {
       "above_band": "Harga {above} melebihi julat dalam senarai awam. Apa yang menjadikannya lebih tinggi?",
       "below_band": "Harga {below} di bawah julat dalam senarai awam. Jenama dan model apakah ia?"
+    }
+  },
+  "check": {
+    "title": "Semak sebut harga",
+    "back": "Kembali",
+    "steps": {
+      "label": "Langkah",
+      "items": "Sebut harga anda",
+      "home": "Rumah anda",
+      "result": "Keputusan"
+    },
+    "items": {
+      "title": "Apa dalam sebut harga?",
+      "lead": "Taip apa yang pemasang tulis. Biarkan kotak kosong bila sebut harga tidak menyatakannya; FitCarry akan bertanya tentangnya.",
+      "add": "Tambah",
+      "remove": "Buang baris ini",
+      "qty": "Kuantiti",
+      "unitPrice": "Harga seunit (₦)",
+      "warrantyYears": "Waranti (tahun)",
+      "kva": "Kadar (kVA)",
+      "watts": "Kadar (W)",
+      "systemVolts": "Voltan bateri (V)",
+      "mpptMaxPvWatts": "Input solar maksimum (W)",
+      "volts": "Voltan (V)",
+      "ah": "Kapasiti (Ah)",
+      "chemistry": "Jenis",
+      "panelWatts": "Saiz panel (W)",
+      "kind": "Item",
+      "label": "Apa itu",
+      "unknown": "Tidak dinyatakan",
+      "quoteTotal": "Jumlah sebut harga (₦), jika dicetak",
+      "next": "Teruskan ke rumah anda",
+      "empty": "Tambah sekurang-kurangnya satu baris dari sebut harga untuk meneruskan."
+    },
+    "home": {
+      "title": "Apa yang akan dikuasakan?",
+      "lead": "Mula dari rumah seperti rumah anda, kemudian ubah bilangannya. Jam untuk hari biasa.",
+      "presets": "Mula dari",
+      "appliances": "Peralatan",
+      "add": "Tambah satu {name}",
+      "less": "Kurang satu {name}",
+      "count": "{name}: {count}",
+      "selected": "Senarai anda",
+      "selectedEmpty": "Pilih rumah di atas atau ketik peralatan untuk menambahnya.",
+      "dayHours": "Jam siang",
+      "nightHours": "Jam malam",
+      "remove": "Buang {name}",
+      "other": "Peralatan lain",
+      "otherName": "Nama peralatan",
+      "otherWatts": "Watt",
+      "otherAdd": "Tambah peralatan",
+      "where": "Di mana dan bila",
+      "city": "Bandar",
+      "cityHint": "Cahaya matahari setiap bulan datang dari rekod satelit NASA untuk bandar ini.",
+      "nightHoursAll": "Jam yang mesti ditampung bateri pada waktu malam",
+      "grid": "Berapa kerap bekalan grid ada?",
+      "fuel": "Berapa belanja minyak janakuasa anda sekarang?",
+      "fuelSpend": "Saya tahu belanja mingguan saya",
+      "fuelWeekly": "Minyak seminggu (₦)",
+      "fuelGenerator": "Anggarkan dari janakuasa saya",
+      "generatorKva": "Saiz janakuasa (kVA)",
+      "generatorHours": "Jam ia berjalan sehari",
+      "fuelPrice": "Petrol ₦{price}/L, {publisher}, {period}.",
+      "pick": "Pilih",
+      "next": "Semak sebut harga ini",
+      "empty": "Tambah sekurang-kurangnya satu peralatan untuk menyemak sebut harga."
+    },
+    "result": {
+      "title": "Keputusan",
+      "lead": "Disemak terhadap {loads} peralatan di {city}, {nightHours} jam malam.",
+      "cards": "Semakan",
+      "edit": "Ubah sebut harga",
+      "editHome": "Ubah peralatan",
+      "start": "Mula semakan baharu"
+    }
+  },
+  "verdict": {
+    "looks_right": "Nampak betul",
+    "check_before_you_pay": "Semak sebelum bayar",
+    "dont_pay_yet": "Jangan bayar dulu"
+  },
+  "status": {
+    "pass": "OK",
+    "tight": "Ketat",
+    "warn": "Semak",
+    "check": "Semak",
+    "question": "Tanya",
+    "fail": "Tidak cukup",
+    "info": "Anggaran",
+    "na": "Tidak disemak"
+  },
+  "category": {
+    "inverter": "Inverter",
+    "battery": "Bateri",
+    "panel": "Panel solar",
+    "protection": "Perlindungan dan pemasangan",
+    "other": "Baris lain"
+  },
+  "categoryPlural": {
+    "inverter": "inverter",
+    "battery": "bateri",
+    "panel": "panel"
+  },
+  "chemistry": {
+    "lifepo4": "Litium (LiFePO4)",
+    "lithium": "Litium, lain",
+    "lead_acid": "Asid plumbum",
+    "tubular": "Tubular",
+    "agm": "AGM",
+    "gel": "Gel"
+  },
+  "protection": {
+    "pv_dc_breaker": "pemutus DC solar",
+    "battery_dc_breaker": "pemutus atau fius bateri",
+    "ac_breaker": "pemutus AC atau suis tukar",
+    "spd": "pelindung lonjakan (SPD)",
+    "earthing": "pembumian",
+    "cables": "kabel",
+    "mounting": "rangka panel",
+    "labour": "upah pemasangan",
+    "commissioning": "ujian dan serahan"
+  },
+  "group": {
+    "lighting": "Lampu",
+    "cooling": "Kipas dan penyejuk",
+    "entertainment": "TV dan bunyi",
+    "office": "Kerja dan telefon",
+    "kitchen": "Dapur",
+    "laundry": "Dobi",
+    "water": "Air",
+    "security": "Keselamatan",
+    "personal": "Peribadi"
+  },
+  "card": {
+    "carry": "Tanggungan",
+    "surge": "Lonjakan permulaan",
+    "nightBattery": "Bateri malam",
+    "panels": "Panel pada bulan paling suram",
+    "voltage": "Padanan voltan",
+    "safety": "Item keselamatan",
+    "payback": "Pulangan modal",
+    "priceCheck": "Semakan harga"
+  },
+  "how": {
+    "title": "Cara kami menyemak",
+    "carry": "Watt inverter ÷ paling banyak peralatan anda tarik serentak (semua yang berjalan bersama, ditambah satu peralatan berat terbesar). OK dari 1.25, ketat dari 1.0. Jika hanya kVA diberi, watt = kVA × 0.8.",
+    "surge": "Tarikan puncak ditambah lebihan yang ditarik motor ketika bermula (peti sejuk, peti beku, pam), terhadap kadar lonjakan inverter yang dinyatakan, atau dua kali kadarnya jika sebut harga tidak menyatakan. Ketat melebihi 90% daripadanya.",
+    "nightBattery": "Tenaga bateri (volt × Ah) × bahagian yang selamat digunakan (LiFePO4 90%, litium lain 80%, asid plumbum, tubular, AGM dan gel 50%) × kecekapan inverter 90%, terhadap tenaga peralatan anda pada jam malam. OK dari 1.0, ketat dari 0.8.",
+    "panels": "kWp panel × jam matahari puncak bulan itu × 0.75 untuk haba, habuk dan pendawaian, terhadap penggunaan siang ditambah penggunaan malam yang diisi semula melalui bateri. Dinilai pada bulan paling suram dalam setahun untuk bandar anda. OK dari 1.0, ketat dari 0.7.",
+    "voltage": "Voltan bateri mesti bertambah, secara siri, kepada voltan bateri inverter, dan bilangan bateri mesti memenuhi rentetan penuh.",
+    "safety": "Kami mencari pemutus DC solar, pemutus atau fius bateri, pemutus AC, pelindung lonjakan, pembumian, kabel, rangka, upah dan pentauliahan. Pelindung lonjakan, pemutus DC solar atau pembumian yang tiada ditanda Semak; yang lain menjadi soalan.",
+    "payback": "Belanja janakuasa sebulan × bahagian tahun yang sistem boleh tampung (dihadkan setiap bulan oleh bateri dan panel), terhadap jumlah sebut harga. Tiada kenaikan harga minyak, tiada faedah.",
+    "priceCheck": "Naira setiap watt panel, setiap kWh bateri boleh guna dan setiap kVA inverter. Dibanding dengan julat harga hanya bila ada sekurang-kurangnya 3 penyenaraian awam bertarikh untuk bahagian itu.",
+    "sources": "Sumber",
+    "sourceSun": "Cahaya matahari bulanan: NASA Prediction Of Worldwide Energy Resources, purata bulanan jangka panjang cahaya matahari yang sampai ke tanah di {city}.",
+    "sourceAppliances": "Watt peralatan: halaman spesifikasi pengeluar dan peruncit, disenaraikan dalam fail data projek.",
+    "sourcePetrol": "Harga petrol: {publisher}, {period}.",
+    "sourceRules": "Setiap ambang di atas ialah tetapan dalam fail peraturan projek, bukan bahagian tetap kod."
+  },
+  "chart": {
+    "title": "Hasil solar sepanjang tahun",
+    "lead": "Bar: apa yang panel hasilkan sehari setiap bulan. Garis: apa yang rumah anda perlukan sehari.",
+    "need": "Perlu {kwh} kWh sehari",
+    "worst": "Bulan paling suram",
+    "table": "Tunjuk angka",
+    "month": "Bulan",
+    "made": "Panel hasilkan (kWh/hari)",
+    "needCol": "Rumah perlukan (kWh/hari)",
+    "none": "Tiada hasil panel untuk ditunjuk: sebut harga tiada panel yang boleh kami baca."
+  },
+  "fix": {
+    "title": "Supaya sebut harga ini berfungsi",
+    "none": "Tiada apa perlu ditambah: inverter, bateri dan panel menampung senarai anda.",
+    "inverter": "Guna inverter {kva} kVA ({watts} W) atau lebih besar.",
+    "batterySame": "Guna {unitsTotal} bateri yang sama ({series} dalam siri × {parallel} rentetan), {unitsAdd} lebih daripada sebut harga.",
+    "batteryLifepo4": "Atau guna {unitsTotal} × bateri litium (LiFePO4) {volts} V {ah} Ah.",
+    "panels": "Guna {total} panel {panelWatts} W, {add} lebih daripada sebut harga.",
+    "addedCost": "Kira-kira ₦{cost} lagi pada harga sebut harga itu sendiri."
+  },
+  "questionsBlock": {
+    "title": "Soalan untuk pemasang anda",
+    "none": "Tiada soalan terbuka. Tetap minta syarat waranti secara bertulis.",
+    "copy": "Salin soalan",
+    "copied": "Disalin",
+    "whatsapp": "Hantar di WhatsApp",
+    "intro": "Soalan tentang sebut harga solar saya:"
+  },
+  "disclaimer": "FitCarry menyemak nombor dalam sebut harga. Ia bukan pemeriksaan elektrik. Sentiasa guna pemasang bertauliah.",
+  "priceParts": {
+    "panel": "panel ₦{panelPerWatt}/W",
+    "battery": "bateri ₦{batteryPerUsableKwh} setiap kWh boleh guna",
+    "inverter": "inverter ₦{inverterPerKva}/kVA"
+  },
+  "result": {
+    "reason": {
+      "fallback": "Kami tidak dapat membaca cukup daripada sebut harga untuk semakan ini.",
+      "carry": {
+        "ok": "Inverter {inverterWatts} W untuk puncak {peakWatts} W: {ratio} kali yang anda perlukan.",
+        "low_margin": "Inverter {inverterWatts} W untuk puncak {peakWatts} W: ia menanggung beban dengan sedikit lebihan.",
+        "too_small": "Peralatan anda boleh menarik {peakWatts} W serentak; inverter memberi {inverterWatts} W.",
+        "missing": "Sebut harga tiada inverter.",
+        "quantity_unknown": "Bilangan inverter tidak dinyatakan.",
+        "no_rating": "Kadar inverter tidak dinyatakan.",
+        "no_load": "Belum ada peralatan untuk ditanggung."
+      },
+      "surge": {
+        "ok": "Permulaan motor mencapai {surgeWatts} W; inverter boleh memberi {capacityWatts} W seketika.",
+        "near_limit": "Permulaan motor mencapai {surgeWatts} W, hampir dengan {capacityWatts} W yang inverter boleh beri seketika.",
+        "too_high": "Permulaan motor boleh menarik {surgeWatts} W, lebih daripada {capacityWatts} W yang inverter boleh beri.",
+        "no_inverter": "Perlukan kadar inverter untuk disemak."
+      },
+      "nightBattery": {
+        "ok": "{usableKwh} kWh boleh guna untuk {nightKwh} kWh penggunaan malam: kira-kira {hours} jam.",
+        "short": "{usableKwh} kWh boleh guna untuk {nightKwh} kWh penggunaan malam: kira-kira {hours} daripada {nightHours} jam.",
+        "missing": "Sebut harga tiada bateri, jadi tiada apa berjalan selepas gelap.",
+        "quantity_unknown": "Bilangan bateri tidak dinyatakan.",
+        "no_rating": "Voltan dan kapasiti bateri tidak dinyatakan.",
+        "no_night_load": "Tiada apa dalam senarai anda berjalan pada waktu malam."
+      },
+      "panelsWorstMonth": {
+        "ok": "{kwp} kWp menghasilkan {pvKwh} kWh sehari pada bulan paling suram; rumah anda perlukan {needKwh} kWh.",
+        "short": "{kwp} kWp menghasilkan {pvKwh} kWh sehari pada bulan paling suram; rumah anda perlukan {needKwh} kWh.",
+        "short_grid": "{kwp} kWp menghasilkan {pvKwh} kWh sehari pada bulan paling suram berbanding {needKwh} kWh; grid perlu menampung kekurangan.",
+        "missing": "Sebut harga tiada panel solar untuk mengecas bateri.",
+        "quantity_unknown": "Bilangan panel tidak dinyatakan.",
+        "no_rating": "Watt panel tidak dinyatakan.",
+        "no_load": "Belum ada peralatan untuk dikuasakan."
+      },
+      "panelRatio": {
+        "low": "Panel {kwp} kWp untuk inverter {inverterKw} kW ialah susunan kecil."
+      },
+      "mppt": {
+        "no_data": "Input solar maksimum pengawal cas tidak dinyatakan.",
+        "over_limit": "Panel {pvWatts} W pada pengawal cas {limitWatts} W."
+      },
+      "voltage": {
+        "ok": "{units} × bateri {unitVolts} V menjadi {series} dalam siri untuk inverter {inverterVolts} V.",
+        "mixed_voltage": "Bateri mempunyai voltan berbeza.",
+        "not_whole_series": "Bateri {unitVolts} V tidak boleh bertambah menjadi {inverterVolts} V.",
+        "qty_not_multiple": "{units} × bateri {unitVolts} V untuk inverter {inverterVolts} V: ia perlukan kumpulan {series}.",
+        "mixed_battery": "Sebut harga mencampur jenis atau saiz bateri dalam satu bank.",
+        "quantity_unknown": "Bilangan bateri tidak dinyatakan.",
+        "no_voltage": "Voltan inverter atau bateri tidak dinyatakan.",
+        "no_battery": "Tiada bateri untuk dipadankan."
+      },
+      "safety": {
+        "ok": "Pemutus, perlindungan lonjakan, pembumian dan pemasangan semuanya disenaraikan.",
+        "missing_key": "Tidak disenaraikan: {missingKey}.",
+        "missing_other": "Tidak disenaraikan: {missingOther}."
+      },
+      "warranty": {
+        "missing": "Tiada tahun waranti untuk {categories}."
+      },
+      "payback": {
+        "estimate": "Minyak sekarang kira-kira ₦{generatorMonthly} sebulan; sistem menampung kira-kira {meanCoverage}% daripadanya. Sebut harga ₦{total} pulang modal dalam kira-kira {months} bulan.",
+        "no_savings": "Dengan sistem ini janakuasa masih berjalan sama seperti sekarang, jadi tiada penjimatan untuk membayar balik sebut harga.",
+        "no_price": "Minyak sekarang kira-kira ₦{generatorMonthly} sebulan. Tambah harga pada baris sebut harga untuk melihat pulangan modal.",
+        "no_fuel": "Tambah belanja minyak mingguan anda pada langkah sebelumnya untuk melihat pulangan modal."
+      },
+      "priceCheck": {
+        "metrics_only": "{parts}. Belum cukup harga awam bertarikh untuk dibandingkan.",
+        "within_band": "Harga berada dalam julat penyenaraian awam.",
+        "above_band": "Di atas julat penyenaraian awam: {above}.",
+        "below_band": "Di bawah julat penyenaraian awam: {below}.",
+        "no_price": "Tiada harga pada baris sebut harga."
+      }
     }
   }
 }
