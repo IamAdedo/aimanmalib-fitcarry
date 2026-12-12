@@ -1,6 +1,6 @@
 #!/bin/bash
 # Deploy FitCarry to https://fitcarry.sasateguh.com (ADR 0011): compose + own route file + current/previous tag.
-#   deploy/deploy.sh             build from a CLEAN tree (git archive HEAD) with ~/bin/bina-imej.sh, run, install the route,
+#   deploy/deploy.sh             build from a CLEAN tree (git archive HEAD) with the host image builder (bina-imej.sh), run, install the route,
 #                                check /api/health and / publicly; on failure it rolls back to the previous image by itself
 #   deploy/deploy.sh --rollback  back to the previous image (deploy/PREVIOUS_TAG, held by the stopped `fitcarry-server-undur`)
 #   deploy/deploy.sh --status    container, tags, rollback image, public /api/health
