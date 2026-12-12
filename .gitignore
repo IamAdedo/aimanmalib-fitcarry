@@ -18,3 +18,8 @@ playwright-report/
 test-results/
 *.tsbuildinfo
 .DS_Store
+
+# Host deploy state and files written by local tooling
+/deploy/CURRENT_TAG
+/deploy/PREVIOUS_TAG
+/AGENTS.md

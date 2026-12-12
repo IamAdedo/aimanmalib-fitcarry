@@ -1,0 +1,25 @@
+# fitcarry.sasateguh.com. Run through deploy/deploy.sh, not by hand (ADR 0011).
+# The service and container names carry the project prefix: compose service names become aliases on the shared network.
+# state/ (SQLite, later) is a bind mount; the Anthropic key arrives later as run-time env from ../.env, never in the image.
+services:
+  fitcarry-server:
+    image: fitcarry:${FITCARRY_TAG:-latest}
+    container_name: fitcarry-server
+    restart: unless-stopped
+    user: "${FITCARRY_UID:?}:${FITCARRY_GID:?}"
+    environment:
+      TZ: UTC
+      GIT_SHA: ${FITCARRY_TAG:-unknown}
+    volumes:
+      - ${HOME}/fitcarry/state:/app/state
+    labels:
+      entri: 2026-zura-hack-beta-edition
+    cpus: 1
+    mem_limit: 768m
+    read_only: true
+    tmpfs: [/tmp, /app/.next/cache]
+    networks: [coolify]
+
+networks:
+  coolify:
+    external: true
