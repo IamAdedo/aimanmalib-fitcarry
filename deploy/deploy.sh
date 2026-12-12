@@ -52,7 +52,7 @@ pegang() {
 # A fresh route or certificate can take a while: wait and retry before declaring failure.
 awam() {
   local laluan kod
-  for laluan in /api/health /; do
+  for laluan in /api/health / /check; do
     kod=000
     for _ in $(seq 9); do
       kod=$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$URL$laluan" || true)
