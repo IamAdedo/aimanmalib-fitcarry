@@ -19,10 +19,12 @@ export default async function HomePage() {
         <h1 className="hero__title">{t("home.title")}</h1>
         <p className="hero__subtitle">{t("home.subtitle")}</p>
         <p className="hero__lead">{t("home.lead")}</p>
-        <p className="hero__status">
-          <span className="hero__dot" aria-hidden="true" />
-          {t("home.status")}
-        </p>
+        <div className="hero__actions">
+          <Link className="hero__cta" href="/check?step=items">
+            {t("home.enterItems")}
+          </Link>
+          <p className="hero__status">{t("home.status")}</p>
+        </div>
       </main>
       <footer className="footer">
         <svg className="horizon" viewBox="0 0 240 120" aria-hidden="true">
