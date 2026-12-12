@@ -1,48 +1,85 @@
-# FitCarry
+<p align="center"><img src="brand/mark.svg" width="96" height="96" alt="FitCarry"></p>
 
-**Will your solar quote carry your home? Check before you pay.**
+<h1 align="center">FitCarry</h1>
 
-FitCarry is a free checker for people in Nigeria who hold a home solar quote from an installer. You upload the quote (photo, PDF
-or pasted text), confirm the items it lists, pick your appliances and your city, and get one of three answers: *Looks right*,
-*Check before you pay* or *Don't pay yet*. Each answer comes with the numbers behind it, what to add, and questions to ask your
-installer.
+<p align="center"><img src="https://img.shields.io/badge/Zura%20Hack-Beta%20Edition-F6B51E" alt="Zura Hack: Beta Edition"> <img src="https://img.shields.io/badge/track-AI%20and%20agents-0E1A2B" alt="Track: AI and agents"> <img src="https://img.shields.io/badge/licence-all%20rights%20reserved-0E1A2B" alt="Licence: all rights reserved"></p>
 
-Built for **Zura Hack: Beta Edition** (AI and agents track).
+<p align="center"><b>Check a home solar quote against your house before you pay.</b> · <i>Semak sebut harga solar rumah sebelum anda bayar.</i><br>
+<a href="https://fitcarry.sasateguh.com">Live site</a> · <a href="https://fitcarry.sasateguh.com/check?sample=a">Demo: a made-up quote</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-> Status: under construction. The live site and the judge path will be listed here as they ship.
+FitCarry runs 11 checks on a quote, using monthly sunshine for 37 Nigerian cities, and gives one of three answers.
+
+<p align="center"><img src="docs/media/result-desktop.png" width="640" alt="FitCarry result for a made-up quote in Lagos on a desktop browser: Don't pay yet, with the night battery at about 5.1 of 12 hours"> <img src="docs/media/result-phone.png" width="200" alt="The same result on an iPhone 13"></p>
+
+Built for **Zura Hack: Beta Edition**, track AI and agents. Both pictures are the live site, opened on made-up sample A.
+
+## Judges in 2 minutes
+
+1. Open [fitcarry.sasateguh.com](https://fitcarry.sasateguh.com) on a phone or a laptop. No account, no key.
+2. Under "No quote to hand?", tap "5 kVA for a family house in Lagos", a made-up quote of ₦1,800,000.
+3. The result opens at once: **Don't pay yet**. The two 12 V batteries hold 2.2 kWh, about 5.1 of 12 night hours, and cannot make the 48 V the inverter needs. In July, the dullest month, the panels make 3.2 kWh a day against 10.7 kWh needed.
+4. Tap "How we checked" or "Show the numbers" under any check to see the formula, the inputs and the source of each figure.
+5. Scroll to the fix: 8 of the same batteries or 2 lithium 51.2 V 100 Ah batteries, and 7 panels, with what each adds to the price. Under it are the questions to send the installer on WhatsApp.
+6. Tap "Change the quote" to edit any line, or try the other two samples: one that looks right and one to check before paying.
+
+## The problem
+
+A solar quote in Nigeria is a list of parts and one big number. The family paying for it can't tell whether the battery will last the night or whether the panels can refill it in the rainy season. They find out after paying, when the inverter beeps at midnight and the generator comes back on. Petrol averaged ₦1,532.93 a litre in April 2026 ([NBS](https://microdata.nigerianstat.gov.ng/index.php/catalog/157/)), so a system that falls short costs the family twice: once for the solar and again for the fuel.
 
 ## How it works
 
-- **The AI reads.** A language model turns the quote into a structured list of components. You confirm or edit every row.
-- **The engine decides.** A deterministic TypeScript engine checks the system against your household load and your city's monthly
-  sunshine from NASA's Prediction of Worldwide Energy Resources project. Every number on the results page comes from the engine, with its formula and source.
+You give FitCarry the quote line by line, say what the house runs (start from a small flat, a family house or a home office and change the counts) and pick your state. A fixed rules engine in TypeScript then checks:
 
-Design decisions and their rollback steps are in [`docs/decisions/`](docs/decisions/).
+- **Carry and starting surge**: can the inverter run the busiest hour and start the pump or the freezer?
+- **Night battery**: how many night hours the usable battery energy covers, by battery type.
+- **Panels in the dullest month**: what the panels make in the worst month of the year for your city, against what the house needs.
+- **Voltage match**: whether the batteries can be wired to the voltage the inverter needs.
+- **Safety parts, warranty, charge controller and payback** against what you spend on fuel today.
 
-## Run locally
+The worst status sets the answer: *Looks right*, *Check before you pay* or *Don't pay yet*. The same quote always gets the same answer, in the browser and on the server. Every threshold sits in [`config/rules.json`](config/rules.json), and [`docs/ENGINE.md`](docs/ENGINE.md) shows each formula with a worked example.
+
+## Honest limits
+
+- FitCarry does not replace an installer's site visit. It checks the quote you have; it does not design a system.
+- Today you type the quote in, or start from a sample. Reading a photo or a PDF of a quote is not switched on on the live site.
+- The price check appears only where there are enough dated public prices to compare with. Without them it is hidden, not guessed.
+- Sunshine is a long-term monthly average on a one-degree grid, so a shaded roof or a bad year can do worse.
+- Appliance watts are typical figures from published charts. Your own fridge or pump may draw more.
+- The site is in English and Bahasa Melayu. Pidgin, Hausa, Yoruba and Igbo are not there yet.
+
+## Data and sources
+
+Every number the engine uses lives in a data file with the page it came from and the date it was read ([`docs/DATA.md`](docs/DATA.md)).
+
+- **Sunshine:** NASA POWER monthly all-sky irradiance for the 36 state capitals and Abuja, one file per city in [`data/irradiance/`](data/irradiance/). The data was obtained from NASA Langley Research Center's Prediction Of Worldwide Energy Resources (POWER) project, funded through the NASA Earth Science Division, Climatology API v2.10.2, read on 2026-12-12. The app never calls NASA at runtime.
+- **Cities:** coordinates from Wikidata.
+- **Petrol price:** National Bureau of Statistics, Premium Motor Spirit Price Watch.
+- **Appliances and generators:** running and starting watts from makers' wattage charts, and litres per hour from generator spec pages.
+
+## Tests
+
+- **Golden cases:** 37 quotes in [`tests/golden/`](tests/golden/), each with its expected numbers worked out by hand or with a separate calculator, not by running the engine. [`tests/golden.test.ts`](tests/golden.test.ts) compares the engine with every one.
+- **Unit tests** (Vitest) cover the engine, the config files, the samples, the English and Malay text, and the submission texts.
+- **Browser tests** (Playwright) run every flow on WebKit as an iPhone 13 and on Chromium at 1440 px, including each sample from the landing page and from step 1, and check that no page scrolls sideways.
+
+## Run it locally
 
 Requires Node 22.
 
 ```bash
 npm ci
-npm run dev        # http://localhost:3000
-npm test           # unit tests
-bash scripts/gerbang-ujian.sh   # lint, typecheck, tests, build
+npm run dev                       # http://localhost:3000
+npm test                          # unit tests
+npx playwright install webkit chromium
+npm run build && npm run test:e2e # browser tests against a production build
 ```
+
+Design decisions and how to roll each one back are in [`docs/decisions/`](docs/decisions/).
 
 ## Credits
 
-- [Next.js](https://nextjs.org/), [React](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/)
-- [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and
-  [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) fonts (SIL Open Font License), via
-  [Fontsource](https://fontsource.org/)
-- [Vitest](https://vitest.dev/) and [Playwright](https://playwright.dev/) for testing
-- Solar irradiance data: obtained from NASA Langley Research Center's [Prediction Of Worldwide Energy Resources](https://power.larc.nasa.gov/)
-  project, funded through the NASA Earth Science Division; Climatology API v2.10.2, read 2026-12-12
-- City coordinates from [Wikidata](https://www.wikidata.org/); petrol price from the National Bureau of Statistics; appliance and
-  generator figures from the makers' published charts (sources per row in [`docs/DATA.md`](docs/DATA.md))
-- Claude API by [Anthropic](https://www.anthropic.com/) for reading quotes (planned)
-- Built with [Claude Code](https://claude.com/claude-code)
+Credits: Next.js, React, NASA POWER API, NBS petrol price data, Claude Code (coding help).
 
 ## License
 
