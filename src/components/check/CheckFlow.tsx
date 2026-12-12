@@ -8,6 +8,7 @@ import type { Catalog } from "@/check/catalog";
 import { emptyDraft, isBlankItem, readyForResult, toEngineInput, type Draft } from "@/check/draft";
 import { readDraft, writeDraft } from "@/check/storage";
 import { sampleDraft } from "@/check/samples";
+import { unconfirmed } from "@/check/from-reading";
 import { formatMessage } from "@/i18n/format";
 import { Icon } from "@/components/Icon";
 import { HomeStep } from "./HomeStep";
@@ -78,7 +79,16 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
   // The result needs a quote line and an appliance; otherwise show the step that is missing.
   const ready = readyForResult(draft);
   const hasItems = draft.items.some((i) => !isBlankItem(i));
-  const step: Step = requested === "result" && loaded && !ready ? (hasItems ? "home" : "items") : requested;
+  // Lines the reader was unsure about hold the buyer on step 1 until each is confirmed, fixed or removed,
+  // whichever step the URL asks for (back/forward, reload, a typed ?step=result): the engine never sees them.
+  const waiting = loaded && unconfirmed(draft.items).length > 0;
+  const step: Step =
+    waiting && requested !== "items" ? "items" : requested === "result" && loaded && !ready ? (hasItems ? "home" : "items") : requested;
+  const held = waiting && requested !== "items";
+  // Point the address at step 1 too, so confirming the last line does not jump to the step the URL asked for.
+  useEffect(() => {
+    if (held) router.replace(`${pathname}?step=items`);
+  }, [held, router, pathname]);
 
   const go = useCallback(
     (s: Step) => {
@@ -122,7 +132,7 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
         </ol>
       </nav>
 
-      {step === "items" && requested === "result" ? <p className="hint hint--alert" role="status">{t("check.items.empty")}</p> : null}
+      {step === "items" && requested === "result" && !waiting ? <p className="hint hint--alert" role="status">{t("check.items.empty")}</p> : null}
       {step === "items" ? (
         <ItemsStep
           draft={draft}
@@ -132,6 +142,7 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
           update={update}
           onNext={() => go("home")}
           readerOn={readerOn}
+          held={held}
           key={loaded ? "loaded" : "fresh"}
         />
       ) : null}

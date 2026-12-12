@@ -15,7 +15,9 @@ must keep working when the reader is off, out of allowance or without a key.
 - The reading becomes the normal editable form lines (`src/check/from-reading.ts`). Which reader category becomes which
   form line is `config/check.json` `readerCategories`. Each read line shows the words it came from.
 - Lines the reader marked `confidence: low` say "Check this" and block the engine until the buyer fixes, removes or
-  confirms them ("This line is right"). Editing a read line counts as checking it.
+  confirms them ("This line is right"). Editing a read line counts as checking it. The hold lives in the flow
+  (`src/components/check/CheckFlow.tsx`), not only on the Next button: a URL asking for the home or result step
+  (reload, back/forward, typed address) opens step 1 with the "still waiting" alert instead.
 - Every failure maps to one plain message (`check.reader.error.*`) with an "Enter items yourself" button that moves focus
   to the hand-entry lines. Size limits in the messages come from `config/limits.json`.
 - The panel is shown only when `config/limits.json` `aiEnabled` is true and a key is set (`src/ai/available.ts`). With AI

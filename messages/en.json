@@ -141,6 +141,7 @@
     "items": {
       "title": "What is on the quote?",
       "lead": "Type what the installer wrote. Leave a box empty when the quote does not say; FitCarry will ask about it.",
+      "leadReader": "Read the quote below, or type what the installer wrote. Leave a box empty when the quote does not say; FitCarry will ask about it.",
       "add": "Add",
       "remove": "Remove this line",
       "qty": "Quantity",
