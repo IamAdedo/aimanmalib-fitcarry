@@ -1,0 +1,86 @@
+<p align="center"><img src="brand/mark.svg" width="96" height="96" alt="FitCarry"></p>
+
+<h1 align="center">FitCarry</h1>
+
+<p align="center"><img src="https://img.shields.io/badge/Zura%20Hack-Beta%20Edition-F6B51E" alt="Zura Hack: Beta Edition"> <img src="https://img.shields.io/badge/trek-AI%20and%20agents-0E1A2B" alt="Trek: AI and agents"> <img src="https://img.shields.io/badge/lesen-hak%20cipta%20terpelihara-0E1A2B" alt="Lesen: hak cipta terpelihara"></p>
+
+<p align="center"><b>Semak sebut harga solar rumah sebelum anda bayar.</b> · <i>Check a home solar quote against your house before you pay.</i><br>
+<a href="https://fitcarry.sasateguh.com/lang/ms">Laman hidup</a> · <a href="https://fitcarry.sasateguh.com/check?sample=a">Demo: sebut harga rekaan</a> · <a href="README.md">English</a><br>
+Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+FitCarry menjalankan 11 semakan ke atas sebut harga, memakai cahaya matahari bulanan untuk 37 bandar Nigeria, dan memberi satu daripada tiga jawapan.
+
+<p align="center"><img src="docs/media/result-desktop.png" width="640" alt="Keputusan FitCarry bagi sebut harga rekaan di Lagos dalam pelayar desktop: Don't pay yet, bateri malam kira-kira 5.1 daripada 12 jam"> <img src="docs/media/result-phone.png" width="200" alt="Keputusan yang sama pada iPhone 13"></p>
+
+Dibina untuk **Zura Hack: Beta Edition**, trek AI and agents. Kedua-dua gambar ialah laman hidup, dibuka pada sampel rekaan A (paparan bahasa Inggeris).
+
+## Juri dalam 2 minit
+
+1. Buka [fitcarry.sasateguh.com](https://fitcarry.sasateguh.com/lang/ms) di telefon atau komputer riba. Tiada akaun, tiada kunci.
+2. Di bawah «Tiada sebut harga di tangan?», ketik sebut harga rekaan 5 kVA untuk rumah keluarga di Lagos, bernilai ₦1,800,000.
+3. Keputusan terus dibuka: **Jangan bayar dulu**. Dua bateri 12 V menyimpan 2.2 kWh, kira-kira 5.1 daripada 12 jam malam, dan tidak boleh membentuk 48 V yang inverter perlukan. Pada Julai, bulan paling suram, panel menghasilkan 3.2 kWh sehari berbanding 10.7 kWh yang diperlukan.
+4. Ketik «Cara kami menyemak» atau «Tunjuk angka» di bawah mana-mana semakan untuk melihat formula, input dan sumber setiap angka.
+5. Tatal ke pembaikan: 8 bateri yang sama atau 2 bateri litium 51.2 V 100 Ah, dan 7 panel, berserta tambahan harga setiap satu. Di bawahnya ada soalan untuk dihantar kepada pemasang melalui WhatsApp.
+6. Ketik «Ubah sebut harga» untuk menyunting mana-mana baris, atau cuba dua sampel lain: satu yang nampak betul dan satu yang perlu disemak sebelum bayar.
+
+## Masalahnya
+
+Sebut harga solar di Nigeria ialah senarai komponen dan satu angka besar. Keluarga yang membayar tidak dapat tahu sama ada bateri tahan sepanjang malam atau sama ada panel mampu mengecasnya semula pada musim hujan. Mereka tahu selepas membayar, bila inverter berbunyi tengah malam dan genset dihidupkan semula. Purata harga petrol ₦1,532.93 seliter pada April 2026 ([NBS](https://microdata.nigerianstat.gov.ng/index.php/catalog/157/)), jadi sistem yang tidak cukup membuat keluarga membayar dua kali: sekali untuk solar dan sekali lagi untuk minyak.
+
+## Cara ia berfungsi
+
+Anda masukkan sebut harga baris demi baris, nyatakan apa yang rumah itu jalankan (mula dari flat kecil, rumah keluarga atau pejabat rumah dan ubah bilangannya) dan pilih negeri anda. Enjin peraturan tetap dalam TypeScript kemudian menyemak:
+
+- **Daya tanggung dan lonjakan mula**: bolehkah inverter menjalankan jam paling sibuk dan menghidupkan pam atau peti beku?
+- **Bateri malam**: berapa jam malam yang ditanggung tenaga bateri boleh guna, ikut jenis bateri.
+- **Panel pada bulan paling suram**: hasil panel pada bulan terburuk tahun itu bagi bandar anda, berbanding keperluan rumah.
+- **Padanan voltan**: sama ada bateri boleh disambung pada voltan yang inverter perlukan.
+- **Komponen keselamatan, waranti, pengawal cas dan tempoh pulangan** berbanding belanja minyak anda sekarang.
+
+Status paling teruk menentukan jawapan: *Nampak betul*, *Semak sebelum bayar* atau *Jangan bayar dulu*. Sebut harga yang sama sentiasa mendapat jawapan yang sama, di pelayar dan di pelayan. Setiap ambang ada dalam [`config/rules.json`](config/rules.json), dan [`docs/ENGINE.md`](docs/ENGINE.md) menunjukkan setiap formula dengan contoh kiraan.
+
+## Had yang jujur
+
+- FitCarry tidak menggantikan lawatan tapak pemasang. Ia menyemak sebut harga yang anda ada; ia tidak mereka bentuk sistem.
+- Buat masa ini anda menaip sebut harga, atau mula dari sampel. Membaca foto atau PDF sebut harga belum dihidupkan di laman hidup.
+- Semakan harga muncul hanya bila ada cukup harga awam bertarikh untuk dibandingkan. Tanpanya ia disembunyikan, bukan diteka.
+- Cahaya matahari ialah purata bulanan jangka panjang pada grid satu darjah, jadi bumbung teduh atau tahun buruk boleh jadi lebih teruk.
+- Watt perkakas ialah angka biasa dari carta yang diterbitkan. Peti sejuk atau pam anda mungkin menarik lebih.
+- Laman ini dalam bahasa Inggeris dan Bahasa Melayu. Pidgin, Hausa, Yoruba dan Igbo belum ada.
+
+## Data dan sumber
+
+Setiap angka yang enjin pakai ada dalam fail data bersama halaman asalnya dan tarikh ia dibaca ([`docs/DATA.md`](docs/DATA.md)).
+
+- **Cahaya matahari:** sinaran bulanan NASA POWER (langit semua keadaan) untuk 36 ibu negeri dan Abuja, satu fail setiap bandar dalam [`data/irradiance/`](data/irradiance/). Data diperoleh dari projek Prediction Of Worldwide Energy Resources (POWER) NASA Langley Research Center, dibiayai NASA Earth Science Division, Climatology API v2.10.2, dibaca pada 2026-12-12. Aplikasi tidak memanggil NASA semasa berjalan.
+- **Bandar:** koordinat dari Wikidata.
+- **Harga petrol:** National Bureau of Statistics, Premium Motor Spirit Price Watch.
+- **Perkakas dan genset:** watt berjalan dan watt mula dari carta pengeluar, dan liter sejam dari halaman spesifikasi genset.
+
+## Ujian
+
+- **Kes emas:** 37 sebut harga dalam [`tests/golden/`](tests/golden/), setiap satu dengan angka jangkaan yang dikira tangan atau dengan kalkulator berasingan, bukan dengan menjalankan enjin. [`tests/golden.test.ts`](tests/golden.test.ts) membandingkan enjin dengan setiap satu.
+- **Ujian unit** (Vitest) meliputi enjin, fail config, sampel, teks bahasa Inggeris dan Melayu, dan teks penyertaan.
+- **Ujian pelayar** (Playwright) menjalankan setiap aliran pada WebKit sebagai iPhone 13 dan Chromium pada 1440 px, termasuk setiap sampel dari halaman utama dan dari langkah 1, dan memastikan tiada halaman menatal ke sisi.
+
+## Jalankan di komputer sendiri
+
+Perlu Node 22.
+
+```bash
+npm ci
+npm run dev                       # http://localhost:3000
+npm test                          # ujian unit
+npx playwright install webkit chromium
+npm run build && npm run test:e2e # ujian pelayar atas binaan produksi
+```
+
+Keputusan reka bentuk dan cara mengundur setiap satu ada dalam [`docs/decisions/`](docs/decisions/).
+
+## Kredit
+
+Kredit: Next.js, React, NASA POWER API, data harga petrol NBS, Claude Code (bantuan pengekodan).
+
+## Lesen
+
+Hak cipta terpelihara. Lihat [LICENSE](LICENSE).
