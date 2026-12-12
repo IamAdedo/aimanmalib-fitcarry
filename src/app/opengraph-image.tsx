@@ -1,9 +1,8 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { brandColors } from "@/config/brand";
 import { defaultLocale, siteConfig } from "@/config/site";
 import { translate } from "@/i18n/translate";
+import { cardFonts } from "@/og/fonts";
 
 // Link-preview card (WhatsApp, X, Facebook). Rendered once at build time; colours and words come from
 // config/brand.json and messages/en.json. Kept far below the 300 KB limit link previews tolerate.
@@ -13,15 +12,8 @@ export const contentType = "image/png";
 
 const SUN = 360;
 
-// The card uses the site's own faces (ADR 0012): Bricolage Grotesque Bold for the headline, Atkinson Hyperlegible for the
-// line under it. Satori cannot read woff2 or variable fonts, so the static woff files from the same npm packages are used.
-const fontFile = (name: string) => readFile(join(process.cwd(), "node_modules/@fontsource", name));
-
 export default async function OpengraphImage() {
-  const [display, body] = await Promise.all([
-    fontFile("bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff"),
-    fontFile("atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff"),
-  ]);
+  const fonts = await cardFonts();
   const { night, sun, paper } = brandColors;
   return new ImageResponse(
     (
@@ -52,10 +44,7 @@ export default async function OpengraphImage() {
     ),
     {
       ...size,
-      fonts: [
-        { name: "Bricolage", data: display, weight: 700, style: "normal" },
-        { name: "Atkinson", data: body, weight: 400, style: "normal" },
-      ],
+      fonts,
     },
   );
 }

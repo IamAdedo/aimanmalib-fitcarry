@@ -4,7 +4,7 @@ import { createHash, randomBytes } from "node:crypto";
 import type { Db } from "./db";
 import { limitsConfig, priceFor, type LimitsConfig } from "./settings";
 
-export type Task = "extract" | "ask";
+export type Task = "extract" | "ask" | "share";
 export type Blocked = "off" | "ip" | "daily" | "total" | "build" | "ended";
 export type Allowance = { ok: true } | { ok: false; reason: Blocked };
 

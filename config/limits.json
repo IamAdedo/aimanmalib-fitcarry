@@ -3,7 +3,8 @@
   "aiEnabled": true,
   "perIpPerDay": {
     "extract": 6,
-    "ask": 12
+    "ask": 12,
+    "share": 30
   },
   "costUsd": {
     "daily": 3,
@@ -27,6 +28,11 @@
     "_doc": "Ask FitCarry (PRD 5.5): question length and answer length. Tool calls per question are in config/model.json.",
     "maxQuestionChars": 300,
     "maxAnswerWords": 120
+  },
+  "share": {
+    "_doc": "Share links (PRD 5.6): id length and the largest form the browser may send. How long a link lives is retentionDays.share.",
+    "idChars": 10,
+    "maxBodyBytes": 65536
   },
   "retentionDays": {
     "share": 30,

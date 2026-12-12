@@ -573,5 +573,36 @@
       "api": "Ask FitCarry did not answer. Try again in a minute.",
       "network": "Could not reach FitCarry. Check your connection and try again."
     }
+  },
+  "share": {
+    "title": "Share with family",
+    "lead": "Make a link to this result for someone helping you decide. They see the same verdict, checks and numbers, and cannot change anything.",
+    "make": "Make a share link",
+    "busy": "Making the link…",
+    "linkLabel": "Share link",
+    "ready": "Link ready. It works until {date}.",
+    "whatsapp": "Send the link on WhatsApp",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "whatsappText": "I checked a solar quote with FitCarry: {verdict}. See the checks: {url}",
+    "fine": "The link keeps your answers to this form for {days} days. It never holds your quote photo or the words read from it.",
+    "error": {
+      "ip": "You have made today's share links. Try again tomorrow, or send the questions above instead.",
+      "invalid": "This check could not be saved. Go back a step, check the answers and try again.",
+      "network": "The link was not made. Check your connection and try again."
+    }
+  },
+  "shared": {
+    "metaTitle": "{verdict}: a shared solar quote check",
+    "metaDescription": "A solar quote checked on FitCarry: {total} in {city}. See the checks and the numbers behind them.",
+    "note": "Shared check, read only. Made on {made}; the link works until {until}.",
+    "cta": "Check my own quote",
+    "ctaTitle": "Have a quote of your own?",
+    "ctaLead": "FitCarry checks it the same way, in about two minutes.",
+    "missingTitle": "This link does not open any more",
+    "missingText": "Share links last {days} days. This one has ended, or the address was cut short when it was copied.",
+    "ogTotal": "{total} quote, {city}",
+    "ogAlt": "FitCarry check of a solar quote: {verdict}",
+    "noTotal": "No total given"
   }
 }
