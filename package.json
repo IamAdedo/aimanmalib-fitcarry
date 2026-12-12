@@ -18,15 +18,21 @@
     "data:irradiance": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-irradiance.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
     "@fontsource/bricolage-grotesque": "^5.3.1",
+    "better-sqlite3": "^13.2.0",
     "next": "^16.5.1",
+    "pdf-lib": "^1.17.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "@playwright/test": "1.65.2",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

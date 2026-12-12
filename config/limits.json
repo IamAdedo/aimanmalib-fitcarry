@@ -14,10 +14,18 @@
   "upload": {
     "maxBytes": 10485760,
     "maxPdfPages": 5,
-    "maxTextChars": 6000
+    "maxTextChars": 6000,
+    "maxImagePx": 2576,
+    "jpegQuality": 85,
+    "imageTypes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ]
   },
   "retentionDays": {
     "share": 30,
     "extractCache": 30
-  }
+  },
+  "maskDigitsAtLeast": 7
 }
