@@ -11,6 +11,7 @@ import { translate, translator } from "@/i18n/translate";
 import "./check.css";
 import "./result.css";
 import "./reader.css";
+import "./ask.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();

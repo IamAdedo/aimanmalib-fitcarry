@@ -8,11 +8,12 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   // The landing and check pages read each city's monthly sunshine and the sample quotes from data/ at run time;
-  // the quote reader reads its prompt.
+  // the quote reader and Ask FitCarry read their prompts (Ask also reads the city data).
   outputFileTracingIncludes: {
     "/": ["./data/irradiance/*.json", "./data/samples/*.json"],
     "/check": ["./data/irradiance/*.json", "./data/samples/*.json"],
     "/api/extract": ["./prompts/*.md"],
+    "/api/ask": ["./prompts/*.md", "./data/irradiance/*.json", "./data/samples/*.json"],
   },
   async headers() {
     return robotsHeader.length ? [{ source: "/:path*", headers: robotsHeader }] : [];

@@ -14,6 +14,7 @@ import { Icon } from "@/components/Icon";
 import { HomeStep } from "./HomeStep";
 import { ItemsStep } from "./ItemsStep";
 import { ResultView } from "./ResultView";
+import { AskPanel } from "./AskPanel";
 
 const STEPS = ["items", "home", "result"] as const;
 type Step = (typeof STEPS)[number];
@@ -174,6 +175,7 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
               rules: t("how.sourceRules"),
             }}
           />
+          {readerOn ? <AskPanel draft={draft} catalog={catalog} t={t} update={update} /> : null}
           {draft.sampleId ? (
             <div className="sample-note" role="note">
               <p>{t("samples.notice")}</p>

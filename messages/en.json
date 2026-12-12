@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "FitCarry: check your solar quote before you pay",
-    "description": "Will your solar quote carry your home? FitCarry checks an installer's quote against your appliances and your city's sunshine."
+    "description": "Will your solar quote carry your home? FitCarry checks an installer's quote against your appliances and your city's sunshine.",
+    "languageName": "English"
   },
   "brand": {
     "name": "FitCarry",
@@ -540,6 +541,37 @@
     "end": {
       "title": "Have a quote in your hand?",
       "text": "Check it before you pay the deposit."
+    }
+  },
+  "ask": {
+    "title": "Ask FitCarry",
+    "lead": "Ask what would change. FitCarry runs its checks again with your change and answers from those numbers.",
+    "chips": {
+      "ac": "What if I add a 1 HP AC?",
+      "battery": "What would fix the night battery?",
+      "panels": "Why is the panel check red?"
+    },
+    "label": "Your question",
+    "placeholder": "What if I add a fridge?",
+    "send": "Ask",
+    "busy": "Running the checks again…",
+    "you": "You asked",
+    "apply": "Apply this change",
+    "applied": "Change applied. The checks above now include it.",
+    "fine": "Up to {max} characters. Your answers are used for this reply and not kept.",
+    "fallback": {
+      "run": "With that change, FitCarry's checks say: {verdict}. Apply it to see every number.",
+      "fix": "The “To make this quote work” section shows what the checks say would fix this quote.",
+      "none": "FitCarry could not answer that from its checks. Try one of the questions above."
+    },
+    "error": {
+      "empty": "Type a question first.",
+      "long": "Keep the question under {max} characters.",
+      "limit": "You have asked today’s questions. Every check on this page still works.",
+      "resting": "Ask FitCarry is off right now. Every check on this page still works.",
+      "unclear": "FitCarry could not answer that. Try one of the questions above.",
+      "api": "Ask FitCarry did not answer. Try again in a minute.",
+      "network": "Could not reach FitCarry. Check your connection and try again."
     }
   }
 }

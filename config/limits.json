@@ -23,6 +23,11 @@
       "image/webp"
     ]
   },
+  "ask": {
+    "_doc": "Ask FitCarry (PRD 5.5): question length and answer length. Tool calls per question are in config/model.json.",
+    "maxQuestionChars": 300,
+    "maxAnswerWords": 120
+  },
   "retentionDays": {
     "share": 30,
     "extractCache": 30
