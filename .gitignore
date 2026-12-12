@@ -22,4 +22,5 @@ test-results/
 # Host deploy state and files written by local tooling
 /deploy/CURRENT_TAG
 /deploy/PREVIOUS_TAG
+/deploy/host.env
 /AGENTS.md
