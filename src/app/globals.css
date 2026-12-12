@@ -68,6 +68,7 @@ a {
 .wordmark {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: calc(var(--space) * 1.25);
   font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
