@@ -1,0 +1,311 @@
+{
+  "name": "a-dont-pay-yet",
+  "note": "Spec case A: 5 kVA 48 V, 2 x 12 V 200 Ah tubular, 2 x 550 W, no SPD/earthing/PV breaker, family house, Lagos.",
+  "input": {
+    "items": [
+      {
+        "category": "inverter",
+        "qty": 1,
+        "kva": 5,
+        "watts": 4000,
+        "systemVolts": 48,
+        "unitPrice": 650000,
+        "warrantyYears": 1
+      },
+      {
+        "category": "battery",
+        "qty": 2,
+        "volts": 12,
+        "ah": 200,
+        "chemistry": "tubular",
+        "unitPrice": 380000,
+        "warrantyYears": 1
+      },
+      {
+        "category": "panel",
+        "qty": 2,
+        "watts": 550,
+        "unitPrice": 120000
+      },
+      {
+        "category": "protection",
+        "kind": "labour",
+        "qty": 1,
+        "unitPrice": 150000
+      }
+    ],
+    "loads": [
+      {
+        "id": "led_bulb",
+        "qty": 10,
+        "watts": 10,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 0,
+        "nightHours": 6
+      },
+      {
+        "id": "standing_fan",
+        "qty": 3,
+        "watts": 60,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": true,
+        "surge": 1.5,
+        "dayHours": 6,
+        "nightHours": 8
+      },
+      {
+        "id": "tv_32",
+        "qty": 1,
+        "watts": 80,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 3,
+        "nightHours": 4
+      },
+      {
+        "id": "decoder",
+        "qty": 1,
+        "watts": 20,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 3,
+        "nightHours": 4
+      },
+      {
+        "id": "router",
+        "qty": 1,
+        "watts": 10,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 12,
+        "nightHours": 12
+      },
+      {
+        "id": "phone_charger",
+        "qty": 4,
+        "watts": 10,
+        "duty": 1.0,
+        "class": "continuous",
+        "motor": false,
+        "surge": 1.0,
+        "dayHours": 2,
+        "nightHours": 2
+      },
+      {
+        "id": "fridge",
+        "qty": 1,
+        "watts": 150,
+        "duty": 0.4,
+        "class": "continuous",
+        "motor": true,
+        "surge": 3,
+        "dayHours": 12,
+        "nightHours": 12
+      },
+      {
+        "id": "freezer",
+        "qty": 1,
+        "watts": 200,
+        "duty": 0.5,
+        "class": "continuous",
+        "motor": true,
+        "surge": 3,
+        "dayHours": 12,
+        "nightHours": 12
+      },
+      {
+        "id": "pump_1hp",
+        "qty": 1,
+        "watts": 750,
+        "duty": 1.0,
+        "class": "one_at_a_time",
+        "motor": true,
+        "surge": 3,
+        "dayHours": 0.5,
+        "nightHours": 0
+      }
+    ],
+    "psh": [
+      4.92,
+      4.79,
+      4.98,
+      5.03,
+      4.68,
+      3.95,
+      3.82,
+      4.11,
+      4.2,
+      4.65,
+      5.02,
+      4.96
+    ],
+    "nightHours": 12,
+    "grid": "some",
+    "fuel": {
+      "weeklySpend": 40000
+    }
+  },
+  "expect": {
+    "verdict": "dont_pay_yet",
+    "checks": {
+      "carry": {
+        "status": "pass"
+      },
+      "surge": {
+        "status": "pass"
+      },
+      "nightBattery": {
+        "status": "fail"
+      },
+      "panelsWorstMonth": {
+        "status": "fail"
+      },
+      "panelRatio": {
+        "status": "warn"
+      },
+      "voltage": {
+        "status": "fail",
+        "reason": "qty_not_multiple"
+      },
+      "mppt": {
+        "status": "question"
+      },
+      "safety": {
+        "status": "check"
+      },
+      "warranty": {
+        "status": "question"
+      },
+      "payback": {
+        "status": "info"
+      },
+      "priceCheck": {
+        "status": "info"
+      }
+    },
+    "numbers": {
+      "energy.peakWatts": [
+        1530,
+        2
+      ],
+      "energy.surgeWatts": [
+        3030,
+        2
+      ],
+      "energy.nightKwh": [
+        5.04,
+        3
+      ],
+      "energy.dayKwh": [
+        4.355,
+        3
+      ],
+      "energy.needKwh": [
+        10.655,
+        3
+      ],
+      "checks.carry.values.ratio": [
+        2.6144,
+        3
+      ],
+      "checks.nightBattery.values.ratio": [
+        0.4286,
+        3
+      ],
+      "checks.nightBattery.values.usableKwh": [
+        2.16,
+        3
+      ],
+      "checks.nightBattery.values.hours": [
+        5.1429,
+        3
+      ],
+      "checks.panelsWorstMonth.values.ratio": [
+        0.2958,
+        3
+      ],
+      "checks.panelsWorstMonth.values.pvKwh": [
+        3.1515,
+        3
+      ]
+    },
+    "specNumbers": {
+      "energy.peakWatts": [
+        1530,
+        0
+      ],
+      "checks.carry.values.ratio": [
+        2.61,
+        2
+      ],
+      "energy.surgeWatts": [
+        3030,
+        0
+      ],
+      "energy.nightKwh": [
+        5.04,
+        2
+      ],
+      "checks.nightBattery.values.usableKwh": [
+        2.16,
+        2
+      ],
+      "checks.nightBattery.values.ratio": [
+        0.43,
+        2
+      ],
+      "checks.nightBattery.values.hours": [
+        5.1,
+        1
+      ],
+      "checks.panelsWorstMonth.values.kwp": [
+        1.1,
+        2
+      ],
+      "checks.panelsWorstMonth.values.pvKwh": [
+        3.15,
+        2
+      ],
+      "energy.needKwh": [
+        10.655,
+        3
+      ],
+      "checks.panelsWorstMonth.values.ratio": [
+        0.3,
+        2
+      ],
+      "checks.panelRatio.values.ratio": [
+        0.275,
+        3
+      ],
+      "checks.voltage.values.series": [
+        4,
+        0
+      ]
+    },
+    "fix": {
+      "inverter": null,
+      "panels": {
+        "add": 5,
+        "total": 7
+      },
+      "battery": {
+        "sameTypeTotal": 8,
+        "sameTypeAdd": 6,
+        "series": 4,
+        "lifepo4Total": 2,
+        "lifepo4Volts": 51.2
+      }
+    }
+  }
+}

@@ -57,5 +57,58 @@
     "almost_never": "Hampir tiada",
     "some": "Kadang-kadang",
     "most_of_the_day": "Hampir sepanjang hari"
+  },
+  "questions": {
+    "carry": {
+      "missing": "Sebut harga ini tiada inverter. Inverter mana yang akan menjalankan rumah, dan berapa kuasa tertingginya dalam watt?",
+      "quantity_unknown": "Berapa unit inverter dalam sebut harga ini?",
+      "no_rating": "Berapa kuasa berterusan inverter dalam watt, bukan hanya dalam kVA?",
+      "low_margin": "Peralatan anda boleh menarik {peakWatts} W serentak dan inverter berkadar {inverterWatts} W. Apa berlaku bila semuanya dihidupkan bersama?",
+      "too_small": "Peralatan anda boleh menarik {peakWatts} W serentak, lebih daripada {inverterWatts} W inverter. Peralatan mana yang tidak boleh dihidupkan bersama?",
+      "one_heavy_at_a_time": "FitCarry mengira peralatan berat anda ({loads}) satu demi satu. Adakah ia mesti dihidupkan satu demi satu sahaja pada sistem ini?"
+    },
+    "surge": {
+      "too_high": "Menghidupkan motor terbesar boleh menarik {surgeWatts} W, melebihi kadar lonjakan inverter {capacityWatts} W. Adakah inverter akan terpelantik bila pam atau peti sejuk bermula?",
+      "near_limit": "Permulaan motor boleh mencecah {surgeWatts} W berbanding kadar lonjakan {capacityWatts} W. Bolehkah inverter menghidupkan pam ketika peti sejuk berjalan?"
+    },
+    "nightBattery": {
+      "missing": "Sebut harga ini tiada bateri. Apa yang akan membekalkan kuasa rumah pada waktu malam?",
+      "quantity_unknown": "Berapa unit bateri dalam sebut harga ini?",
+      "no_rating": "Berapa voltan dan kapasiti setiap bateri, dalam Ah atau kWj?",
+      "short": "Bateri menyimpan kira-kira {usableKwh} kWj yang boleh digunakan, dan malam anda memerlukan {nightKwh} kWj. Berapa jam ia akan bertahan selepas gelap?"
+    },
+    "panelsWorstMonth": {
+      "missing": "Sebut harga ini tiada panel solar. Bagaimana bateri akan dicas?",
+      "quantity_unknown": "Berapa keping panel solar dalam sebut harga ini?",
+      "no_rating": "Berapa watt setiap panel solar?",
+      "short": "Pada bulan paling redup panel menghasilkan kira-kira {pvKwh} kWj sehari, dan rumah memerlukan {needKwh} kWj. Bagaimana bateri akan penuh pada musim hujan?",
+      "short_grid": "Pada bulan paling redup panel menghasilkan kira-kira {pvKwh} kWj sehari berbanding {needKwh} kWj yang diperlukan. Adakah grid akan mengecas bateri bila matahari kurang?"
+    },
+    "panelRatio": {
+      "low": "Jumlah panel ialah {kwp} kWp untuk inverter {inverterKw} kW. Kenapa susunan panel sekecil ini?"
+    },
+    "voltage": {
+      "quantity_unknown": "Berapa unit bateri dalam sebut harga ini, dan bagaimana ia akan disambung?",
+      "no_voltage": "Berapa voltan bank bateri, dan adakah ia sepadan dengan inverter?",
+      "mixed_voltage": "Sebut harga ini mencampurkan bateri berlainan voltan ({unitVoltsList} V). Bagaimana ia akan didawaikan bersama?",
+      "not_whole_series": "Inverter {inverterVolts} V tidak boleh dipadankan dengan bateri {unitVolts} V secara siri. Voltan bateri mana yang akan digunakan?",
+      "qty_not_multiple": "Sebut harga anda ada {units} × bateri {unitVolts} V untuk inverter {inverterVolts} V, yang memerlukan kumpulan {series} unit. Bagaimana ia akan disambung?",
+      "mixed_battery": "Sebut harga ini mencampurkan jenis atau saiz bateri. Adakah ia berkongsi satu bank, dan bagaimana pengecasan kekal seimbang?"
+    },
+    "mppt": {
+      "no_data": "Berapa had masukan solar maksimum pengawal cas, dalam watt?",
+      "over_limit": "Jumlah panel ialah {pvWatts} W dan pengawal cas berkadar {limitWatts} W. Adakah kuasa panel berlebihan akan terbuang, atau membebankannya?"
+    },
+    "safety": {
+      "missing_key": "Sebut harga ini tidak menyenaraikan {missingKey}. Adakah ia termasuk dalam harga?",
+      "missing_other": "Sebut harga ini tidak menyenaraikan {missingOther}. Adakah ia termasuk, atau caj tambahan?"
+    },
+    "warranty": {
+      "missing": "Berapa tahun waranti untuk {categories}, dan siapa yang mengurus tuntutan: pengeluar atau anda?"
+    },
+    "priceCheck": {
+      "above_band": "Harga {above} melebihi julat dalam senarai awam. Apa yang menjadikannya lebih tinggi?",
+      "below_band": "Harga {below} di bawah julat dalam senarai awam. Jenama dan model apakah ia?"
+    }
   }
 }

@@ -57,5 +57,58 @@
     "almost_never": "Almost never",
     "some": "Some",
     "most_of_the_day": "Most of the day"
+  },
+  "questions": {
+    "carry": {
+      "missing": "The quote lists no inverter. Which inverter will run the house, and what is its rated power in watts?",
+      "quantity_unknown": "How many inverters does the quote include?",
+      "no_rating": "What is the inverter's continuous rated power in watts, not only in kVA?",
+      "low_margin": "Your appliances can draw {peakWatts} W at once and the inverter is rated {inverterWatts} W. What happens when everything is on together?",
+      "too_small": "Your appliances can draw {peakWatts} W at once, more than the inverter's {inverterWatts} W. Which appliances should never run together?",
+      "one_heavy_at_a_time": "FitCarry counted your heavy appliances ({loads}) one at a time. Should they only ever run one at a time on this system?"
+    },
+    "surge": {
+      "too_high": "Starting the largest motor can pull {surgeWatts} W, above the inverter's {capacityWatts} W surge rating. Will the inverter trip when the pump or fridge starts?",
+      "near_limit": "Motor starting can reach {surgeWatts} W against a {capacityWatts} W surge rating. Can the inverter start the pump while the fridge is running?"
+    },
+    "nightBattery": {
+      "missing": "The quote has no battery. What will power the house at night?",
+      "quantity_unknown": "How many batteries does the quote include?",
+      "no_rating": "What is each battery's voltage and capacity, in Ah or kWh?",
+      "short": "The batteries hold about {usableKwh} kWh you can use, and your nights need {nightKwh} kWh. How many hours will they last after dark?"
+    },
+    "panelsWorstMonth": {
+      "missing": "The quote has no solar panels. How will the batteries be charged?",
+      "quantity_unknown": "How many solar panels does the quote include?",
+      "no_rating": "What is the wattage of each solar panel?",
+      "short": "In the dullest month the panels make about {pvKwh} kWh a day, and the house needs {needKwh} kWh. How will the batteries fill up in the rainy season?",
+      "short_grid": "In the dullest month the panels make about {pvKwh} kWh a day against {needKwh} kWh needed. Will the grid charge the batteries when the sun is short?"
+    },
+    "panelRatio": {
+      "low": "The panels add up to {kwp} kWp for a {inverterKw} kW inverter. Why is the panel array this small?"
+    },
+    "voltage": {
+      "quantity_unknown": "How many batteries are in the quote, and how will they be connected?",
+      "no_voltage": "What voltage is the battery bank, and does it match the inverter?",
+      "mixed_voltage": "The quote mixes batteries of different voltages ({unitVoltsList} V). How will they be wired together?",
+      "not_whole_series": "A {inverterVolts} V inverter cannot be matched by {unitVolts} V batteries in series. Which battery voltage will you use?",
+      "qty_not_multiple": "Your quote has {units} × {unitVolts} V batteries for a {inverterVolts} V inverter, which needs them in groups of {series}. How will they be connected?",
+      "mixed_battery": "The quote mixes battery types or sizes. Will they share one bank, and how will charging stay balanced?"
+    },
+    "mppt": {
+      "no_data": "What is the charge controller's maximum solar input, in watts?",
+      "over_limit": "The panels add up to {pvWatts} W and the charge controller is rated {limitWatts} W. Will the extra panel power be wasted, or overload it?"
+    },
+    "safety": {
+      "missing_key": "The quote does not list {missingKey}. Are they included in the price?",
+      "missing_other": "The quote does not list {missingOther}. Are they included, or extra?"
+    },
+    "warranty": {
+      "missing": "How many years of warranty come with the {categories}, and who handles a claim: the maker or you?"
+    },
+    "priceCheck": {
+      "above_band": "The {above} price is above the range in public listings. What makes it higher?",
+      "below_band": "The {below} price is below the range in public listings. Which brand and model is it?"
+    }
   }
 }
