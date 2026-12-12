@@ -3,7 +3,16 @@
   "url": "https://fitcarry.sasateguh.com",
   "locales": [
     "en",
-    "ms"
+    "ms",
+    "pcm"
+  ],
+  "localeTags": {
+    "en": "en-NG",
+    "ms": "ms-MY",
+    "pcm": "en-NG"
+  },
+  "partialLocales": [
+    "pcm"
   ],
   "defaultLocale": "en",
   "localeCookie": "fitcarry_lang",

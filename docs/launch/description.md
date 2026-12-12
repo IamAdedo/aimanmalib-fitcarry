@@ -14,7 +14,7 @@ Example on the live site (made-up quote)
 ₦1,800,000 for a 5 kVA 48 V inverter, two 12 V 200 Ah batteries and two 550 W panels, for a family house in Lagos. Answer: Don't pay yet. The batteries give 2.2 kWh usable, about 5.1 of 12 night hours, and two 12 V batteries can't make the 48 V the inverter needs. The panels make 3.2 kWh a day in July against 10.7 kWh needed. To fix it: 8 of the same batteries (6 more, about ₦2,280,000) or 2 lithium 51.2 V 100 Ah batteries, and 7 panels (5 more, about ₦600,000).
 
 How it's built
-A fixed rules engine does every sum, so the same quote always gets the same answer, and "Show the numbers" opens each one. The engine is tested on 37 golden cases. Rules and limits sit in config files, not in code. The site is in English and Bahasa Melayu.
+A fixed rules engine does every sum, so the same quote always gets the same answer, and "Show the numbers" opens each one. The engine is tested on 37 golden cases. Rules and limits sit in config files, not in code. The site is in English and Bahasa Melayu, and the verdict, the installer questions and the main buttons are also in Nigerian Pidgin (beta).
 
 Limits
 It doesn't replace an installer's site visit. The price check only appears where there are enough dated public prices.

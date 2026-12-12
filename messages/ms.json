@@ -35,7 +35,8 @@
   "footer": {
     "language": "Bahasa",
     "en": "English",
-    "ms": "Bahasa Melayu"
+    "ms": "Bahasa Melayu",
+    "pcm": "Pidgin (beta)"
   },
   "appliance": {
     "led_bulb": "Mentol LED",

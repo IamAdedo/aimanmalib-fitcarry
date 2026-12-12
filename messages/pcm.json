@@ -1,0 +1,166 @@
+{
+  "home": {
+    "title": "Your solar quote fit carry your house?",
+    "subtitle": "Check am before you pay."
+  },
+  "footer": {
+    "language": "Language",
+    "pcm": "Pidgin (beta)"
+  },
+  "landing": {
+    "nav": {
+      "label": "For dis page",
+      "how": "How e dey work",
+      "samples": "Samples",
+      "faq": "Questions"
+    },
+    "hero": {
+      "trySample": "Try one sample",
+      "check": "Check my quote",
+      "phoneCaption": "Sample A wey we make up, checked for di live site."
+    }
+  },
+  "samples": {
+    "heading": "You no get quote for hand?",
+    "madeUp": "Quote wey we make up",
+    "startOwn": "Put my own quote",
+    "total": "Total {total}",
+    "a": {
+      "title": "5 kVA for family house for Lagos"
+    },
+    "b": {
+      "title": "5 kVA lithium system for Abuja"
+    },
+    "c": {
+      "title": "3.5 kVA for small flat for Ibadan"
+    },
+    "resultLead": "Quote wey we make up. {lead}"
+  },
+  "check": {
+    "title": "Check one quote",
+    "back": "Go back",
+    "steps": {
+      "label": "Steps",
+      "items": "Your quote",
+      "home": "Your house",
+      "result": "Result"
+    },
+    "items": {
+      "title": "Wetin dey inside di quote?",
+      "next": "Go to your house"
+    },
+    "home": {
+      "title": "Wetin e go carry?",
+      "next": "Check dis quote"
+    },
+    "result": {
+      "title": "Result",
+      "cards": "Di checks",
+      "edit": "Change di quote",
+      "editHome": "Change di appliances",
+      "start": "Start new check",
+      "lead": "We check am against {loads} appliances for {city}, {nightHours} hours of night."
+    }
+  },
+  "verdict": {
+    "looks_right": "E look correct",
+    "check_before_you_pay": "Check am before you pay",
+    "dont_pay_yet": "No pay yet"
+  },
+  "status": {
+    "pass": "OK",
+    "tight": "E tight",
+    "warn": "Check am",
+    "check": "Check am",
+    "question": "Ask",
+    "fail": "E no reach",
+    "info": "Estimate",
+    "na": "We no check"
+  },
+  "card": {
+    "carry": "E fit carry?",
+    "surge": "Motor start",
+    "nightBattery": "Battery for night",
+    "panels": "Panels for di worst month",
+    "voltage": "Voltage match",
+    "safety": "Safety tins",
+    "payback": "When e go pay back",
+    "priceCheck": "Price check"
+  },
+  "fix": {
+    "title": "Make dis quote work",
+    "none": "Nothing to add: di inverter, batteries and panels cover your list."
+  },
+  "chart": {
+    "title": "Solar power through di year",
+    "table": "Show di numbers"
+  },
+  "questionsBlock": {
+    "title": "Questions to ask your installer",
+    "none": "No question remain. Still ask for di warranty for writing.",
+    "copy": "Copy di questions",
+    "copied": "Copied",
+    "whatsapp": "Send am for WhatsApp",
+    "intro": "Questions about my solar quote:"
+  },
+  "questions": {
+    "carry": {
+      "missing": "Di quote no list inverter. Which inverter go run di house, and how many watts e fit carry?",
+      "quantity_unknown": "How many inverters dey inside di quote?",
+      "no_rating": "How many watts di inverter fit carry all di time, no be only kVA?",
+      "low_margin": "Your appliances fit draw {peakWatts} W at once and di inverter na {inverterWatts} W. Wetin go happun if everything on together?",
+      "too_small": "Your appliances fit draw {peakWatts} W at once, pass di inverter {inverterWatts} W. Which appliances no suppose run together?",
+      "one_heavy_at_a_time": "FitCarry count your heavy appliances ({loads}) one by one. Na only one by one dem suppose run for dis system?"
+    },
+    "surge": {
+      "too_high": "To start di biggest motor fit pull {surgeWatts} W, pass di inverter {capacityWatts} W surge rating. Di inverter go trip when di pump or fridge start?",
+      "near_limit": "Motor start fit reach {surgeWatts} W against {capacityWatts} W surge rating. Di inverter fit start di pump while di fridge dey run?"
+    },
+    "nightBattery": {
+      "missing": "Di quote no get battery. Wetin go power di house for night?",
+      "quantity_unknown": "How many batteries dey inside di quote?",
+      "no_rating": "Wetin be di voltage and capacity of each battery, for Ah or kWh?",
+      "short": "Di batteries hold about {usableKwh} kWh wey you fit use, and your night need {nightKwh} kWh. How many hours dem go last after dark?"
+    },
+    "panelsWorstMonth": {
+      "missing": "Di quote no get solar panels. How di batteries go charge?",
+      "quantity_unknown": "How many solar panels dey inside di quote?",
+      "no_rating": "How many watts each solar panel be?",
+      "short": "For di month wey sun no plenty, di panels dey make about {pvKwh} kWh a day, and di house need {needKwh} kWh. How di batteries go full for rainy season?",
+      "short_grid": "For di month wey sun no plenty, di panels dey make about {pvKwh} kWh a day against {needKwh} kWh. Di grid go charge di batteries when sun no reach?"
+    },
+    "panelRatio": {
+      "low": "Di panels add up to {kwp} kWp for {inverterKw} kW inverter. Why di panels small like dis?"
+    },
+    "voltage": {
+      "quantity_unknown": "How many batteries dey inside di quote, and how una go connect dem?",
+      "no_voltage": "Wetin be di voltage of di battery bank, and e match di inverter?",
+      "mixed_voltage": "Di quote mix batteries wey get different voltage ({unitVoltsList} V). How una go wire dem together?",
+      "not_whole_series": "{unitVolts} V batteries for series no fit match {inverterVolts} V inverter. Which battery voltage una go use?",
+      "qty_not_multiple": "Your quote get {units} × {unitVolts} V batteries for {inverterVolts} V inverter, and e need dem for groups of {series}. How una go connect dem?",
+      "mixed_battery": "Di quote mix battery types or sizes. Dem go share one bank, and how di charging go balance?"
+    },
+    "mppt": {
+      "no_data": "How many watts of solar di charge controller fit take?",
+      "over_limit": "Di panels add up to {pvWatts} W and di charge controller na {limitWatts} W. Di extra panel power go waste, or e go overload am?"
+    },
+    "safety": {
+      "missing_key": "Di quote no list {missingKey}. Dem dey inside di price?",
+      "missing_other": "Di quote no list {missingOther}. Dem dey inside, or na extra?"
+    },
+    "warranty": {
+      "missing": "How many years warranty dey for di {categories}, and who go handle claim: di maker or you?"
+    },
+    "priceCheck": {
+      "above_band": "Di {above} price pass di range for public listings. Wetin make am high?",
+      "below_band": "Di {below} price dey under di range for public listings. Which brand and model e be?"
+    }
+  },
+  "share": {
+    "title": "Share with family",
+    "make": "Make share link",
+    "whatsapp": "Send di link for WhatsApp",
+    "copy": "Copy link",
+    "whatsappText": "I check one solar quote with FitCarry: {verdict}. See di checks: {url}"
+  }
+}

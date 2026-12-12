@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import en from "@messages/en.json";
 import ms from "@messages/ms.json";
+import pcm from "@messages/pcm.json";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { isPartialLocale, localeTag, locales, siteConfig } from "@/config/site";
+import { formatMessage } from "@/i18n/format";
+import { formatNaira } from "@/i18n/display";
+import { shotSrc } from "@/landing/view";
 import { translate } from "@/i18n/translate";
 import { safeNextPath } from "@/i18n/safe-next";
 
@@ -26,6 +33,78 @@ describe("message catalogs", () => {
   it("never accuse installers (no scam / cheat / fraud wording)", () => {
     const banned = /\b(scams?|cheat(ing|s)?|fraud(ulent)?)\b/i;
     for (const v of [...values(en), ...values(ms)]) expect(v).not.toMatch(banned);
+  });
+});
+
+const placeholders = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
+
+function entries(tree: Tree, prefix = ""): [string, string][] {
+  return Object.entries(tree).flatMap(([k, v]) => (typeof v === "string" ? [[prefix + k, v] as [string, string]] : entries(v, `${prefix}${k}.`)));
+}
+
+describe("Pidgin (pcm), a partial catalog", () => {
+  const enMap = new Map(entries(en as Tree));
+  const pcmEntries = entries(pcm as Tree);
+
+  it("is listed in config/site.json as a partial language", () => {
+    expect(locales).toContain("pcm");
+    expect(isPartialLocale("pcm")).toBe(true);
+    expect(isPartialLocale("ms")).toBe(false);
+  });
+
+  it("only uses keys that English has", () => {
+    expect(pcmEntries.map(([k]) => k).filter((k) => !enMap.has(k))).toEqual([]);
+  });
+
+  it("keeps every {placeholder} of the English string, so no value goes missing", () => {
+    for (const [k, v] of pcmEntries) expect(placeholders(v), k).toEqual(placeholders(enMap.get(k) ?? ""));
+  });
+
+  it("has no empty strings and no words that accuse installers", () => {
+    const banned = /\b(scams?|cheat(ing|s)?|fraud(ulent)?|thief|thieves|419)\b/i;
+    for (const [k, v] of pcmEntries) {
+      expect(v.trim(), k).not.toBe("");
+      expect(v, k).not.toMatch(banned);
+    }
+  });
+
+  it("covers the verdict, the installer questions, the sample labels and the main buttons", () => {
+    const pcmKeys = new Set(pcmEntries.map(([k]) => k));
+    const must = [...enMap.keys()].filter((k) => /^(verdict|questions|samples\.[abc])\./.test(k));
+    must.push("landing.hero.trySample", "landing.hero.check", "home.title", "check.home.next", "check.items.next", "questionsBlock.whatsapp");
+    expect(must.filter((k) => !pcmKeys.has(k))).toEqual([]);
+  });
+
+  it("falls back to English for a key it does not carry, and fills placeholders like English", () => {
+    expect(translate("pcm", "verdict.dont_pay_yet")).not.toBe(translate("en", "verdict.dont_pay_yet"));
+    expect(translate("pcm", "how.title")).toBe(translate("en", "how.title"));
+    const text = formatMessage("pcm", "questions.nightBattery.short", { usableKwh: 2.2, nightKwh: 5.1 });
+    expect(text).toContain("2.2");
+    expect(text).not.toMatch(/\{\w+\}/);
+  });
+
+  it("writes money and numbers the Nigerian English way", () => {
+    expect(localeTag("pcm")).toBe(localeTag("en"));
+    expect(formatNaira("pcm", 1800000)).toBe(formatNaira("en", 1800000));
+  });
+});
+
+describe("every language in config/site.json", () => {
+  it("has a name in each full catalog's language switch", () => {
+    for (const locale of locales) {
+      expect(translate("en", `footer.${locale}`)).not.toBe(`footer.${locale}`);
+      expect(translate("ms", `footer.${locale}`)).not.toBe(`footer.${locale}`);
+      expect(translate(locale, `footer.${locale}`)).not.toBe(`footer.${locale}`);
+    }
+  });
+
+  it("has its own landing pictures in public/", () => {
+    for (const locale of locales)
+      for (const kind of ["phone", "desktop"] as const) expect(existsSync(join("public", shotSrc(kind, locale))), `${kind} ${locale}`).toBe(true);
+  });
+
+  it("has an Intl tag", () => {
+    for (const locale of locales) expect((siteConfig.localeTags as Record<string, string>)[locale], locale).toBeTruthy();
   });
 });
 

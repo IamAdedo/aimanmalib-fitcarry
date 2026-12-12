@@ -35,7 +35,8 @@
   "footer": {
     "language": "Language",
     "en": "English",
-    "ms": "Bahasa Melayu"
+    "ms": "Bahasa Melayu",
+    "pcm": "Pidgin (beta)"
   },
   "appliance": {
     "led_bulb": "LED bulb",
