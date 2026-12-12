@@ -1,0 +1,69 @@
+# FitCarry design
+
+The visual rules for every FitCarry screen. Tokens come from ADR 0012 and live in `config/brand.json`; this file says how they
+are used. Change a value in config, not in a component.
+
+## Scene
+
+A buyer in Nigeria holds an installer's quote and a phone, often outdoors, often on a slow connection. They are not an
+engineer. The screen must answer one question in a glance: can I pay this quote?
+
+## World
+
+- **Night and sun.** The brand frame is the night sky (`night`) with the rising sun (`sun`): the mark, the home page horizon.
+- **The paper sheet.** The checker itself sits on a sheet of paper (`paper`) laid under the night bar, like the quote on a
+  table. Forms and results are on paper because they are read outdoors and printed; dark text on paper keeps contrast high
+  in sunlight.
+- **The verdict band** is the one loud moment: a full-width band in the verdict's own colour with the verdict as large display
+  type and its main reason in one sentence. Nothing else on the results page competes with it.
+
+## Colour
+
+| Token | Use |
+|---|---|
+| `night` | brand bar, ink on paper, selected presets and options, the chart's need line |
+| `sun` | the one primary button per screen, current step, chart bars, focus rings, link underlines |
+| `paper` | the sheet; text on the verdict band |
+| `pass` / `warn` / `fail` | status only: verdict band, check badges, card borders |
+
+Tints are mixed from these tokens with `color-mix()`; components never carry colour literals. Status is always colour +
+icon + word together, never colour alone.
+
+## Type
+
+- Display: Bricolage Grotesque (headings, the verdict, step counts). Body: Atkinson Hyperlegible (everything else; its
+  distinct digits matter for numbers). Both self-hosted.
+- Scale: verdict up to 5.5 rem, step titles up to 3.25 rem, block titles up to 2.2 rem, card titles 1.25 rem, body 1 rem,
+  small 0.875 rem. Numbers use tabular figures.
+- No uppercase eyebrow labels above headings.
+
+## Layout
+
+- Spacing unit 8 px. Phone first at 375 px and down to 320 px with no sideways scroll.
+- Form steps are one column, at most 46 rem wide. Results use two columns from 60 rem: the eight checks on the left;
+  chart, fix and installer questions on the right.
+- Cards are flat: one border, no shadow, never a card inside a card.
+- Touch targets at least 44 px; inputs 48 px.
+
+## Components
+
+- **Step rail:** three numbered steps (a real sequence), the current one marked in `sun`; finished steps are buttons back.
+- **Buttons:** one filled `sun` primary per screen; secondary buttons outlined in ink. Labels are verbs.
+- **Appliance picker:** grouped rows (group icon + name), each row name, watts and a − count + stepper; a chosen row is
+  tinted with `sun`.
+- **Check card:** title, status badge (icon + word), one sentence with the numbers, notes from related checks, and a
+  "How we checked" disclosure with the formula and its sources.
+- **Year chart:** hand-drawn SVG (ADR 0013): twelve bars, a dashed need line, the dullest month outlined and named in the
+  legend, with the same numbers in a table.
+- **Icons:** one drawn set in `src/components/Icon.tsx`, 24 px grid, 1.75 stroke. No emoji as icons.
+
+## Motion
+
+Only `transform` and `opacity`: the verdict band rises in once, buttons press. `prefers-reduced-motion` turns both off.
+No blur or backdrop filters anywhere (they crash WebKit when animated).
+
+## Do not
+
+- Purple or indigo gradients, glass panels, uniform grids of icon cards, numbered decoration that is not a sequence.
+- Words that accuse the installer (scam, cheat, fraud); FitCarry checks numbers.
+- Faint text: body text at least 4.5:1 on its background.
