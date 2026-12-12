@@ -1,0 +1,29 @@
+{
+  "city": "damaturu",
+  "lat": 11.75,
+  "lon": 11.9667,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.86,
+    6.14,
+    6.49,
+    6.49,
+    6.27,
+    5.93,
+    5.57,
+    5.3,
+    5.82,
+    6.05,
+    6.02,
+    5.75
+  ],
+  "annual": 5.97,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=11.75&longitude=11.9667&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

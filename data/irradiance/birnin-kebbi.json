@@ -1,0 +1,29 @@
+{
+  "city": "birnin-kebbi",
+  "lat": 12.4318,
+  "lon": 4.1956,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.43,
+    5.73,
+    6.07,
+    6.31,
+    6.22,
+    6,
+    5.64,
+    5.25,
+    5.83,
+    6.02,
+    5.77,
+    5.45
+  ],
+  "annual": 5.81,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=12.4318&longitude=4.1956&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

@@ -1,0 +1,29 @@
+{
+  "city": "makurdi",
+  "lat": 7.7306,
+  "lon": 8.5361,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.5,
+    5.4,
+    5.46,
+    5.38,
+    5.19,
+    4.78,
+    4.31,
+    4.08,
+    4.48,
+    5.02,
+    5.47,
+    5.46
+  ],
+  "annual": 5.04,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=7.7306&longitude=8.5361&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

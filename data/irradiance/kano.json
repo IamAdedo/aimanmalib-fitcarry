@@ -1,0 +1,29 @@
+{
+  "city": "kano",
+  "lat": 12,
+  "lon": 8.5167,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.55,
+    5.91,
+    6.33,
+    6.56,
+    6.45,
+    6.17,
+    5.83,
+    5.6,
+    6.1,
+    6.12,
+    5.86,
+    5.5
+  ],
+  "annual": 6,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=12&longitude=8.5167&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

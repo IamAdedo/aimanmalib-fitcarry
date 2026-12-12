@@ -1,0 +1,29 @@
+{
+  "city": "umuahia",
+  "lat": 5.5333,
+  "lon": 7.4833,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.04,
+    4.88,
+    4.85,
+    4.92,
+    4.72,
+    4.19,
+    3.75,
+    3.75,
+    4.09,
+    4.49,
+    4.79,
+    4.98
+  ],
+  "annual": 4.54,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=5.5333&longitude=7.4833&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

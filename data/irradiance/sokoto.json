@@ -1,0 +1,29 @@
+{
+  "city": "sokoto",
+  "lat": 13.0622,
+  "lon": 5.2339,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.59,
+    6.11,
+    6.4,
+    6.48,
+    6.3,
+    6.07,
+    5.87,
+    5.57,
+    6.12,
+    6.1,
+    5.85,
+    5.5
+  ],
+  "annual": 5.99,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=13.0622&longitude=5.2339&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

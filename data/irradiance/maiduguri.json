@@ -1,0 +1,29 @@
+{
+  "city": "maiduguri",
+  "lat": 11.8333,
+  "lon": 13.15,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.94,
+    6.29,
+    6.57,
+    6.58,
+    6.25,
+    5.8,
+    5.45,
+    5.08,
+    5.7,
+    6.02,
+    6.06,
+    5.8
+  ],
+  "annual": 5.96,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=11.8333&longitude=13.15&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

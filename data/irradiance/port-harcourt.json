@@ -1,0 +1,29 @@
+{
+  "city": "port-harcourt",
+  "lat": 4.7655,
+  "lon": 7.0163,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    4.83,
+    4.67,
+    4.43,
+    4.55,
+    4.28,
+    3.48,
+    3.2,
+    3.4,
+    3.63,
+    4.01,
+    4.3,
+    4.73
+  ],
+  "annual": 4.12,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=4.7655&longitude=7.0163&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

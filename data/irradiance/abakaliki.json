@@ -1,0 +1,29 @@
+{
+  "city": "abakaliki",
+  "lat": 6.3333,
+  "lon": 8.1,
+  "parameter": "ALLSKY_SFC_SW_DWN",
+  "units": "kW-hr/m^2/day",
+  "monthly": [
+    5.45,
+    5.29,
+    5.27,
+    5.2,
+    5.05,
+    4.61,
+    4.14,
+    3.95,
+    4.36,
+    4.82,
+    5.24,
+    5.38
+  ],
+  "annual": 4.89,
+  "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&latitude=6.3333&longitude=8.1&format=JSON",
+  "retrieved": "2026-12-12",
+  "api": "POWER Climatology API v2.10.2",
+  "dataSources": [
+    "SYN1DEG"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+}

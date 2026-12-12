@@ -1,0 +1,339 @@
+{
+  "_doc": "Cities offered in the city picker: the 36 state capitals and Abuja (FCT). Coordinates come from Wikidata (property P625); data/irradiance/<id>.json is fetched for each by scripts/fetch-irradiance.ts.",
+  "cities": [
+    {
+      "id": "abakaliki",
+      "name": "Abakaliki",
+      "state": "Ebonyi",
+      "lat": 6.3333,
+      "lon": 8.1,
+      "source": "https://www.wikidata.org/wiki/Q304976",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "abeokuta",
+      "name": "Abeokuta",
+      "state": "Ogun",
+      "lat": 7.15,
+      "lon": 3.35,
+      "source": "https://www.wikidata.org/wiki/Q206484",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "abuja",
+      "name": "Abuja",
+      "state": "FCT",
+      "lat": 9.0556,
+      "lon": 7.4914,
+      "source": "https://www.wikidata.org/wiki/Q3787",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "ado-ekiti",
+      "name": "Ado Ekiti",
+      "state": "Ekiti",
+      "lat": 7.6167,
+      "lon": 5.2167,
+      "source": "https://www.wikidata.org/wiki/Q359955",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "akure",
+      "name": "Akure",
+      "state": "Ondo",
+      "lat": 7.25,
+      "lon": 5.195,
+      "source": "https://www.wikidata.org/wiki/Q423831",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "asaba",
+      "name": "Asaba",
+      "state": "Delta",
+      "lat": 6.1833,
+      "lon": 6.7333,
+      "source": "https://www.wikidata.org/wiki/Q1061665",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "awka",
+      "name": "Awka",
+      "state": "Anambra",
+      "lat": 6.222,
+      "lon": 7.0821,
+      "source": "https://www.wikidata.org/wiki/Q791766",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "bauchi",
+      "name": "Bauchi",
+      "state": "Bauchi",
+      "lat": 10.3158,
+      "lon": 9.8442,
+      "source": "https://www.wikidata.org/wiki/Q811144",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "benin-city",
+      "name": "Benin City",
+      "state": "Edo",
+      "lat": 6.3176,
+      "lon": 5.6145,
+      "source": "https://www.wikidata.org/wiki/Q320704",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "birnin-kebbi",
+      "name": "Birnin Kebbi",
+      "state": "Kebbi",
+      "lat": 12.4318,
+      "lon": 4.1956,
+      "source": "https://www.wikidata.org/wiki/Q865828",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "calabar",
+      "name": "Calabar",
+      "state": "Cross River",
+      "lat": 4.95,
+      "lon": 8.325,
+      "source": "https://www.wikidata.org/wiki/Q844091",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "damaturu",
+      "name": "Damaturu",
+      "state": "Yobe",
+      "lat": 11.75,
+      "lon": 11.9667,
+      "source": "https://www.wikidata.org/wiki/Q1023722",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "dutse",
+      "name": "Dutse",
+      "state": "Jigawa",
+      "lat": 11.7,
+      "lon": 9.3333,
+      "source": "https://www.wikidata.org/wiki/Q1023713",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "enugu",
+      "name": "Enugu",
+      "state": "Enugu",
+      "lat": 6.4403,
+      "lon": 7.4942,
+      "source": "https://www.wikidata.org/wiki/Q465022",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "gombe",
+      "name": "Gombe",
+      "state": "Gombe",
+      "lat": 10.2833,
+      "lon": 11.1667,
+      "source": "https://www.wikidata.org/wiki/Q591598",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "gusau",
+      "name": "Gusau",
+      "state": "Zamfara",
+      "lat": 12.1628,
+      "lon": 6.6745,
+      "source": "https://www.wikidata.org/wiki/Q600405",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "ibadan",
+      "name": "Ibadan",
+      "state": "Oyo",
+      "lat": 7.3775,
+      "lon": 3.9058,
+      "source": "https://www.wikidata.org/wiki/Q183298",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "ilorin",
+      "name": "Ilorin",
+      "state": "Kwara",
+      "lat": 8.5,
+      "lon": 4.55,
+      "source": "https://www.wikidata.org/wiki/Q587085",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "jalingo",
+      "name": "Jalingo",
+      "state": "Taraba",
+      "lat": 8.9,
+      "lon": 11.3667,
+      "source": "https://www.wikidata.org/wiki/Q1023720",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "jos",
+      "name": "Jos",
+      "state": "Plateau",
+      "lat": 9.9333,
+      "lon": 8.8833,
+      "source": "https://www.wikidata.org/wiki/Q321079",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "kaduna",
+      "name": "Kaduna",
+      "state": "Kaduna",
+      "lat": 10.5105,
+      "lon": 7.4165,
+      "source": "https://www.wikidata.org/wiki/Q208318",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "kano",
+      "name": "Kano",
+      "state": "Kano",
+      "lat": 12.0,
+      "lon": 8.5167,
+      "source": "https://www.wikidata.org/wiki/Q182984",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "katsina",
+      "name": "Katsina",
+      "state": "Katsina",
+      "lat": 12.9889,
+      "lon": 7.6008,
+      "source": "https://www.wikidata.org/wiki/Q937487",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "lafia",
+      "name": "Lafia",
+      "state": "Nasarawa",
+      "lat": 8.5,
+      "lon": 8.5167,
+      "source": "https://www.wikidata.org/wiki/Q1023721",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "lagos",
+      "name": "Lagos",
+      "state": "Lagos",
+      "lat": 6.4561,
+      "lon": 3.3936,
+      "source": "https://www.wikidata.org/wiki/Q8673",
+      "retrieved": "2026-12-12",
+      "note": "Lagos State's capital is Ikeja, inside the Lagos metropolis; buyers name the city, so FitCarry lists Lagos."
+    },
+    {
+      "id": "lokoja",
+      "name": "Lokoja",
+      "state": "Kogi",
+      "lat": 7.8019,
+      "lon": 6.7442,
+      "source": "https://www.wikidata.org/wiki/Q994085",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "maiduguri",
+      "name": "Maiduguri",
+      "state": "Borno",
+      "lat": 11.8333,
+      "lon": 13.15,
+      "source": "https://www.wikidata.org/wiki/Q221436",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "makurdi",
+      "name": "Makurdi",
+      "state": "Benue",
+      "lat": 7.7306,
+      "lon": 8.5361,
+      "source": "https://www.wikidata.org/wiki/Q994096",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "minna",
+      "name": "Minna",
+      "state": "Niger",
+      "lat": 9.6139,
+      "lon": 6.5569,
+      "source": "https://www.wikidata.org/wiki/Q994105",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "osogbo",
+      "name": "Osogbo",
+      "state": "Osun",
+      "lat": 7.7667,
+      "lon": 4.5667,
+      "source": "https://www.wikidata.org/wiki/Q868203",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "owerri",
+      "name": "Owerri",
+      "state": "Imo",
+      "lat": 5.4833,
+      "lon": 7.0333,
+      "source": "https://www.wikidata.org/wiki/Q583619",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "port-harcourt",
+      "name": "Port Harcourt",
+      "state": "Rivers",
+      "lat": 4.7655,
+      "lon": 7.0163,
+      "source": "https://www.wikidata.org/wiki/Q217432",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "sokoto",
+      "name": "Sokoto",
+      "state": "Sokoto",
+      "lat": 13.0622,
+      "lon": 5.2339,
+      "source": "https://www.wikidata.org/wiki/Q336350",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "umuahia",
+      "name": "Umuahia",
+      "state": "Abia",
+      "lat": 5.5333,
+      "lon": 7.4833,
+      "source": "https://www.wikidata.org/wiki/Q203301",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "uyo",
+      "name": "Uyo",
+      "state": "Akwa Ibom",
+      "lat": 5.05,
+      "lon": 7.9333,
+      "source": "https://www.wikidata.org/wiki/Q1999000",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "yenagoa",
+      "name": "Yenagoa",
+      "state": "Bayelsa",
+      "lat": 4.925,
+      "lon": 6.2639,
+      "source": "https://www.wikidata.org/wiki/Q648749",
+      "retrieved": "2026-12-12"
+    },
+    {
+      "id": "yola",
+      "name": "Yola",
+      "state": "Adamawa",
+      "lat": 9.2,
+      "lon": 12.4833,
+      "source": "https://www.wikidata.org/wiki/Q994114",
+      "retrieved": "2026-12-12"
+    }
+  ]
+}
