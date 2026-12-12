@@ -161,6 +161,35 @@
       "next": "Teruskan ke rumah anda",
       "empty": "Tambah sekurang-kurangnya satu baris dari sebut harga untuk meneruskan."
     },
+    "reader": {
+      "title": "Baca sebut harga saya",
+      "lead": "Ambil foto sebut harga, muat naik, atau tampal teksnya. FitCarry mengisi baris di bawah; anda menyemaknya sebelum apa-apa dinilai.",
+      "photo": "Ambil foto",
+      "upload": "Muat naik PDF atau foto",
+      "paste": "Tampal teks",
+      "fine": "Sehingga {maxMb} MB atau {maxPages} halaman PDF. Fail anda dibaca sekali dan tidak disimpan.",
+      "pasteLabel": "Teks sebut harga",
+      "pasteSend": "Baca teks ini",
+      "busy": "Membaca sebut harga anda. Ini boleh mengambil masa sehingga satu minit.",
+      "done": "{count} baris dibaca dari sebut harga anda. Semak setiap satu dengan kertasnya; betulkan atau buang yang salah.",
+      "doneLow": "Baris bertanda Semak ini sukar dibaca.",
+      "notes": "Bahagian yang tidak dapat kami baca:",
+      "manual": "Masukkan item sendiri",
+      "onQuote": "Dalam sebut harga: “{text}”",
+      "checkThis": "Semak ini",
+      "confirm": "Baris ini betul",
+      "needConfirm": "Baris bertanda Semak ini masih menunggu. Betulkan, buang, atau tekan Baris ini betul pada setiap satu.",
+      "error": {
+        "empty": "Fail atau teks itu kosong. Cuba lagi, atau masukkan item sendiri.",
+        "type": "Fail itu bukan foto atau PDF. Guna JPG, PNG, WebP atau PDF.",
+        "size": "Sebut harga itu terlalu besar untuk dibaca: sehingga {maxMb} MB, {maxPages} halaman PDF atau {maxChars} aksara teks.",
+        "unreadable": "Kami tidak menemui baris sebut harga di situ. Cuba foto yang lebih jelas dalam cahaya terang, atau masukkan item sendiri.",
+        "limit": "Anda sudah menggunakan bacaan sebut harga hari ini. Masukkan item sendiri, atau kembali esok.",
+        "resting": "Pembaca sebut harga dimatikan buat masa ini. Masukkan item sendiri; setiap semakan masih berfungsi.",
+        "api": "Pembaca sebut harga tidak menjawab. Cuba lagi dalam seminit, atau masukkan item sendiri.",
+        "network": "Tidak dapat menghubungi FitCarry. Semak sambungan anda dan cuba lagi."
+      }
+    },
     "home": {
       "title": "Apa yang akan dikuasakan?",
       "lead": "Mula dari rumah seperti rumah anda, kemudian ubah bilangannya. Jam untuk hari biasa.",

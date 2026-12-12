@@ -21,7 +21,7 @@ function asStep(value: string | null): Step {
   return (STEPS as readonly string[]).includes(value ?? "") ? (value as Step) : "items";
 }
 
-export function CheckFlow({ catalog, locale }: { catalog: Catalog; locale: Locale }) {
+export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Catalog; locale: Locale; readerOn?: boolean }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -124,7 +124,16 @@ export function CheckFlow({ catalog, locale }: { catalog: Catalog; locale: Local
 
       {step === "items" && requested === "result" ? <p className="hint hint--alert" role="status">{t("check.items.empty")}</p> : null}
       {step === "items" ? (
-        <ItemsStep draft={draft} catalog={catalog} locale={locale} t={t} update={update} onNext={() => go("home")} key={loaded ? "loaded" : "fresh"} />
+        <ItemsStep
+          draft={draft}
+          catalog={catalog}
+          locale={locale}
+          t={t}
+          update={update}
+          onNext={() => go("home")}
+          readerOn={readerOn}
+          key={loaded ? "loaded" : "fresh"}
+        />
       ) : null}
       {step === "home" ? (
         <>

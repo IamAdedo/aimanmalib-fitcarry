@@ -19,6 +19,8 @@ export default defineConfig({
         command: `npx next start -p ${port} -H 127.0.0.1`,
         url: `${baseURL}/api/health`,
         reuseExistingServer: false,
+        // Shows "Read my quote" without a key; e2e/reader.spec.ts answers /api/extract with a fixture (src/ai/available.ts).
+        env: { FITCARRY_READER: "on" },
         timeout: 60_000,
       },
 });

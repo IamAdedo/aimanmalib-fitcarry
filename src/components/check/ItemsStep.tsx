@@ -1,13 +1,17 @@
 "use client";
 
+import { useRef, useState } from "react";
 import checkConfig from "@config/check.json";
 import type { Category } from "@/engine";
+import type { Reading } from "@/ai/reading";
+import { linesFromReading, unconfirmed } from "@/check/from-reading";
 import type { Catalog } from "@/check/catalog";
 import { emptyItem, type Draft, type ItemRow } from "@/check/draft";
 import { Icon } from "@/components/Icon";
 import { SampleChoices } from "@/components/SampleChoices";
 import type { Locale } from "@/config/site";
 import { NumberField, SelectField, TextField } from "./fields";
+import { QuoteReader, type Applied } from "./QuoteReader";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -56,6 +60,28 @@ function ItemFields({ row, catalog, t, set }: { row: ItemRow; catalog: Catalog; 
   }
 }
 
+/** What the reader saw on the quote for this line; a line it was unsure about waits for the buyer. */
+function ReadLine({ row, t, confirm }: { row: ItemRow; t: T; confirm: () => void }) {
+  if (!row.read) return null;
+  const source = row.read.source.trim();
+  if (row.read.confirmed) {
+    return source ? <p className="line__read">{t("check.reader.onQuote", { text: source })}</p> : null;
+  }
+  return (
+    <div className="line__check">
+      <p className="line__flag">
+        <Icon name="warn" />
+        {t("check.reader.checkThis")}
+      </p>
+      {source ? <p className="line__read">{t("check.reader.onQuote", { text: source })}</p> : null}
+      <button type="button" className="btn btn--ghost line__ok" data-confirm={row.key} onClick={confirm}>
+        <Icon name="pass" />
+        {t("check.reader.confirm")}
+      </button>
+    </div>
+  );
+}
+
 export function ItemsStep({
   draft,
   catalog,
@@ -63,6 +89,7 @@ export function ItemsStep({
   t,
   update,
   onNext,
+  readerOn = false,
 }: {
   draft: Draft;
   catalog: Catalog;
@@ -70,64 +97,112 @@ export function ItemsStep({
   t: T;
   update: (fn: (d: Draft) => Draft) => void;
   onNext: () => void;
+  /** Offer "Read my quote" (server decides: config/limits.json aiEnabled and a key). Off = hand entry only. */
+  readerOn?: boolean;
 }) {
   const categories = checkConfig.categories as Category[];
+  const [blocked, setBlocked] = useState(false);
+  const manualRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLElement>(null);
+  // Editing a read line is the buyer checking it, so it no longer waits for "This line is right".
   const setRow = (key: string, patch: Partial<ItemRow>) =>
-    update((d) => ({ ...d, items: d.items.map((r) => (r.key === key ? { ...r, ...patch } : r)) }));
+    update((d) => ({
+      ...d,
+      items: d.items.map((r) => (r.key === key ? { ...r, ...patch, ...(r.read ? { read: { ...r.read, confirmed: true } } : {}) } : r)),
+    }));
+  const confirmRow = (key: string) => setRow(key, {});
+
+  const apply = (reading: Reading): Applied => {
+    const lines = linesFromReading(reading, catalog);
+    if (!lines) return null;
+    update((d) => ({ ...d, items: lines.items, quoteTotal: lines.quoteTotal ?? d.quoteTotal }));
+    setBlocked(false);
+    return { count: lines.items.length, low: unconfirmed(lines.items).length, notes: lines.notes };
+  };
+
+  const toManual = () => {
+    const box = manualRef.current;
+    box?.scrollIntoView({ block: "start" });
+    box?.querySelector<HTMLElement>("input, select, button")?.focus({ preventScroll: true });
+  };
+
+  const next = () => {
+    const first = unconfirmed(draft.items)[0];
+    if (first) {
+      setBlocked(true);
+      formRef.current?.querySelector<HTMLElement>(`[data-confirm="${CSS.escape(first.key)}"]`)?.focus();
+      return;
+    }
+    setBlocked(false);
+    onNext();
+  };
   const removeRow = (key: string) => update((d) => ({ ...d, items: d.items.filter((r) => r.key !== key) }));
   const addRow = (category: Category) => update((d) => ({ ...d, items: [...d.items, emptyItem(category)] }));
 
   return (
-    <section className="step" aria-labelledby="step-title">
+    <section className="step" aria-labelledby="step-title" ref={formRef}>
       <h1 id="step-title" className="step__title">{t("check.items.title")}</h1>
       <p className="step__lead">{t("check.items.lead")}</p>
+      {readerOn ? (
+        <div className="group">
+          <QuoteReader t={t} apply={apply} onManual={toManual} />
+        </div>
+      ) : null}
       <div className="group">
         <SampleChoices samples={catalog.samples} locale={locale} t={t} />
       </div>
 
-      {categories.map((category) => {
-        const rows = draft.items.filter((r) => r.category === category);
-        return (
-          <div className="group" key={category}>
-            <h2 className="group__title">
-              <Icon name={category} />
-              {t(`category.${category}`)}
-            </h2>
-            {rows.map((row) => (
-              <fieldset className="line" key={row.key}>
-                <legend className="sr-only">{t(`category.${category}`)}</legend>
-                <div className="line__grid">
-                  <NumberField label={t("check.items.qty")} value={row.qty} onValue={(v) => setRow(row.key, { qty: v })} />
-                  <ItemFields row={row} catalog={catalog} t={t} set={(p) => setRow(row.key, p)} />
-                  <NumberField label={t("check.items.unitPrice")} value={row.unitPrice} onValue={(v) => setRow(row.key, { unitPrice: v })} />
-                  {category === "protection" || category === "other" ? null : (
-                    <NumberField
-                      label={t("check.items.warrantyYears")}
-                      value={row.warrantyYears}
-                      onValue={(v) => setRow(row.key, { warrantyYears: v })}
-                    />
-                  )}
-                </div>
-                <button type="button" className="line__remove" onClick={() => removeRow(row.key)}>
-                  <Icon name="remove" />
-                  {t("check.items.remove")}
-                </button>
-              </fieldset>
-            ))}
-            <button type="button" className="btn btn--ghost btn--add" onClick={() => addRow(category)}>
-              <Icon name="plus" />
-              {t("check.items.add")}: {t(`category.${category}`)}
-            </button>
-          </div>
-        );
-      })}
+      <div className="manual" ref={manualRef}>
+        {categories.map((category) => {
+          const rows = draft.items.filter((r) => r.category === category);
+          return (
+            <div className="group" key={category}>
+              <h2 className="group__title">
+                <Icon name={category} />
+                {t(`category.${category}`)}
+              </h2>
+              {rows.map((row) => (
+                <fieldset className={row.read && !row.read.confirmed ? "line line--check" : "line"} key={row.key}>
+                  <legend className="sr-only">{t(`category.${category}`)}</legend>
+                  <ReadLine row={row} t={t} confirm={() => confirmRow(row.key)} />
+                  <div className="line__grid">
+                    <NumberField label={t("check.items.qty")} value={row.qty} onValue={(v) => setRow(row.key, { qty: v })} />
+                    <ItemFields row={row} catalog={catalog} t={t} set={(p) => setRow(row.key, p)} />
+                    <NumberField label={t("check.items.unitPrice")} value={row.unitPrice} onValue={(v) => setRow(row.key, { unitPrice: v })} />
+                    {category === "protection" || category === "other" ? null : (
+                      <NumberField
+                        label={t("check.items.warrantyYears")}
+                        value={row.warrantyYears}
+                        onValue={(v) => setRow(row.key, { warrantyYears: v })}
+                      />
+                    )}
+                  </div>
+                  <button type="button" className="line__remove" onClick={() => removeRow(row.key)}>
+                    <Icon name="remove" />
+                    {t("check.items.remove")}
+                  </button>
+                </fieldset>
+              ))}
+              <button type="button" className="btn btn--ghost btn--add" onClick={() => addRow(category)}>
+                <Icon name="plus" />
+                {t("check.items.add")}: {t(`category.${category}`)}
+              </button>
+            </div>
+          );
+        })}
+      </div>
 
       <div className="group">
         <NumberField label={t("check.items.quoteTotal")} value={draft.quoteTotal} onValue={(v) => update((d) => ({ ...d, quoteTotal: v }))} />
       </div>
 
+      {blocked && unconfirmed(draft.items).length > 0 ? (
+        <p className="hint hint--alert" role="alert">
+          {t("check.reader.needConfirm")}
+        </p>
+      ) : null}
       <div className="step__actions">
-        <button type="button" className="btn btn--primary" onClick={onNext}>
+        <button type="button" className="btn btn--primary" onClick={next}>
           {t("check.items.next")}
           <Icon name="next" />
         </button>
