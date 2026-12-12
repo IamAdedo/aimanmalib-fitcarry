@@ -141,6 +141,7 @@
     "items": {
       "title": "Apa dalam sebut harga?",
       "lead": "Taip apa yang pemasang tulis. Biarkan kotak kosong bila sebut harga tidak menyatakannya; FitCarry akan bertanya tentangnya.",
+      "leadReader": "Baca sebut harga di bawah, atau taip apa yang pemasang tulis. Biarkan kotak kosong bila sebut harga tidak menyatakannya; FitCarry akan bertanya tentangnya.",
       "add": "Tambah",
       "remove": "Buang baris ini",
       "qty": "Kuantiti",

@@ -72,3 +72,30 @@ test("when the reader is off, pasted text gets a plain message and a way to ente
   // The hand-entry form is unchanged: nothing was read, so the starting lines are still empty.
   await expect(page.locator(".line--check")).toHaveCount(0);
 });
+
+test("an unconfirmed read line keeps the buyer on step 1 even when the URL asks for a later step", async ({ page }) => {
+  await openItems(page);
+  await page.route("**/api/extract", (route) => route.fulfill({ json: { ok: true, reading: fixture, cached: false, servedBy: "fixture" } }));
+  await page.locator('input[data-reader="file"]').setInputFiles({ name: "quote.png", mimeType: "image/png", buffer: Buffer.from("not a real photo") });
+  await expect(page.locator(".line--check")).toHaveCount(1);
+
+  // Typing the result or home step into the address bar (or reloading it) does not get past the waiting line.
+  for (const later of ["result", "home"]) {
+    await page.goto(`/check?step=${later}`);
+    await expect(page.locator(".flow")).toHaveAttribute("data-ready", "yes");
+    await expect(page.locator(".flow")).toHaveAttribute("data-step", "items");
+    await expect(page.locator(".step [role=alert]")).toHaveText(r.needConfirm);
+    await expect(page.locator(".line--check")).toHaveCount(1);
+    await expect(page).toHaveURL(/step=items/);
+    await expect(page.getByRole("heading", { level: 1 })).not.toContainText(en.verdict.dont_pay_yet);
+  }
+
+  await page.getByRole("button", { name: r.confirm }).click();
+  await expect(page.locator(".step [role=alert]")).toHaveCount(0);
+  await page.getByRole("button", { name: en.check.items.next }).click();
+  await expect(page).toHaveURL(/step=home/);
+  await page.getByRole("button", { name: en.preset.family_house }).click();
+  await page.getByLabel(en.check.home.city).selectOption("lagos");
+  await page.getByRole("button", { name: en.check.home.next }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(en.verdict.dont_pay_yet);
+});

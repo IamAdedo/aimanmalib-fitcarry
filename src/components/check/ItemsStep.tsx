@@ -90,6 +90,7 @@ export function ItemsStep({
   update,
   onNext,
   readerOn = false,
+  held = false,
 }: {
   draft: Draft;
   catalog: Catalog;
@@ -99,9 +100,11 @@ export function ItemsStep({
   onNext: () => void;
   /** Offer "Read my quote" (server decides: config/limits.json aiEnabled and a key). Off = hand entry only. */
   readerOn?: boolean;
+  /** The URL asked for a later step while read lines still wait: open with the "still waiting" alert showing. */
+  held?: boolean;
 }) {
   const categories = checkConfig.categories as Category[];
-  const [blocked, setBlocked] = useState(false);
+  const [blocked, setBlocked] = useState(held);
   const manualRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLElement>(null);
   // Editing a read line is the buyer checking it, so it no longer waits for "This line is right".
@@ -142,7 +145,7 @@ export function ItemsStep({
   return (
     <section className="step" aria-labelledby="step-title" ref={formRef}>
       <h1 id="step-title" className="step__title">{t("check.items.title")}</h1>
-      <p className="step__lead">{t("check.items.lead")}</p>
+      <p className="step__lead">{t(readerOn ? "check.items.leadReader" : "check.items.lead")}</p>
       {readerOn ? (
         <div className="group">
           <QuoteReader t={t} apply={apply} onManual={toManual} />
