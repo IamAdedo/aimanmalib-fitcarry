@@ -1,0 +1,14 @@
+{
+  "_doc": "Fuel price shown by default in the payback estimate. The buyer can change it on the form; the source and date are shown next to it.",
+  "version": 1,
+  "petrol": {
+    "nairaPerLitre": 1533,
+    "exact": 1532.93,
+    "period": "April 2026",
+    "publisher": "National Bureau of Statistics (NBS), Premium Motor Spirit (Petrol) Price Watch",
+    "source": "https://microdata.nigerianstat.gov.ng/index.php/catalog/157/",
+    "report": "https://www.premiumtimesng.com/business/business-news/883628-average-price-of-petrol-rises-to-%E2%82%A61532-93-per-litre-in-april-up-18-97-nbs.html",
+    "retrieved": "2026-12-12",
+    "readAs": "The average retail price of Premium Motor Spirit (petrol) rose to ₦1,532.93 per litre in April 2026"
+  }
+}

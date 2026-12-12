@@ -17,5 +17,45 @@
     "language": "Bahasa",
     "en": "English",
     "ms": "Bahasa Melayu"
+  },
+  "appliance": {
+    "led_bulb": "Mentol LED",
+    "standing_fan": "Kipas berdiri",
+    "ceiling_fan": "Kipas siling",
+    "tv_32": "TV, 32 inci",
+    "tv_43": "TV, 43 inci",
+    "tv_55": "TV, 55 inci",
+    "decoder": "Dekoder",
+    "router": "Penghala Wi-Fi",
+    "phone_charger": "Cas telefon",
+    "laptop": "Komputer riba",
+    "desktop_pc": "Komputer meja",
+    "fridge": "Peti sejuk",
+    "freezer": "Peti beku",
+    "water_dispenser": "Dispenser air",
+    "microwave": "Ketuhar gelombang mikro",
+    "kettle": "Cerek elektrik",
+    "iron": "Seterika",
+    "blender": "Pengisar",
+    "washing_machine": "Mesin basuh",
+    "pump_half_hp": "Pam air, 0.5 HP",
+    "pump_1hp": "Pam air, 1 HP",
+    "ac_1hp": "Penghawa dingin, 1 HP",
+    "ac_1_5hp": "Penghawa dingin, 1.5 HP",
+    "ac_1hp_inverter": "Penghawa dingin inverter, 1 HP",
+    "ac_1_5hp_inverter": "Penghawa dingin inverter, 1.5 HP",
+    "sound_system": "Sistem bunyi",
+    "cctv": "Kamera CCTV",
+    "hair_dryer": "Pengering rambut"
+  },
+  "preset": {
+    "small_flat": "Flat kecil",
+    "family_house": "Rumah keluarga",
+    "home_office": "Pejabat rumah"
+  },
+  "grid": {
+    "almost_never": "Hampir tiada",
+    "some": "Kadang-kadang",
+    "most_of_the_day": "Hampir sepanjang hari"
   }
 }

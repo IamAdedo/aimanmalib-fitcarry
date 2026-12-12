@@ -17,5 +17,45 @@
     "language": "Language",
     "en": "English",
     "ms": "Bahasa Melayu"
+  },
+  "appliance": {
+    "led_bulb": "LED bulb",
+    "standing_fan": "Standing fan",
+    "ceiling_fan": "Ceiling fan",
+    "tv_32": "TV, 32 inch",
+    "tv_43": "TV, 43 inch",
+    "tv_55": "TV, 55 inch",
+    "decoder": "Decoder",
+    "router": "Wi-Fi router",
+    "phone_charger": "Phone charging",
+    "laptop": "Laptop",
+    "desktop_pc": "Desktop computer",
+    "fridge": "Fridge",
+    "freezer": "Chest freezer",
+    "water_dispenser": "Water dispenser",
+    "microwave": "Microwave",
+    "kettle": "Electric kettle",
+    "iron": "Pressing iron",
+    "blender": "Blender",
+    "washing_machine": "Washing machine",
+    "pump_half_hp": "Water pump, 0.5 HP",
+    "pump_1hp": "Water pump, 1 HP",
+    "ac_1hp": "Air conditioner, 1 HP",
+    "ac_1_5hp": "Air conditioner, 1.5 HP",
+    "ac_1hp_inverter": "Inverter AC, 1 HP",
+    "ac_1_5hp_inverter": "Inverter AC, 1.5 HP",
+    "sound_system": "Sound system",
+    "cctv": "CCTV cameras",
+    "hair_dryer": "Hair dryer"
+  },
+  "preset": {
+    "small_flat": "Small flat",
+    "family_house": "Family house",
+    "home_office": "Home office"
+  },
+  "grid": {
+    "almost_never": "Almost never",
+    "some": "Some",
+    "most_of_the_day": "Most of the day"
   }
 }
