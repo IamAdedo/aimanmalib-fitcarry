@@ -1,0 +1,102 @@
+{
+  "_doc": "A made-up quote that opens straight on the results page from the 'Try a made-up quote' buttons. Never a real installer's quote. 'verdict' is the answer this quote is meant to show; a unit test runs the engine on it and fails when they disagree. The button text lives in messages/*.json under samples.<id>.",
+  "version": 1,
+  "id": "c",
+  "madeUp": true,
+  "verdict": "check_before_you_pay",
+  "cityId": "ibadan",
+  "nightHours": 12,
+  "grid": "some",
+  "fuel": {
+    "mode": "generator",
+    "generatorKva": 2.5,
+    "hoursPerDay": 6
+  },
+  "presetId": "small_flat",
+  "quoteTotal": 2200000,
+  "items": [
+    {
+      "category": "inverter",
+      "qty": 1,
+      "unitPrice": 480000,
+      "warrantyYears": 1,
+      "kva": 3.5,
+      "watts": 2800,
+      "systemVolts": 24
+    },
+    {
+      "category": "battery",
+      "qty": 4,
+      "unitPrice": 290000,
+      "warrantyYears": 1,
+      "volts": 12,
+      "ah": 200,
+      "chemistry": "gel"
+    },
+    {
+      "category": "panel",
+      "qty": 4,
+      "unitPrice": 95000,
+      "warrantyYears": 10,
+      "watts": 450
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 120000,
+      "warrantyYears": null,
+      "kind": "labour"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 60000,
+      "warrantyYears": null,
+      "kind": "cables"
+    }
+  ],
+  "loads": [
+    {
+      "id": "led_bulb",
+      "qty": 6,
+      "dayHours": 0,
+      "nightHours": 6
+    },
+    {
+      "id": "standing_fan",
+      "qty": 2,
+      "dayHours": 6,
+      "nightHours": 8
+    },
+    {
+      "id": "tv_32",
+      "qty": 1,
+      "dayHours": 3,
+      "nightHours": 4
+    },
+    {
+      "id": "decoder",
+      "qty": 1,
+      "dayHours": 3,
+      "nightHours": 4
+    },
+    {
+      "id": "router",
+      "qty": 1,
+      "dayHours": 12,
+      "nightHours": 12
+    },
+    {
+      "id": "phone_charger",
+      "qty": 2,
+      "dayHours": 2,
+      "nightHours": 2
+    },
+    {
+      "id": "fridge",
+      "qty": 1,
+      "dayHours": 12,
+      "nightHours": 12
+    }
+  ]
+}

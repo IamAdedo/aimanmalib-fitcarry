@@ -1,0 +1,80 @@
+import { expect, test, type Page } from "@playwright/test";
+import en from "../messages/en.json";
+import checkConfig from "../config/check.json";
+import a from "../data/samples/a.json";
+import b from "../data/samples/b.json";
+import c from "../data/samples/c.json";
+
+// "Try a made-up quote": one tap from the landing page or from step 1 opens the result, with no API call. The verdict
+// each sample should show is read from its own file, so the test follows the data, not copies of it.
+const samples = [a, b, c].filter((s) => checkConfig.samples.includes(s.id));
+const verdictText = en.verdict as Record<string, string>;
+
+async function noSideScroll(page: Page) {
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+}
+
+for (const sample of samples) {
+  test(`sample ${sample.id} from the landing page opens on its result in one tap`, async ({ page }) => {
+    const calls: string[] = [];
+    page.on("request", (r) => {
+      if (new URL(r.url()).pathname.startsWith("/api/") && !r.url().endsWith("/api/health")) calls.push(r.url());
+    });
+    await page.goto("/");
+    await noSideScroll(page);
+    await page.locator(`a[data-sample="${sample.id}"]`).click();
+    await expect(page).toHaveURL(/\/check\?step=result$/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(verdictText[sample.verdict]!);
+    await expect(page.getByRole("note")).toContainText(en.samples.notice);
+    await expect(page.locator("article.card")).not.toHaveCount(0);
+    await noSideScroll(page);
+    expect(calls).toEqual([]);
+  });
+}
+
+test("a sample from step 1 can be edited, and the edit makes it the buyer's own", async ({ page }) => {
+  const sample = samples.find((s) => s.items.some((i) => i.category === "inverter"))!;
+  await page.goto("/check?step=items");
+  await expect(page.locator(".flow")).toHaveAttribute("data-ready", "yes");
+  await page.locator(`a[data-sample="${sample.id}"]`).click();
+  await expect(page).toHaveURL(/step=result$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(verdictText[sample.verdict]!);
+
+  await page.getByRole("button", { name: en.check.result.edit }).click();
+  await expect(page).toHaveURL(/step=items/);
+  const inverter = page.locator("fieldset.line").filter({ has: page.locator("legend", { hasText: en.category.inverter }) }).first();
+  const kva = sample.items.find((i) => i.category === "inverter")!.kva!;
+  await expect(inverter.getByLabel(en.check.items.kva, { exact: true })).toHaveValue(String(kva));
+  await inverter.getByLabel(en.check.items.warrantyYears, { exact: true }).fill("3");
+
+  await page.getByRole("button", { name: en.check.items.next }).click();
+  await page.getByRole("button", { name: en.check.home.next }).click();
+  await expect(page).toHaveURL(/step=result$/);
+  await expect(page.locator("article.card")).not.toHaveCount(0);
+  await expect(page.getByRole("note")).toHaveCount(0);
+});
+
+test("'Enter my own quote' clears the sample and returns to an empty step 1", async ({ page }) => {
+  await page.goto(`/check?sample=${samples[0]!.id}`);
+  await expect(page).toHaveURL(/step=result$/);
+  await page.getByRole("button", { name: en.samples.startOwn }).click();
+  await expect(page).toHaveURL(/step=items/);
+  const inverter = page.locator("fieldset.line").filter({ has: page.locator("legend", { hasText: en.category.inverter }) }).first();
+  await expect(inverter.getByLabel(en.check.items.qty, { exact: true })).toHaveValue("");
+});
+
+test("an unknown sample id lands on an empty step 1", async ({ page }) => {
+  await page.goto("/check?sample=nope");
+  await expect(page).toHaveURL(/step=items/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.check.items.title);
+});
+
+test("the sample list fits a 320 px phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const path of ["/", "/check?step=items"]) {
+    await page.goto(path);
+    await expect(page.locator("a[data-sample]")).toHaveCount(samples.length);
+    await noSideScroll(page);
+  }
+});

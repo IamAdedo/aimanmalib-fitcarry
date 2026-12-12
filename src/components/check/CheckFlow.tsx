@@ -7,6 +7,7 @@ import type { Locale } from "@/config/site";
 import type { Catalog } from "@/check/catalog";
 import { emptyDraft, isBlankItem, readyForResult, toEngineInput, type Draft } from "@/check/draft";
 import { readDraft, writeDraft } from "@/check/storage";
+import { sampleDraft } from "@/check/samples";
 import { formatMessage } from "@/i18n/format";
 import { Icon } from "@/components/Icon";
 import { HomeStep } from "./HomeStep";
@@ -40,13 +41,39 @@ export function CheckFlow({ catalog, locale }: { catalog: Catalog; locale: Local
     setLoaded(true);
   }, []);
 
+  // "Try a made-up quote" links to /check?sample=<id>: fill the form with that sample and open its result.
+  const sampleParam = params.get("sample");
+  useEffect(() => {
+    if (sampleParam === null) return;
+    const sample = catalog.samples.find((s) => s.id === sampleParam);
+    if (sample) {
+      const next = sampleDraft(sample);
+      writeDraft(next);
+      // Loading the chosen sample is a response to the URL, which only the browser sees.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setDraft(next);
+    }
+    router.replace(`${pathname}?step=${sample ? "result" : "items"}`);
+    window.scrollTo({ top: 0 });
+  }, [sampleParam, catalog.samples, router, pathname]);
+
+  // Any edit makes the quote the buyer's own, so the made-up note goes away.
   const update = useCallback((fn: (d: Draft) => Draft) => {
     setDraft((d) => {
-      const next = fn(d);
+      const { sampleId: _dropped, ...next } = fn(d);
+      void _dropped;
       writeDraft(next);
       return next;
     });
   }, []);
+
+  const startOwn = useCallback(() => {
+    const next = emptyDraft(catalog);
+    writeDraft(next);
+    setDraft(next);
+    router.push(`${pathname}?step=items`);
+    window.scrollTo({ top: 0 });
+  }, [catalog, router, pathname]);
 
   // The result needs a quote line and an appliance; otherwise show the step that is missing.
   const ready = readyForResult(draft);
@@ -69,6 +96,9 @@ export function CheckFlow({ catalog, locale }: { catalog: Catalog; locale: Local
   }, [locale]);
 
   const stepIndex = STEPS.indexOf(step);
+  const resultLead = city
+    ? t("check.result.lead", { loads: draft.loads.reduce((s, l) => s + l.qty, 0), city: city.name, nightHours: draft.nightHours })
+    : "";
 
   return (
     <div className="flow" data-step={step} data-ready={loaded ? "yes" : "no"}>
@@ -94,7 +124,7 @@ export function CheckFlow({ catalog, locale }: { catalog: Catalog; locale: Local
 
       {step === "items" && requested === "result" ? <p className="hint hint--alert" role="status">{t("check.items.empty")}</p> : null}
       {step === "items" ? (
-        <ItemsStep draft={draft} catalog={catalog} t={t} update={update} onNext={() => go("home")} key={loaded ? "loaded" : "fresh"} />
+        <ItemsStep draft={draft} catalog={catalog} locale={locale} t={t} update={update} onNext={() => go("home")} key={loaded ? "loaded" : "fresh"} />
       ) : null}
       {step === "home" ? (
         <>
@@ -116,7 +146,7 @@ export function CheckFlow({ catalog, locale }: { catalog: Catalog; locale: Local
             result={result}
             t={t}
             monthNames={monthNames}
-            lead={t("check.result.lead", { loads: draft.loads.reduce((s, l) => s + l.qty, 0), city: city.name, nightHours: draft.nightHours })}
+            lead={draft.sampleId ? t("samples.resultLead", { lead: resultLead }) : resultLead}
             sources={{
               sun: t("how.sourceSun", { city: city.name }),
               appliances: t("how.sourceAppliances"),
@@ -124,6 +154,14 @@ export function CheckFlow({ catalog, locale }: { catalog: Catalog; locale: Local
               rules: t("how.sourceRules"),
             }}
           />
+          {draft.sampleId ? (
+            <div className="sample-note" role="note">
+              <p>{t("samples.notice")}</p>
+              <button type="button" className="btn btn--ghost" onClick={startOwn}>
+                {t("samples.startOwn")}
+              </button>
+            </div>
+          ) : null}
           <div className="step__actions step__actions--split">
             <button type="button" className="btn btn--ghost" onClick={() => go("items")}>
               <Icon name="back" />

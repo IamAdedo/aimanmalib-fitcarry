@@ -620,3 +620,23 @@
 .group > .hint + .field {
   margin-top: calc(var(--space) * 2.5);
 }
+
+/* Shown under the result while the form still holds a made-up sample quote. */
+.sample-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space) calc(var(--space) * 2);
+  margin: calc(var(--space) * 6) 0 0;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border: 1.5px solid var(--sheet-line);
+  border-radius: var(--radius);
+  background: var(--sheet-fill);
+  color: var(--sheet-ink);
+}
+
+.sample-note p {
+  margin: 0;
+  flex: 1 1 18rem;
+}

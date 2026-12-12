@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { SampleChoices } from "@/components/SampleChoices";
+import { loadCatalog } from "@/check/load-catalog";
+import { formatMessage } from "@/i18n/format";
 import { getLocale } from "@/i18n/locale";
 import { translator } from "@/i18n/translate";
 
 export default async function HomePage() {
   const locale = await getLocale();
   const t = translator(locale);
+  const { samples } = loadCatalog();
   return (
     <div className="shell">
       <header className="masthead">
@@ -25,6 +29,7 @@ export default async function HomePage() {
           </Link>
           <p className="hero__status">{t("home.status")}</p>
         </div>
+        <SampleChoices samples={samples} locale={locale} t={(key, p) => formatMessage(locale, key, p)} />
       </main>
       <footer className="footer">
         <svg className="horizon" viewBox="0 0 240 120" aria-hidden="true">

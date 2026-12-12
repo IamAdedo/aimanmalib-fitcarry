@@ -214,3 +214,110 @@ a {
     animation: none;
   }
 }
+
+/* "Try a made-up quote": three slips, used on the night landing and on the paper check sheet. They take their ink from
+   the surface (currentColor) so one set of rules serves both; the verdict chip carries its tone from config/brand.json. */
+.samples {
+  max-width: var(--measure);
+}
+
+.samples__title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.375rem;
+  letter-spacing: -0.015em;
+}
+
+.samples__lead {
+  margin: calc(var(--space) * 0.75) 0 0;
+  opacity: 0.86;
+}
+
+.samples__list {
+  display: grid;
+  gap: var(--space);
+  margin: calc(var(--space) * 2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sample {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  min-height: 64px;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border: 1.5px solid color-mix(in srgb, currentColor 38%, transparent);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.sample:hover {
+  border-color: currentColor;
+}
+
+.sample:active {
+  transform: scale(0.99);
+}
+
+.sample__text {
+  display: grid;
+  gap: calc(var(--space) * 0.5);
+  min-width: 0;
+}
+
+.sample__title {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.sample__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 0.5) calc(var(--space) * 1.5);
+  font-size: 0.9375rem;
+}
+
+.sample__total {
+  font-variant-numeric: tabular-nums;
+}
+
+.sample__verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 0.75);
+}
+
+.sample__verdict .icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--color-paper);
+}
+
+.sample__verdict--pass {
+  --tone: var(--color-pass);
+}
+
+.sample__verdict--warn {
+  --tone: var(--color-warn);
+}
+
+.sample__verdict--fail {
+  --tone: var(--color-fail);
+}
+
+.sample__go {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.hero .samples {
+  margin-top: calc(var(--space) * 6);
+}
