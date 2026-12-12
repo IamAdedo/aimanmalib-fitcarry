@@ -71,3 +71,34 @@ test("pages send a strict CSP and the home page breaks none of it", async ({ pag
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(violations).toEqual([]);
 });
+
+test("landing tells the story: real result in a phone frame, both buttons, at least six sections", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: en.landing.hero.trySample }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: en.landing.hero.check }).first()).toBeVisible();
+  const phone = page.locator(".device--phone img");
+  await expect(phone).toBeVisible();
+  expect(await phone.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  expect(await page.locator("h2").count()).toBeGreaterThanOrEqual(6);
+  for (const id of ["how", "samples", "what", "why", "data", "faq", "limits"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+});
+
+test("landing has no sideways scroll at 320 px and every control is a 44 px target", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  const small = await page.evaluate(() =>
+    [...document.querySelectorAll("a, button, summary")]
+      .map((el) => el.getBoundingClientRect())
+      .filter((r) => r.width > 0 && (r.height < 44 || r.width < 44)).length,
+  );
+  expect(small).toBe(0);
+});
+
+test("the hero sample button opens sample A on its result", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: en.landing.hero.trySample }).first().click();
+  await page.waitForURL(/\/check\?step=result$/);
+  await expect(page.locator("article.card").first()).toBeVisible();
+});

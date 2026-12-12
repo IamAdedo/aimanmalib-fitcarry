@@ -1,0 +1,610 @@
+/* The landing page: the night sky with the sun going down behind a phone that shows a real result, then the paper sheet
+   (the same sheet the check sits on) carrying the story, then night again for the last call. Colours come from
+   config/brand.json (ADR 0012); tints are mixed from those tokens. One moving moment: the sun settling behind the phone. */
+.landing {
+  --paper-ink: var(--color-night);
+  --paper-ink-soft: color-mix(in srgb, var(--color-night) 74%, var(--color-paper));
+  --paper-line: color-mix(in srgb, var(--color-night) 16%, var(--color-paper));
+  --gutter: clamp(calc(var(--space) * 2.5), 5vw, calc(var(--space) * 8));
+  --section: 65px;
+  overflow-x: clip;
+}
+
+.masthead,
+.hero,
+.end,
+.footer {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Header: the mark on the left, three anchors on the right from tablet width up. No glass, nothing sticky. */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 2);
+  padding-block: calc(var(--space) * 2.5);
+}
+
+.masthead__nav {
+  display: none;
+  gap: calc(var(--space) * 3);
+}
+
+.masthead__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.masthead__nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-sun);
+  text-decoration-thickness: 2px;
+}
+
+/* Hero: words on the left, the phone on the sun on the right. On a phone the order is title, buttons, the phone, then
+   the longer lead, so the first screen already shows a real verdict. */
+.hero {
+  display: grid;
+  grid-template-areas: "title" "subtitle" "actions" "stage" "more";
+  padding-block: calc(var(--space) * 2) calc(var(--space) * 8);
+}
+
+.hero > * {
+  min-width: 0;
+}
+
+.hero__title {
+  grid-area: title;
+}
+
+.hero__subtitle {
+  grid-area: subtitle;
+}
+
+.hero__actions {
+  grid-area: actions;
+}
+
+.hero__more {
+  grid-area: more;
+}
+
+.stage {
+  grid-area: stage;
+}
+
+.hero__title {
+  margin: 0;
+  max-width: 13ch;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 750;
+  font-size: clamp(2.4rem, 6.2vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero__subtitle {
+  margin: calc(var(--space) * 1.5) 0 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  color: var(--color-sun);
+  letter-spacing: -0.02em;
+}
+
+.hero__lead {
+  margin: calc(var(--space) * 4) 0 0;
+  max-width: var(--measure);
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  color: var(--ink-soft);
+}
+
+.hero__status {
+  margin: calc(var(--space) * 2) 0 0;
+  max-width: var(--measure);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 1.5);
+  margin-top: calc(var(--space) * 3);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 0 calc(var(--space) * 3);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button--primary {
+  background: var(--color-sun);
+  color: var(--color-night);
+}
+
+.button--secondary {
+  border-color: color-mix(in srgb, var(--color-paper) 55%, var(--color-night));
+  color: var(--ink);
+}
+
+.button--secondary:hover {
+  border-color: var(--ink);
+}
+
+/* The stage: the sun half-set behind a horizon, the phone standing in front of it. */
+.stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-self: center;
+  align-content: center;
+  margin: 0;
+  padding-top: calc(var(--space) * 4);
+  isolation: isolate;
+}
+
+.stage__sun {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  left: 50%;
+  width: min(88vw, 30rem);
+  margin-left: calc(min(88vw, 30rem) / -2);
+  fill: var(--color-sun);
+  animation: settle 1.8s var(--ease-out) both;
+}
+
+/* Everything below the horizon is night again, so the sun reads as setting behind the line. */
+.stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(min(88vw, 30rem) * 0.58) 0 0;
+  background: var(--color-night);
+  border-top: 2px solid color-mix(in srgb, var(--color-paper) 35%, var(--color-night));
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(-14%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.stage__caption {
+  margin-top: calc(var(--space) * 2);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Device frames hold real screenshots of the live site. */
+.device {
+  position: relative;
+  min-width: 0;
+}
+
+.device__screen {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.device--phone {
+  width: min(70vw, 19rem);
+  padding: 30px 9px 9px;
+  border-radius: 2.75rem;
+  background: var(--color-night);
+  border: 2px solid color-mix(in srgb, var(--color-paper) 30%, var(--color-night));
+  box-shadow: 0 32px 64px -24px color-mix(in srgb, var(--color-night) 85%, transparent);
+}
+
+.device--phone::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 26%;
+  height: 12px;
+  margin-left: -13%;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-paper) 22%, var(--color-night));
+}
+
+.device--phone .device__screen {
+  border-radius: 0.6rem 0.6rem 2.2rem 2.2rem;
+}
+
+.device--browser {
+  overflow: hidden;
+  border: 1.5px solid var(--paper-line);
+  border-radius: 14px;
+  background: var(--color-paper);
+}
+
+.device__chrome {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 32px;
+  padding-inline: 14px;
+  border-bottom: 1.5px solid var(--paper-line);
+}
+
+.device__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--paper-line);
+}
+
+/* The paper sheet. */
+.paper {
+  background: var(--color-paper);
+  color: var(--paper-ink);
+  color-scheme: light;
+  border-radius: 28px 28px 0 0;
+  padding-inline: var(--gutter);
+}
+
+.paper ::selection {
+  background: var(--color-sun);
+  color: var(--color-night);
+}
+
+.paper :focus-visible {
+  outline-color: var(--color-night);
+}
+
+.paper a {
+  text-decoration-color: var(--color-sun);
+  text-decoration-thickness: 2px;
+}
+
+.block {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-block: var(--section);
+  scroll-margin-top: calc(var(--space) * 2);
+}
+
+.block + .block {
+  border-top: 1.5px solid var(--paper-line);
+}
+
+.block__title,
+.paper .samples__title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 750;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.block__lead {
+  margin: calc(var(--space) * 1.5) 0 0;
+  max-width: 40rem;
+  color: var(--paper-ink-soft);
+  font-size: 1.0625rem;
+}
+
+.paper .samples {
+  max-width: 46rem;
+}
+
+.paper .samples__lead {
+  margin-top: calc(var(--space) * 1.5);
+  color: var(--paper-ink-soft);
+  opacity: 1;
+}
+
+/* How it works: a real three-step sequence, so the steps carry their numbers. */
+.steps {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  margin: calc(var(--space) * 5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps__item {
+  min-width: 0;
+  padding-top: calc(var(--space) * 2.5);
+  border-top: 2px solid var(--paper-ink);
+}
+
+.steps__count {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-night);
+  color: var(--color-paper);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps__item:last-child .steps__count {
+  background: var(--color-sun);
+  color: var(--color-night);
+}
+
+.steps__title {
+  margin: calc(var(--space) * 2) 0 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.375rem;
+  letter-spacing: -0.015em;
+}
+
+.steps__text {
+  margin: var(--space) 0 0;
+  color: var(--paper-ink-soft);
+}
+
+/* What you get: the laptop result beside what each part means. */
+.gets {
+  display: grid;
+  gap: calc(var(--space) * 5);
+  margin-top: calc(var(--space) * 5);
+  align-items: start;
+}
+
+.gets__list {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0;
+}
+
+.gets__item dt {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.gets__item dd {
+  margin: calc(var(--space) * 0.75) 0 0;
+  color: var(--paper-ink-soft);
+}
+
+/* Why it matters: a short ledger, each figure with its source, ruled like the lines of a quote. */
+.ledger {
+  margin: calc(var(--space) * 5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ledger__row {
+  display: grid;
+  gap: calc(var(--space) * 0.75) calc(var(--space) * 5);
+  padding-block: calc(var(--space) * 3);
+  border-top: 2px dashed var(--paper-line);
+}
+
+.ledger__row:last-child {
+  border-bottom: 2px dashed var(--paper-line);
+}
+
+.ledger__value {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 750;
+  font-size: clamp(1.75rem, 4.2vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger__text {
+  margin: 0;
+  max-width: 38rem;
+}
+
+.ledger__source {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--paper-ink-soft);
+  font-size: 0.9375rem;
+}
+
+.plain-list {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+  max-width: 46rem;
+  margin: calc(var(--space) * 3) 0 0;
+  padding-left: 1.25rem;
+}
+
+.plain-list li::marker {
+  color: var(--color-sun);
+}
+
+/* Questions: native disclosures, the plus turning into a cross when open. */
+.faq {
+  max-width: 46rem;
+  margin-top: calc(var(--space) * 3);
+  border-bottom: 1.5px solid var(--paper-line);
+}
+
+.faq__item {
+  border-top: 1.5px solid var(--paper-line);
+}
+
+.faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 2);
+  min-height: 60px;
+  padding-block: calc(var(--space) * 1.5);
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+.faq__q::-webkit-details-marker {
+  display: none;
+}
+
+.faq__icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  transition: transform 200ms var(--ease-out);
+}
+
+.faq__item[open] .faq__icon {
+  transform: rotate(45deg);
+}
+
+.faq__a {
+  margin: 0;
+  padding-bottom: calc(var(--space) * 2.5);
+  max-width: 40rem;
+  color: var(--paper-ink-soft);
+}
+
+/* Last call: night again, the sun on the horizon line. */
+.end {
+  position: relative;
+  padding-block: calc(var(--space) * 12) calc(min(44vw, 22rem) / 2 + var(--space) * 6);
+}
+
+.end__title {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 750;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.end__text {
+  margin: calc(var(--space) * 2) 0 0;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}
+
+.horizon {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 0;
+  width: min(44vw, 22rem);
+  height: calc(min(44vw, 22rem) / 2);
+  pointer-events: none;
+}
+
+.horizon__sun {
+  fill: var(--color-sun);
+}
+
+.footer {
+  padding-block: calc(var(--space) * 3);
+  border-top: 2px solid color-mix(in srgb, var(--color-paper) 30%, var(--color-night));
+}
+
+@media (min-width: 48rem) {
+  .masthead__nav {
+    display: flex;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ledger__row {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .ledger__source {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .hero__actions .button {
+    flex: 1 1 auto;
+    padding-inline: calc(var(--space) * 2);
+    font-size: 1rem;
+  }
+
+  .stage {
+    padding-top: calc(var(--space) * 3);
+  }
+}
+
+@media (min-width: 60rem) {
+  .block--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: calc(var(--space) * 6);
+    align-items: start;
+  }
+
+  .block--split > .plain-list,
+  .block--split > .faq {
+    margin-top: 0;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    grid-template-areas: ". stage" "title stage" "subtitle stage" "actions stage" "more stage" ". stage";
+    column-gap: calc(var(--space) * 6);
+    padding-block: calc(var(--space) * 6) calc(var(--space) * 10);
+  }
+
+  .hero__actions .actions {
+    margin-top: calc(var(--space) * 4);
+  }
+
+  .gets {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage__sun,
+  .faq__icon,
+  .button {
+    animation: none;
+    transition: none;
+  }
+}

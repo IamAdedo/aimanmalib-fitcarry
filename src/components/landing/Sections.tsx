@@ -1,0 +1,126 @@
+// The landing page's story below the hero, on the paper sheet: how it works, what you get, why it matters, the data,
+// questions and honest limits. Copy comes from messages/<locale>.json (landing.*); lists and their order from
+// config/landing.json; figures from src/landing/facts.ts.
+import { DeviceFrame } from "@/components/landing/DeviceFrame";
+import { Icon } from "@/components/Icon";
+import type { LandingFacts } from "@/landing/facts";
+import { factParams, landingConfig, shotSrc } from "@/landing/view";
+import type { Locale } from "@/config/site";
+
+type T = (key: string, params?: Record<string, string | number>) => string;
+
+export function HowItWorks({ t }: { t: T }) {
+  return (
+    <section className="block" id="how" aria-labelledby="how-title">
+      <h2 className="block__title" id="how-title">{t("landing.how.title")}</h2>
+      <p className="block__lead">{t("landing.how.lead")}</p>
+      <ol className="steps">
+        {landingConfig.steps.map((id, i) => (
+          <li className="steps__item" key={id}>
+            <span className="steps__count" aria-hidden="true">{i + 1}</span>
+            <h3 className="steps__title">{t(`landing.how.${id}.title`)}</h3>
+            <p className="steps__text">
+              {t(`landing.how.${id}.text`, { a: t("verdict.looks_right"), b: t("verdict.check_before_you_pay"), c: t("verdict.dont_pay_yet") })}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+export function WhatYouGet({ t, locale }: { t: T; locale: Locale }) {
+  const shot = landingConfig.shots.desktop;
+  return (
+    <section className="block" id="what" aria-labelledby="what-title">
+      <h2 className="block__title" id="what-title">{t("landing.gets.title")}</h2>
+      <p className="block__lead">{t("landing.gets.lead")}</p>
+      <div className="gets">
+        <DeviceFrame kind="browser" src={shotSrc("desktop", locale)} width={shot.width} height={shot.height} alt={t("landing.gets.browserAlt")} />
+        <dl className="gets__list">
+          {landingConfig.gets.map((id) => (
+            <div className="gets__item" key={id}>
+              <dt>{t(`landing.gets.${id}.title`)}</dt>
+              <dd>{t(`landing.gets.${id}.text`, { how: t("how.title"), table: t("chart.table") })}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+export function WhyItMatters({ t, facts, locale }: { t: T; facts: LandingFacts; locale: Locale }) {
+  const p = factParams(facts, locale);
+  const rows = [
+    { id: "petrol", params: p.petrol, href: facts.petrol.source },
+    { id: "generator", params: p.generator, href: facts.generator.source },
+    { id: "season", params: p.season, href: facts.season.source },
+  ] as const;
+  return (
+    <section className="block" id="why" aria-labelledby="why-title">
+      <h2 className="block__title" id="why-title">{t("landing.why.title")}</h2>
+      <p className="block__lead">{t("landing.why.lead")}</p>
+      <ul className="ledger">
+        {rows.map((row) => (
+          <li className="ledger__row" key={row.id}>
+            <p className="ledger__value">{t(`landing.why.${row.id}.value`, row.params)}</p>
+            <p className="ledger__text">{t(`landing.why.${row.id}.text`, row.params)}</p>
+            <a className="ledger__source" href={row.href} rel="noopener noreferrer" target="_blank">
+              {t(`landing.why.${row.id}.source`, row.params)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function DataWeUse({ t, facts, locale }: { t: T; facts: LandingFacts; locale: Locale }) {
+  const params = factParams(facts, locale).data;
+  return (
+    <section className="block block--split" id="data" aria-labelledby="data-title">
+      <div>
+        <h2 className="block__title" id="data-title">{t("landing.data.title")}</h2>
+        <p className="block__lead">{t("landing.data.lead")}</p>
+      </div>
+      <ul className="plain-list">
+        {landingConfig.data.map((id) => (
+          <li key={id}>{t(`landing.data.${id}`, params)}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function Questions({ t }: { t: T }) {
+  return (
+    <section className="block block--split" id="faq" aria-labelledby="faq-title">
+      <h2 className="block__title" id="faq-title">{t("landing.faq.title")}</h2>
+      <div className="faq">
+        {landingConfig.faq.map((id) => (
+          <details className="faq__item" key={id}>
+            <summary className="faq__q">
+              <span>{t(`landing.faq.${id}.q`)}</span>
+              <Icon name="plus" className="faq__icon" />
+            </summary>
+            <p className="faq__a">{t(`landing.faq.${id}.a`)}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function HonestLimits({ t }: { t: T }) {
+  return (
+    <section className="block block--split" id="limits" aria-labelledby="limits-title">
+      <h2 className="block__title" id="limits-title">{t("landing.limits.title")}</h2>
+      <ul className="plain-list">
+        {landingConfig.limits.map((id) => (
+          <li key={id}>{t(`landing.limits.${id}`)}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}

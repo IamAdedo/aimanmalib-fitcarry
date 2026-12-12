@@ -17,6 +17,10 @@ engineer. The screen must answer one question in a glance: can I pay this quote?
 - **The verdict band** is the one loud moment: a full-width band in the verdict's own colour with the verdict as large display
   type and its main reason in one sentence. Nothing else on the results page competes with it.
 
+- **The landing page** (ADR 0019) starts on night with the sun setting behind a phone that holds a real screenshot of a
+  result, then lays the story on the paper sheet, then closes on night with the sun on the horizon. Device frames only
+  ever hold real screenshots of the live site.
+
 ## Colour
 
 | Token | Use |

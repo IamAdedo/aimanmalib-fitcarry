@@ -395,5 +395,122 @@
     "panel": "panels ₦{panelPerWatt}/W",
     "battery": "batteries ₦{batteryPerUsableKwh} per usable kWh",
     "inverter": "inverter ₦{inverterPerKva}/kVA"
+  },
+  "landing": {
+    "nav": {
+      "label": "On this page",
+      "how": "How it works",
+      "samples": "Samples",
+      "faq": "Questions"
+    },
+    "hero": {
+      "trySample": "Try a sample",
+      "check": "Check my quote",
+      "phoneAlt": "FitCarry on a phone: the result for made-up sample A, with the verdict band and the first check.",
+      "phoneCaption": "Made-up sample A, checked on the live site."
+    },
+    "how": {
+      "title": "How it works",
+      "lead": "Three steps on one phone. No account, nothing to install.",
+      "quote": {
+        "title": "Type in your quote",
+        "text": "The inverter, batteries, panels and price, line by line, as the installer wrote them."
+      },
+      "home": {
+        "title": "Tell it about your home",
+        "text": "Pick your city and the appliances you run, with the hours they run at night."
+      },
+      "result": {
+        "title": "Read the verdict",
+        "text": "{a}, {b} or {c}, with the sums behind it."
+      }
+    },
+    "gets": {
+      "title": "What you get",
+      "lead": "One answer you can read at a glance, then the working behind it.",
+      "browserAlt": "FitCarry on a laptop: the result for made-up sample A, with the eight checks beside the year chart.",
+      "verdict": {
+        "title": "A verdict in one line",
+        "text": "The band at the top says whether to pay, and the main reason in one sentence."
+      },
+      "checks": {
+        "title": "Eight checks with their sums",
+        "text": "From the inverter's size to the battery's night hours. Open {how} on any card to see the formula, your numbers and the source."
+      },
+      "year": {
+        "title": "Your sun, month by month",
+        "text": "What the panels make each month against what your home uses, with the dullest month named. {table} turns the chart into a table."
+      },
+      "fix": {
+        "title": "What to change, what to ask",
+        "text": "The smallest change that makes the quote carry your home, and the questions to put to the installer."
+      }
+    },
+    "why": {
+      "title": "Why it matters",
+      "lead": "A system that runs flat before morning sends the family back to the generator.",
+      "petrol": {
+        "value": "₦{price} a litre",
+        "text": "Average petrol price in {period}.",
+        "source": "{publisher}"
+      },
+      "generator": {
+        "value": "₦{cost} an hour",
+        "text": "Petrol for a {kva} kVA generator at half load: about {litres} litres an hour at the {period} price.",
+        "source": "Fuel use from {models} manufacturer specification sheets"
+      },
+      "season": {
+        "value": "{drop}% less sun",
+        "text": "In {city} in {dull} than in {bright}. A system sized on the yearly average comes up short in the rainy months.",
+        "source": "NASA POWER, monthly averages {years}"
+      }
+    },
+    "data": {
+      "title": "Data we use",
+      "lead": "Every figure in a check comes from a public source with a date on it.",
+      "sun": "Sunshine for {cities} cities, the 36 state capitals and Abuja, from NASA POWER: a monthly average over {years}.",
+      "petrol": "Petrol price from the {publisher}, {period}.",
+      "generators": "Generator fuel use read from {models} manufacturer specification sheets.",
+      "appliances": "Typical watts for {appliances} household appliances, from published wattage charts."
+    },
+    "faq": {
+      "title": "Questions",
+      "cost": {
+        "q": "Does it cost anything?",
+        "a": "No. There is no account and no payment."
+      },
+      "stored": {
+        "q": "Do you keep my quote?",
+        "a": "No. When you type a quote in, the check runs on your phone and the answers stay in that browser tab. Close the tab and they are gone."
+      },
+      "installer": {
+        "q": "Does a red result mean the installer is at fault?",
+        "a": "Not necessarily. FitCarry checks numbers against your home. A short quote is often an honest guess made without your list of appliances, so the result gives you questions to ask."
+      },
+      "accuracy": {
+        "q": "How accurate is it?",
+        "a": "It uses long-term monthly sunshine and typical appliance watts. Treat it as a careful first check before you pay a deposit, not as a site survey."
+      },
+      "photo": {
+        "q": "Can I upload a photo of my quote?",
+        "a": "Not on the live site yet. For now you type the lines in, or start from a sample and change it."
+      },
+      "grid": {
+        "q": "Does it check grid-tied systems?",
+        "a": "No. It checks backup systems that carry a home through the night: an inverter, batteries and panels."
+      }
+    },
+    "limits": {
+      "title": "Honest limits",
+      "visit": "FitCarry does not replace an installer's site visit. It checks the quote you have; it does not design a system.",
+      "photo": "Today you type the quote in, or start from a sample. Reading a photo or a PDF of a quote is not switched on yet.",
+      "price": "The price check appears only where there are enough dated public prices to compare with. Without them it is hidden, not guessed.",
+      "sun": "Sunshine is a long-term monthly average, so a shaded roof or a bad year can do worse.",
+      "watts": "Appliance watts are typical figures. Your own fridge or pump may draw more."
+    },
+    "end": {
+      "title": "Have a quote in your hand?",
+      "text": "Check it before you pay the deposit."
+    }
   }
 }
