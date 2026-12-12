@@ -1,0 +1,84 @@
+// Upload checks: real type from bytes, size, PDF pages, text length, image normalisation; digit masking; schema parity.
+import { describe, expect, it } from "vitest";
+import sharp from "sharp";
+import { PDFDocument } from "pdf-lib";
+import { prepareFile, prepareText, sniffType } from "@/ai/input";
+import { maskLongDigits } from "@/ai/mask";
+import { readingSchema } from "@/ai/reading";
+import limits from "@config/limits.json";
+import extractSchema from "@config/extract-schema.json";
+
+async function pdf(pages: number): Promise<Uint8Array> {
+  const doc = await PDFDocument.create();
+  for (let i = 0; i < pages; i++) doc.addPage([200, 200]);
+  return doc.save();
+}
+
+describe("file checks", () => {
+  it("detects types from bytes, not names", async () => {
+    const png = await sharp({ create: { width: 4, height: 4, channels: 3, background: "#fff" } }).png().toBuffer();
+    expect(sniffType(png)).toBe("image/png");
+    expect(sniffType(await pdf(1))).toBe("application/pdf");
+    expect(sniffType(new TextEncoder().encode("<html>not a pdf</html>"))).toBeNull();
+  });
+
+  it("rejects empty, oversized and unknown files", async () => {
+    expect(await prepareFile(new Uint8Array())).toEqual({ ok: false, reason: "empty" });
+    expect(await prepareFile(new Uint8Array(limits.upload.maxBytes + 1))).toEqual({ ok: false, reason: "too_big" });
+    expect(await prepareFile(new TextEncoder().encode("MZ\x90\x00 executable"))).toEqual({ ok: false, reason: "type" });
+  });
+
+  it("accepts a PDF up to the page limit and rejects one past it", async () => {
+    const ok = await prepareFile(await pdf(limits.upload.maxPdfPages));
+    expect(ok.ok && ok.kind).toBe("pdf");
+    expect(await prepareFile(await pdf(limits.upload.maxPdfPages + 1))).toEqual({ ok: false, reason: "pages" });
+  });
+
+  it("rejects a file that claims to be a PDF but cannot be parsed", async () => {
+    expect(await prepareFile(new TextEncoder().encode("%PDF-1.7 broken"))).toEqual({ ok: false, reason: "unreadable" });
+  });
+
+  it("re-encodes photos to JPEG within the configured long edge", async () => {
+    const big = await sharp({ create: { width: limits.upload.maxImagePx + 900, height: 1000, channels: 4, background: "#ccc" } }).png().toBuffer();
+    const out = await prepareFile(big);
+    expect(out.ok).toBe(true);
+    if (!out.ok || out.block.type !== "image") return;
+    expect(out.block.source.media_type).toBe("image/jpeg");
+    const meta = await sharp(Buffer.from(out.block.source.data, "base64")).metadata();
+    expect(meta.format).toBe("jpeg");
+    expect(Math.max(meta.width ?? 0, meta.height ?? 0)).toBe(limits.upload.maxImagePx);
+  });
+
+  it("limits pasted text and hashes the same text the same way", () => {
+    expect(prepareText("x".repeat(limits.upload.maxTextChars + 1))).toEqual({ ok: false, reason: "text_long" });
+    expect(prepareText("   ")).toEqual({ ok: false, reason: "empty" });
+    const a = prepareText("5kVA inverter\r\n");
+    const b = prepareText("5kVA inverter");
+    expect(a.ok && b.ok && a.hash === b.hash).toBe(true);
+  });
+});
+
+describe("digit masking", () => {
+  const n = limits.maskDigitsAtLeast;
+  it("hides phone and account numbers but keeps prices with separators and short numbers", () => {
+    expect(maskLongDigits("Call 08031234567", n)).toBe("Call •••••••••••");
+    expect(maskLongDigits("+234 803 123 4567", n)).not.toMatch(/\d{3}/);
+    expect(maskLongDigits("Acct: 0123-456-789", n)).not.toMatch(/\d/);
+    expect(maskLongDigits("N1,250,000 for 5kVA 48V", n)).toBe("N1,250,000 for 5kVA 48V");
+    expect(maskLongDigits("123456", n)).toBe("123456");
+  });
+});
+
+describe("reading schema", () => {
+  const props = extractSchema.schema.properties;
+  it("matches the JSON schema sent to the model, field for field", () => {
+    expect(Object.keys(readingSchema.shape).sort()).toEqual([...extractSchema.schema.required].sort());
+    const item = readingSchema.shape.items.element;
+    expect(Object.keys(item.shape).sort()).toEqual([...props.items.items.required].sort());
+    expect(Object.keys(item.shape.spec.shape).sort()).toEqual([...props.items.items.properties.spec.required].sort());
+  });
+
+  it("has no field for personal data", () => {
+    expect(JSON.stringify(extractSchema.schema)).not.toMatch(/phone|email|address|customer|name"/i);
+  });
+});

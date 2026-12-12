@@ -10,12 +10,46 @@
     "fallbacks": "default"
   },
   "tasks": {
-    "extract": { "effort": "medium" },
-    "ask": { "effort": "low", "maxToolCalls": 3 }
+    "extract": {
+      "effort": "medium"
+    },
+    "ask": {
+      "effort": "low",
+      "maxToolCalls": 3
+    }
   },
   "priceUsdPerMillionTokens": {
-    "_verify": "Confirm against the official Anthropic pricing page before AI calls ship (ADR 0003).",
-    "input": 4,
-    "output": 20
-  }
+    "_doc": "Checked against https://platform.claude.com/docs/en/about-claude/pricing on 2026-12-12 (ADR 0003). A model missing here (a server-side fallback answer) is priced at 'unlisted', the most expensive row, so the spend caps stay safe.",
+    "claude-opus-5-5": {
+      "input": 4,
+      "cacheWrite": 5,
+      "cacheRead": 0.2,
+      "output": 20
+    },
+    "claude-opus-5": {
+      "input": 5,
+      "cacheWrite": 6.25,
+      "cacheRead": 0.5,
+      "output": 25
+    },
+    "claude-opus-4-8": {
+      "input": 5,
+      "cacheWrite": 6.25,
+      "cacheRead": 0.5,
+      "output": 25
+    },
+    "claude-sonnet-5-5": {
+      "input": 2,
+      "cacheWrite": 2.5,
+      "cacheRead": 0.1,
+      "output": 10
+    },
+    "unlisted": {
+      "input": 10,
+      "cacheWrite": 12.5,
+      "cacheRead": 1,
+      "output": 50
+    }
+  },
+  "promptVersion": "extract-1"
 }

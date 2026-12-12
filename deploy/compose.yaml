@@ -1,12 +1,16 @@
 # fitcarry.sasateguh.com. Run through deploy/deploy.sh, not by hand (ADR 0011).
 # The service and container names carry the project prefix: compose service names become aliases on the shared network.
-# state/ (SQLite, later) is a bind mount; the Anthropic key arrives later as run-time env from ../.env, never in the image.
+# state/ (SQLite) is a bind mount. The Anthropic key is run-time env from ../.env, never in the image; without it the
+# quote reader reports itself unavailable and samples plus manual entry keep working.
 services:
   fitcarry-server:
     image: fitcarry:${FITCARRY_TAG:-latest}
     container_name: fitcarry-server
     restart: unless-stopped
     user: "${FITCARRY_UID:?}:${FITCARRY_GID:?}"
+    env_file:
+      - path: ../.env
+        required: false
     environment:
       TZ: UTC
       GIT_SHA: ${FITCARRY_TAG:-unknown}
