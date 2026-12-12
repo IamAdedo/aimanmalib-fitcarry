@@ -21,3 +21,9 @@ cost per call, and total spend is capped (`config/limits.json`).
 ## Rollback
 Changing the model is one value in `config/model.json` followed by a rerun of the extraction eval. Another model is adopted only if
 it keeps the measured extraction accuracy target.
+
+## Price check (2026-12-12)
+Checked against https://platform.claude.com/docs/en/about-claude/pricing on 2026-12-12: Claude Opus 5.5 costs $4 per million
+input tokens, $5 per million for 5-minute cache writes, $0.20 per million for cache reads and $20 per million output tokens.
+These rows, plus the likely fallback models and an `unlisted` row priced at the most expensive tier, are in
+`config/model.json`.
