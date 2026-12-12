@@ -11,7 +11,8 @@
     "title": "Will your solar quote carry your home?",
     "subtitle": "Check before you pay.",
     "lead": "FitCarry reads an installer's quote, checks it against your appliances and your city's sunshine, and tells you whether the system will keep your lights on through the night.",
-    "status": "The checker is being built. Check back soon."
+    "status": "Enter the items on your quote and the appliances in your home. The check runs in your browser.",
+    "enterItems": "Enter items yourself"
   },
   "footer": {
     "language": "Language",
@@ -110,5 +111,271 @@
       "above_band": "The {above} price is above the range in public listings. What makes it higher?",
       "below_band": "The {below} price is below the range in public listings. Which brand and model is it?"
     }
+  },
+  "check": {
+    "title": "Check a quote",
+    "back": "Back",
+    "steps": {
+      "label": "Steps",
+      "items": "Your quote",
+      "home": "Your home",
+      "result": "Result"
+    },
+    "items": {
+      "title": "What is on the quote?",
+      "lead": "Type what the installer wrote. Leave a box empty when the quote does not say; FitCarry will ask about it.",
+      "add": "Add",
+      "remove": "Remove this line",
+      "qty": "Quantity",
+      "unitPrice": "Price each (₦)",
+      "warrantyYears": "Warranty (years)",
+      "kva": "Rating (kVA)",
+      "watts": "Rating (W)",
+      "systemVolts": "Battery voltage (V)",
+      "mpptMaxPvWatts": "Max solar input (W)",
+      "volts": "Voltage (V)",
+      "ah": "Capacity (Ah)",
+      "chemistry": "Type",
+      "panelWatts": "Panel size (W)",
+      "kind": "Item",
+      "label": "What it is",
+      "unknown": "Not stated",
+      "quoteTotal": "Quote total (₦), if printed",
+      "next": "Continue to your home",
+      "empty": "Add at least one line from the quote to continue."
+    },
+    "home": {
+      "title": "What will it power?",
+      "lead": "Start from a house like yours, then change the counts. Hours are for a normal day.",
+      "presets": "Start from",
+      "appliances": "Appliances",
+      "add": "Add one {name}",
+      "less": "One fewer {name}",
+      "count": "{name}: {count}",
+      "selected": "Your list",
+      "selectedEmpty": "Pick a house above or tap appliances to add them.",
+      "dayHours": "Hours by day",
+      "nightHours": "Hours at night",
+      "remove": "Remove {name}",
+      "other": "Something else",
+      "otherName": "Appliance name",
+      "otherWatts": "Watts",
+      "otherAdd": "Add appliance",
+      "where": "Where and when",
+      "city": "City",
+      "cityHint": "Sunshine for each month comes from NASA satellite records for this city.",
+      "nightHoursAll": "Hours the batteries must cover at night",
+      "grid": "How often is grid power on?",
+      "fuel": "What do you spend on generator fuel now?",
+      "fuelSpend": "I know my weekly spend",
+      "fuelWeekly": "Fuel per week (₦)",
+      "fuelGenerator": "Estimate it from my generator",
+      "generatorKva": "Generator size (kVA)",
+      "generatorHours": "Hours it runs a day",
+      "fuelPrice": "Petrol at ₦{price}/L, {publisher}, {period}.",
+      "pick": "Choose",
+      "next": "Check this quote",
+      "empty": "Add at least one appliance to check the quote."
+    },
+    "result": {
+      "title": "Result",
+      "lead": "Checked against {loads} appliances in {city}, {nightHours} hours of night.",
+      "cards": "The checks",
+      "edit": "Change the quote",
+      "editHome": "Change the appliances",
+      "start": "Start a new check"
+    }
+  },
+  "verdict": {
+    "looks_right": "Looks right",
+    "check_before_you_pay": "Check before you pay",
+    "dont_pay_yet": "Don't pay yet"
+  },
+  "status": {
+    "pass": "OK",
+    "tight": "Tight",
+    "warn": "Check",
+    "check": "Check",
+    "question": "Ask",
+    "fail": "Falls short",
+    "info": "Estimate",
+    "na": "Not checked"
+  },
+  "category": {
+    "inverter": "Inverter",
+    "battery": "Battery",
+    "panel": "Solar panel",
+    "protection": "Protection and fitting",
+    "other": "Other line"
+  },
+  "categoryPlural": {
+    "inverter": "inverter",
+    "battery": "batteries",
+    "panel": "panels"
+  },
+  "chemistry": {
+    "lifepo4": "Lithium (LiFePO4)",
+    "lithium": "Lithium, other",
+    "lead_acid": "Lead-acid",
+    "tubular": "Tubular",
+    "agm": "AGM",
+    "gel": "Gel"
+  },
+  "protection": {
+    "pv_dc_breaker": "solar DC breaker",
+    "battery_dc_breaker": "battery breaker or fuse",
+    "ac_breaker": "AC breaker or changeover",
+    "spd": "surge protector (SPD)",
+    "earthing": "earthing",
+    "cables": "cables",
+    "mounting": "panel mounting",
+    "labour": "installation labour",
+    "commissioning": "testing and handover"
+  },
+  "group": {
+    "lighting": "Lighting",
+    "cooling": "Fans and cooling",
+    "entertainment": "TV and sound",
+    "office": "Work and phones",
+    "kitchen": "Kitchen",
+    "laundry": "Laundry",
+    "water": "Water",
+    "security": "Security",
+    "personal": "Personal"
+  },
+  "card": {
+    "carry": "Carry",
+    "surge": "Starting surge",
+    "nightBattery": "Night battery",
+    "panels": "Panels in the worst month",
+    "voltage": "Voltage match",
+    "safety": "Safety items",
+    "payback": "Payback",
+    "priceCheck": "Price check"
+  },
+  "how": {
+    "title": "How we checked",
+    "carry": "Inverter watts ÷ the most your appliances draw at once (everything that runs together, plus the single biggest heavy appliance). OK from 1.25, tight from 1.0. If only kVA is given, watts = kVA × 0.8.",
+    "surge": "Peak draw plus the extra a motor pulls as it starts (fridge, freezer, pump), against the inverter's stated surge rating, or twice its rating if the quote does not say. Tight above 90% of it.",
+    "nightBattery": "Battery energy (volts × Ah) × the share you can safely use (LiFePO4 90%, other lithium 80%, lead-acid, tubular, AGM and gel 50%) × 90% inverter efficiency, against the energy your appliances use during the night hours. OK from 1.0, tight from 0.8.",
+    "panels": "Panel kWp × the month's peak sun hours × 0.75 for heat, dust and wiring, against the day's use plus the night's use refilled through the battery. Judged in the dullest month of the year for your city. OK from 1.0, tight from 0.7.",
+    "voltage": "The battery voltage must add up, in series, to the inverter's battery voltage, and the number of batteries must fill whole strings.",
+    "safety": "We look for a solar DC breaker, battery breaker or fuse, AC breaker, surge protector, earthing, cables, mounting, labour and commissioning. A missing surge protector, solar DC breaker or earthing is marked Check; the rest become questions.",
+    "payback": "Generator spend a month × the share of the year the system can cover (limited each month by the battery and the panels), against the quote total. No fuel price rises, no interest.",
+    "priceCheck": "Naira per panel watt, per usable battery kWh and per inverter kVA. Compared with a price range only when at least 3 dated public listings exist for that part.",
+    "sources": "Sources",
+    "sourceSun": "Monthly sunshine: NASA Prediction Of Worldwide Energy Resources, long-term monthly average of sunlight reaching the ground in {city}.",
+    "sourceAppliances": "Appliance watts: manufacturer and retailer specification pages, listed in the project's data files.",
+    "sourcePetrol": "Petrol price: {publisher}, {period}.",
+    "sourceRules": "Every threshold above is a setting in the project's rules file, not a fixed part of the code."
+  },
+  "chart": {
+    "title": "Solar output through the year",
+    "lead": "Bars: what the panels make each day in each month. Line: what your home needs a day.",
+    "need": "Need {kwh} kWh a day",
+    "worst": "Dullest month",
+    "table": "Show the numbers",
+    "month": "Month",
+    "made": "Panels make (kWh/day)",
+    "needCol": "Home needs (kWh/day)",
+    "none": "No panel output to show: the quote has no panels we could read."
+  },
+  "fix": {
+    "title": "To make this quote work",
+    "none": "Nothing to add: the inverter, batteries and panels cover your list.",
+    "inverter": "Use a {kva} kVA inverter ({watts} W) or larger.",
+    "batterySame": "Use {unitsTotal} of the same batteries ({series} in series × {parallel} strings), {unitsAdd} more than quoted.",
+    "batteryLifepo4": "Or use {unitsTotal} × {volts} V {ah} Ah lithium (LiFePO4) batteries.",
+    "panels": "Use {total} panels of {panelWatts} W, {add} more than quoted.",
+    "addedCost": "About ₦{cost} more at the quote's own prices."
+  },
+  "questionsBlock": {
+    "title": "Questions to ask your installer",
+    "none": "No open questions. Still ask for the warranty terms in writing.",
+    "copy": "Copy questions",
+    "copied": "Copied",
+    "whatsapp": "Send on WhatsApp",
+    "intro": "Questions about my solar quote:"
+  },
+  "disclaimer": "FitCarry checks the numbers in a quote. It is not an electrical inspection. Always use a qualified installer.",
+  "result": {
+    "reason": {
+      "fallback": "We could not read enough of the quote for this check.",
+      "carry": {
+        "ok": "{inverterWatts} W inverter for a peak of {peakWatts} W: {ratio} times what you need.",
+        "low_margin": "{inverterWatts} W inverter for a peak of {peakWatts} W: it carries the load with little to spare.",
+        "too_small": "Your appliances can draw {peakWatts} W at once; the inverter gives {inverterWatts} W.",
+        "missing": "The quote lists no inverter.",
+        "quantity_unknown": "The number of inverters is not stated.",
+        "no_rating": "The inverter's rating is not stated.",
+        "no_load": "No appliances to carry yet."
+      },
+      "surge": {
+        "ok": "Motor starts reach {surgeWatts} W; the inverter can give {capacityWatts} W for a moment.",
+        "near_limit": "Motor starts reach {surgeWatts} W, close to the {capacityWatts} W the inverter can give for a moment.",
+        "too_high": "Motor starts can pull {surgeWatts} W, more than the {capacityWatts} W the inverter can give.",
+        "no_inverter": "Needs an inverter rating to check."
+      },
+      "nightBattery": {
+        "ok": "{usableKwh} kWh usable for {nightKwh} kWh of night use: about {hours} hours.",
+        "short": "{usableKwh} kWh usable for {nightKwh} kWh of night use: about {hours} of {nightHours} hours.",
+        "missing": "The quote has no battery, so nothing runs after dark.",
+        "quantity_unknown": "The number of batteries is not stated.",
+        "no_rating": "The battery voltage and capacity are not stated.",
+        "no_night_load": "Nothing on your list runs at night."
+      },
+      "panelsWorstMonth": {
+        "ok": "{kwp} kWp makes {pvKwh} kWh a day in the dullest month; your home needs {needKwh} kWh.",
+        "short": "{kwp} kWp makes {pvKwh} kWh a day in the dullest month; your home needs {needKwh} kWh.",
+        "short_grid": "{kwp} kWp makes {pvKwh} kWh a day in the dullest month against {needKwh} kWh; the grid will have to fill the gap.",
+        "missing": "The quote has no solar panels to charge the batteries.",
+        "quantity_unknown": "The number of panels is not stated.",
+        "no_rating": "The panel wattage is not stated.",
+        "no_load": "No appliances to power yet."
+      },
+      "panelRatio": {
+        "low": "{kwp} kWp of panels for a {inverterKw} kW inverter is a small array."
+      },
+      "mppt": {
+        "no_data": "The charge controller's maximum solar input is not stated.",
+        "over_limit": "{pvWatts} W of panels on a {limitWatts} W charge controller."
+      },
+      "voltage": {
+        "ok": "{units} × {unitVolts} V batteries make {series} in series for the {inverterVolts} V inverter.",
+        "mixed_voltage": "The batteries have different voltages.",
+        "not_whole_series": "{unitVolts} V batteries cannot add up to {inverterVolts} V.",
+        "qty_not_multiple": "{units} × {unitVolts} V batteries for a {inverterVolts} V inverter: it needs them in groups of {series}.",
+        "mixed_battery": "The quote mixes battery types or sizes in one bank.",
+        "quantity_unknown": "The number of batteries is not stated.",
+        "no_voltage": "The inverter or battery voltage is not stated.",
+        "no_battery": "No battery to match."
+      },
+      "safety": {
+        "ok": "Breakers, surge protection, earthing and fitting are all listed.",
+        "missing_key": "Not listed: {missingKey}.",
+        "missing_other": "Not listed: {missingOther}."
+      },
+      "warranty": {
+        "missing": "No warranty years for the {categories}."
+      },
+      "payback": {
+        "estimate": "Fuel now about ₦{generatorMonthly} a month; the system covers about {meanCoverage}% of it. The quote of ₦{total} pays back in about {months} months.",
+        "no_savings": "With this system the generator would still run as much as now, so there is no saving to pay back the quote.",
+        "no_price": "Fuel now about ₦{generatorMonthly} a month. Add prices to the quote lines to see the payback.",
+        "no_fuel": "Add your weekly fuel spend on the previous step to see the payback."
+      },
+      "priceCheck": {
+        "metrics_only": "{parts}. Not enough dated public prices yet to compare.",
+        "within_band": "Prices sit within the range of public listings.",
+        "above_band": "Above the range of public listings: {above}.",
+        "below_band": "Below the range of public listings: {below}.",
+        "no_price": "No prices on the quote lines."
+      }
+    }
+  },
+  "priceParts": {
+    "panel": "panels ₦{panelPerWatt}/W",
+    "battery": "batteries ₦{batteryPerUsableKwh} per usable kWh",
+    "inverter": "inverter ₦{inverterPerKva}/kVA"
   }
 }
