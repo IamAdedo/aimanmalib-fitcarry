@@ -17,7 +17,8 @@
     "test:e2e": "playwright test",
     "data:irradiance": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-irradiance.ts",
     "eval:render": "tsx eval/extract/render.ts",
-    "eval:extract": "tsx eval/extract/run.ts"
+    "eval:extract": "tsx eval/extract/run.ts",
+    "eval:samples": "tsx eval/extract/read-samples.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

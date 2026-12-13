@@ -1,10 +1,11 @@
 {
-  "_doc": "Extraction eval (PRD 5.4, H2). Main fields are the ones the engine uses; a field counts when the golden truth has a value. Numbers match within numberTolerance (relative). coreCategories must match on category and quantity every time. Targets are the H2 goals; the report marks a run that misses them.",
+  "_doc": "Extraction eval (PRD 5.4, H2). Main fields are the ones the engine uses; a field counts when the golden truth has a value. Numbers match within numberTolerance (relative). coreCategories must match on category and quantity every time. Targets are the H2 goals; the report marks a run that misses them. sampleReadingFile: where npm run eval:samples keeps the model's one reading of each one-tap sample's document (the sample ids come from config/check.json, each read from the golden case with the same id).",
   "extract": {
     "sourceDir": "eval/extract/src",
     "docsDir": "eval/extract/docs",
     "manifestFile": "manifest.json",
     "reportDir": "docs/eval",
+    "sampleReadingFile": "data/samples/read-{id}.json",
     "mainItemFields": ["category", "quantity", "unit_price", "line_total"],
     "mainSpecFields": ["w", "kva", "kw", "v", "ah", "kwh", "chemistry"],
     "mainQuoteFields": ["quote_total"],

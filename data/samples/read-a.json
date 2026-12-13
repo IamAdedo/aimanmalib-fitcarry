@@ -1,0 +1,116 @@
+{
+  "_doc": "The model's one reading of this sample's document, kept as read (npm run eval:samples). The one-tap sample itself is the hand-entered file next to it; tests/samples-golden.test.ts checks that this reading has the sample's quote total and its inverter, battery and panel lines.",
+  "sample": "a",
+  "document": "eval/extract/docs/a.png",
+  "documentHash": "df54325ad462975b6f8dba9eb689e51002664b97eaf36117d2cf3a74891deded",
+  "model": "claude-opus-5-5",
+  "servedBy": "claude-opus-5-5",
+  "promptVersion": "extract-3",
+  "readAt": "2026-12-13T17:49:08.354Z",
+  "stopReason": "end_turn",
+  "usd": 0.04676,
+  "reading": {
+    "currency": "NGN",
+    "items": [
+      {
+        "category": "inverter",
+        "description": "5kVA 48V hybrid inverter (4000W)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {
+          "w": 4000,
+          "kva": 5,
+          "kw": null,
+          "v": 48,
+          "ah": null,
+          "kwh": null,
+          "chemistry": null,
+          "mppt_max_pv_w": null,
+          "surge_w": null,
+          "idle_w": null
+        },
+        "unit_price": 650000,
+        "line_total": 650000,
+        "warranty_years": 1,
+        "confidence": "high",
+        "source_text": "5kVA 48V hybrid inverter (4000W) 1 650,000 650,000 1 yr"
+      },
+      {
+        "category": "battery",
+        "description": "12V 200Ah tubular battery",
+        "brand": null,
+        "model": null,
+        "quantity": 2,
+        "spec": {
+          "w": null,
+          "kva": null,
+          "kw": null,
+          "v": 12,
+          "ah": 200,
+          "kwh": null,
+          "chemistry": "tubular",
+          "mppt_max_pv_w": null,
+          "surge_w": null,
+          "idle_w": null
+        },
+        "unit_price": 380000,
+        "line_total": 760000,
+        "warranty_years": 1,
+        "confidence": "high",
+        "source_text": "12V 200Ah tubular battery 2 380,000 760,000 1 yr"
+      },
+      {
+        "category": "panel",
+        "description": "550W mono solar panel",
+        "brand": null,
+        "model": null,
+        "quantity": 2,
+        "spec": {
+          "w": 550,
+          "kva": null,
+          "kw": null,
+          "v": null,
+          "ah": null,
+          "kwh": null,
+          "chemistry": null,
+          "mppt_max_pv_w": null,
+          "surge_w": null,
+          "idle_w": null
+        },
+        "unit_price": 120000,
+        "line_total": 240000,
+        "warranty_years": null,
+        "confidence": "high",
+        "source_text": "550W mono solar panel 2 120,000 240,000"
+      },
+      {
+        "category": "labour",
+        "description": "Installation and workmanship",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {
+          "w": null,
+          "kva": null,
+          "kw": null,
+          "v": null,
+          "ah": null,
+          "kwh": null,
+          "chemistry": null,
+          "mppt_max_pv_w": null,
+          "surge_w": null,
+          "idle_w": null
+        },
+        "unit_price": 150000,
+        "line_total": 150000,
+        "warranty_years": null,
+        "confidence": "high",
+        "source_text": "Installation and workmanship 1 150,000 150,000"
+      }
+    ],
+    "quote_total": 1800000,
+    "vat_included": null,
+    "unreadable": []
+  }
+}
