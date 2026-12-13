@@ -17,7 +17,7 @@ export default async function SharedMissing() {
         <div className="flow shared--missing">
           <h1 className="shared__title">{t("shared.missingTitle")}</h1>
           <p>{t("shared.missingText", { days: limits.retentionDays.share })}</p>
-          <Link className="btn btn--primary" href="/check?step=items">
+          <Link className="btn btn--primary" href="/check?step=items" prefetch={false}>
             {t("shared.cta")}
           </Link>
         </div>
