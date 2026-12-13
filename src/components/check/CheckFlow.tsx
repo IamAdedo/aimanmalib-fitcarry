@@ -26,6 +26,14 @@ function moveTo(href: string, how: "push" | "replace") {
   else window.history.replaceState(null, "", href);
 }
 
+// Next.js links the History API to its router in an effect of its own, which runs after this component's effects on the
+// first render; an address written before that is not seen by useSearchParams (a live /check?sample=nope kept its
+// address). Effects therefore write on the next task, and give the timer back when they are undone.
+function moveSoon(href: string): () => void {
+  const id = window.setTimeout(() => moveTo(href, "replace"), 0);
+  return () => window.clearTimeout(id);
+}
+
 export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Catalog; locale: Locale; readerOn?: boolean }) {
   const pathname = usePathname();
   const params = useSearchParams();
@@ -58,8 +66,8 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setDraft(next);
     }
-    moveTo(stepHref(pathname, sample ? "result" : "items"), "replace");
     window.scrollTo({ top: 0 });
+    return moveSoon(stepHref(pathname, sample ? "result" : "items"));
   }, [sampleParam, catalog.samples, pathname]);
 
   // Any edit makes the quote the buyer's own, so the made-up note goes away.
@@ -91,7 +99,7 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
   const held = waiting && requested !== "items";
   // Point the address at step 1 too, so confirming the last line does not jump to the step the URL asked for.
   useEffect(() => {
-    if (held) moveTo(stepHref(pathname, "items"), "replace");
+    if (held) return moveSoon(stepHref(pathname, "items"));
   }, [held, pathname]);
 
   const go = useCallback(
