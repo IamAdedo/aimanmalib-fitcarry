@@ -27,6 +27,12 @@ export function NumberField({
   const id = useId();
   // The typed text is kept as typed ("4." while typing 4.5); the number goes up to the form.
   const [text, setText] = useState(value === null || value === undefined ? "" : String(value));
+  // A value set from outside (the quote reader fills the total) replaces the text; the field's own typing does not.
+  const [seen, setSeen] = useState(value ?? null);
+  if ((value ?? null) !== seen) {
+    setSeen(value ?? null);
+    setText(value === null || value === undefined ? "" : String(value));
+  }
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
@@ -39,8 +45,10 @@ export function NumberField({
           value={text}
           placeholder={placeholder}
           onChange={(e) => {
+            const parsed = parseNumber(e.target.value);
             setText(e.target.value);
-            onValue(parseNumber(e.target.value));
+            setSeen(parsed);
+            onValue(parsed);
           }}
         />
         {suffix ? <span className="field__suffix" aria-hidden="true">{suffix}</span> : null}
