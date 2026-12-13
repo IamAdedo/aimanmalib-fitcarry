@@ -15,7 +15,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "data:irradiance": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-irradiance.ts"
+    "data:irradiance": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-irradiance.ts",
+    "eval:render": "tsx eval/extract/render.ts",
+    "eval:extract": "tsx eval/extract/run.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
@@ -31,6 +33,7 @@
   "devDependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
     "@playwright/test": "1.65.2",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^22.20.8",
@@ -38,6 +41,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }

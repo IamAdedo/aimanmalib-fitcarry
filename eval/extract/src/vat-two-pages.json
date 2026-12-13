@@ -1,0 +1,178 @@
+{
+  "_doc": "Golden quote for the extraction eval (PRD 5.4). Made up: the installer, customer and brands are fictional. 'truth' is the reading a perfect reader returns; the document is drawn from it, so the answer is exact.",
+  "id": "vat-two-pages",
+  "title": "Two-page PDF: VAT added, labour and commissioning on one line",
+  "render": {
+    "template": "invoice",
+    "format": "pdf",
+    "breakBefore": 11
+  },
+  "installer": {
+    "name": "Testbed Solar Ventures",
+    "address": "21 Fiction Avenue, Bodija, Ibadan",
+    "phone": "0800 000 0404"
+  },
+  "customer": "Customer name withheld",
+  "date": "2026-12-06",
+  "ref": "TSV-1406",
+  "vat": {
+    "rate": 0.075,
+    "subtotal": 6790000,
+    "amount": 509250
+  },
+  "terms": [
+    "Prices valid for 14 days.",
+    "70% deposit before installation, balance on completion.",
+    "Warranty applies from the day of commissioning."
+  ],
+  "truth": {
+    "currency": "NGN",
+    "items": [
+      {
+        "category": "inverter",
+        "description": "6kVA 48V hybrid inverter (6000W)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {
+          "kva": 6,
+          "w": 6000,
+          "v": 48
+        },
+        "unit_price": 1150000,
+        "line_total": 1150000,
+        "warranty_years": 2
+      },
+      {
+        "category": "battery",
+        "description": "51.2V 200Ah LiFePO4 battery (10.24kWh)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {
+          "v": 51.2,
+          "ah": 200,
+          "kwh": 10.24,
+          "chemistry": "lifepo4"
+        },
+        "unit_price": 3400000,
+        "line_total": 3400000,
+        "warranty_years": 5
+      },
+      {
+        "category": "panel",
+        "description": "550W mono solar panel",
+        "brand": null,
+        "model": null,
+        "quantity": 10,
+        "spec": {
+          "w": 550
+        },
+        "unit_price": 125000,
+        "line_total": 1250000,
+        "warranty_years": 10
+      },
+      {
+        "category": "dc_breaker_pv",
+        "description": "DC breaker, PV string",
+        "brand": null,
+        "model": null,
+        "quantity": 2,
+        "spec": {},
+        "unit_price": 25000,
+        "line_total": 50000,
+        "warranty_years": null
+      },
+      {
+        "category": "dc_breaker_battery",
+        "description": "DC breaker, battery",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 45000,
+        "line_total": 45000,
+        "warranty_years": null
+      },
+      {
+        "category": "ac_breaker",
+        "description": "AC breaker",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 20000,
+        "line_total": 20000,
+        "warranty_years": null
+      },
+      {
+        "category": "spd",
+        "description": "Surge protection device",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 35000,
+        "line_total": 35000,
+        "warranty_years": null
+      },
+      {
+        "category": "changeover",
+        "description": "Changeover switch",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 60000,
+        "line_total": 60000,
+        "warranty_years": null
+      },
+      {
+        "category": "earthing",
+        "description": "Earthing kit",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 80000,
+        "line_total": 80000,
+        "warranty_years": null
+      },
+      {
+        "category": "cable",
+        "description": "6mm PV cable (metres)",
+        "brand": null,
+        "model": null,
+        "quantity": 100,
+        "spec": {},
+        "unit_price": 1500,
+        "line_total": 150000,
+        "warranty_years": null
+      },
+      {
+        "category": "mounting",
+        "description": "Panel mounting kit",
+        "brand": null,
+        "model": null,
+        "quantity": 10,
+        "spec": {},
+        "unit_price": 15000,
+        "line_total": 150000,
+        "warranty_years": null
+      },
+      {
+        "category": "labour",
+        "description": "Installation, labour and commissioning",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 400000,
+        "line_total": 400000,
+        "warranty_years": null
+      }
+    ],
+    "quote_total": 7299250,
+    "vat_included": true
+  }
+}

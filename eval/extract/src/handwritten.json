@@ -1,0 +1,77 @@
+{
+  "_doc": "Golden quote for the extraction eval (PRD 5.4). Made up: the installer, customer and brands are fictional. 'truth' is the reading a perfect reader returns; the document is drawn from it, so the answer is exact.",
+  "id": "handwritten",
+  "title": "Handwritten quote on lined paper",
+  "render": {
+    "template": "handwritten",
+    "format": "png"
+  },
+  "installer": {
+    "name": "Sample Solar Ltd",
+    "address": "12 Example Close, Ikeja, Lagos",
+    "phone": "0800 000 0101"
+  },
+  "customer": "Customer name withheld",
+  "date": "2026-12-04",
+  "ref": "\u2014",
+  "truth": {
+    "currency": "NGN",
+    "items": [
+      {
+        "category": "inverter",
+        "description": "2.5kVA 24V inverter",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {
+          "kva": 2.5,
+          "v": 24
+        },
+        "unit_price": 350000,
+        "line_total": 350000,
+        "warranty_years": null
+      },
+      {
+        "category": "battery",
+        "description": "12V 150Ah AGM battery",
+        "brand": null,
+        "model": null,
+        "quantity": 2,
+        "spec": {
+          "v": 12,
+          "ah": 150,
+          "chemistry": "agm"
+        },
+        "unit_price": 240000,
+        "line_total": 480000,
+        "warranty_years": null
+      },
+      {
+        "category": "panel",
+        "description": "400W panel",
+        "brand": null,
+        "model": null,
+        "quantity": 3,
+        "spec": {
+          "w": 400
+        },
+        "unit_price": 85000,
+        "line_total": 255000,
+        "warranty_years": null
+      },
+      {
+        "category": "labour",
+        "description": "Workmanship",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 70000,
+        "line_total": 70000,
+        "warranty_years": null
+      }
+    ],
+    "quote_total": 1155000,
+    "vat_included": null
+  }
+}

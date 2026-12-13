@@ -1,0 +1,82 @@
+{
+  "_doc": "Golden quote for the extraction eval (PRD 5.4). Made up: the installer, customer and brands are fictional. 'truth' is the reading a perfect reader returns; the document is drawn from it, so the answer is exact.",
+  "id": "whatsapp",
+  "title": "Quote sent as WhatsApp chat text with prices in thousands",
+  "render": {
+    "template": "whatsapp",
+    "format": "text"
+  },
+  "installer": {
+    "name": "Example Energy Co.",
+    "address": "4 Placeholder Road, Wuse 2, Abuja",
+    "phone": "0800 000 0202"
+  },
+  "customer": "Customer name withheld",
+  "date": "2026-12-05",
+  "ref": "\u2014",
+  "chat": [
+    "Good morning sir, here is the breakdown for your 3.5kva system",
+    "3.5kva 24v hybrid inverter - 520k\n2 pcs 12v 200ah tubular battery @ 360k each\n4 x 450w mono panels - 90k each\nInstallation 150k",
+    "Total = 1,750,000 naira. Thank you"
+  ],
+  "truth": {
+    "currency": "NGN",
+    "items": [
+      {
+        "category": "inverter",
+        "description": "3.5kva 24v hybrid inverter",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {
+          "kva": 3.5,
+          "v": 24
+        },
+        "unit_price": 520000,
+        "line_total": 520000,
+        "warranty_years": null
+      },
+      {
+        "category": "battery",
+        "description": "12v 200ah tubular battery",
+        "brand": null,
+        "model": null,
+        "quantity": 2,
+        "spec": {
+          "v": 12,
+          "ah": 200,
+          "chemistry": "tubular"
+        },
+        "unit_price": 360000,
+        "line_total": null,
+        "warranty_years": null
+      },
+      {
+        "category": "panel",
+        "description": "450w mono panels",
+        "brand": null,
+        "model": null,
+        "quantity": 4,
+        "spec": {
+          "w": 450
+        },
+        "unit_price": 90000,
+        "line_total": null,
+        "warranty_years": null
+      },
+      {
+        "category": "labour",
+        "description": "Installation",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 150000,
+        "line_total": 150000,
+        "warranty_years": null
+      }
+    ],
+    "quote_total": 1750000,
+    "vat_included": null
+  }
+}

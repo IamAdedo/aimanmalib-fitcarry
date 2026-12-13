@@ -1,0 +1,14 @@
+{
+  "_doc": "Golden quote for the extraction eval (PRD 5.4): sample A photographed on a phone (tilted, slightly blurred, noisy, low JPEG quality). The truth is sample A's.",
+  "id": "a-photo",
+  "title": "Sample A taken as a phone photo",
+  "base": "a",
+  "render": {
+    "format": "photo",
+    "rotateDeg": 3,
+    "blurSigma": 0.8,
+    "noise": 14,
+    "jpegQuality": 70,
+    "darken": 0.88
+  }
+}

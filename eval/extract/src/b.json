@@ -1,0 +1,168 @@
+{
+  "_doc": "Golden quote for the extraction eval (PRD 5.4). Made up: the installer, customer and brands are fictional. 'truth' is the reading a perfect reader returns; the document is drawn from it, so the answer is exact.",
+  "id": "b",
+  "title": "Sample B: lithium system with every protective part listed",
+  "render": {
+    "template": "invoice",
+    "format": "pdf"
+  },
+  "installer": {
+    "name": "Example Energy Co.",
+    "address": "4 Placeholder Road, Wuse 2, Abuja",
+    "phone": "0800 000 0202"
+  },
+  "customer": "Customer name withheld",
+  "date": "2026-12-02",
+  "ref": "EEC-2207",
+  "includedWord": "Included",
+  "truth": {
+    "currency": "NGN",
+    "items": [
+      {
+        "category": "inverter",
+        "description": "5kVA 48V hybrid inverter, 5000W, MPPT max PV input 6500W",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {
+          "kva": 5,
+          "w": 5000,
+          "v": 48,
+          "mppt_max_pv_w": 6500
+        },
+        "unit_price": 780000,
+        "line_total": 780000,
+        "warranty_years": 2
+      },
+      {
+        "category": "battery",
+        "description": "51.2V 100Ah LiFePO4 lithium battery",
+        "brand": null,
+        "model": null,
+        "quantity": 2,
+        "spec": {
+          "v": 51.2,
+          "ah": 100,
+          "chemistry": "lifepo4"
+        },
+        "unit_price": 1250000,
+        "line_total": 2500000,
+        "warranty_years": 5
+      },
+      {
+        "category": "panel",
+        "description": "550W mono solar panel",
+        "brand": null,
+        "model": null,
+        "quantity": 8,
+        "spec": {
+          "w": 550
+        },
+        "unit_price": 120000,
+        "line_total": 960000,
+        "warranty_years": 10
+      },
+      {
+        "category": "dc_breaker_pv",
+        "description": "DC breaker for the panel string (included)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": null,
+        "line_total": null,
+        "warranty_years": null
+      },
+      {
+        "category": "dc_breaker_battery",
+        "description": "DC breaker for the battery (included)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": null,
+        "line_total": null,
+        "warranty_years": null
+      },
+      {
+        "category": "ac_breaker",
+        "description": "AC breaker on the output (included)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": null,
+        "line_total": null,
+        "warranty_years": null
+      },
+      {
+        "category": "spd",
+        "description": "Surge protection device (included)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": null,
+        "line_total": null,
+        "warranty_years": null
+      },
+      {
+        "category": "earthing",
+        "description": "Earthing rod and cable (included)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": null,
+        "line_total": null,
+        "warranty_years": null
+      },
+      {
+        "category": "cable",
+        "description": "PV and battery cables (included)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": null,
+        "line_total": null,
+        "warranty_years": null
+      },
+      {
+        "category": "mounting",
+        "description": "Roof mounting rails and clamps (included)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": null,
+        "line_total": null,
+        "warranty_years": null
+      },
+      {
+        "category": "labour",
+        "description": "Installation labour",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 200000,
+        "line_total": 200000,
+        "warranty_years": null
+      },
+      {
+        "category": "commissioning",
+        "description": "Testing and commissioning (included)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": null,
+        "line_total": null,
+        "warranty_years": null
+      }
+    ],
+    "quote_total": 4440000,
+    "vat_included": null
+  }
+}
