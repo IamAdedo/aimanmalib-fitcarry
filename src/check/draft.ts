@@ -162,6 +162,7 @@ export function toEngineInput(draft: Draft, catalog: Catalog): EngineInput {
     psh: cityPsh(catalog, draft.cityId),
     nightHours: draft.nightHours,
     grid: draft.grid,
+    priceBands: catalog.priceBands,
     fuel:
       fuel.mode === "spend"
         ? fuel.weeklySpend && fuel.weeklySpend > 0

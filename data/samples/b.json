@@ -12,12 +12,12 @@
     "weeklySpend": 40000
   },
   "presetId": "family_house",
-  "quoteTotal": 4760000,
+  "quoteTotal": 4440000,
   "items": [
     {
       "category": "inverter",
       "qty": 1,
-      "unitPrice": 1100000,
+      "unitPrice": 780000,
       "warrantyYears": 2,
       "kva": 5,
       "watts": 5000,

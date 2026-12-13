@@ -162,7 +162,7 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
             t={t}
             monthNames={monthNames}
             lead={resultLead(t, draft, city)}
-            sources={resultSources(t, catalog, city)}
+            sources={resultSources(t, catalog, city, locale)}
           />
           {readerOn ? <AskPanel draft={draft} catalog={catalog} t={t} update={update} /> : null}
           <ShareBlock draft={draft} locale={locale} verdict={t(`verdict.${result.verdict}`)} t={t} />

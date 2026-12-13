@@ -51,6 +51,9 @@ type that instead, which is the more accurate input.
 
 ## Price bands
 
-The price check shows a band only when at least three dated public listings exist for a category
-(`config/rules.json` → `priceCheck.minSourcesPerCategory`). No listings are stored yet, so the price check shows the metrics
-(₦ per panel watt, ₦ per usable kWh, ₦ per kVA) without a band.
+`data/harga/<category>.json` (harga = price) holds dated listings from Nigerian solar shops' own product pages, read by
+hand once on 2026-12-13 with robots.txt respected (ADR 0026): three 550 W panels, three 5 kWh LiFePO4 batteries and three
+5 kVA hybrid inverters, each with its URL, date and the line as read. The price check compares a quote with the range
+these give (cheapest to dearest, widened by `config/rules.json` → `priceCheck.bandMargin` each way) only when a category
+has at least `priceCheck.minSourcesPerCategory` distinct pages. Listings found: panels 3, batteries 3, inverters 3
+(retrieved 2026-12-13).

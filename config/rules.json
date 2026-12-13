@@ -117,6 +117,7 @@
   },
   "priceCheck": {
     "minSourcesPerCategory": 3,
+    "bandMargin": 0.25,
     "showWithoutBands": false
   },
   "fix": {

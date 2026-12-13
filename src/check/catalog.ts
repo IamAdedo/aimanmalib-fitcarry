@@ -5,8 +5,12 @@ import generatorsData from "@data/generators.json";
 import fuelData from "@data/fuel.json";
 import citiesData from "@data/cities.json";
 import presetsData from "@config/presets.json";
+import panelPrices from "@data/harga/panel.json";
+import batteryPrices from "@data/harga/battery.json";
+import inverterPrices from "@data/harga/inverter.json";
 import rules from "@config/rules.json";
-import type { Chemistry, Load, ProtectionKind } from "@/engine";
+import type { Chemistry, Load, PriceBand, PricedCategory, ProtectionKind } from "@/engine";
+import { buildPriceBands, type PriceListingFile, type PriceSources } from "./price-bands";
 import type { Sample } from "./samples";
 
 export interface Appliance {
@@ -47,6 +51,9 @@ export interface Catalog {
   protectionKinds: ProtectionKind[];
   nightHoursDefault: number;
   grids: string[];
+  /** Price ranges from dated public shop listings (data/harga), compared with the quote's own prices. */
+  priceBands: Partial<Record<PricedCategory, PriceBand>>;
+  priceSources: PriceSources | null;
   /** Made-up quotes for the "Try a made-up quote" buttons, in the order config/check.json lists them. */
   samples: Sample[];
 }
@@ -68,6 +75,7 @@ export function buildCatalog(
   defaultCityId: string,
   samples: Sample[] = [],
 ): Catalog {
+  const prices = buildPriceBands([panelPrices, batteryPrices, inverterPrices] as PriceListingFile[], rules);
   const cities = citiesData.cities
     .map((c) => ({ id: c.id, name: c.name, state: c.state, psh: pshFor(c.id) }))
     .filter((c): c is City => Array.isArray(c.psh) && c.psh.length === 12)
@@ -89,6 +97,8 @@ export function buildCatalog(
     protectionKinds: rules.checks.safety.expected as ProtectionKind[],
     nightHoursDefault: rules.inputs.nightHoursDefault,
     grids: rules.inputs.gridOptions,
+    priceBands: prices.bands,
+    priceSources: prices.sources,
     samples: samples.filter((x) => cities.some((c) => c.id === x.cityId)),
   };
 }

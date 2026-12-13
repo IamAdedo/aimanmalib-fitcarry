@@ -1,6 +1,7 @@
 // What the result page shows around the engine result: the lead line, month names and source lines. Shared by the
 // check flow and the read-only shared page (/s/<id>) so both read the same.
 import { localeTag, type Locale } from "@/config/site";
+import { defaultRules as rules } from "@/engine";
 import type { Catalog, City } from "./catalog";
 import type { Draft } from "./draft";
 
@@ -21,8 +22,19 @@ export function resultLead(t: T, draft: Draft, city: City): string {
   return draft.sampleId ? t("samples.resultLead", { lead }) : lead;
 }
 
-export function resultSources(t: T, catalog: Catalog, city: City) {
+/** Where the price bands came from: the shops and the month their pages were read. Empty when no listings back a band. */
+function pricesSource(t: T, catalog: Catalog, locale: Locale): string {
+  const s = catalog.priceSources;
+  if (!s) return "";
+  const when = new Intl.DateTimeFormat(localeTag(locale), { month: "long", year: "numeric", timeZone: "UTC" }).format(
+    new Date(`${s.retrieved}T12:00:00Z`),
+  );
+  return t("how.sourcePrices", { count: s.shops.length, shops: s.shops.join(", "), when, margin: Math.round(rules.priceCheck.bandMargin * 100) });
+}
+
+export function resultSources(t: T, catalog: Catalog, city: City, locale: Locale) {
   return {
+    prices: pricesSource(t, catalog, locale),
     sun: t("how.sourceSun", { city: city.name }),
     appliances: t("how.sourceAppliances"),
     petrol: t("how.sourcePetrol", { publisher: catalog.petrol.publisher, period: catalog.petrol.period }),

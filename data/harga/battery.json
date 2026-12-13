@@ -1,0 +1,40 @@
+{
+  "_doc": "Dated public prices from Nigerian solar shops, read once by hand on the shop's own product page (robots.txt allowed it). The price check compares a quote with the range these give. Add or replace listings here; at least config/rules.json priceCheck.minSourcesPerCategory distinct sources are needed for a band.",
+  "category": "battery",
+  "unit": "NGN per usable battery kWh",
+  "listings": [
+    {
+      "product": "Mercury Lithium LiFePO4 51.2V 100Ah 5kWh",
+      "shop": "Mercury Direct",
+      "volts": 51.2,
+      "ah": 100,
+      "chemistry": "lifepo4",
+      "price": 1150000,
+      "source": "https://mercurydirect.com.ng/product/mercury-lithium-lifepo4-51-2v-100ah-5kwh/",
+      "retrieved": "2026-12-13",
+      "readAs": "Mercury Lithium LiFePO₄ 51.2V 100Ah — 5kWh ₦ 1,150,000.00"
+    },
+    {
+      "product": "PYLONTECH 5kWh-48V (UF 5000) Stackable Lithium Battery",
+      "shop": "Thrillhouse Nigeria",
+      "volts": 51.2,
+      "ah": 100,
+      "chemistry": "lifepo4",
+      "price": 1120000,
+      "source": "https://www.thrillhouse.com.ng/shop/alternative-energy/inverter-solar-battery/inverter-batterystackable/pylontech-5kwh-stackable-lithium-battery/",
+      "retrieved": "2026-12-13",
+      "readAs": "PYLONTECH 5kWh-48V (UF 5000) Stackable Lithium Battery, 51.2-100Ah ₦ 1,120,000.00"
+    },
+    {
+      "product": "EPEVER 5.12kWh 51.2V 100Ah Lithium Battery",
+      "shop": "ShopSolar",
+      "volts": 51.2,
+      "ah": 100,
+      "chemistry": "lifepo4",
+      "price": 1455000,
+      "source": "https://shopsolar.com.ng/product/epever-5-12kwh-51-2v-100ah-lithium-battery/",
+      "retrieved": "2026-12-13",
+      "readAs": "EPEVER 5.12kWh 51.2V 100Ah Lithium Battery ₦ 1,455,000.00"
+    }
+  ]
+}
