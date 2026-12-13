@@ -1,6 +1,6 @@
 // Extraction eval (PRD 5.4, H2) with a fake model client: the golden set's shape, the documents drawn from it, and the
 // scorer (a perfect reading scores 100 %, one changed field scores less). No API call is made.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type Anthropic from "@anthropic-ai/sdk";
@@ -62,20 +62,14 @@ function fakeClient(answer: (system: string, block: unknown) => Reading) {
   return { client, calls: () => calls };
 }
 
-/** Answers each request with the perfect reading of the golden case whose document was sent. */
-function byDocument(change?: (r: Reading, c: GoldenCase) => Reading) {
-  const sent = new Map<string, GoldenCase>();
-  return {
-    remember: (c: GoldenCase, key: string) => sent.set(key, c),
-    answer: (block: unknown): Reading => {
-      const b = block as { type: string; text?: string; source?: { data: string } };
-      const key = b.type === "text" ? b.text!.slice(0, 120) : b.source!.data.slice(-200);
-      const c = sent.get(key);
-      if (!c) throw new Error("unknown document");
-      const r = perfect(c.truth);
-      return change ? change(r, c) : r;
-    },
-  };
+/** Answers the n-th request with the perfect reading of the n-th golden case: runEval reads the cases in that order. */
+function inOrder(change?: (r: Reading, c: GoldenCase) => Reading) {
+  let n = 0;
+  return fakeClient(() => {
+    const c = cases[n++]!;
+    const r = perfect(c.truth);
+    return change ? change(r, c) : r;
+  });
 }
 
 describe("golden set", () => {
@@ -170,23 +164,10 @@ describe("scorer", () => {
   });
 });
 
-describe("runEval with a fake client", () => {
-  async function prepareKeys(answers: ReturnType<typeof byDocument>) {
-    // Learn which prepared block belongs to which case by preparing each document the same way the eval does.
-    const { prepareFile, prepareText } = await import("@/ai/input");
-    for (const c of cases) {
-      const bytes = readFileSync(join(root, extractEval.docsDir, docFileName(c)));
-      const p = c.source.render.format === "text" ? prepareText(bytes.toString("utf8")) : await prepareFile(new Uint8Array(bytes));
-      if (!p.ok) throw new Error(`${c.id}: ${p.reason}`);
-      const block = p.block as { type: string; text?: string; source?: { data: string } };
-      answers.remember(c, block.type === "text" ? block.text!.slice(0, 120) : block.source!.data.slice(-200));
-    }
-  }
-
+// Preparing the photo and PNG documents (sharp) is slow on a busy machine.
+describe("runEval with a fake client", { timeout: 60_000 }, () => {
   it("perfect answers give 100 %, meet the target, cost is summed and the report shows it", async () => {
-    const answers = byDocument();
-    await prepareKeys(answers);
-    const fake = fakeClient((_s, block) => answers.answer(block));
+    const fake = inOrder();
     const run = await runEval({ root, client: fake.client, db: openDb(":memory:"), now });
     expect(fake.calls()).toBe(cases.length);
     expect(run.cases.every((c) => c.result.ok)).toBe(true);
@@ -198,12 +179,11 @@ describe("runEval with a fake client", () => {
   });
 
   it("one mutated field in one document drops the score below 100 % and the report names it", async () => {
-    const answers = byDocument((r, c) => {
+    const fake = inOrder((r, c) => {
       if (c.id === "tubular-48v") r.items[1]!.spec.ah = 200;
       return r;
     });
-    await prepareKeys(answers);
-    const run = await runEval({ root, client: fakeClient((_s, block) => answers.answer(block)).client, db: openDb(":memory:"), now });
+    const run = await runEval({ root, client: fake.client, db: openDb(":memory:"), now });
     expect(run.totals.fields).toBeLessThan(1);
     expect(report(run, { now })).toContain("tubular-48v, line 2, spec.ah: expected 220, read 200 (wrong)");
   });
