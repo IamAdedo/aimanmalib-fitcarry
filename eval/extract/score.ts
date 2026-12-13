@@ -25,7 +25,18 @@ export function sameValue(expected: Value, got: Value, tolerance = cfg.numberTol
 
 type FieldPair = { field: string; expected: Value; got: Value };
 
-function itemFields(truth: TruthItem, read: ReadItem | undefined): FieldPair[] {
+/** A one-unit line with a single price written ("Inverter - 520k") does not say whether that price is the unit price or
+ * the line total, and the prompt only asks the reader to leave the unwritten one null. So for such a line the price
+ * counts in either field: a reading with it in the other field is moved over before scoring. */
+export function alignSinglePrice(truth: TruthItem, read: ReadItem): ReadItem {
+  if (truth.quantity !== 1 || (truth.unit_price === null) === (truth.line_total === null)) return read;
+  const [want, other] = truth.unit_price !== null ? (["unit_price", "line_total"] as const) : (["line_total", "unit_price"] as const);
+  if (read[want] !== null || read[other] === null) return read;
+  return { ...read, [want]: read[other], [other]: null };
+}
+
+function itemFields(truth: TruthItem, raw: ReadItem | undefined): FieldPair[] {
+  const read = raw && alignSinglePrice(truth, raw);
   const pairs: FieldPair[] = [];
   for (const f of cfg.mainItemFields) {
     pairs.push({ field: f, expected: truth[f as keyof TruthItem] as Value, got: (read?.[f as keyof ReadItem] as Value) ?? null });

@@ -10,8 +10,9 @@ import { readingSchema, type Reading } from "@/ai/reading";
 import extractSchema from "@config/extract-schema.json";
 import { docFileName, extractEval, loadSources, resolveCases, type GoldenCase, type Truth } from "../eval/extract/golden";
 import { invoiceHtml, handwrittenHtml, whatsappText } from "../eval/extract/templates";
-import { scoreReading, totals } from "../eval/extract/score";
+import { alignSinglePrice, scoreReading, totals } from "../eval/extract/score";
 import { report, runEval } from "../eval/extract/run";
+import { buildManifest, readManifest } from "../eval/extract/manifest";
 
 const root = join(__dirname, "..");
 const cases = resolveCases(loadSources(root));
@@ -97,18 +98,50 @@ describe("golden set", () => {
     }
   });
 
-  it("every truth number is printed on its document", () => {
+  /** The text a case's document is drawn from (photos share their base's text). */
+  const drawnText = (c: GoldenCase) => {
+    const t = c.drawn.render.template;
+    const doc = t === "whatsapp" ? whatsappText(c.drawn) : t === "handwritten" ? handwrittenHtml(root, c.drawn) : invoiceHtml(root, c.drawn);
+    return doc.replace(/url\(data:[^)]*\)/g, "");
+  };
+  const printedAs = (c: GoldenCase, n: number) => (c.drawn.render.template === "whatsapp" ? `${n / 1000}k` : n.toLocaleString("en-NG"));
+
+  /** How often a number is printed as a whole number (not as part of a longer one such as 1,155,000). */
+  const timesPrinted = (text: string, token: string) =>
+    text.match(new RegExp(`(^|[^\\d,.])${token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\d,]|\\.\\d)`, "g"))?.length ?? 0;
+
+  it("every number in a truth (unit price and line total) is printed on its document", () => {
     for (const c of cases) {
-      if (c.source.render.format === "photo") continue;
-      const t = c.drawn.render.template;
-      const doc = t === "whatsapp" ? whatsappText(c.drawn) : t === "handwritten" ? handwrittenHtml(root, c.drawn) : invoiceHtml(root, c.drawn);
-      const text = doc.replace(/url\(data:[^)]*\)/g, "");
+      const text = drawnText(c);
+      // A number used by two fields (a one-unit line's price and total) must be printed twice, not once.
+      const needed = new Map<string, number>();
       for (const i of c.truth.items) {
-        if (i.unit_price === null) continue;
-        const printed = t === "whatsapp" ? `${i.unit_price / 1000}k` : i.unit_price.toLocaleString("en-NG");
-        expect(text, `${c.id} ${i.description}`).toContain(printed);
+        for (const n of [i.unit_price, i.line_total]) if (n !== null) needed.set(printedAs(c, n), (needed.get(printedAs(c, n)) ?? 0) + 1);
       }
+      for (const [token, times] of needed) expect(timesPrinted(text, token), `${c.id} ${token}`).toBeGreaterThanOrEqual(times);
       expect(text, c.id).toContain(c.truth.quote_total!.toLocaleString("en-NG"));
+    }
+  });
+
+  it("a line with one written price has one price in its truth (the prompt says leave the other null)", () => {
+    const hw = cases.find((c) => c.id === "handwritten")!;
+    const text = drawnText(hw);
+    for (const i of hw.truth.items) {
+      const shown = i.line_total !== null && text.includes(`= ${i.line_total.toLocaleString("en-NG")}`);
+      expect(shown, `handwritten ${i.description}`).toBe(i.line_total !== null);
+    }
+    for (const c of cases.filter((x) => x.drawn.render.template !== "invoice")) {
+      for (const i of c.truth.items.filter((x) => x.quantity === 1)) expect([i.unit_price, i.line_total].filter((n) => n !== null), `${c.id} ${i.description}`).toHaveLength(1);
+    }
+  });
+
+  it("each committed document matches the manifest written when it was drawn, and the manifest matches today's sources", () => {
+    const stored = readManifest(root);
+    const now = buildManifest(root, cases);
+    expect(Object.keys(stored).sort()).toEqual(Object.keys(now).sort());
+    for (const c of cases) {
+      expect(stored[c.id]!.source, `${c.id}: a source, layout or drawing file changed; run npm run eval:render`).toBe(now[c.id]!.source);
+      expect(stored[c.id]!.doc, `${c.id}: the document is not the one the last render wrote`).toBe(now[c.id]!.doc);
     }
   });
 });
@@ -156,6 +189,19 @@ describe("scorer", () => {
     const recat = perfect(b.truth);
     recat.items[10]!.category = "other";
     expect(scoreReading(b.truth, recat).misses).toEqual([{ line: 11, field: "category", expected: "labour", got: "other" }]);
+  });
+
+  it("a one-unit line with a single written price counts in either price field, but not twice", () => {
+    const wa = cases.find((c) => c.id === "whatsapp")!;
+    const r = perfect(wa.truth);
+    r.items[0] = { ...r.items[0]!, unit_price: null, line_total: 520000 };
+    expect(scoreReading(wa.truth, r).misses).toEqual([]);
+    const both = perfect(wa.truth);
+    both.items[0] = { ...both.items[0]!, line_total: 520000 };
+    expect(scoreReading(wa.truth, both).guesses).toEqual([{ line: 1, field: "line_total", expected: null, got: 520000 }]);
+    const multi = wa.truth.items[1]!;
+    const read = { ...perfect(wa.truth).items[1]!, unit_price: null, line_total: 360000 };
+    expect(alignSinglePrice(multi, read)).toBe(read);
   });
 
   it("no reading scores 0 % and misses the target", () => {

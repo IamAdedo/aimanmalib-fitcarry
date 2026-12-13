@@ -1,0 +1,34 @@
+{
+  "a": {
+    "source": "a0a81bf9a9cc9181374a9378f8e4ec5b497168b59cad66a1dbe0836fe5763d7e",
+    "doc": "df54325ad462975b6f8dba9eb689e51002664b97eaf36117d2cf3a74891deded"
+  },
+  "a-photo": {
+    "source": "49149a757c84fa15d4c5c061b257282138d81d034c33dfce908d56588a64c8e3",
+    "doc": "e1281884f4499a899d17d6c21ef5a51857d1472ca83b008449e8710839a73e41"
+  },
+  "b": {
+    "source": "b8c020ef34c55707507c1d4f6eba7f0fdf96a04b44a49333a49f76c878a99850",
+    "doc": "145718de5806f128b339c9817f4a994fe6b7c1cf341507de021b9ff9b9e7e014"
+  },
+  "c": {
+    "source": "a8e588de55dec609f0a017a1989ff5f7708a4415e277f2177f099c354060c16b",
+    "doc": "a169f520ac3f90aa06a4a6596ccc5c3552e78b3ae60522ef02fdb776d002bcdd"
+  },
+  "handwritten": {
+    "source": "9a48728a3595783592a17c78d574ed6a9f8823266f4cb5b839bdde578a249dd9",
+    "doc": "0db0719d95cb280c5424ad40445c45d4f9bc577800849e1769e5ac1cc6c35b2a"
+  },
+  "tubular-48v": {
+    "source": "3e849dcb0311f0c903c5137f2984b7e55bd7ec7c1a45235e19ed9b36099b557e",
+    "doc": "5b933c56b6f92cc4222b47e2f1be9c9723d96cb5f19039dc22b5760c369d2915"
+  },
+  "vat-two-pages": {
+    "source": "9ccbc0f379506a5edf7a6809ff6cb579e6cf5a28e1eb714f04b59f739c0b9e80",
+    "doc": "dc7275b347ffd459d7bfbe0296f08082f3df35c6323282a04d5496118acccdc6"
+  },
+  "whatsapp": {
+    "source": "70ad839b35d22a82f09cd02591c380dd98dcfd3053961b4ca73312b596ed9c52",
+    "doc": "f6bc3f77c54bb181ee6b487d5949436725bbaa1dbfc8cad447a16eb6ab67d13f"
+  }
+}

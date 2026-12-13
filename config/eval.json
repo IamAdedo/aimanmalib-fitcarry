@@ -3,6 +3,7 @@
   "extract": {
     "sourceDir": "eval/extract/src",
     "docsDir": "eval/extract/docs",
+    "manifestFile": "manifest.json",
     "reportDir": "docs/eval",
     "mainItemFields": ["category", "quantity", "unit_price", "line_total"],
     "mainSpecFields": ["w", "kva", "kw", "v", "ah", "kwh", "chemistry"],

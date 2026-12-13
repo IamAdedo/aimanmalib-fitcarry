@@ -28,7 +28,7 @@
           "v": 24
         },
         "unit_price": 350000,
-        "line_total": 350000,
+        "line_total": null,
         "warranty_years": null
       },
       {
@@ -67,7 +67,7 @@
         "quantity": 1,
         "spec": {},
         "unit_price": 70000,
-        "line_total": 70000,
+        "line_total": null,
         "warranty_years": null
       }
     ],

@@ -77,7 +77,7 @@ export function handwrittenHtml(root: string, src: DrawnSource): string {
   const L = layout.handwritten;
   const lines = src.truth.items.map((i) => {
     const price = i.unit_price === null ? "" : `${naira(i.unit_price)}`;
-    const line = i.line_total === null || i.quantity === 1 ? "" : ` = ${naira(i.line_total)}`;
+    const line = i.line_total === null ? "" : ` = ${naira(i.line_total)}`;
     return `<p>${i.quantity} × ${esc(i.description)} @ ${price}${line}</p>`;
   });
   return `<!doctype html><html><head><meta charset="utf-8"><style>
