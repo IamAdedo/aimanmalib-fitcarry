@@ -92,14 +92,17 @@ describe("reading schema", () => {
     expect(unions).toBeLessThanOrEqual(16);
   });
 
-  it("reads a spec field the model left out as null, and still takes an explicit null", () => {
-    const line = { category: "panel", description: "550W panel", brand: null, model: null, quantity: 2, unit_price: 120000,
-      line_total: 240000, warranty_years: null, confidence: "high", source_text: "2 x 550W panel" };
-    const reading = (spec: object) => JSON.stringify({ currency: "NGN", items: [{ ...line, spec }], quote_total: null, vat_included: null, unreadable: [] });
-    const left = parseReading(reading({ w: 550 }));
-    expect(left?.items[0]!.spec).toMatchObject({ w: 550, kva: null, chemistry: null, idle_w: null });
-    expect(parseReading(reading({ w: 550, kva: null }))?.items[0]!.spec.kva).toBeNull();
-    expect(parseReading(reading({ w: "550" }))).toBeNull();
+  it("reads an empty brand, model or currency as null, and still takes an explicit null", () => {
+    const line = { category: "panel", description: "550W panel", brand: "", model: "  ", quantity: 2, unit_price: 120000, line_total: 240000,
+      spec: { w: 550, kva: null, kw: null, v: null, ah: null, kwh: null, chemistry: null, mppt_max_pv_w: null, surge_w: null, idle_w: null },
+      warranty_years: null, confidence: "high", source_text: "2 x 550W panel" };
+    const reading = (over: object, currency: string | null) =>
+      JSON.stringify({ currency, items: [{ ...line, ...over }], quote_total: null, vat_included: null, unreadable: [] });
+    const empty = parseReading(reading({}, ""));
+    expect(empty?.currency).toBeNull();
+    expect(empty?.items[0]).toMatchObject({ brand: null, model: null });
+    expect(parseReading(reading({ brand: "Felicity", model: null }, "NGN"))?.items[0]).toMatchObject({ brand: "Felicity", model: null });
+    expect(parseReading(reading({ spec: { w: 550 } }, "NGN"))).toBeNull();
   });
 
   it("has no field for personal data", () => {
