@@ -1,0 +1,78 @@
+{
+  "_doc": "Golden quote for the extraction eval (PRD 5.4). Made up: the installer, customer and brands are fictional. 'truth' is the reading a perfect reader returns; the document is drawn from it, so the answer is exact.",
+  "id": "a",
+  "title": "Sample A: small tubular system, one quote total",
+  "render": {
+    "template": "invoice",
+    "format": "png"
+  },
+  "installer": {
+    "name": "Sample Solar Ltd",
+    "address": "12 Example Close, Ikeja, Lagos",
+    "phone": "0800 000 0101"
+  },
+  "customer": "Customer name withheld",
+  "date": "2026-12-01",
+  "ref": "SSL-0101",
+  "truth": {
+    "currency": "NGN",
+    "items": [
+      {
+        "category": "inverter",
+        "description": "5kVA 48V hybrid inverter (4000W)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {
+          "kva": 5,
+          "w": 4000,
+          "v": 48
+        },
+        "unit_price": 650000,
+        "line_total": 650000,
+        "warranty_years": 1
+      },
+      {
+        "category": "battery",
+        "description": "12V 200Ah tubular battery",
+        "brand": null,
+        "model": null,
+        "quantity": 2,
+        "spec": {
+          "v": 12,
+          "ah": 200,
+          "chemistry": "tubular"
+        },
+        "unit_price": 380000,
+        "line_total": 760000,
+        "warranty_years": 1
+      },
+      {
+        "category": "panel",
+        "description": "550W mono solar panel",
+        "brand": null,
+        "model": null,
+        "quantity": 2,
+        "spec": {
+          "w": 550
+        },
+        "unit_price": 120000,
+        "line_total": 240000,
+        "warranty_years": null
+      },
+      {
+        "category": "labour",
+        "description": "Installation and workmanship",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 150000,
+        "line_total": 150000,
+        "warranty_years": null
+      }
+    ],
+    "quote_total": 1800000,
+    "vat_included": null
+  }
+}

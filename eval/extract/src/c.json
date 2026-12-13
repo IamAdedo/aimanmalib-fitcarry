@@ -1,0 +1,90 @@
+{
+  "_doc": "Golden quote for the extraction eval (PRD 5.4). Made up: the installer, customer and brands are fictional. 'truth' is the reading a perfect reader returns; the document is drawn from it, so the answer is exact.",
+  "id": "c",
+  "title": "Sample C: gel batteries on a 24V inverter",
+  "render": {
+    "template": "invoice",
+    "format": "png",
+    "accent": "#1f5f3a"
+  },
+  "installer": {
+    "name": "Demo Power Works",
+    "address": "7 Sample Street, GRA, Port Harcourt",
+    "phone": "0800 000 0303"
+  },
+  "customer": "Customer name withheld",
+  "date": "2026-12-03",
+  "ref": "DPW-0330",
+  "truth": {
+    "currency": "NGN",
+    "items": [
+      {
+        "category": "inverter",
+        "description": "3.5kVA 24V inverter (2800W)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {
+          "kva": 3.5,
+          "w": 2800,
+          "v": 24
+        },
+        "unit_price": 480000,
+        "line_total": 480000,
+        "warranty_years": 1
+      },
+      {
+        "category": "battery",
+        "description": "12V 200Ah gel battery",
+        "brand": null,
+        "model": null,
+        "quantity": 4,
+        "spec": {
+          "v": 12,
+          "ah": 200,
+          "chemistry": "gel"
+        },
+        "unit_price": 290000,
+        "line_total": 1160000,
+        "warranty_years": 1
+      },
+      {
+        "category": "panel",
+        "description": "450W solar panel",
+        "brand": null,
+        "model": null,
+        "quantity": 4,
+        "spec": {
+          "w": 450
+        },
+        "unit_price": 95000,
+        "line_total": 380000,
+        "warranty_years": 10
+      },
+      {
+        "category": "labour",
+        "description": "Installation",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 120000,
+        "line_total": 120000,
+        "warranty_years": null
+      },
+      {
+        "category": "cable",
+        "description": "Cables and connectors",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 60000,
+        "line_total": 60000,
+        "warranty_years": null
+      }
+    ],
+    "quote_total": 2200000,
+    "vat_included": null
+  }
+}

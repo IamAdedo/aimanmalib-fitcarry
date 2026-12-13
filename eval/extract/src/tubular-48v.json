@@ -1,0 +1,90 @@
+{
+  "_doc": "Golden quote for the extraction eval (PRD 5.4). Made up: the installer, customer and brands are fictional. 'truth' is the reading a perfect reader returns; the document is drawn from it, so the answer is exact.",
+  "id": "tubular-48v",
+  "title": "Four 12V 220Ah tubular batteries on a 48V inverter",
+  "render": {
+    "template": "invoice",
+    "format": "png",
+    "accent": "#7a3b12"
+  },
+  "installer": {
+    "name": "Demo Power Works",
+    "address": "7 Sample Street, GRA, Port Harcourt",
+    "phone": "0800 000 0303"
+  },
+  "customer": "Customer name withheld",
+  "date": "2026-12-07",
+  "ref": "DPW-0412",
+  "truth": {
+    "currency": "NGN",
+    "items": [
+      {
+        "category": "inverter",
+        "description": "5kVA 48V inverter (4000W)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {
+          "kva": 5,
+          "w": 4000,
+          "v": 48
+        },
+        "unit_price": 700000,
+        "line_total": 700000,
+        "warranty_years": 2
+      },
+      {
+        "category": "battery",
+        "description": "12V 220Ah tubular battery",
+        "brand": null,
+        "model": null,
+        "quantity": 4,
+        "spec": {
+          "v": 12,
+          "ah": 220,
+          "chemistry": "tubular"
+        },
+        "unit_price": 420000,
+        "line_total": 1680000,
+        "warranty_years": 1
+      },
+      {
+        "category": "panel",
+        "description": "450W mono solar panel",
+        "brand": null,
+        "model": null,
+        "quantity": 6,
+        "spec": {
+          "w": 450
+        },
+        "unit_price": 100000,
+        "line_total": 600000,
+        "warranty_years": null
+      },
+      {
+        "category": "ac_breaker",
+        "description": "AC breaker",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 25000,
+        "line_total": 25000,
+        "warranty_years": null
+      },
+      {
+        "category": "labour",
+        "description": "Installation",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {},
+        "unit_price": 180000,
+        "line_total": 180000,
+        "warranty_years": null
+      }
+    ],
+    "quote_total": 3185000,
+    "vat_included": null
+  }
+}

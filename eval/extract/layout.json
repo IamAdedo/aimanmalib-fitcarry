@@ -1,0 +1,21 @@
+{
+  "_doc": "Words printed on the generated golden quotes (made-up installers). Change the wording here, then run npm run eval:render.",
+  "invoice": {
+    "heading": "Quotation",
+    "refLabel": "Ref",
+    "dateLabel": "Date",
+    "toLabel": "Prepared for",
+    "columns": { "description": "Description", "quantity": "Qty", "unitPrice": "Unit price (₦)", "lineTotal": "Amount (₦)", "warranty": "Warranty" },
+    "years": "yr",
+    "subtotal": "Subtotal",
+    "vat": "VAT",
+    "total": "Total",
+    "continued": "Continued on next page",
+    "page": "Page",
+    "thanks": "Thank you for your business."
+  },
+  "handwritten": {
+    "heading": "Quote",
+    "total": "Total"
+  }
+}
