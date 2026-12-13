@@ -1,0 +1,140 @@
+{
+  "_doc": "The model's one reading of this sample's document, kept as read (npm run eval:samples). The one-tap sample itself is the hand-entered file next to it; tests/samples-golden.test.ts checks that this reading has the sample's quote total and its inverter, battery and panel lines.",
+  "sample": "c",
+  "document": "eval/extract/docs/c.png",
+  "documentHash": "a169f520ac3f90aa06a4a6596ccc5c3552e78b3ae60522ef02fdb776d002bcdd",
+  "model": "claude-opus-5-5",
+  "servedBy": "claude-opus-5-5",
+  "promptVersion": "extract-3",
+  "readAt": "2026-12-13T17:49:08.354Z",
+  "stopReason": "end_turn",
+  "usd": 0.04994,
+  "reading": {
+    "currency": "NGN",
+    "items": [
+      {
+        "category": "inverter",
+        "description": "3.5kVA 24V inverter (2800W)",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {
+          "w": 2800,
+          "kva": 3.5,
+          "kw": null,
+          "v": 24,
+          "ah": null,
+          "kwh": null,
+          "chemistry": null,
+          "mppt_max_pv_w": null,
+          "surge_w": null,
+          "idle_w": null
+        },
+        "unit_price": 480000,
+        "line_total": 480000,
+        "warranty_years": 1,
+        "confidence": "high",
+        "source_text": "3.5kVA 24V inverter (2800W) 1 480,000 480,000 1 yr"
+      },
+      {
+        "category": "battery",
+        "description": "12V 200Ah gel battery",
+        "brand": null,
+        "model": null,
+        "quantity": 4,
+        "spec": {
+          "w": null,
+          "kva": null,
+          "kw": null,
+          "v": 12,
+          "ah": 200,
+          "kwh": null,
+          "chemistry": "gel",
+          "mppt_max_pv_w": null,
+          "surge_w": null,
+          "idle_w": null
+        },
+        "unit_price": 290000,
+        "line_total": 1160000,
+        "warranty_years": 1,
+        "confidence": "high",
+        "source_text": "12V 200Ah gel battery 4 290,000 1,160,000 1 yr"
+      },
+      {
+        "category": "panel",
+        "description": "450W solar panel",
+        "brand": null,
+        "model": null,
+        "quantity": 4,
+        "spec": {
+          "w": 450,
+          "kva": null,
+          "kw": null,
+          "v": null,
+          "ah": null,
+          "kwh": null,
+          "chemistry": null,
+          "mppt_max_pv_w": null,
+          "surge_w": null,
+          "idle_w": null
+        },
+        "unit_price": 95000,
+        "line_total": 380000,
+        "warranty_years": 10,
+        "confidence": "high",
+        "source_text": "450W solar panel 4 95,000 380,000 10 yr"
+      },
+      {
+        "category": "labour",
+        "description": "Installation",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {
+          "w": null,
+          "kva": null,
+          "kw": null,
+          "v": null,
+          "ah": null,
+          "kwh": null,
+          "chemistry": null,
+          "mppt_max_pv_w": null,
+          "surge_w": null,
+          "idle_w": null
+        },
+        "unit_price": 120000,
+        "line_total": 120000,
+        "warranty_years": null,
+        "confidence": "high",
+        "source_text": "Installation 1 120,000 120,000"
+      },
+      {
+        "category": "cable",
+        "description": "Cables and connectors",
+        "brand": null,
+        "model": null,
+        "quantity": 1,
+        "spec": {
+          "w": null,
+          "kva": null,
+          "kw": null,
+          "v": null,
+          "ah": null,
+          "kwh": null,
+          "chemistry": null,
+          "mppt_max_pv_w": null,
+          "surge_w": null,
+          "idle_w": null
+        },
+        "unit_price": 60000,
+        "line_total": 60000,
+        "warranty_years": null,
+        "confidence": "high",
+        "source_text": "Cables and connectors 1 60,000 60,000"
+      }
+    ],
+    "quote_total": 2200000,
+    "vat_included": null,
+    "unreadable": []
+  }
+}
