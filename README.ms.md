@@ -48,6 +48,20 @@ Status paling teruk menentukan jawapan: *Nampak betul*, *Semak sebelum bayar* at
 - Watt perkakas ialah angka biasa dari carta yang diterbitkan. Peti sejuk atau pam anda mungkin menarik lebih.
 - Laman ini dalam bahasa Inggeris dan Bahasa Melayu. Pidgin (beta) meliputi keputusan, soalan untuk pemasang dan butang utama; teks yang lebih panjang kekal dalam bahasa Inggeris. Hausa, Yoruba dan Igbo belum ada.
 
+## Dicuba pada sebut harga sebenar
+
+Tiga sampel itu rekaan, jadi kami juga menaip lima sebut harga solar rumah yang dikongsi secara terbuka di Nigeria. Setiap satu dimasukkan baris demi baris seperti dalam hantaran asal; apa yang tidak disebut (bandar, jam penggunaan, grid) diisi dengan nilai lalai laman dan disenaraikan dalam [`docs/eval/real-quotes-2026-12-13.md`](docs/eval/real-quotes-2026-12-13.md) (bahasa Inggeris). Hanya pautan disimpan, tanpa nama, nombor atau gambar dari hantaran itu. [`tests/real-quotes.test.ts`](tests/real-quotes.test.ts) menjalankan semula enjin pada kelima-limanya.
+
+| Sumber | Sistem | Jawapan | Sebab utama |
+| --- | --- | --- | --- |
+| [Nairaland, pemasang, 2024](https://www.nairaland.com/8059336/lets-talk-solar-power-system) | 5 kVA, 4 bateri tiub, 9 × 400 W, ₦3,120,000 | Jangan bayar dulu | Bateri menampung kira-kira 6.8 daripada 12 jam malam |
+| [Nairaland, pembeli, 2024](https://www.nairaland.com/8003736/guys-using-solar-energy-instead/20) | 7.5 kVA, 2 bateri tiub, 8 × 250 W, ₦3,000,000 | Jangan bayar dulu | Panel 2 kWp untuk penyongsang 7.5 kVA |
+| [Nairaland, pembeli, 2025](https://www.nairaland.com/390522/solar-energy-complement-fta/2102) | 5 kVA, litium 7.5 kWh, 5 × 550 W, ₦2,431,000 | Semak sebelum bayar | Voltan bateri tidak dinyatakan; tiada pembumian atau upah |
+| [Nairaland, pemasang, 2023](https://www.nairaland.com/7729763/installation-5kva-24v-hybrid-inverter) | 5 kVA 24 V, 4 bateri tiub, 4 × 600 W, ₦1,850,000 | Jangan bayar dulu | Panel Julai menjana 6.9 kWh sehari berbanding 10.3 kWh yang diperlukan |
+| [Laman pemasang, 2025](https://www.thrillhouse.com.ng/thrill-active-mini-5kw-solar-inverter-package/) | 5 kW 48 V, 1 bateri litium, 6 × 605 W, ₦3,181,750 | Jangan bayar dulu | Panel Julai menjana 10.4 kWh sehari berbanding 15.6 kWh yang diperlukan |
+
+Dalam kelima-limanya, panel menjana kurang pada satu hari Julai daripada yang rumah gunakan. Pembaca foto dan PDF belum membaca sebut harga ini; semuanya ditaip dengan tangan.
+
 ## Data dan sumber
 
 Setiap angka yang enjin pakai ada dalam fail data bersama halaman asalnya dan tarikh ia dibaca ([`docs/DATA.md`](docs/DATA.md)).

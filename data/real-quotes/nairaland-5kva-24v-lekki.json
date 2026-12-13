@@ -1,0 +1,105 @@
+{
+  "_doc": "A home solar quote that someone posted in public in Nigeria, typed into FitCarry by hand line by line as the post gives it. Only the link is kept: no names, phone numbers or pictures from the post. 'quote' is what the post says; 'assumed' lists every input the post does not give and what we used instead (the site's own defaults). tests/real-quotes.test.ts runs the engine on each file and checks the answers written in README.md and docs/eval/.",
+  "version": 1,
+  "id": "nairaland-5kva-24v-lekki",
+  "source": {
+    "url": "https://www.nairaland.com/7729763/installation-5kva-24v-hybrid-inverter",
+    "site": "Nairaland",
+    "posted": "2023-06",
+    "by": "installer"
+  },
+  "seen": "2026-12-13",
+  "quote": "5 kVA 24 V hybrid inverter, 4 × 220 Ah tubular batteries, 4 × 600 W panels; ₦1,850,000; 'carries a 1 hp inverter AC and other gadgets'",
+  "assumed": [
+    "Prices: the post gives the total only.",
+    "Battery voltage: not given; 12 V used (four of them on a 24 V inverter).",
+    "Appliances: 'a 1 hp inverter AC and other gadgets'; the AC plus the site's 'small flat' list used, default hours.",
+    "Grid: not given; 'some grid' used. Fuel spend: not given, left empty."
+  ],
+  "cityId": "lagos",
+  "nightHours": 12,
+  "grid": "some",
+  "fuel": {
+    "mode": "spend",
+    "weeklySpend": null
+  },
+  "presetId": "small_flat",
+  "quoteTotal": 1850000,
+  "items": [
+    {
+      "category": "inverter",
+      "qty": 1,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "kva": 5,
+      "watts": null,
+      "systemVolts": 24
+    },
+    {
+      "category": "battery",
+      "qty": 4,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "volts": 12,
+      "ah": 220,
+      "chemistry": "tubular"
+    },
+    {
+      "category": "panel",
+      "qty": 4,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "watts": 600
+    }
+  ],
+  "loads": [
+    {
+      "id": "led_bulb",
+      "qty": 6,
+      "dayHours": 0,
+      "nightHours": 6
+    },
+    {
+      "id": "standing_fan",
+      "qty": 2,
+      "dayHours": 6,
+      "nightHours": 8
+    },
+    {
+      "id": "tv_32",
+      "qty": 1,
+      "dayHours": 3,
+      "nightHours": 4
+    },
+    {
+      "id": "decoder",
+      "qty": 1,
+      "dayHours": 3,
+      "nightHours": 4
+    },
+    {
+      "id": "router",
+      "qty": 1,
+      "dayHours": 12,
+      "nightHours": 12
+    },
+    {
+      "id": "phone_charger",
+      "qty": 2,
+      "dayHours": 2,
+      "nightHours": 2
+    },
+    {
+      "id": "fridge",
+      "qty": 1,
+      "dayHours": 12,
+      "nightHours": 12
+    },
+    {
+      "id": "ac_1hp_inverter",
+      "qty": 1,
+      "dayHours": 4,
+      "nightHours": 4
+    }
+  ]
+}

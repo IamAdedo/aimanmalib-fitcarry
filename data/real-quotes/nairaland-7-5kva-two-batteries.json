@@ -1,0 +1,124 @@
+{
+  "_doc": "A home solar quote that someone posted in public in Nigeria, typed into FitCarry by hand line by line as the post gives it. Only the link is kept: no names, phone numbers or pictures from the post. 'quote' is what the post says; 'assumed' lists every input the post does not give and what we used instead (the site's own defaults). tests/real-quotes.test.ts runs the engine on each file and checks the answers written in README.md and docs/eval/.",
+  "version": 1,
+  "id": "nairaland-7-5kva-two-batteries",
+  "source": {
+    "url": "https://www.nairaland.com/8003736/guys-using-solar-energy-instead/20",
+    "site": "Nairaland",
+    "posted": "2024-06",
+    "by": "buyer"
+  },
+  "seen": "2026-12-13",
+  "quote": "7.5 kVA inverter, 2 × 220 Ah tubular batteries, 8 × 250 W panels, 60 A charge controller, surge protector; ₦3,000,000 with installation",
+  "assumed": [
+    "City: not given; Lagos used.",
+    "Prices: the post gives the total only, no line prices.",
+    "Battery voltage: not given; 12 V used (220 Ah tubular batteries are sold as 12 V).",
+    "Hours of use: the buyer wants power 20 to 24 hours a day; each tile's default hours used.",
+    "The 65-inch TV entered as the largest TV tile (55-inch); the Starlink dish as a router, which undercounts it.",
+    "Grid: not given; 'some grid' used. Fuel spend: not given, left empty."
+  ],
+  "cityId": "lagos",
+  "nightHours": 12,
+  "grid": "some",
+  "fuel": {
+    "mode": "spend",
+    "weeklySpend": null
+  },
+  "presetId": null,
+  "quoteTotal": 3000000,
+  "items": [
+    {
+      "category": "inverter",
+      "qty": 1,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "kva": 7.5,
+      "watts": null,
+      "systemVolts": null
+    },
+    {
+      "category": "battery",
+      "qty": 2,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "volts": 12,
+      "ah": 220,
+      "chemistry": "tubular"
+    },
+    {
+      "category": "panel",
+      "qty": 8,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "watts": 250
+    },
+    {
+      "category": "other",
+      "qty": 1,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "label": "60 A charge controller"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "kind": "spd",
+      "label": "Surge protector"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": null,
+      "warrantyYears": null,
+      "kind": "labour",
+      "label": "Installation"
+    }
+  ],
+  "loads": [
+    {
+      "id": "tv_55",
+      "qty": 1,
+      "dayHours": 3,
+      "nightHours": 4
+    },
+    {
+      "id": "router",
+      "qty": 1,
+      "dayHours": 12,
+      "nightHours": 12
+    },
+    {
+      "id": "sound_system",
+      "qty": 1,
+      "dayHours": 2,
+      "nightHours": 2
+    },
+    {
+      "id": "standing_fan",
+      "qty": 2,
+      "dayHours": 6,
+      "nightHours": 8
+    },
+    {
+      "id": "washing_machine",
+      "qty": 1,
+      "dayHours": 1,
+      "nightHours": 0
+    },
+    {
+      "id": "fridge",
+      "qty": 1,
+      "dayHours": 12,
+      "nightHours": 12
+    },
+    {
+      "id": "led_bulb",
+      "qty": 3,
+      "dayHours": 0,
+      "nightHours": 6
+    }
+  ]
+}
