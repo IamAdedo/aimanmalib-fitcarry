@@ -2,13 +2,14 @@
 # Render the demo film OFF the host in a Depot sandbox (house rule: render and ffmpeg run through `berat`; it has ffmpeg and node), then loudness-normalise and write
 # video/JANA.json with the house video kit, and copy the MP4 to the file drop the submission reads.
 #   node video/tangkap.mjs <live site>        (fresh captures; through ujian-pelayar.sh)
-#   python3 -P -E ~/hackathon/pakej video bina <repo> --semak-sahaja
-#   bash video/render-jauh.sh
+#   $VIDEO_KIT bina <repo> --semak-sahaja
+#   VIDEO_KIT="<video kit command>" VIDEO_DROP=<file drop .mp4> bash video/render-jauh.sh
 set -eu
 V="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(dirname "$V")"
 HF_VERSION="0.9.52"
-DROP="$HOME/portal/uploads/fitcarry-demo.mp4"
+KIT="${VIDEO_KIT:?set VIDEO_KIT to the video kit command (init|suara|bina|akhir|ukur)}"
+DROP="${VIDEO_DROP:?set VIDEO_DROP to the file-drop path of the MP4}"
 ST="$(mktemp -d)"
 trap 'rm -rf "$ST"' EXIT
 mkdir -p "$ST/work/suara"
@@ -24,7 +25,7 @@ IN
 OUT="$HOME/kolam-hasil/fitcarry-render-$(date +%Y%m%d-%H%M%S)"
 berat --hanya sandbox --rangkaian --jam 1 --dari "$ST" --ke "$OUT" -- 'bash render.sh'
 test -s "$OUT/mentah.mp4"
-berat --hanya hos --mem-gb 3 --cpu 2 -- "python3 -P -E $HOME/hackathon/pakej video akhir $REPO --masuk $OUT/mentah.mp4 && python3 -P -E $HOME/hackathon/pakej video ukur $REPO"
+berat --hanya hos --mem-gb 3 --cpu 2 -- "$KIT akhir $REPO --masuk $OUT/mentah.mp4 && $KIT ukur $REPO"
 cp "$V/demo.mp4" "$DROP"
-python3 -I "$V/srt.py"
+VIDEO_DROP_SRT="${DROP%.mp4}.srt" python3 -I "$V/srt.py"
 sha256sum "$V/demo.mp4" "$DROP"

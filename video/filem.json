@@ -1,5 +1,5 @@
 {
- "_nota": "Film values you can change without touching code: length, start second of each voice line, caption limits, {{key}} texts. After a change: python3 -P -E ~/hackathon/pakej video bina <repo> --semak-sahaja, then bash video/render-jauh.sh",
+ "_nota": "Film values you can change without touching code: length, start second of each voice line, caption limits, {{key}} texts. After a change: the video kit `bina <repo> --semak-sahaja`, then bash video/render-jauh.sh",
  "tempoh": 92,
  "sari": {"maks_perkataan": 7, "tanpa": ["tutup"]},
  "suara": [
