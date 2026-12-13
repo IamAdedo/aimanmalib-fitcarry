@@ -1,0 +1,23 @@
+{
+ "_nota": "Film values you can change without touching code: length, start second of each voice line, caption limits, {{key}} texts. After a change: python3 -P -E ~/hackathon/pakej video bina <repo> --semak-sahaja, then bash video/render-jauh.sh",
+ "tempoh": 92,
+ "sari": {"maks_perkataan": 7, "tanpa": ["tutup"]},
+ "suara": [
+  {"id": "buka", "mula": 0.4},
+  {"id": "isi", "mula": 7.4},
+  {"id": "jawab", "mula": 18.0},
+  {"id": "baiki", "mula": 36.5},
+  {"id": "angka", "mula": 50.5},
+  {"id": "kongsi", "mula": 66.5},
+  {"id": "bahasa", "mula": 75.5},
+  {"id": "tutup", "mula": 86.0}
+ ],
+ "teks": {
+  "tajuk": "FitCarry",
+  "slogan": "Check before you pay.",
+  "url": "fitcarry.sasateguh.com",
+  "acara": "Zura Hack: Beta Edition",
+  "tag": "#zurahack @zura_hack",
+  "label_ai": ""
+ }
+}

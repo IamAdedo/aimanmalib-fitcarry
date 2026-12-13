@@ -1,0 +1,24 @@
+{
+  "base": "https://fitcarry.sasateguh.com",
+  "commit": "dfbdbc1-202612122309",
+  "capturedUtc": "2026-12-12T23:40:16.584Z",
+  "shareLink": "/s/QhwqMJLwP4",
+  "overflow": 0,
+  "shots": [
+    "p-landing.png",
+    "p-step1.png",
+    "p-result.png",
+    "p-result-full.png",
+    "p-chart.png",
+    "p-fix.png",
+    "p-questions.png",
+    "p-share.png",
+    "p-shared.png",
+    "p-result-b.png",
+    "p-pcm-landing.png",
+    "p-pcm-result.png",
+    "d-result.png",
+    "d-result-full.png",
+    "d-numbers.png"
+  ]
+}

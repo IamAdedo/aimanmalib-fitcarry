@@ -24,3 +24,7 @@ test-results/
 /deploy/PREVIOUS_TAG
 /deploy/host.env
 /AGENTS.md
+video/work/
+video/out/
+video/*.mp4
+video/.hyperframes/

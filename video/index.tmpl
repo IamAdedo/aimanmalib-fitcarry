@@ -1,0 +1,212 @@
+<!doctype html>
+<!-- SOURCE of the FitCarry demo film. index.html is GENERATED from this file: python3 -P -E ~/hackathon/pakej video bina <repo>.
+     Every screen image comes from video/tangkap.mjs run against the live site (video/assets/tangkap.json). Brand = config/brand.json. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--TOKEN-->
+    <style>
+      @font-face { font-family: "Bricolage Grotesque"; src: url("assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+      @font-face { font-family: "Atkinson Hyperlegible"; src: url("assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Atkinson Hyperlegible"; src: url("assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      :root {
+        --night: #0E1A2B; --night-2: #16263d; --sun: #F6B51E; --paper: #FBF8F1; --pass: #1E7F4F; --fail: #B3261E;
+        --paper-soft: #c9d1dc; --ink-soft: #4a5566; --line: #2a3a52;
+        --display: "Bricolage Grotesque", sans-serif; --body: "Atkinson Hyperlegible", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--night); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--night); color: var(--paper); font-family: var(--body); }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--night); }
+      .scene.light { background: var(--paper); color: var(--night); }
+      .abs { position: absolute; }
+
+      /* Opening: the quote total over a sun that sets as the question turns to the night */
+      .horizon { position: absolute; left: 0; right: 0; top: 760px; height: 6px; background: var(--paper); border-radius: 3px; }
+      .sun-clip { position: absolute; left: 0; right: 0; top: 0; height: 763px; overflow: hidden; }
+      .sun { position: absolute; left: 610px; top: 460px; width: 700px; height: 700px; border-radius: 50%; background: var(--sun); }
+      .big-total { position: absolute; left: 0; right: 0; top: 230px; text-align: center; font: 800 250px/1 var(--display); letter-spacing: -0.03em; color: var(--paper); }
+      .sub { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 700 44px/1.2 var(--body); color: var(--paper); }
+
+      /* Device frames: real captures inside CSS frames (no drawn UI) */
+      .phone { position: absolute; width: 478px; padding: 14px; border-radius: 64px; background: #05090f; box-shadow: 0 0 0 2px var(--line); }
+      .screen { position: relative; width: 450px; height: 766px; border-radius: 50px; overflow: hidden; background: var(--paper); }
+      .screen img { position: absolute; left: 0; top: 0; width: 450px; display: block; }
+      .browser { position: absolute; width: 1280px; border-radius: 18px; overflow: hidden; background: var(--paper); box-shadow: 0 0 0 2px var(--line); }
+      .browser .bar { height: 44px; background: #05090f; display: flex; align-items: center; padding: 0 20px; }
+      .browser .addr { margin: 0 auto; width: 560px; height: 28px; border-radius: 14px; background: var(--night-2); font: 400 17px/28px var(--body); color: var(--paper-soft); text-align: center; }
+      .browser .view { position: relative; width: 1280px; height: 800px; overflow: hidden; }
+      .browser .view img { position: absolute; left: 0; top: 0; width: 1280px; transform-origin: 1270px 800px; }
+
+      .tap { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 6px solid var(--sun); opacity: 0; }
+
+      /* Type beside the devices */
+      .side { position: absolute; font: 800 76px/1.02 var(--display); letter-spacing: -0.02em; color: var(--paper); }
+      .rows { position: absolute; display: flex; flex-direction: column; gap: 26px; }
+      .rows .r { font: 700 46px/1.15 var(--body); color: var(--paper); }
+      .rows .r small { display: block; font: 400 32px/1.3 var(--body); color: var(--paper-soft); margin-top: 4px; }
+      .chip { position: absolute; width: 456px; padding: 24px 28px; border-radius: 20px; background: var(--night-2); border-left: 10px solid var(--sun); }
+      .chip.bad { border-left-color: var(--fail); }
+      .chip b { display: block; font: 800 64px/1 var(--display); letter-spacing: -0.02em; color: var(--paper); }
+      .chip span { display: block; font: 400 30px/1.25 var(--body); color: var(--paper-soft); margin-top: 10px; }
+
+      /* Proof scene on paper */
+      .card-shot { position: absolute; left: 364px; top: 70px; width: 1191px; border-radius: 22px; box-shadow: 0 0 0 2px #e3d7c4; overflow: hidden; }
+      .card-shot img { display: block; width: 1191px; }
+      .facts { position: absolute; left: 364px; top: 735px; width: 1191px; display: flex; justify-content: space-between; }
+      .fact { width: 370px; }
+      .fact b { display: block; font: 800 84px/1 var(--display); letter-spacing: -0.02em; color: var(--night); }
+      .fact span { display: block; font: 400 28px/1.25 var(--body); color: var(--ink-soft); margin-top: 6px; }
+
+      .flat { position: absolute; width: 430px; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 2px var(--line); }
+      .flat img { display: block; width: 430px; }
+      .label { position: absolute; font: 700 38px/1 var(--body); color: var(--sun); }
+
+      /* Closing card */
+      .end-mark { position: absolute; left: 160px; top: 250px; width: 200px; height: 200px; }
+      .end-title { position: absolute; left: 160px; top: 490px; font: 800 170px/1 var(--display); letter-spacing: -0.03em; color: var(--paper); }
+      .end-slogan { position: absolute; left: 166px; top: 690px; font: 700 64px/1 var(--body); color: var(--sun); }
+      .end-url { position: absolute; left: 166px; top: 800px; font: 400 44px/1 var(--body); color: var(--paper); }
+      .end-tag { position: absolute; right: 160px; top: 800px; text-align: right; font: 400 34px/1.35 var(--body); color: var(--paper-soft); }
+
+      .cap { position: absolute; left: 0; right: 0; bottom: 44px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 700 40px/1.25 var(--body); color: var(--paper); background: rgba(5, 9, 15, 0.88); padding: 8px 24px 10px; border-radius: 12px; max-width: 1600px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
+
+      <div id="s-buka" class="clip scene" data-start="0" data-duration="7" data-track-index="1" data-track-kind="graphics">
+        <div class="sun-clip"><div id="buka-sun" class="sun"></div></div>
+        <div class="horizon"></div>
+        <div id="buka-total" class="big-total">₦1,800,000</div>
+        <div id="buka-sub" class="sub">A 5 kVA solar quote for a family house in Lagos</div>
+      </div>
+
+      <div id="s-isi" class="clip scene" data-start="7" data-duration="10.5" data-track-index="1" data-track-kind="graphics">
+        <div class="side" style="left: 160px; top: 150px; width: 900px">The quote, as the installer wrote it</div>
+        <div class="rows" style="left: 160px; top: 390px">
+          <div class="r" id="isi-r0">1 × 5 kVA 48 V inverter</div>
+          <div class="r" id="isi-r1">2 × 12 V 200 Ah batteries</div>
+          <div class="r" id="isi-r2">2 × 550 W panels</div>
+          <div class="r" id="isi-r3">Family house, Lagos<small>23 appliances, 12 hours of night</small></div>
+        </div>
+        <div class="phone" style="left: 1240px; top: 70px">
+          <div class="screen">
+            <img id="isi-step1" src="assets/p-step1.png" alt="" />
+            <img id="isi-result" src="assets/p-result.png" alt="" style="opacity: 0" />
+            <div id="isi-tap" class="tap" style="left: 225px; top: 560px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s-jawab" class="clip scene" data-start="17.5" data-duration="18.5" data-track-index="1" data-track-kind="graphics">
+        <div class="browser" style="left: 64px; top: 64px">
+          <div class="bar"><div class="addr">fitcarry.sasateguh.com/check</div></div>
+          <div class="view"><img id="jawab-img" src="assets/d-result.png" alt="" /></div>
+        </div>
+        <div id="jawab-c0" class="chip bad" style="left: 1400px; top: 120px"><b>5.1 of 12 h</b><span>night hours the two batteries cover</span></div>
+        <div id="jawab-c1" class="chip bad" style="left: 1400px; top: 380px"><b>3.2 kWh</b><span>a day from the panels in July</span></div>
+        <div id="jawab-c2" class="chip" style="left: 1400px; top: 640px"><b>10.7 kWh</b><span>a day the house needs</span></div>
+      </div>
+
+      <div id="s-baiki" class="clip scene" data-start="36" data-duration="14" data-track-index="1" data-track-kind="graphics">
+        <div class="phone" style="left: 220px; top: 70px">
+          <div class="screen"><img id="baiki-img" src="assets/p-result-full.png" alt="" /></div>
+        </div>
+        <div class="rows" style="left: 900px; top: 150px; width: 860px">
+          <div class="r" id="baiki-r0">8 batteries, 6 more than quoted<small>about ₦2,280,000 more at the quote's own prices</small></div>
+          <div class="r" id="baiki-r1">or 2 × 51.2 V 100 Ah lithium</div>
+          <div class="r" id="baiki-r2">7 panels of 550 W, 5 more<small>about ₦600,000 more</small></div>
+          <div class="r" id="baiki-r3">Questions to ask your installer<small>written from these numbers</small></div>
+        </div>
+      </div>
+
+      <div id="s-angka" class="clip scene light" data-start="50" data-duration="16" data-track-index="1" data-track-kind="graphics">
+        <div id="angka-card" class="card-shot"><img src="assets/d-numbers.png" alt="" /></div>
+        <div class="facts">
+          <div class="fact" id="angka-f0"><b>37</b><span>places with NASA POWER sunlight data</span></div>
+          <div class="fact" id="angka-f1"><b>37</b><span>test cases the engine must pass</span></div>
+          <div class="fact" id="angka-f2"><b>0</b><span>model calls in the sums</span></div>
+        </div>
+      </div>
+
+      <div id="s-kongsi" class="clip scene" data-start="66" data-duration="9" data-track-index="1" data-track-kind="graphics">
+        <div id="kongsi-flat" class="flat" style="left: 380px; top: 110px"><img src="assets/p-share.png" alt="" /></div>
+        <div id="kongsi-phone" class="phone" style="left: 1060px; top: 70px">
+          <div class="screen"><img src="assets/p-shared.png" alt="" /></div>
+        </div>
+      </div>
+
+      <div id="s-bahasa" class="clip scene" data-start="75" data-duration="10" data-track-index="1" data-track-kind="graphics">
+        <div class="label" style="left: 420px; top: 50px">A quote that fits</div>
+        <div id="bahasa-b" class="phone" style="left: 420px; top: 110px">
+          <div class="screen"><img src="assets/p-result-b.png" alt="" /></div>
+        </div>
+        <div id="bahasa-l" class="label" style="left: 1020px; top: 50px">Pidgin (beta)</div>
+        <div id="bahasa-p" class="phone" style="left: 1020px; top: 110px">
+          <div class="screen"><img src="assets/p-pcm-result.png" alt="" /></div>
+        </div>
+      </div>
+
+      <div id="s-tutup" class="clip scene" data-start="85" data-duration="7" data-track-index="1" data-track-kind="graphics">
+        <img id="tutup-mark" class="end-mark" src="assets/mark.svg" alt="" />
+        <div id="tutup-tajuk" class="end-title">{{tajuk}}</div>
+        <div id="tutup-slogan" class="end-slogan">{{slogan}}</div>
+        <div id="tutup-url" class="end-url">{{url}}</div>
+        <div id="tutup-tag" class="end-tag">{{acara}}<br />{{tag}}</div>
+      </div>
+
+      <div id="captions" data-track-kind="captions">
+        <!--SARI-->
+      </div>
+      <!--SUARA-->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const fullScale = 450 / 780; // capture px → screen px
+      // Opening (frame 0 already shows the quote total)
+      tl.fromTo("#buka-total", { y: 20 }, { y: 0, duration: 0.8, ease: "expo.out" }, 0);
+      tl.fromTo("#buka-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
+      tl.to("#buka-sun", { y: 330, duration: 2.6, ease: "power2.inOut" }, 3.6);
+      // The quote, then one tap on the sample
+      ["#isi-r0", "#isi-r1", "#isi-r2", "#isi-r3"].forEach((s, i) => tl.fromTo(s, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 9.6 + i * 0.7));
+      tl.fromTo("#isi-tap", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, 13.2);
+      tl.to("#isi-tap", { opacity: 0, duration: 0.25 }, 13.9);
+      tl.to("#isi-result", { opacity: 1, duration: 0.3 }, 14.0);
+      // The answer, then the chart
+      ["#jawab-c0", "#jawab-c1", "#jawab-c2"].forEach((s) => tl.set(s, { opacity: 0 }, 17.5));
+      tl.fromTo("#jawab-c0", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 21.6);
+      tl.to("#jawab-img", { scale: 1.7, duration: 1.6, ease: "power2.inOut" }, 23.6);
+      tl.fromTo("#jawab-c1", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 25.0);
+      tl.fromTo("#jawab-c2", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 28.0);
+      // What fixes it: scroll the real result page from the fix list to the installer questions
+      tl.set("#baiki-img", { y: -4640 * fullScale }, 36);
+      tl.to("#baiki-img", { y: -5380 * fullScale, duration: 4.5, ease: "power1.inOut" }, 42.5);
+      ["#baiki-r0", "#baiki-r1", "#baiki-r2", "#baiki-r3"].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, [37.0, 38.6, 39.8, 43.0][i]));
+      // Show the numbers
+      tl.fromTo("#angka-card", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 50.1);
+      ["#angka-f0", "#angka-f1", "#angka-f2"].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, [54.0, 58.0, 61.0][i]));
+      // Share
+      tl.fromTo("#kongsi-flat", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 66.1);
+      tl.fromTo("#kongsi-phone", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 69.0);
+      // Looks right, then Pidgin
+      tl.fromTo("#bahasa-b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 75.1);
+      tl.fromTo(["#bahasa-p", "#bahasa-l"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 77.8);
+      // Close
+      tl.fromTo("#tutup-mark", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 85.1);
+      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 85.4);
+      tl.fromTo(["#tutup-slogan", "#tutup-url", "#tutup-tag"], { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.25 }, 86.2);
+      document.querySelectorAll(".cap span").forEach((s) => {
+        const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
+        tl.to(s, { opacity: 0, duration: 0.1, ease: "power2.in" }, st + du - 0.1);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

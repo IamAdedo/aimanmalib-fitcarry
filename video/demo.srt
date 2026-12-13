@@ -1,0 +1,115 @@
+1
+00:00:00,350 --> 00:00:02,300
+This solar quote costs ₦1.8 million.
+
+2
+00:00:02,310 --> 00:00:04,620
+Will it carry this family house through
+
+3
+00:00:04,630 --> 00:00:05,690
+the night?
+
+4
+00:00:07,350 --> 00:00:07,950
+On a phone,
+
+5
+00:00:07,630 --> 00:00:09,290
+I give FitCarry the quote.
+
+6
+00:00:09,300 --> 00:00:10,980
+Here I tap a made-up sample: a
+
+7
+00:00:10,990 --> 00:00:11,780
+5 kVA inverter,
+
+8
+00:00:11,790 --> 00:00:13,560
+two batteries and two panels,
+
+9
+00:00:13,570 --> 00:00:15,890
+for a family house in Lagos.
+
+10
+00:00:17,950 --> 00:00:19,680
+The answer: don't pay yet.
+
+11
+00:00:19,690 --> 00:00:22,060
+The two batteries cover about 5 of
+
+12
+00:00:22,070 --> 00:00:23,660
+the 12 night hours.
+
+13
+00:00:23,670 --> 00:00:25,490
+In July, the dullest month,
+
+14
+00:00:25,500 --> 00:00:27,530
+the panels make 3.2 kWh a day.
+
+15
+00:00:27,540 --> 00:00:29,530
+The house needs 10.7.
+
+16
+00:00:36,450 --> 00:00:37,740
+Then it shows what would make the
+
+17
+00:00:37,750 --> 00:00:39,430
+quote work, and what that adds to
+
+18
+00:00:39,440 --> 00:00:40,040
+the price.
+
+19
+00:00:39,640 --> 00:00:42,270
+And the questions to send the installer.
+
+20
+00:00:50,450 --> 00:00:52,440
+A fixed rules engine does every sum,
+
+21
+00:00:52,450 --> 00:00:54,540
+with NASA sunlight data for the 36
+
+22
+00:00:54,550 --> 00:00:56,260
+state capitals and Abuja.
+
+23
+00:00:56,270 --> 00:00:58,500
+Show the numbers opens each one.
+
+24
+00:00:58,510 --> 00:01:00,750
+Same quote, same answer.
+
+25
+00:01:06,450 --> 00:01:07,630
+I can send the result to family
+
+26
+00:01:07,640 --> 00:01:10,350
+as a read-only link on WhatsApp.
+
+27
+00:01:15,450 --> 00:01:16,300
+A quote that fits says so.
+
+28
+00:01:16,310 --> 00:01:18,780
+The verdict and the installer questions also
+
+29
+00:01:18,790 --> 00:01:20,710
+come in Nigerian Pidgin.
