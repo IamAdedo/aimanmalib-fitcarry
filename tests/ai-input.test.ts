@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { PDFDocument } from "pdf-lib";
 import { prepareFile, prepareText, sniffType } from "@/ai/input";
 import { maskLongDigits } from "@/ai/mask";
-import { readingSchema } from "@/ai/reading";
+import { parseReading, readingSchema } from "@/ai/reading";
 import limits from "@config/limits.json";
 import extractSchema from "@config/extract-schema.json";
 
@@ -75,7 +75,31 @@ describe("reading schema", () => {
     expect(Object.keys(readingSchema.shape).sort()).toEqual([...extractSchema.schema.required].sort());
     const item = readingSchema.shape.items.element;
     expect(Object.keys(item.shape).sort()).toEqual([...props.items.items.required].sort());
-    expect(Object.keys(item.shape.spec.shape).sort()).toEqual([...props.items.items.properties.spec.required].sort());
+    expect(Object.keys(item.shape.spec.shape).sort()).toEqual(Object.keys(props.items.items.properties.spec.properties).sort());
+  });
+
+  // The API refuses a structured-output schema with more than 16 nullable or union-typed fields (HTTP 400 on every read).
+  it("stays within the API limit of 16 union-typed fields", () => {
+    let unions = 0;
+    const walk = (node: unknown): void => {
+      if (!node || typeof node !== "object") return;
+      const n = node as Record<string, unknown>;
+      if (Array.isArray(n.type) || Array.isArray(n.anyOf)) unions++;
+      for (const value of Object.values(n)) walk(value);
+    };
+    walk(extractSchema.schema);
+    expect(unions).toBeGreaterThan(0);
+    expect(unions).toBeLessThanOrEqual(16);
+  });
+
+  it("reads a spec field the model left out as null, and still takes an explicit null", () => {
+    const line = { category: "panel", description: "550W panel", brand: null, model: null, quantity: 2, unit_price: 120000,
+      line_total: 240000, warranty_years: null, confidence: "high", source_text: "2 x 550W panel" };
+    const reading = (spec: object) => JSON.stringify({ currency: "NGN", items: [{ ...line, spec }], quote_total: null, vat_included: null, unreadable: [] });
+    const left = parseReading(reading({ w: 550 }));
+    expect(left?.items[0]!.spec).toMatchObject({ w: 550, kva: null, chemistry: null, idle_w: null });
+    expect(parseReading(reading({ w: 550, kva: null }))?.items[0]!.spec.kva).toBeNull();
+    expect(parseReading(reading({ w: "550" }))).toBeNull();
   });
 
   it("has no field for personal data", () => {
