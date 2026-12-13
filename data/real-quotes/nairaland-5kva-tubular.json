@@ -1,0 +1,119 @@
+{
+  "_doc": "A home solar quote that someone posted in public in Nigeria, typed into FitCarry by hand line by line as the post gives it. Only the link is kept: no names, phone numbers or pictures from the post. 'quote' is what the post says; 'assumed' lists every input the post does not give and what we used instead (the site's own defaults). tests/real-quotes.test.ts runs the engine on each file and checks the answers written in README.md and docs/eval/.",
+  "version": 1,
+  "id": "nairaland-5kva-tubular",
+  "source": {
+    "url": "https://www.nairaland.com/8059336/lets-talk-solar-power-system",
+    "site": "Nairaland",
+    "posted": "2024-04",
+    "by": "installer"
+  },
+  "seen": "2026-12-13",
+  "quote": "5 kVA hybrid inverter, 4 × 12 V 220 Ah tubular batteries, 9 × 400 W panels, accessories and labour",
+  "assumed": [
+    "City: not given; Lagos used.",
+    "Hours of use: the post lists appliances only; each tile's default hours used.",
+    "'A plasma screen' entered as a 43-inch TV and 'a water pumping machine' as a 0.5 hp pump; 'many LED bulbs' as 10.",
+    "Grid: not given; 'some grid' used. Fuel spend: not given, left empty."
+  ],
+  "cityId": "lagos",
+  "nightHours": 12,
+  "grid": "some",
+  "fuel": {
+    "mode": "spend",
+    "weeklySpend": null
+  },
+  "presetId": null,
+  "quoteTotal": 3120000,
+  "items": [
+    {
+      "category": "inverter",
+      "qty": 1,
+      "unitPrice": 600000,
+      "warrantyYears": null,
+      "kva": 5,
+      "watts": null,
+      "systemVolts": null
+    },
+    {
+      "category": "battery",
+      "qty": 4,
+      "unitPrice": 305000,
+      "warrantyYears": null,
+      "volts": 12,
+      "ah": 220,
+      "chemistry": "tubular"
+    },
+    {
+      "category": "panel",
+      "qty": 9,
+      "unitPrice": 120000,
+      "warrantyYears": null,
+      "watts": 400
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 220000,
+      "warrantyYears": null,
+      "kind": "labour",
+      "label": "Accessories and labour"
+    }
+  ],
+  "loads": [
+    {
+      "id": "ac_1_5hp",
+      "qty": 1,
+      "dayHours": 4,
+      "nightHours": 4
+    },
+    {
+      "id": "tv_43",
+      "qty": 1,
+      "dayHours": 3,
+      "nightHours": 4
+    },
+    {
+      "id": "freezer",
+      "qty": 2,
+      "dayHours": 12,
+      "nightHours": 12
+    },
+    {
+      "id": "pump_half_hp",
+      "qty": 1,
+      "dayHours": 0.5,
+      "nightHours": 0
+    },
+    {
+      "id": "led_bulb",
+      "qty": 10,
+      "dayHours": 0,
+      "nightHours": 6
+    },
+    {
+      "id": "iron",
+      "qty": 1,
+      "dayHours": 0.5,
+      "nightHours": 0
+    },
+    {
+      "id": "standing_fan",
+      "qty": 3,
+      "dayHours": 6,
+      "nightHours": 8
+    },
+    {
+      "id": "washing_machine",
+      "qty": 1,
+      "dayHours": 1,
+      "nightHours": 0
+    },
+    {
+      "id": "blender",
+      "qty": 1,
+      "dayHours": 0.1,
+      "nightHours": 0
+    }
+  ]
+}

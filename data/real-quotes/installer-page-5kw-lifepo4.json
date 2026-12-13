@@ -1,0 +1,227 @@
+{
+  "_doc": "A home solar quote that someone posted in public in Nigeria, typed into FitCarry by hand line by line as the post gives it. Only the link is kept: no names, phone numbers or pictures from the post. 'quote' is what the post says; 'assumed' lists every input the post does not give and what we used instead (the site's own defaults). tests/real-quotes.test.ts runs the engine on each file and checks the answers written in README.md and docs/eval/.",
+  "version": 1,
+  "id": "installer-page-5kw-lifepo4",
+  "source": {
+    "url": "https://www.thrillhouse.com.ng/thrill-active-mini-5kw-solar-inverter-package/",
+    "site": "Installer's website",
+    "posted": "2025-05",
+    "by": "installer"
+  },
+  "seen": "2026-12-13",
+  "quote": "5 kW 48 V hybrid inverter, 1 × 51.2 V 100 Ah lithium (LiFePO4) battery, 6 × 605 W panels, itemised breakers, surge protection, cables and installation (option A)",
+  "assumed": [
+    "City: not given; Lagos used.",
+    "Appliances: the page's own 'what it can power' list; the AC and freezer daytime only (9 to 5), as the page says; other hours are tile defaults.",
+    "'Up to 10 bulbs, 2 to 3 laptops, up to 5 fans' entered at 10, 2 and 5.",
+    "Grid: not given; 'some grid' used. Fuel spend: not given, left empty."
+  ],
+  "cityId": "lagos",
+  "nightHours": 12,
+  "grid": "some",
+  "fuel": {
+    "mode": "spend",
+    "weeklySpend": null
+  },
+  "presetId": null,
+  "quoteTotal": 3181750,
+  "items": [
+    {
+      "category": "inverter",
+      "qty": 1,
+      "unitPrice": 550000,
+      "warrantyYears": 2,
+      "kva": 5,
+      "watts": 5000,
+      "systemVolts": 48
+    },
+    {
+      "category": "battery",
+      "qty": 1,
+      "unitPrice": 1465000,
+      "warrantyYears": 10,
+      "volts": 51.2,
+      "ah": 100,
+      "chemistry": "lifepo4"
+    },
+    {
+      "category": "other",
+      "qty": 1,
+      "unitPrice": 9500,
+      "warrantyYears": null,
+      "label": "10-way distribution box"
+    },
+    {
+      "category": "other",
+      "qty": 1,
+      "unitPrice": 8000,
+      "warrantyYears": null,
+      "label": "Changeover breaker 63 A"
+    },
+    {
+      "category": "other",
+      "qty": 1,
+      "unitPrice": 13000,
+      "warrantyYears": null,
+      "label": "AC voltage regulator"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 11000,
+      "warrantyYears": null,
+      "kind": "spd",
+      "label": "AC surge protector"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 5000,
+      "warrantyYears": null,
+      "kind": "ac_breaker",
+      "label": "AC input breaker 32 A"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 2500,
+      "warrantyYears": null,
+      "kind": "ac_breaker",
+      "label": "AC output breaker 25 A"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 25000,
+      "warrantyYears": null,
+      "kind": "battery_dc_breaker",
+      "label": "125 A moulded case breaker"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 44750,
+      "warrantyYears": null,
+      "kind": "cables",
+      "label": "Cables"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 50000,
+      "warrantyYears": null,
+      "kind": "labour",
+      "label": "Installation, inverter side"
+    },
+    {
+      "category": "panel",
+      "qty": 6,
+      "unitPrice": 136500,
+      "warrantyYears": 12,
+      "watts": 605
+    },
+    {
+      "category": "protection",
+      "qty": 3,
+      "unitPrice": 12000,
+      "warrantyYears": null,
+      "kind": "mounting",
+      "label": "Solar racks"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 45000,
+      "warrantyYears": null,
+      "kind": "cables",
+      "label": "4 mm PV cable"
+    },
+    {
+      "category": "other",
+      "qty": 1,
+      "unitPrice": 5000,
+      "warrantyYears": null,
+      "label": "4-way distribution box"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 8000,
+      "warrantyYears": null,
+      "kind": "pv_dc_breaker",
+      "label": "DC breaker 20 A"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 13000,
+      "warrantyYears": null,
+      "kind": "spd",
+      "label": "DC surge protector"
+    },
+    {
+      "category": "protection",
+      "qty": 1,
+      "unitPrice": 72000,
+      "warrantyYears": null,
+      "kind": "labour",
+      "label": "Installation, solar side"
+    }
+  ],
+  "loads": [
+    {
+      "id": "ac_1hp_inverter",
+      "qty": 1,
+      "dayHours": 8,
+      "nightHours": 0
+    },
+    {
+      "id": "led_bulb",
+      "qty": 10,
+      "dayHours": 0,
+      "nightHours": 6
+    },
+    {
+      "id": "tv_43",
+      "qty": 1,
+      "dayHours": 3,
+      "nightHours": 4
+    },
+    {
+      "id": "laptop",
+      "qty": 2,
+      "dayHours": 6,
+      "nightHours": 2
+    },
+    {
+      "id": "standing_fan",
+      "qty": 5,
+      "dayHours": 6,
+      "nightHours": 8
+    },
+    {
+      "id": "fridge",
+      "qty": 1,
+      "dayHours": 12,
+      "nightHours": 12
+    },
+    {
+      "id": "freezer",
+      "qty": 1,
+      "dayHours": 8,
+      "nightHours": 0
+    },
+    {
+      "id": "washing_machine",
+      "qty": 1,
+      "dayHours": 1,
+      "nightHours": 0
+    },
+    {
+      "id": "pump_1hp",
+      "qty": 1,
+      "dayHours": 0.5,
+      "nightHours": 0
+    }
+  ]
+}
