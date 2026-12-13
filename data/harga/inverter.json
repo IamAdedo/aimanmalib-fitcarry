@@ -1,0 +1,34 @@
+{
+  "_doc": "Dated public prices from Nigerian solar shops, read once by hand on the shop's own product page (robots.txt allowed it). The price check compares a quote with the range these give. Add or replace listings here; at least config/rules.json priceCheck.minSourcesPerCategory distinct sources are needed for a band.",
+  "category": "inverter",
+  "unit": "NGN per inverter kVA",
+  "listings": [
+    {
+      "product": "Techfine 5kva 48v hybrid with inbuilt controller MPPT 60A",
+      "shop": "EnergyMall",
+      "kva": 5,
+      "price": 696750,
+      "source": "https://energymall.ng/product/techfine-5kva-48v-hybrid-with-inbuilt-controller-mppt-60a/",
+      "retrieved": "2026-12-13",
+      "readAs": "Techfine 5kva 48v hybrid with inbuilt controller MPPT 60A ₦ 696,750"
+    },
+    {
+      "product": "Firman 5KVA 48V Hybrid Inverter 5000W FH05K0110 TFL",
+      "shop": "Doncent Electronics",
+      "kva": 5,
+      "price": 539999,
+      "source": "https://doncent.com.ng/shop/firman-5kva-48v-hybrid-inverter-5000w-fh05k0110-tfl",
+      "retrieved": "2026-12-13",
+      "readAs": "Firman 5KVA 48V Hybrid Inverter 5000W- FH05K0110 TFL ₦539,999"
+    },
+    {
+      "product": "5kva UI series Inclusive Energy Inverter (48V hybrid)",
+      "shop": "Inclusive Energy",
+      "kva": 5,
+      "price": 506175,
+      "source": "https://inclusiveenergy.net/product/5kva-ui-series-inclusive-energy-inverter/",
+      "retrieved": "2026-12-13",
+      "readAs": "5kva UI series Inclusive Energy Inverter, current price is ₦ 506,175.00 (was ₦ 595,500.00)"
+    }
+  ]
+}

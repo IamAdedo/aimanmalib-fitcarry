@@ -1,0 +1,34 @@
+{
+  "_doc": "Dated public prices from Nigerian solar shops, read once by hand on the shop's own product page (robots.txt allowed it). The price check compares a quote with the range these give. Add or replace listings here; at least config/rules.json priceCheck.minSourcesPerCategory distinct sources are needed for a band.",
+  "category": "panel",
+  "unit": "NGN per panel watt",
+  "listings": [
+    {
+      "product": "Felicity Solar 550W Monocrystalline Solar Panel",
+      "shop": "Felicity Solar Nigeria",
+      "watts": 550,
+      "price": 161370,
+      "source": "https://www.felicitysolar.ng/products/felicity-solar-panels/felicity-solar-550w-monocrystalline-solar-panel-45",
+      "retrieved": "2026-12-13",
+      "readAs": "Felicity Solar 550W Monocrystalline Solar Panel ₦161,370"
+    },
+    {
+      "product": "LPVT mono panel 550W",
+      "shop": "EnergyMall",
+      "watts": 550,
+      "price": 146610,
+      "source": "https://energymall.ng/shop/solar-panels/monocrystalline-cells/lpvt-mono-panel-550w/",
+      "retrieved": "2026-12-13",
+      "readAs": "LPVT mono panel 550W ₦ 146,610"
+    },
+    {
+      "product": "Monocrystalline Solar Panel - 550w",
+      "shop": "Overite Store",
+      "watts": 550,
+      "price": 149000,
+      "source": "https://store.overite.co/product/monocrystalline-solar-panel---550w",
+      "retrieved": "2026-12-13",
+      "readAs": "Monocrystalline Solar Panel - 550w ₦149,000.00"
+    }
+  ]
+}

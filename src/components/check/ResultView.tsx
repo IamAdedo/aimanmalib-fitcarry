@@ -118,7 +118,7 @@ export function ResultView({
   result: EngineResult;
   t: T;
   lead: string;
-  sources: { sun: string; appliances: string; petrol: string; rules: string };
+  sources: { sun: string; appliances: string; petrol: string; prices: string; rules: string };
   monthNames: string[];
 }) {
   const cards = cardViews(locale, result);
@@ -135,7 +135,7 @@ export function ResultView({
     voltage: [sources.rules],
     safety: [sources.rules],
     payback: [sources.petrol, sources.sun, sources.rules],
-    priceCheck: [sources.rules],
+    priceCheck: [sources.prices, sources.rules].filter(Boolean),
   };
   return (
     <div className="result">

@@ -23,7 +23,7 @@ export function SharedResult({ draft, catalog, locale }: { draft: Draft; catalog
       t={t}
       monthNames={monthNames}
       lead={resultLead(t, draft, city)}
-      sources={resultSources(t, catalog, city)}
+      sources={resultSources(t, catalog, city, locale)}
     />
   );
 }
