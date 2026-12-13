@@ -32,6 +32,8 @@ test("an uploaded quote is read into lines, the unsure line is confirmed, then t
   expect(sent).toHaveLength(1);
   expect(sent[0]!).toContain('filename="quote.png"');
   await expect(page.getByText(fixture.unreadable[0]!)).toBeVisible();
+  // The total the reader found shows in the field the buyer checks (it was in the form but the box stayed empty).
+  await expect(page.getByLabel(en.check.items.quoteTotal)).toHaveValue(String(fixture.quote_total));
   await expect(page.locator(".line--check")).toHaveCount(1);
   await expect(page.locator(".line--check")).toContainText(fixture.items[2]!.source_text);
   await noSideScroll(page);
