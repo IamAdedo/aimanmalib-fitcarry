@@ -1,5 +1,5 @@
 {
-  "_doc": "JSON schema the model must answer with when reading a quote (PRD 5.4, ADR 0004). No personal data fields. Unread values are null. Bump promptVersion in config/model.json when this file changes: it is part of the reading cache key.",
+  "_doc": "JSON schema the model must answer with when reading a quote (PRD 5.4, ADR 0004). No personal data fields. Unread values are null, except inside spec, where an unread value is left out: the API accepts at most 16 nullable or union-typed fields in one schema (tests/ai-input.test.ts counts them). Bump promptVersion in config/model.json when this file changes: it is part of the reading cache key.",
   "schema": {
     "type": "object",
     "additionalProperties": false,
@@ -78,126 +78,45 @@
               "additionalProperties": false,
               "properties": {
                 "w": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": "number"
                 },
                 "kva": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": "number"
                 },
                 "kw": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": "number"
                 },
                 "v": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": "number"
                 },
                 "ah": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": "number"
                 },
                 "kwh": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": "number"
                 },
                 "chemistry": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "enum": [
-                        "lifepo4",
-                        "lithium",
-                        "lead_acid",
-                        "tubular",
-                        "agm",
-                        "gel"
-                      ]
-                    },
-                    {
-                      "type": "null"
-                    }
+                  "type": "string",
+                  "enum": [
+                    "lifepo4",
+                    "lithium",
+                    "lead_acid",
+                    "tubular",
+                    "agm",
+                    "gel"
                   ]
                 },
                 "mppt_max_pv_w": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": "number"
                 },
                 "surge_w": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": "number"
                 },
                 "idle_w": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": "number"
                 }
               },
-              "required": [
-                "w",
-                "kva",
-                "kw",
-                "v",
-                "ah",
-                "kwh",
-                "chemistry",
-                "mppt_max_pv_w",
-                "surge_w",
-                "idle_w"
-              ]
+              "required": []
             },
             "unit_price": {
               "anyOf": [

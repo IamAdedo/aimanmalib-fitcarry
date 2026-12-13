@@ -62,7 +62,11 @@ export async function POST(request: NextRequest) {
   // Traefik sets X-Real-Ip to the visitor's address (DNS is not proxied, ADR 0011). Requests without it share one allowance.
   const ip = request.headers.get("x-real-ip")?.trim() || "unknown";
   const result = await readQuote(prepared, { db, client: defaultClient(), ipHash: hashIp(db, ip, now), now });
-  if (!result.ok) return fail(result.reason);
+  if (!result.ok) {
+    // One line for the operator (reason and API status only, never quote text): a 400 from the API was silent before.
+    if (result.detail) console.error(`extract failed: ${result.reason} ${result.detail}`);
+    return fail(result.reason);
+  }
   return NextResponse.json(
     { ok: true, reading: result.reading, cached: result.cached, servedBy: result.servedBy },
     { headers: { "Cache-Control": "no-store" } },
