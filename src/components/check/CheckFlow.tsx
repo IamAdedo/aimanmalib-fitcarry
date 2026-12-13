@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { runCheck } from "@/engine";
 import type { Locale } from "@/config/site";
 import type { Catalog } from "@/check/catalog";
 import { emptyDraft, isBlankItem, readyForResult, toEngineInput, type Draft } from "@/check/draft";
 import { readDraft, writeDraft } from "@/check/storage";
 import { sampleDraft } from "@/check/samples";
+import { STEPS, requestedStep, stepHref, type Step } from "@/check/steps";
 import { unconfirmed } from "@/check/from-reading";
 import { cityOf, monthNamesFor, resultLead, resultSources } from "@/check/result-context";
 import { formatMessage } from "@/i18n/format";
@@ -18,18 +19,19 @@ import { ResultView } from "./ResultView";
 import { AskPanel } from "./AskPanel";
 import { ShareBlock } from "./ShareBlock";
 
-const STEPS = ["items", "home", "result"] as const;
-type Step = (typeof STEPS)[number];
-
-function asStep(value: string | null): Step {
-  return (STEPS as readonly string[]).includes(value ?? "") ? (value as Step) : "items";
+// Step changes rewrite the address with the History API, which Next.js syncs with useSearchParams. router.push/replace
+// would fetch the page from the server first, and on a busy server the step waited seconds for it (e2e/sample.spec.ts).
+function moveTo(href: string, how: "push" | "replace") {
+  if (how === "push") window.history.pushState(null, "", href);
+  else window.history.replaceState(null, "", href);
 }
 
 export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Catalog; locale: Locale; readerOn?: boolean }) {
-  const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const requested = asStep(params.get("step"));
+  const sampleParam = params.get("sample");
+  const sampleIds = useMemo(() => catalog.samples.map((s) => s.id), [catalog.samples]);
+  const requested = requestedStep(params.get("step"), sampleParam, sampleIds);
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(catalog));
   const [loaded, setLoaded] = useState(false);
   const t = useCallback(
@@ -46,7 +48,6 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
   }, []);
 
   // "Try a made-up quote" links to /check?sample=<id>: fill the form with that sample and open its result.
-  const sampleParam = params.get("sample");
   useEffect(() => {
     if (sampleParam === null) return;
     const sample = catalog.samples.find((s) => s.id === sampleParam);
@@ -57,9 +58,9 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setDraft(next);
     }
-    router.replace(`${pathname}?step=${sample ? "result" : "items"}`);
+    moveTo(stepHref(pathname, sample ? "result" : "items"), "replace");
     window.scrollTo({ top: 0 });
-  }, [sampleParam, catalog.samples, router, pathname]);
+  }, [sampleParam, catalog.samples, pathname]);
 
   // Any edit makes the quote the buyer's own, so the made-up note goes away.
   const update = useCallback((fn: (d: Draft) => Draft) => {
@@ -75,9 +76,9 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
     const next = emptyDraft(catalog);
     writeDraft(next);
     setDraft(next);
-    router.push(`${pathname}?step=items`);
+    moveTo(stepHref(pathname, "items"), "push");
     window.scrollTo({ top: 0 });
-  }, [catalog, router, pathname]);
+  }, [catalog, pathname]);
 
   // The result needs a quote line and an appliance; otherwise show the step that is missing.
   const ready = readyForResult(draft);
@@ -90,15 +91,15 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
   const held = waiting && requested !== "items";
   // Point the address at step 1 too, so confirming the last line does not jump to the step the URL asked for.
   useEffect(() => {
-    if (held) router.replace(`${pathname}?step=items`);
-  }, [held, router, pathname]);
+    if (held) moveTo(stepHref(pathname, "items"), "replace");
+  }, [held, pathname]);
 
   const go = useCallback(
     (s: Step) => {
-      router.push(`${pathname}?step=${s}`);
+      moveTo(stepHref(pathname, s), "push");
       window.scrollTo({ top: 0 });
     },
-    [router, pathname],
+    [pathname],
   );
 
   const result = useMemo(() => (step === "result" && ready ? runCheck(toEngineInput(draft, catalog)) : null), [step, ready, draft, catalog]);
