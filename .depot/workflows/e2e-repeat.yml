@@ -1,0 +1,21 @@
+# Repeat run of the browser tests on the check flow (manual dispatch only), to tell a flaky test from a stable one.
+# Builds once, then runs the flow specs five times in WebKit iPhone 13 with one worker. No secrets.
+name: e2e-repeat
+on: workflow_dispatch
+jobs:
+  e2e-repeat:
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 30
+    env:
+      NO_COLOR: "1"
+      CI: "1"
+      TERM: dumb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run -s build
+      - run: npx playwright install --with-deps webkit >/dev/null
+      - run: npx playwright test e2e/sample.spec.ts e2e/share.spec.ts e2e/check.spec.ts e2e/reader.spec.ts --project=webkit-iphone13 --repeat-each=5 --workers=1 --retries=0 --reporter=dot
