@@ -40,6 +40,9 @@ export function SampleChoices({
               className="sample"
               href={`/check?sample=${encodeURIComponent(s.id)}`}
               data-sample={s.id}
+              // /check is rendered per request, so a prefetch is fetched again on the tap; three of them only queue in
+              // front of the tap on a slow line (measured: about 6 s from the landing page on the live site).
+              prefetch={false}
               onClick={
                 inPlace
                   ? (e) => {

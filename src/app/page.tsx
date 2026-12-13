@@ -24,10 +24,10 @@ export default async function HomePage() {
   const phone = landingConfig.shots.phone;
   const actions = (
     <div className="actions">
-      <Link className="button button--primary" href={sampleHref}>
+      <Link className="button button--primary" href={sampleHref} prefetch={false}>
         {t("landing.hero.trySample")}
       </Link>
-      <Link className="button button--secondary" href="/check?step=items">
+      <Link className="button button--secondary" href="/check?step=items" prefetch={false}>
         {t("landing.hero.check")}
       </Link>
     </div>

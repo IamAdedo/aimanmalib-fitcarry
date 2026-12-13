@@ -50,7 +50,7 @@ export default async function SharedPage({ params }: Props) {
           <section className="shared__own" aria-labelledby="own-title">
             <h2 id="own-title" className="block__title">{t("shared.ctaTitle")}</h2>
             <p>{t("shared.ctaLead")}</p>
-            <Link className="btn btn--primary" href="/check?step=items">
+            <Link className="btn btn--primary" href="/check?step=items" prefetch={false}>
               {t("shared.cta")}
             </Link>
           </section>
