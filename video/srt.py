@@ -1,13 +1,14 @@
-"""Write video/demo.srt from the burned-in caption timings in video/index.html, and copy it next to the file-drop MP4.
-    python3 -I video/srt.py
+"""Write video/demo.srt from the burned-in caption timings in video/index.html, and copy it next to the file-drop MP4 when
+VIDEO_DROP_SRT names that path.
+    VIDEO_DROP_SRT=<path> python3 -I video/srt.py
 """
 import html
+import os
 import pathlib
 import re
 import shutil
 
 V = pathlib.Path(__file__).resolve().parent
-DROP = pathlib.Path.home() / "portal" / "uploads" / "fitcarry-demo.srt"
 CAP = re.compile(r'<div id="cap-[^"]+" class="clip cap" data-start="([\d.]+)" data-duration="([\d.]+)"[^>]*><span>(.*?)</span></div>')
 
 
@@ -22,8 +23,9 @@ def main() -> None:
         raise SystemExit("no captions found in video/index.html")
     blocks = ["%d\n%s --> %s\n%s\n" % (i, stamp(a), stamp(b), t) for i, (a, b, t) in enumerate(caps, 1)]
     (V / "demo.srt").write_text("\n".join(blocks))
-    if DROP.parent.is_dir():
-        shutil.copyfile(V / "demo.srt", DROP)
+    drop = os.environ.get("VIDEO_DROP_SRT")
+    if drop:
+        shutil.copyfile(V / "demo.srt", drop)
     print("srt", len(caps), "captions")
 
 
