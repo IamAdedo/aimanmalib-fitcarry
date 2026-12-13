@@ -1,6 +1,7 @@
 // Draws the golden quotes into eval/extract/docs/ (PNG, PDF, phone-photo JPEG, chat text). The files are committed so the
 // eval reads exactly the same bytes every run (ADR 0027). Run after changing a source or layout.json:
 //   npm run eval:render
+// It also writes the manifest that ties each document to its inputs (ADR 0028).
 // Needs the Playwright browsers already on the machine (Chromium); it downloads nothing.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -8,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { chromium, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { docFileName, extractEval, loadSources, resolveCases, type DrawnSource, type GoldenCase, type PhotoRender } from "./golden";
+import { buildManifest, manifestPath } from "./manifest";
 import { handwrittenHtml, invoiceHtml, whatsappText } from "./templates";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -74,6 +76,8 @@ async function main() {
     console.log(`${docFileName(c)}  ${(readFileSync(file).length / 1024).toFixed(0)} KB`);
   }
   await browser.close();
+  writeFileSync(manifestPath(root), JSON.stringify(buildManifest(root, cases), null, 2) + "\n");
+  console.log(`manifest  ${cases.length} documents`);
 }
 
 main().catch((error) => {
