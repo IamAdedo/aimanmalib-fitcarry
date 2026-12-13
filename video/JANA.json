@@ -1,0 +1,86 @@
+{
+ "enjin": "pakej-juri",
+ "versi": "3cb5045e2ae4",
+ "masa": "2026-12-12T23:54:39Z",
+ "mp4": "video/demo.mp4",
+ "sha256_mp4": "2e9f58303fc2aa3f8ee4556a9aa6df179ad4e78e2c2a006efc32f31b9eaeabf3",
+ "bait_mp4": 8493080,
+ "ukur": {
+  "fail": "video/demo.mp4",
+  "tempoh_video": 92.0,
+  "tempoh_audio": 91.989,
+  "lufs": -16.5,
+  "puncak_dbtp": -3.3,
+  "lebar": 1920,
+  "tinggi": 1080,
+  "semak": {
+   "V3": true,
+   "V4": true,
+   "V5": true
+  },
+  "lulus": true
+ },
+ "sebelum": {
+  "lufs": -14.1,
+  "puncak_dbtp": -1.2
+ },
+ "suara": {
+  "penjana": "vp",
+  "id": "Ote1SdIQw1HEueVQdGnX",
+  "model": "eleven_v3",
+  "bahasa": "en",
+  "baris": [
+   {
+    "id": "buka",
+    "sha256": "68356319cf875b5b68de67f6133409bb2801ab7fa47c1951985644e526fa2a36"
+   },
+   {
+    "id": "isi",
+    "sha256": "ea2b4ddf9c9c69a210cd879ee3a7919d0c66f45577fe5a19f7e531ab19d60912"
+   },
+   {
+    "id": "jawab",
+    "sha256": "69955b41ee5877174b9b07ebac73e03c29f45656f28e8a1b7a08fc33c8b56428"
+   },
+   {
+    "id": "baiki",
+    "sha256": "514a667d5a38c9935a4a9c9b9c84306b536173c114cf7d7660a53bd0a9babc9a"
+   },
+   {
+    "id": "angka",
+    "sha256": "e6324878a1f055c17671e3abb7b3b204629b99ba30c3d1a8bce670d7a619e934"
+   },
+   {
+    "id": "kongsi",
+    "sha256": "2f9f2030fb01aa51232412abcff23cf7db2e4bc7c1edabbb3aee04e67b28adc5"
+   },
+   {
+    "id": "bahasa",
+    "sha256": "2bd5551a63ff8ad64939d7780d73c9d3b04d46d72715918d63086e67c11fec85"
+   },
+   {
+    "id": "tutup",
+    "sha256": "bc330be7f554a00f98e1a000e68cd5401c9d6b21230f0ecc06d7522f60a26caa"
+   }
+  ]
+ },
+ "hyperframes": "0.9.52",
+ "filem": {
+  "fail": "video/filem.json",
+  "sha256": "503a77025a9f31b6dc9f87d80719d516a786e736cc67382790619c67eeb2b747"
+ },
+ "tema": {
+  "fail": [],
+  "token": {
+   "latar": "sandaran",
+   "dakwat": "sandaran",
+   "aksen": "sandaran",
+   "lembut": "sandaran",
+   "garis": "sandaran",
+   "fon_teks": "sandaran",
+   "fon_paparan": "sandaran",
+   "fon_mono": "sandaran"
+  },
+  "fon_dibuang": []
+ }
+}

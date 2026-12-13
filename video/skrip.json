@@ -1,0 +1,45 @@
+{
+ "_nota": "Voice lines for the demo film (vp suara): sari = on-screen caption, baca = what is read aloud (numbers spelled out). Every claim traces to the live site capture in video/assets (tangkap.json) or to docs/launch/description.md, which tests/launch-text.test.ts ties to the engine. Only features live on the site are shown; the photo reader and Ask are not in this cut.",
+ "baris": [
+  {
+   "id": "buka",
+   "sari": "This solar quote costs ₦1.8 million. Will it carry this family house through the night?",
+   "baca": "This solar quote costs one point eight million naira. Will it carry this family house through the night?"
+  },
+  {
+   "id": "isi",
+   "sari": "On a phone, I give FitCarry the quote. Here I tap a made-up sample: a 5 kVA inverter, two batteries and two panels, for a family house in Lagos.",
+   "baca": "On a phone, I give FitCarry the quote. Here I tap a made-up sample: a five K V A inverter, two batteries and two panels, for a family house in Lagos."
+  },
+  {
+   "id": "jawab",
+   "sari": "The answer: don't pay yet. The two batteries cover about 5 of the 12 night hours. In July, the dullest month, the panels make 3.2 kWh a day. The house needs 10.7.",
+   "baca": "The answer: don't pay yet. The two batteries cover about five of the twelve night hours. In July, the dullest month, the panels make three point two kilowatt hours a day. The house needs ten point seven."
+  },
+  {
+   "id": "baiki",
+   "sari": "Then it shows what would make the quote work, and what that adds to the price. And the questions to send the installer.",
+   "baca": "Then it shows what would make the quote work, and what that adds to the price. And the questions to send the installer."
+  },
+  {
+   "id": "angka",
+   "sari": "A fixed rules engine does every sum, with NASA sunlight data for the 36 state capitals and Abuja. Show the numbers opens each one. Same quote, same answer.",
+   "baca": "A fixed rules engine does every sum, with NASA sunlight data for the thirty-six state capitals and Abuja. Show the numbers opens each one. Same quote, same answer."
+  },
+  {
+   "id": "kongsi",
+   "sari": "I can send the result to family as a read-only link on WhatsApp.",
+   "baca": "I can send the result to family as a read-only link on WhatsApp."
+  },
+  {
+   "id": "bahasa",
+   "sari": "A quote that fits says so. The verdict and the installer questions also come in Nigerian Pidgin.",
+   "baca": "A quote that fits says so. The verdict and the installer questions also come in Nigerian Pidgin."
+  },
+  {
+   "id": "tutup",
+   "sari": "FitCarry. Check before you pay.",
+   "baca": "FitCarry. Check before you pay."
+  }
+ ]
+}
