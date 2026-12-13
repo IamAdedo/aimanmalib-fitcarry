@@ -15,3 +15,4 @@ Short decision log. Architecture records with context and rollback live in `docs
 | D9 | 2026-12-12 | Engine readings of missing quote data (missing line = fail, unreadable value = check, unknown chemistry = lead-acid, inverter fix only upward): ADR 0016. |
 | D10 | 2026-12-12 | Hand-entry flow keeps answers in the browser tab (sessionStorage), engine runs in the page, step in `?step=`: ADR 0017. Visual rules written down in `docs/DESIGN.md` from ADR 0012 (paper sheet under the night bar, verdict band as the one loud moment). |
 | D11 | 2026-12-12 | Quote reader input checks, cache and spend accounting (photo long edge 2576 px, cache hits free, fallback priced per attempt, build spend outside the daily cap): ADR 0018. |
+| D12 | 2026-12-13 | Steps of the check move on the client (History API, sample opens on its result from the address, no prefetch into /check): ADR 0030. |
