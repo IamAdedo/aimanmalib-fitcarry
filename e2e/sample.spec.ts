@@ -78,3 +78,30 @@ test("the sample list fits a 320 px phone", async ({ page }) => {
     await noSideScroll(page);
   }
 });
+
+// Regression: on a busy server the sample opened on step 1 and stayed there (WebKit, 6 of 16 runs on the live site), because
+// moving to the result waited on a server round trip (router.replace). Steps are client state now; holding every
+// server-component request back proves the sample and the step buttons no longer wait on one.
+test("a sample and the step buttons answer while the server is slow", async ({ page }) => {
+  await page.route("**/check?**", async (route) => {
+    if (route.request().headers()["rsc"]) await new Promise((r) => setTimeout(r, 15_000));
+    await route.continue().catch(() => {});
+  });
+  const sample = samples[0]!;
+  await page.goto(`/check?sample=${sample.id}`);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(verdictText[sample.verdict]!);
+  await expect(page).toHaveURL(/\?step=result$/);
+  await page.getByRole("button", { name: en.check.result.edit }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.check.items.title);
+  await expect(page).toHaveURL(/\?step=items$/);
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(verdictText[sample.verdict]!);
+
+  // The sample links on step 1 open their result in place too.
+  const other = samples[samples.length - 1]!;
+  await page.goto("/check?step=items");
+  await expect(page.locator(".flow")).toHaveAttribute("data-ready", "yes");
+  await page.locator(`a[data-sample="${other.id}"]`).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(verdictText[other.verdict]!);
+  await expect(page).toHaveURL(/\?step=result$/);
+});

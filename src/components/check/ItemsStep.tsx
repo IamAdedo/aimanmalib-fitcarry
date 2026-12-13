@@ -153,7 +153,7 @@ export function ItemsStep({
         </div>
       ) : null}
       <div className="group">
-        <SampleChoices samples={catalog.samples} locale={locale} t={t} />
+        <SampleChoices samples={catalog.samples} locale={locale} t={t} inPlace />
       </div>
 
       <div className="manual" ref={manualRef}>

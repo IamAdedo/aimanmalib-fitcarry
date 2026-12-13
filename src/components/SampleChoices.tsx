@@ -8,8 +8,23 @@ type T = (key: string, params?: Record<string, string | number>) => string;
 
 const VERDICT_TONE = { looks_right: "pass", check_before_you_pay: "warn", dont_pay_yet: "fail" } as const;
 
-/** "Try a made-up quote": one link per sample in data/samples. Each opens /check straight on its result. */
-export function SampleChoices({ samples, locale, t, headingLevel = 2 }: { samples: Sample[]; locale: Locale; t: T; headingLevel?: 2 | 3 }) {
+/**
+ * "Try a made-up quote": one link per sample in data/samples. Each opens /check straight on its result. Already on /check,
+ * `inPlace` changes the address with the History API instead, so the sample opens without a server round trip.
+ */
+export function SampleChoices({
+  samples,
+  locale,
+  t,
+  headingLevel = 2,
+  inPlace = false,
+}: {
+  samples: Sample[];
+  locale: Locale;
+  t: T;
+  headingLevel?: 2 | 3;
+  inPlace?: boolean;
+}) {
   if (samples.length === 0) return null;
   const Heading = `h${headingLevel}` as const;
   return (
@@ -21,7 +36,19 @@ export function SampleChoices({ samples, locale, t, headingLevel = 2 }: { sample
       <ul className="samples__list">
         {samples.map((s) => (
           <li key={s.id}>
-            <Link className="sample" href={`/check?sample=${encodeURIComponent(s.id)}`} data-sample={s.id}>
+            <Link
+              className="sample"
+              href={`/check?sample=${encodeURIComponent(s.id)}`}
+              data-sample={s.id}
+              onClick={
+                inPlace
+                  ? (e) => {
+                      e.preventDefault();
+                      window.history.pushState(null, "", e.currentTarget.getAttribute("href"));
+                    }
+                  : undefined
+              }
+            >
               <span className="sample__text">
                 <span className="sample__title">{t(`samples.${s.id}.title`)}</span>
                 <span className="sample__meta">
