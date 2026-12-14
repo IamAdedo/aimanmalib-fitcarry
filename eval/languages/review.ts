@@ -2,7 +2,7 @@
 // locale's catalog beside English and lists strings that are wrong in meaning, unnatural, misspelt or rude.
 //   npx tsx eval/languages/review.ts --model <name> [--apply] [ha yo …]
 // It talks to an OpenAI-compatible chat endpoint (config/eval.json languageReview.endpoint) with stream: false and a
-// named model. The report goes to docs/eval/<reportPrefix>-<date>.md; --apply writes the kept fixes into
+// named model, and the router key from the environment variable named in languageReview.keyEnv. The report goes to docs/eval/<reportPrefix>-<date>.md; --apply writes the kept fixes into
 // messages/<locale>.json. Tests call reviewLocale with a fake fetch.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -24,6 +24,21 @@ export type Fetch = (url: string, init: { method: string; headers: Record<string
   status: number;
   json(): Promise<unknown>;
 }>;
+
+/** Request headers: the router key goes as a Bearer token when one is given. */
+export function requestHeaders(apiKey?: string): Record<string, string> {
+  const headers: Record<string, string> = { "content-type": "application/json" };
+  if (apiKey) headers.authorization = `Bearer ${apiKey}`;
+  return headers;
+}
+
+/** Why a reply was not read; 401 and 403 name the key variable to set. */
+export function httpReason(status: number, hadKey: boolean): string {
+  if (status !== 401 && status !== 403) return `HTTP ${status}`;
+  return hadKey
+    ? `HTTP ${status}: the router refused the key in ${languageConfig.keyEnv}`
+    : `HTTP ${status}: the router wants a key; set ${languageConfig.keyEnv}`;
+}
 
 export function language(locale: string): Language {
   const found = (languageConfig.languages as Record<string, Language>)[locale];
@@ -67,7 +82,14 @@ export function parseReview(text: string): { findings: Finding[]; summary: strin
   }
 }
 
-export async function reviewLocale(opts: { root: string; locale: string; model: string; fetch: Fetch; now?: () => number }): Promise<LocaleRun> {
+export async function reviewLocale(opts: {
+  root: string;
+  locale: string;
+  model: string;
+  fetch: Fetch;
+  apiKey?: string;
+  now?: () => number;
+}): Promise<LocaleRun> {
   const { root, locale, model } = opts;
   const clock = opts.now ?? Date.now;
   const read = (f: string) => JSON.parse(readFileSync(join(root, f), "utf8")) as Tree;
@@ -78,14 +100,14 @@ export async function reviewLocale(opts: { root: string; locale: string; model: 
   try {
     reply = await opts.fetch(languageConfig.endpoint, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: requestHeaders(opts.apiKey),
       body: JSON.stringify(buildRequest(list, system, model)),
       signal: AbortSignal.timeout(languageConfig.timeoutMs),
     });
   } catch (error) {
     return { ok: false, locale, reason: error instanceof Error ? error.message : String(error) };
   }
-  if (!reply.ok) return { ok: false, locale, reason: `HTTP ${reply.status}` };
+  if (!reply.ok) return { ok: false, locale, reason: httpReason(reply.status, Boolean(opts.apiKey)) };
   const body = (await reply.json()) as {
     model?: string;
     choices?: { message?: { content?: string } }[];
@@ -167,9 +189,10 @@ async function main() {
   const apply = args.includes("--apply");
   const asked = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--model");
   const locales = asked.length ? asked : languageConfig.locales;
+  const apiKey = process.env[languageConfig.keyEnv] || undefined;
   const runs: LocaleRun[] = [];
   for (const locale of locales) {
-    const run = await reviewLocale({ root, locale, model, fetch: fetch as unknown as Fetch });
+    const run = await reviewLocale({ root, locale, model, apiKey, fetch: fetch as unknown as Fetch });
     runs.push(run);
     console.log(run.ok ? `${locale}: ${run.findings.length} kept, ${run.dropped.length} dropped` : `${locale}: ${run.reason}`);
     if (run.ok && apply && run.findings.length) {
