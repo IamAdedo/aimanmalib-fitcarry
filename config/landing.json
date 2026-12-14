@@ -3,6 +3,8 @@
   "version": 1,
   "heroSample": "a",
   "shots": {
+    "_doc": "locales: the languages with their own pictures; any other language shows the default language's pictures (the result screen in those languages is mostly English, ADR 0035).",
+    "locales": ["en", "ms", "pcm"],
     "phone": { "file": "/landing/result-phone-{locale}.png", "dark": "/landing/result-phone-{locale}-dark.png", "width": 780, "height": 1328 },
     "desktop": { "file": "/landing/result-desktop-{locale}.png", "dark": "/landing/result-desktop-{locale}-dark.png", "width": 1280, "height": 860 }
   },

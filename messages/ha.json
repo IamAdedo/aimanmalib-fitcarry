@@ -1,0 +1,87 @@
+{
+  "home": {
+    "title": "Ƙiyasin farashin solar ɗinka zai ɗauki gidanka?"
+  },
+  "footer": {
+    "language": "Harshe",
+    "ha": "Hausa (beta)"
+  },
+  "landing": {
+    "hero": {
+      "trySample": "Gwada samfuri",
+      "check": "Duba ƙiyasina"
+    }
+  },
+  "check": {
+    "items": {
+      "next": "Je zuwa gidanka"
+    },
+    "home": {
+      "next": "Duba wannan ƙiyasin"
+    }
+  },
+  "verdict": {
+    "looks_right": "Ya yi daidai",
+    "check_before_you_pay": "Ka duba kafin ka biya",
+    "dont_pay_yet": "Kada ka biya tukuna"
+  },
+  "questionsBlock": {
+    "title": "Tambayoyi ga mai saka maka solar",
+    "copy": "Kwafi tambayoyin",
+    "whatsapp": "Aika ta WhatsApp",
+    "intro": "Tambayoyi game da ƙiyasin farashin solar ɗina:"
+  },
+  "questions": {
+    "carry": {
+      "missing": "Ƙiyasin bai lissafa inverter ba. Wane inverter ne zai tafiyar da gidan, kuma ƙarfinsa watts nawa ne?",
+      "quantity_unknown": "Inverter nawa ne ke cikin ƙiyasin?",
+      "no_rating": "Ƙarfin inverter na kullum watts nawa ne, ba kVA kaɗai ba?",
+      "low_margin": "Kayan wutarka za su iya jan {peakWatts} W a lokaci guda, kuma inverter {inverterWatts} W ne. Me zai faru idan komai yana kunne tare?",
+      "too_small": "Kayan wutarka za su iya jan {peakWatts} W a lokaci guda, fiye da {inverterWatts} W na inverter. Waɗanne kaya ne bai kamata su yi aiki tare ba?",
+      "one_heavy_at_a_time": "FitCarry ta ƙirga manyan kayan wutarka ({loads}) ɗaya bayan ɗaya. Shin ɗaya kawai ya kamata ya yi aiki a lokaci guda a wannan tsarin?"
+    },
+    "surge": {
+      "too_high": "Tada mafi girman mota zai iya jan {surgeWatts} W, fiye da ƙarfin surge {capacityWatts} W na inverter. Shin inverter zai tsaya idan famfo ko firji ya tashi?",
+      "near_limit": "Tada mota zai iya kai {surgeWatts} W, alhali ƙarfin surge {capacityWatts} W ne. Shin inverter zai iya tada famfo yayin da firji ke aiki?"
+    },
+    "nightBattery": {
+      "missing": "Ƙiyasin ba shi da batir. Me zai ba gidan wuta da dare?",
+      "quantity_unknown": "Batir nawa ne ke cikin ƙiyasin?",
+      "no_rating": "Mene ne voltage da capacity na kowane batir, a Ah ko kWh?",
+      "short": "Batiran suna riƙe kusan {usableKwh} kWh da za ka iya amfani da shi, kuma darenka na buƙatar {nightKwh} kWh. Awa nawa za su ɗore bayan duhu?"
+    },
+    "panelsWorstMonth": {
+      "missing": "Ƙiyasin ba shi da solar panel. Ta yaya za a caji batiran?",
+      "quantity_unknown": "Solar panel nawa ne ke cikin ƙiyasin?",
+      "no_rating": "Watts nawa ne kowane solar panel?",
+      "short": "A watan da rana ta fi ƙaranci, panel suna samar da kusan {pvKwh} kWh a rana, kuma gidan na buƙatar {needKwh} kWh. Ta yaya batiran za su cika a lokacin damina?",
+      "short_grid": "A watan da rana ta fi ƙaranci, panel suna samar da kusan {pvKwh} kWh a rana, alhali ana buƙatar {needKwh} kWh. Shin wutar grid za ta caji batiran idan rana ta yi ƙaranci?"
+    },
+    "panelRatio": {
+      "low": "Panel ɗin sun kai {kwp} kWp ga inverter {inverterKw} kW. Me ya sa panel ɗin suka yi ƙanƙanta haka?"
+    },
+    "voltage": {
+      "quantity_unknown": "Batir nawa ne a cikin ƙiyasin, kuma ta yaya za a haɗa su?",
+      "no_voltage": "Mene ne voltage na bankin batir, kuma ya dace da inverter?",
+      "mixed_voltage": "Ƙiyasin ya haɗa batir masu voltage daban-daban ({unitVoltsList} V). Ta yaya za a haɗa su tare?",
+      "not_whole_series": "Batir {unitVolts} V a series ba za su iya daidaita da inverter {inverterVolts} V ba. Wane voltage na batir za ku yi amfani da shi?",
+      "qty_not_multiple": "Ƙiyasinka yana da batir {units} × {unitVolts} V ga inverter {inverterVolts} V, wanda ke buƙatar su a rukuni na {series}. Ta yaya za a haɗa su?",
+      "mixed_battery": "Ƙiyasin ya haɗa irin batir ko girma daban-daban. Shin za su raba banki ɗaya, kuma ta yaya caji zai daidaita?"
+    },
+    "mppt": {
+      "no_data": "Watts nawa ne mafi yawan wutar solar da charge controller zai iya karɓa?",
+      "over_limit": "Panel ɗin sun kai {pvWatts} W kuma charge controller {limitWatts} W ne. Shin ƙarin wutar panel za ta tafi a banza, ko za ta yi masa nauyi?"
+    },
+    "safety": {
+      "missing_key": "Ƙiyasin bai lissafa {missingKey} ba. Shin suna cikin farashin?",
+      "missing_other": "Ƙiyasin bai lissafa {missingOther} ba. Shin suna ciki, ko ƙari ne?"
+    },
+    "warranty": {
+      "missing": "Garanti na shekara nawa ne ke tare da {categories}, kuma wa zai kula da ƙorafi: mai ƙerawa ko kai?"
+    },
+    "priceCheck": {
+      "above_band": "Farashin {above} ya wuce kewayon farashin da ake tallatawa a fili. Me ya sa ya fi tsada?",
+      "below_band": "Farashin {below} ya yi ƙasa da kewayon farashin da ake tallatawa a fili. Wane kamfani da samfuri ne?"
+    }
+  }
+}

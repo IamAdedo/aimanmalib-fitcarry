@@ -1,14 +1,19 @@
 // Formatting for the landing page: the figures from facts.ts turned into the strings the messages expect.
 import landing from "@config/landing.json";
-import { localeTag, type Locale } from "@/config/site";
+import { defaultLocale, localeTag, type Locale } from "@/config/site";
 import type { LandingFacts } from "./facts";
 
 export const landingConfig = landing;
 
 
-export function shotSrc(kind: keyof typeof landing.shots, locale: Locale, scheme: "light" | "dark" = "light"): string {
+/** A language with no pictures of its own (landing.json shots.locales) shows the default language's pictures. */
+export function shotLocale(locale: Locale): Locale {
+  return (landing.shots.locales as string[]).includes(locale) ? locale : defaultLocale;
+}
+
+export function shotSrc(kind: "phone" | "desktop", locale: Locale, scheme: "light" | "dark" = "light"): string {
   const shot = landing.shots[kind];
-  return (scheme === "dark" ? shot.dark : shot.file).replace("{locale}", locale);
+  return (scheme === "dark" ? shot.dark : shot.file).replace("{locale}", shotLocale(locale));
 }
 
 export function factParams(facts: LandingFacts, locale: Locale) {

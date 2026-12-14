@@ -4,15 +4,24 @@
   "locales": [
     "en",
     "ms",
-    "pcm"
+    "pcm",
+    "ha",
+    "yo",
+    "ig"
   ],
   "localeTags": {
     "en": "en-NG",
     "ms": "ms-MY",
-    "pcm": "en-NG"
+    "pcm": "en-NG",
+    "ha": "en-NG",
+    "yo": "en-NG",
+    "ig": "en-NG"
   },
   "partialLocales": [
-    "pcm"
+    "pcm",
+    "ha",
+    "yo",
+    "ig"
   ],
   "defaultLocale": "en",
   "localeCookie": "fitcarry_lang",

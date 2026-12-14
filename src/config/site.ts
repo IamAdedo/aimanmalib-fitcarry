@@ -1,6 +1,6 @@
 import site from "@config/site.json";
 
-export type Locale = "en" | "ms" | "pcm";
+export type Locale = "en" | "ms" | "pcm" | "ha" | "yo" | "ig";
 
 export const siteConfig = site;
 export const locales = site.locales as Locale[];
