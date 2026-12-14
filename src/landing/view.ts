@@ -6,8 +6,9 @@ import type { LandingFacts } from "./facts";
 export const landingConfig = landing;
 
 
-export function shotSrc(kind: keyof typeof landing.shots, locale: Locale): string {
-  return landing.shots[kind].file.replace("{locale}", locale);
+export function shotSrc(kind: keyof typeof landing.shots, locale: Locale, scheme: "light" | "dark" = "light"): string {
+  const shot = landing.shots[kind];
+  return (scheme === "dark" ? shot.dark : shot.file).replace("{locale}", locale);
 }
 
 export function factParams(facts: LandingFacts, locale: Locale) {

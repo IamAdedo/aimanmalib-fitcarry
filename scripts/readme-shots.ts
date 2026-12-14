@@ -1,10 +1,16 @@
 // Take the README and landing-page screenshots from the live site: made-up sample A opened on its result, on a desktop
 // browser and on an iPhone 13 (WebKit). README pictures go to docs/media; the landing page's device frames read one
 // picture per language from public/landing (paths in config/landing.json). The script clicks through the real path (landing page -> sample button -> result), so the
-// pictures show what a judge sees. Run by hand after a deploy that changes the result page:
+// pictures show what a judge sees. Each landing picture is taken twice, in the light and the dark colour scheme. Run by hand
+// after a deploy that changes the result page:
 //   node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/readme-shots.ts [base-url] [locale,locale]
 // With a locale list, only those landing pictures are taken (the README pictures are left as they are).
-import { readFileSync } from "node:fs";
+// A full run also writes data/screenshots.json: the commit the site reported on /api/health and the sha256 of the font and
+// colour files (config/screenshots.json "inputs") at that commit. tests/screenshots.test.ts fails when those files change
+// after the pictures were taken, so a font or colour change cannot ship with pictures of the old look.
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,6 +28,10 @@ const sample = "a";
 const settleMs = 900;
 
 type Shot = { file: string; launch: () => Promise<Browser>; context: BrowserContextOptions; fullPage: boolean; locale?: string };
+const schemes = [
+  { suffix: "", colorScheme: "light" },
+  { suffix: "-dark", colorScheme: "dark" },
+] as const;
 
 const devicesShots: Shot[] = [
   {
@@ -38,11 +48,18 @@ const devicesShots: Shot[] = [
   },
 ];
 
-// The README keeps English pictures; the landing page gets one picture per language.
+// The README keeps English light pictures; the landing page gets a light and a dark picture per language.
 const shots: Shot[] = [
-  ...(only ? [] : devicesShots.map((s) => ({ ...s, file: join(docsDir, s.file) }))),
+  ...(only ? [] : devicesShots.map((s) => ({ ...s, file: join(docsDir, s.file), context: { ...s.context, colorScheme: "light" as const } }))),
   ...locales.flatMap((locale) =>
-    devicesShots.map((s) => ({ ...s, locale, file: join(landingDir, s.file.replace(".png", `-${locale}.png`)) })),
+    schemes.flatMap(({ suffix, colorScheme }) =>
+      devicesShots.map((s) => ({
+        ...s,
+        locale,
+        context: { ...s.context, colorScheme },
+        file: join(landingDir, s.file.replace(".png", `-${locale}${suffix}.png`)),
+      })),
+    ),
   ),
 ];
 
@@ -69,4 +86,28 @@ async function take(shot: Shot): Promise<void> {
 
 await mkdir(docsDir, { recursive: true });
 await mkdir(landingDir, { recursive: true });
+// Which deploy the pictures come from, read before and after so a deploy mid-run is caught.
+async function deployedCommit(): Promise<string> {
+  const health = (await (await fetch(new URL("/api/health", base))).json()) as { commit?: string };
+  const sha = health.commit?.split("-")[0];
+  if (!sha) throw new Error(`no commit on ${base}/api/health`);
+  return sha;
+}
+
+const before = await deployedCommit();
 for (const shot of shots) await take(shot);
+const after = await deployedCommit();
+if (before !== after) throw new Error(`the site changed from ${before} to ${after} during the run; take the pictures again`);
+if (!only) {
+  const { inputs } = JSON.parse(readFileSync(join(root, "config", "screenshots.json"), "utf8")) as { inputs: string[] };
+  const at = (file: string) => execFileSync("git", ["show", `${after}:${file}`], { cwd: root });
+  const record = {
+    _doc: "Written by scripts/readme-shots.ts; do not edit. The deploy the landing and README pictures were taken from, and the sha256 of the font and colour files at that commit.",
+    commit: after,
+    takenAt: new Date().toISOString(),
+    inputs: Object.fromEntries(inputs.map((file) => [file, createHash("sha256").update(at(file)).digest("hex")])),
+    pictures: shots.map((s) => s.file.slice(root.length + 1)),
+  };
+  writeFileSync(join(root, "data", "screenshots.json"), `${JSON.stringify(record, null, 2)}\n`);
+  console.log(`recorded data/screenshots.json for ${after}`);
+}

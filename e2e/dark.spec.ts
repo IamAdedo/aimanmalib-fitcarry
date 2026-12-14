@@ -92,3 +92,15 @@ test("light scheme keeps the paper sheet", async ({ page }) => {
   await page.goto("/check?step=items");
   await expect(page.locator(".sheet__paper")).toHaveCSS("background-color", rgb(brand.color.paper));
 });
+
+test("device frames on the landing page show the screenshot taken in the visitor's scheme", async ({ page }) => {
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto("/");
+    for (const img of await page.locator(".device__screen").all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((e) => (e as HTMLImageElement).currentSrc)).toMatch(scheme === "dark" ? /-dark\.png$/ : /-[a-z]+\.png$/);
+      expect(await img.evaluate((e) => (e as HTMLImageElement).currentSrc)).toMatch(scheme === "dark" ? /-dark\.png$/ : /\/result-[a-z]+-[a-z]+\.png$/);
+    }
+  }
+});
