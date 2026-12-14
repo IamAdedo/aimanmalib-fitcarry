@@ -20,5 +20,12 @@
       "deviceScaleFactor": 2,
       "pdfFormat": "A4"
     }
+  },
+  "pidginReview": {
+    "_doc": "Second reading of the Pidgin strings (ADR 0023, 0032): the model reads messages/pcm.json beside messages/en.json with reviewer instructions (prompts/pidgin-review.md) and lists strings that are wrong in meaning, unnatural, misspelt or rude. Spend is build use, capped by config/limits.json costUsd.build. effort: the reviewer's thinking depth; problems: the kinds of problem it may name.",
+    "reportDir": "docs/eval",
+    "reportPrefix": "pidgin-review",
+    "effort": "high",
+    "problems": ["meaning", "unnatural", "spelling", "tone"]
   }
 }

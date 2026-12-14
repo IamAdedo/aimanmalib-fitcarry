@@ -17,7 +17,7 @@
     "hero": {
       "trySample": "Try one sample",
       "check": "Check my quote",
-      "phoneCaption": "Sample A wey we make up, checked for di live site."
+      "phoneCaption": "Sample A wey we make up, we check am for di live site."
     }
   },
   "samples": {
@@ -59,7 +59,7 @@
       "edit": "Change di quote",
       "editHome": "Change di appliances",
       "start": "Start new check",
-      "lead": "We check am against {loads} appliances for {city}, {nightHours} hours of night."
+      "lead": "We check am against {loads} appliances for {city}, {nightHours} hours for night."
     }
   },
   "verdict": {
@@ -79,7 +79,7 @@
   },
   "card": {
     "carry": "E fit carry?",
-    "surge": "Motor start",
+    "surge": "Surge for motor start",
     "nightBattery": "Battery for night",
     "panels": "Panels for di worst month",
     "voltage": "Voltage match",
@@ -88,8 +88,8 @@
     "priceCheck": "Price check"
   },
   "fix": {
-    "title": "Make dis quote work",
-    "none": "Nothing to add: di inverter, batteries and panels cover your list."
+    "title": "Wetin go make dis quote work",
+    "none": "Notin to add: di inverter, batteries and panels don cover your list."
   },
   "chart": {
     "title": "Solar power through di year",
@@ -108,13 +108,13 @@
       "missing": "Di quote no list inverter. Which inverter go run di house, and how many watts e fit carry?",
       "quantity_unknown": "How many inverters dey inside di quote?",
       "no_rating": "How many watts di inverter fit carry all di time, no be only kVA?",
-      "low_margin": "Your appliances fit draw {peakWatts} W at once and di inverter na {inverterWatts} W. Wetin go happun if everything on together?",
+      "low_margin": "Your appliances fit draw {peakWatts} W at once and di inverter na {inverterWatts} W. Wetin go happun if everything dey on together?",
       "too_small": "Your appliances fit draw {peakWatts} W at once, pass di inverter {inverterWatts} W. Which appliances no suppose run together?",
-      "one_heavy_at_a_time": "FitCarry count your heavy appliances ({loads}) one by one. Na only one by one dem suppose run for dis system?"
+      "one_heavy_at_a_time": "FitCarry take am say your heavy appliances ({loads}) go run one at a time. Na so dem suppose run for dis system?"
     },
     "surge": {
-      "too_high": "To start di biggest motor fit pull {surgeWatts} W, pass di inverter {capacityWatts} W surge rating. Di inverter go trip when di pump or fridge start?",
-      "near_limit": "Motor start fit reach {surgeWatts} W against {capacityWatts} W surge rating. Di inverter fit start di pump while di fridge dey run?"
+      "too_high": "When di biggest motor start, e fit pull {surgeWatts} W, pass di inverter {capacityWatts} W surge rating. Di inverter go trip when di pump or fridge start?",
+      "near_limit": "When motor dey start, e fit reach {surgeWatts} W against {capacityWatts} W surge rating. Di inverter fit start di pump while di fridge dey run?"
     },
     "nightBattery": {
       "missing": "Di quote no get battery. Wetin go power di house for night?",
@@ -127,7 +127,7 @@
       "quantity_unknown": "How many solar panels dey inside di quote?",
       "no_rating": "How many watts each solar panel be?",
       "short": "For di month wey sun no plenty, di panels dey make about {pvKwh} kWh a day, and di house need {needKwh} kWh. How di batteries go full for rainy season?",
-      "short_grid": "For di month wey sun no plenty, di panels dey make about {pvKwh} kWh a day against {needKwh} kWh. Di grid go charge di batteries when sun no reach?"
+      "short_grid": "For di month wey sun no plenty, di panels dey make about {pvKwh} kWh a day, but di house need {needKwh} kWh. Di grid go charge di batteries when sun no reach?"
     },
     "panelRatio": {
       "low": "Di panels add up to {kwp} kWp for {inverterKw} kW inverter. Why di panels small like dis?"
