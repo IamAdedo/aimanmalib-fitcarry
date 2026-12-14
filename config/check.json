@@ -4,6 +4,19 @@
   "defaultCity": "lagos",
   "startingItems": ["inverter", "battery", "panel"],
   "samples": ["a", "b", "c"],
+  "tryOurs": {
+    "_doc": "'No quote to hand? Try ours' in Read my quote: one tap sends a photo of a made-up quote (never a real installer's) to the live reader. scripts/make-try-photo.ts cuts the top share cropTop of the source photo and writes the photo the button sends and its small picture; tests/try-ours.test.ts checks both against maxBytes. When the reader is off or refuses, the lines come from savedReading (data/samples/<savedReading>.json, the model's kept reading of the same made-up quote) and the buyer is told so. enabled false hides the button.",
+    "enabled": true,
+    "source": "eval/extract/docs/a-photo.jpg",
+    "cropTop": 0.42,
+    "photo": "/try/quote-a.jpg",
+    "photoWidth": 1200,
+    "photoQuality": 82,
+    "thumb": "/try/quote-a-thumb.webp",
+    "thumbWidth": 240,
+    "maxBytes": 307200,
+    "savedReading": "read-a"
+  },
   "categories": ["inverter", "battery", "panel", "protection", "other"],
   "readerCategories": {
     "inverter": { "category": "inverter" },

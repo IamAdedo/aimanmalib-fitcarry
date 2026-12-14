@@ -4,7 +4,7 @@ import { SheetBar } from "@/components/SheetBar";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { CheckFlow } from "@/components/check/CheckFlow";
 import { readerAvailable } from "@/ai/available";
-import { loadCatalog } from "@/check/load-catalog";
+import { loadCatalog, loadTryOurs } from "@/check/load-catalog";
 import { getLocale } from "@/i18n/locale";
 import { translate, translator } from "@/i18n/translate";
 import "./check.css";
@@ -27,7 +27,7 @@ export default async function CheckPage() {
       <SheetBar name={t("brand.name")} homeLabel={t("brand.home")} />
       <main className="sheet__paper">
         <Suspense>
-          <CheckFlow catalog={catalog} locale={locale} readerOn={readerAvailable()} />
+          <CheckFlow catalog={catalog} locale={locale} readerOn={readerAvailable()} tryOurs={loadTryOurs()} />
         </Suspense>
       </main>
       <footer className="sheet__foot">

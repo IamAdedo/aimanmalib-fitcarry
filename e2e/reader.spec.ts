@@ -101,3 +101,45 @@ test("an unconfirmed read line keeps the buyer on step 1 even when the URL asks 
   await page.getByRole("button", { name: en.check.home.next }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(en.verdict.dont_pay_yet);
 });
+
+// "No quote to hand? Try ours": our made-up quote photo goes to the reader in one tap. The reader is answered here (by the
+// fixture, then by "resting"), so no model is called; the live read is checked against the deployed site separately.
+test.describe("Try ours", () => {
+  const thumbLoaded = (page: Page) =>
+    page.locator(".reader__photo img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
+
+  test("sends our photo, fills the lines and shows the photo beside them", async ({ page }) => {
+    await openItems(page);
+    const sent: string[] = [];
+    await page.route("**/api/extract", async (route) => {
+      sent.push(route.request().postDataBuffer()?.toString("latin1") ?? "");
+      await route.fulfill({ json: { ok: true, reading: fixture, cached: false, servedBy: "fixture" } });
+    });
+    await page.getByRole("button", { name: r.ours }).click();
+    await expect(page.getByRole("status").filter({ hasText: r.done.replace("{count}", "4") })).toBeVisible();
+    expect(sent).toHaveLength(1);
+    expect(sent[0]!).toContain('filename="quote-a.jpg"');
+    expect(sent[0]!).toContain("image/jpeg");
+    await expect(page.getByRole("img", { name: r.oursAlt })).toBeVisible();
+    await expect.poll(() => thumbLoaded(page)).toBe(true);
+    await expect(page.locator(".reader__saved")).toHaveCount(0);
+    await noSideScroll(page);
+  });
+
+  test("when the reader rests, the saved reading fills 4 lines and says it is saved", async ({ page }) => {
+    await openItems(page);
+    await page.route("**/api/extract", (route) => route.fulfill({ status: 503, json: { ok: false, reason: "no_key" } }));
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.getByRole("button", { name: r.ours }).click();
+    await expect(page.getByRole("status").filter({ hasText: r.done.replace("{count}", "4") })).toBeVisible();
+    await expect(page.locator(".reader__saved")).toContainText(r.oursSaved.split("{date}")[0]!.trim());
+    await expect.poll(() => thumbLoaded(page)).toBe(true);
+    await noSideScroll(page);
+
+    await page.getByRole("button", { name: en.check.items.next }).click();
+    await page.getByRole("button", { name: en.preset.family_house }).click();
+    await page.getByLabel(en.check.home.city).selectOption("lagos");
+    await page.getByRole("button", { name: en.check.home.next }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(en.verdict.dont_pay_yet);
+  });
+});
