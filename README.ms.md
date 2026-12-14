@@ -29,7 +29,7 @@ Sebut harga solar di Nigeria ialah senarai komponen dan satu angka besar. Keluar
 
 ## Cara ia berfungsi
 
-Anda masukkan sebut harga baris demi baris, nyatakan apa yang rumah itu jalankan (mula dari flat kecil, rumah keluarga atau pejabat rumah dan ubah bilangannya) dan pilih negeri anda. Enjin peraturan tetap dalam TypeScript kemudian menyemak:
+Anda berikan sebut harga (foto, PDF, teks yang ditampal, atau ditaip baris demi baris), nyatakan apa yang rumah itu jalankan (mula dari flat kecil, rumah keluarga atau pejabat rumah dan ubah bilangannya) dan pilih negeri anda. Enjin peraturan tetap dalam TypeScript kemudian menyemak:
 
 - **Daya tanggung dan lonjakan mula**: bolehkah inverter menjalankan jam paling sibuk dan menghidupkan pam atau peti beku?
 - **Bateri malam**: berapa jam malam yang ditanggung tenaga bateri boleh guna, ikut jenis bateri.
@@ -42,7 +42,7 @@ Status paling teruk menentukan jawapan: *Nampak betul*, *Semak sebelum bayar* at
 ## Had yang jujur
 
 - FitCarry tidak menggantikan lawatan tapak pemasang. Ia menyemak sebut harga yang anda ada; ia tidak mereka bentuk sistem.
-- Buat masa ini anda menaip sebut harga, atau mula dari sampel. Membaca foto atau PDF sebut harga belum dihidupkan di laman hidup.
+- Pembaca sebut harga (foto, PDF atau teks yang ditampal) ada had harian. Apabila ia berehat, anda menaip barisnya dan setiap semakan tetap berjalan. Ia membaca sebut harga; enjin peraturan yang memutuskan jawapannya, dan anda mengesahkan setiap baris yang dibacanya sebelum apa-apa dinilai.
 - Semakan harga muncul hanya bila ada cukup harga awam bertarikh untuk dibandingkan. Tanpanya ia disembunyikan, bukan diteka.
 - Cahaya matahari ialah purata bulanan jangka panjang pada grid satu darjah, jadi bumbung teduh atau tahun buruk boleh jadi lebih teruk.
 - Watt perkakas ialah angka biasa dari carta yang diterbitkan. Peti sejuk atau pam anda mungkin menarik lebih.
@@ -93,7 +93,7 @@ Keputusan reka bentuk dan cara mengundur setiap satu ada dalam [`docs/decisions/
 
 ## Kredit
 
-Kredit: Next.js, React, NASA POWER API, data harga petrol NBS, Claude Code (bantuan pengekodan).
+Kredit: Next.js, React, NASA POWER API, data harga petrol NBS, Anthropic Claude API (pembaca sebut harga dan Ask FitCarry), Claude Code (bantuan pengekodan).
 
 ## Lesen
 
