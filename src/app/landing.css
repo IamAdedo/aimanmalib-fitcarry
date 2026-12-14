@@ -53,7 +53,7 @@
    the longer lead, so the first screen already shows a real verdict. */
 .hero {
   display: grid;
-  grid-template-areas: "title" "subtitle" "actions" "stage" "more";
+  grid-template-areas: "title" "subtitle" "audience" "actions" "stage" "more";
   padding-block: calc(var(--space) * 2) calc(var(--space) * 8);
 }
 
@@ -67,6 +67,10 @@
 
 .hero__subtitle {
   grid-area: subtitle;
+}
+
+.hero__audience {
+  grid-area: audience;
 }
 
 .hero__actions {
@@ -99,6 +103,14 @@
   font-size: clamp(1.5rem, 3.4vw, 2.2rem);
   color: var(--color-sun);
   letter-spacing: -0.02em;
+}
+
+.hero__audience {
+  margin: var(--space) 0 0;
+  max-width: 40ch;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  color: var(--ink-soft);
+  text-wrap: pretty;
 }
 
 .hero__lead {
@@ -642,7 +654,7 @@
   .hero {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     grid-template-rows: 1fr auto auto auto auto 1fr;
-    grid-template-areas: ". stage" "title stage" "subtitle stage" "actions stage" "more stage" ". stage";
+    grid-template-areas: ". stage" "title stage" "subtitle stage" "audience stage" "actions stage" "more stage" ". stage";
     column-gap: calc(var(--space) * 6);
     padding-block: calc(var(--space) * 6) calc(var(--space) * 10);
   }

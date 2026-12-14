@@ -85,7 +85,7 @@ test("landing tells the story: real result in a phone frame, both buttons, at le
   const titles = await page.locator(".paper h2").allInnerTexts();
   expect(titles.indexOf(en.landing.why.title)).toBe(0);
   expect(titles.indexOf(en.landing.how.title)).toBe(1);
-  await expect(page.locator(".hero__subtitle")).toContainText("families in Nigeria");
+  await expect(page.locator(".hero__audience")).toContainText("families in Nigeria");
   for (const img of await page.locator(".reading img").all()) {
     await img.scrollIntoViewIfNeeded();
     expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);

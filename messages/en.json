@@ -10,7 +10,8 @@
   },
   "home": {
     "title": "Will your solar quote carry your home?",
-    "subtitle": "Check before you pay. Made for families in Nigeria moving from the generator to solar.",
+    "subtitle": "Check before you pay.",
+    "audience": "Made for families in Nigeria moving from the generator to solar.",
     "card": "Check before you pay.",
     "lead": "FitCarry reads an installer's quote, checks it against your appliances and your city's sunshine, and tells you whether the system will keep your lights on through the night.",
     "status": "Enter the items on your quote and the appliances in your home. The check runs in your browser."
@@ -458,9 +459,9 @@
         "text": "{a}, {b} or {c}, with the sums behind it."
       },
       "reader": {
-        "caption": "Step 1 on the live site, in English: a made-up quote photographed, then the inverter line FitCarry read from it, with the words from the paper above the boxes.",
-        "photoAlt": "Photo of a made-up quote from Made-up Solar Ltd in Lagos: a 5 kVA inverter, two 200 Ah batteries, two 550 W panels and installation, total ₦1,800,000.",
-        "linesAlt": "The inverter line FitCarry filled in from that photo: on the quote, 1 x 5KVA 48V Hybrid Inverter (4000W); quantity 1, 5 kVA, 4000 W, 48 V, ₦650,000, 1 year warranty."
+        "caption": "Step 1 on the live site, in English: a made-up quote sent to the reader as a picture drawn in the browser, then the inverter line FitCarry read from it, with the words from the quote above the boxes.",
+        "photoAlt": "Picture of a made-up quote from Made-up Solar Ltd in Lagos: a 5 kVA inverter, two 200 Ah batteries, two 550 W panels and installation, total ₦1,800,000.",
+        "linesAlt": "The inverter line FitCarry filled in from that picture: on the quote, 1 x 5KVA 48V Hybrid Inverter (4000W); quantity 1, 5 kVA, 4000 W, 48 V, ₦650,000, 1 year warranty."
       }
     },
     "gets": {

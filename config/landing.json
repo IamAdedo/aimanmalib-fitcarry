@@ -7,7 +7,7 @@
     "desktop": { "file": "/landing/result-desktop-{locale}.png", "width": 1280, "height": 860 }
   },
   "reader": {
-    "_doc": "Step 1 of 'How it works': the made-up quote photo and the inverter line the live reader filled in from it, cropped from the WebKit iPhone 13 capture of the read recorded in the file named by record. The screen is in English for every language; the caption says so.",
+    "_doc": "Step 1 of 'How it works': the made-up quote picture (drawn in the browser, not a camera photo) and the inverter line the live reader filled in from it, cropped from the WebKit iPhone 13 capture of the read recorded in the file named by record. The screen is in English for every language; the caption says so.",
     "photo": { "file": "/landing/reader-photo.webp", "width": 900, "height": 360 },
     "lines": { "file": "/landing/reader-lines.webp", "width": 780, "height": 1040 },
     "record": "docs/eval/reader-live-2026-12-13.md"
