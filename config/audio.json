@@ -1,0 +1,13 @@
+{
+  "_doc": "The 'Listen' clips: a made-up sample's result read aloud. The words come from the engine and messages/<locale>.json (listen.script) through src/audio/script.ts; scripts/make-audio.ts sends them to ElevenLabs once and writes public/audio/<id>.mp3 plus data/audio/<id>.json (text, sha256). tests/audio.test.ts fails when the result or the words change and the clip was not made again. A language with no clip of its own plays the fallback clip and says which language it is in. 'say' swaps unit symbols for words before the text is read (the transcript keeps the symbols). Pidgin is read with the same voice and the English language setting: ElevenLabs has no Nigerian Pidgin language code.",
+  "version": 1,
+  "enabled": true,
+  "voice": { "id": "Ote1SdIQw1HEueVQdGnX", "model": "eleven_v3", "format": "mp3_44100_64" },
+  "maxBytes": 300000,
+  "fallbackLocale": "en",
+  "clips": [
+    { "id": "sample-a-en", "sample": "a", "locale": "en", "languageCode": "en" },
+    { "id": "sample-a-pcm", "sample": "a", "locale": "pcm", "languageCode": "en" }
+  ],
+  "say": { "kWh": "kilowatt hours", "kWp": "kilowatt peak", " W ": " watts ", " V ": " volt " }
+}

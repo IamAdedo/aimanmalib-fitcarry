@@ -1,0 +1,28 @@
+{
+  "_doc": "Written by scripts/make-audio.ts: one entry per clip in config/audio.json, with the transcript, the words the voice read and the sha256 of public/audio/<id>.mp3. Do not edit by hand.",
+  "version": 1,
+  "clips": [
+    {
+      "id": "sample-a-en",
+      "sample": "a",
+      "locale": "en",
+      "file": "/audio/sample-a-en.mp3",
+      "text": "Made-up quote. Checked against 23 appliances in Lagos, 12 hours of night. The answer: Don't pay yet. What fails: Night battery, Panels in the worst month and Voltage match. First question for your installer: The batteries hold about 2.2 kWh you can use, and your nights need 5 kWh. How many hours will they last after dark?",
+      "spoken": "Made-up quote. Checked against 23 appliances in Lagos, 12 hours of night. The answer: Don't pay yet. What fails: Night battery, Panels in the worst month and Voltage match. First question for your installer: The batteries hold about 2.2 kilowatt hours you can use, and your nights need 5 kilowatt hours. How many hours will they last after dark?",
+      "seconds": 20.6,
+      "bytes": 165136,
+      "sha256": "9651ef6ba79092cf696f867945acfc4af2715c11c713a229fc73d87a803bfbc3"
+    },
+    {
+      "id": "sample-a-pcm",
+      "sample": "a",
+      "locale": "pcm",
+      "file": "/audio/sample-a-pcm.mp3",
+      "text": "Quote wey we make up. We check am against 23 appliances for Lagos, 12 hours for night. Wetin we find: No pay yet. Wetin no pass: Battery for night, Panels for di worst month and Voltage match. First question for your installer: Di batteries hold about 2.2 kWh wey you fit use, and your night need 5 kWh. How many hours dem go last after dark?",
+      "spoken": "Quote wey we make up. We check am against 23 appliances for Lagos, 12 hours for night. Wetin we find: No pay yet. Wetin no pass: Battery for night, Panels for di worst month and Voltage match. First question for your installer: Di batteries hold about 2.2 kilowatt hours wey you fit use, and your night need 5 kilowatt hours. How many hours dem go last after dark?",
+      "seconds": 22.3,
+      "bytes": 178511,
+      "sha256": "4dc3e13a0e376e358eba06a123c213e84dc549a54054266e3295b4dbf043c44e"
+    }
+  ]
+}

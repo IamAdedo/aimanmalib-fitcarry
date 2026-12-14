@@ -492,6 +492,11 @@
     "why": {
       "title": "Kenapa ia penting",
       "lead": "Sistem yang kehabisan kuasa sebelum pagi menghantar keluarga kembali kepada janakuasa.",
+      "access": {
+        "value": "{people} juta",
+        "text": "Orang di Nigeria tanpa elektrik di rumah pada {year}: {share}% penduduk.",
+        "source": "{publisher}, {year}"
+      },
       "petrol": {
         "value": "₦{price} seliter",
         "text": "Purata harga petrol pada {period}.",
@@ -617,5 +622,14 @@
     "ogTotal": "Sebut harga {total}, {city}",
     "ogAlt": "Semakan FitCarry bagi sebut harga solar: {verdict}",
     "noTotal": "Tiada jumlah diberi"
+  },
+  "listen": {
+    "title": "Dengar keputusan ini",
+    "play": "Dengar",
+    "pause": "Jeda",
+    "seconds": "{seconds} saat",
+    "otherLanguage": "Dibaca dalam bahasa Inggeris.",
+    "script": "{lead} Jawapannya: {verdict}. Yang gagal: {fails}. Soalan pertama untuk pemasang anda: {question}",
+    "noFails": "tiada"
   }
 }

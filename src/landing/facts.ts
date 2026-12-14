@@ -1,11 +1,13 @@
 // "Why it matters" and "Data we use" on the landing page. Every figure is worked out here from the data files the check
-// itself uses (data/fuel.json, data/generators.json, data/irradiance, data/appliances.json); config/landing.json only
+// itself uses (data/access.json for electricity at home, data/fuel.json, data/generators.json, data/irradiance, data/appliances.json); config/landing.json only
 // picks the city and generator size; the caller passes that city's NASA POWER source line (read from disk on the server). Nothing is typed into the page by hand, so a data refresh moves the page with it.
 import fuelData from "@data/fuel.json";
 import generatorsData from "@data/generators.json";
+import accessData from "@data/access.json";
 import type { Catalog } from "@/check/catalog";
 
 export interface LandingFacts {
+  access: { withoutMillions: number; percentWithout: number; year: number; publisher: string; source: string };
   petrol: { nairaPerLitre: number; period: string; publisher: string; source: string };
   generator: { kva: number; litresPerHour: number; nairaPerHour: number; models: number; source: string };
   season: { city: string; dullMonth: number; brightMonth: number; dropPercent: number; source: string; years: string };
@@ -40,7 +42,15 @@ export function landingFacts(catalog: Catalog, inputs: FactInputs, irradianceSou
   const { low, high } = extremes(city.psh);
   const litresPerHour = inputs.generatorKva * catalog.generator.litresPerHourPerKva;
   const price = fuelData.petrol.exact ?? catalog.petrol.nairaPerLitre;
+  const percentWithout = 100 - accessData.percentWithAccess;
   return {
+    access: {
+      withoutMillions: Math.round((accessData.population * percentWithout) / 100 / 1e6),
+      percentWithout: Math.round(percentWithout * 10) / 10,
+      year: accessData.year,
+      publisher: accessData.publisher,
+      source: accessData.source,
+    },
     petrol: { nairaPerLitre: price, period: catalog.petrol.period, publisher: catalog.petrol.publisher, source: fuelData.petrol.report ?? catalog.petrol.source },
     generator: {
       kva: inputs.generatorKva,

@@ -163,5 +163,10 @@
     "whatsapp": "Send di link for WhatsApp",
     "copy": "Copy link",
     "whatsappText": "I check one solar quote with FitCarry: {verdict}. See di checks: {url}"
+  },
+  "listen": {
+    "title": "Hear dis result",
+    "script": "{lead} Wetin we find: {verdict}. Wetin no pass: {fails}. First question for your installer: {question}",
+    "noFails": "nothing"
   }
 }

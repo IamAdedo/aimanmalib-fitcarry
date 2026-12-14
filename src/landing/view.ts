@@ -17,6 +17,7 @@ export function factParams(facts: LandingFacts, locale: Locale) {
     new Intl.NumberFormat(tag, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
   const month = (index: number) => new Intl.DateTimeFormat(tag, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, index, 15)));
   return {
+    access: { people: n(facts.access.withoutMillions, 0), share: n(facts.access.percentWithout, 1), year: String(facts.access.year), publisher: facts.access.publisher },
     petrol: { price: n(facts.petrol.nairaPerLitre, 2), period: facts.petrol.period, publisher: facts.petrol.publisher },
     generator: {
       cost: n(Math.round(facts.generator.nairaPerHour / 10) * 10, 0),

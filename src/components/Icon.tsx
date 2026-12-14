@@ -34,6 +34,8 @@ const PATHS: Record<string, string> = {
   upload: "M6 3h8l4 4v14H6zM14 3v4h4M12 18v-7M9 13.5l3-3 3 3",
   paste: "M8 5H6v16h12V5h-2M9 3h6v4H9zM9 12h6M9 15.5h6M9 19h3",
   link: "M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7l1.6-1.6",
+  play: "M7 4.5v15l12.5-7.5Z",
+  pause: "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z",
   moon: "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z",
 };
 

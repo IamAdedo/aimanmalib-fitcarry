@@ -492,6 +492,11 @@
     "why": {
       "title": "Why it matters",
       "lead": "A system that runs flat before morning sends the family back to the generator.",
+      "access": {
+        "value": "{people} million",
+        "text": "People in Nigeria with no electricity at home in {year}: {share}% of the population.",
+        "source": "{publisher}, {year}"
+      },
       "petrol": {
         "value": "₦{price} a litre",
         "text": "Average petrol price in {period}.",
@@ -617,5 +622,14 @@
     "ogTotal": "{total} quote, {city}",
     "ogAlt": "FitCarry check of a solar quote: {verdict}",
     "noTotal": "No total given"
+  },
+  "listen": {
+    "title": "Hear this result",
+    "play": "Listen",
+    "pause": "Pause",
+    "seconds": "{seconds} seconds",
+    "otherLanguage": "Read in English.",
+    "script": "{lead} The answer: {verdict}. What fails: {fails}. First question for your installer: {question}",
+    "noFails": "nothing"
   }
 }

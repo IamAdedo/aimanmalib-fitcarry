@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { ListenClip } from "@/components/ListenClip";
 import { SampleChoices } from "@/components/SampleChoices";
 import { DeviceFrame } from "@/components/landing/DeviceFrame";
 import { DataWeUse, HonestLimits, HowItWorks, Questions, WhatYouGet, WhyItMatters } from "@/components/landing/Sections";
+import { listenProps } from "@/audio/script";
 import { loadCatalog, readIrradianceSource } from "@/check/load-catalog";
 import { formatMessage } from "@/i18n/format";
 import { getLocale } from "@/i18n/locale";
@@ -22,6 +24,7 @@ export default async function HomePage() {
   );
   const sampleHref = `/check?sample=${encodeURIComponent(landingConfig.heroSample)}`;
   const phone = landingConfig.shots.phone;
+  const listen = listenProps(t, locale, landingConfig.heroSample);
   const actions = (
     <div className="actions">
       <Link className="button button--primary" href={sampleHref} prefetch={false}>
@@ -68,6 +71,7 @@ export default async function HomePage() {
           <HowItWorks t={t} />
           <div className="chapter" id="samples">
             <SampleChoices samples={catalog.samples} locale={locale} t={t} />
+            {listen ? <ListenClip {...listen} /> : null}
           </div>
           <WhatYouGet t={t} locale={locale} />
           <DataWeUse t={t} facts={facts} locale={locale} />
