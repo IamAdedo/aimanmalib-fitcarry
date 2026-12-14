@@ -460,13 +460,13 @@
     "gets": {
       "title": "Apa yang anda dapat",
       "lead": "Satu jawapan yang boleh dibaca sekali pandang, kemudian kiraan di sebaliknya.",
-      "browserAlt": "FitCarry pada komputer riba: keputusan untuk contoh rekaan A, dengan lapan semakan di sebelah carta setahun.",
+      "browserAlt": "FitCarry pada komputer riba: keputusan untuk contoh rekaan A, dengan kad semakan di sebelah carta setahun.",
       "verdict": {
         "title": "Keputusan dalam satu baris",
         "text": "Jalur di atas menyatakan sama ada perlu bayar, dan sebab utamanya dalam satu ayat."
       },
       "checks": {
-        "title": "Lapan semakan bersama kiraannya",
+        "title": "Sehingga 11 semakan bersama kiraannya",
         "text": "Dari saiz inverter hingga jam bateri pada waktu malam. Buka {how} pada mana-mana kad untuk melihat formula, nombor anda dan sumbernya."
       },
       "year": {

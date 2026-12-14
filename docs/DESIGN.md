@@ -44,7 +44,7 @@ icon + word together, never colour alone.
 ## Layout
 
 - Spacing unit 8 px. Phone first at 375 px and down to 320 px with no sideways scroll.
-- Form steps are one column, at most 46 rem wide. Results use two columns from 60 rem: the eight checks on the left;
+- Form steps are one column, at most 46 rem wide. Results use two columns from 60 rem: the eight check cards on the left;
   chart, fix and installer questions on the right.
 - Cards are flat: one border, no shadow, never a card inside a card.
 - Touch targets at least 44 px; inputs 48 px. Locked by `e2e/touch.spec.ts` (every control on `/`, `/check` steps 1–2 and the result, with every details panel open).

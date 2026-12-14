@@ -460,13 +460,13 @@
     "gets": {
       "title": "What you get",
       "lead": "One answer you can read at a glance, then the working behind it.",
-      "browserAlt": "FitCarry on a laptop: the result for made-up sample A, with the eight checks beside the year chart.",
+      "browserAlt": "FitCarry on a laptop: the result for made-up sample A, with the check cards beside the year chart.",
       "verdict": {
         "title": "A verdict in one line",
         "text": "The band at the top says whether to pay, and the main reason in one sentence."
       },
       "checks": {
-        "title": "Eight checks with their sums",
+        "title": "Up to 11 checks with their sums",
         "text": "From the inverter's size to the battery's night hours. Open {how} on any card to see the formula, your numbers and the source."
       },
       "year": {
