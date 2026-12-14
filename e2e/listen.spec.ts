@@ -16,7 +16,9 @@ async function pressAndHear(page: Page, file: string) {
   await block.getByRole("button", { name: en.listen.play }).click();
   const r = await response;
   expect(r.status()).toBeLessThan(400);
-  expect(r.headers()["content-type"]).toContain("audio/mpeg");
+  // WebKit loads media out of process; Playwright sees the response but not its headers, so the type is asked separately.
+  const head = await page.request.get(file);
+  expect(head.headers()["content-type"]).toContain("audio/mpeg");
   await expect.poll(() => block.locator("audio").evaluate((a: HTMLAudioElement) => a.currentTime), { timeout: 15_000 }).toBeGreaterThan(0.3);
   await expect(block).toHaveAttribute("data-playing", "yes");
   await block.getByRole("button", { name: en.listen.pause }).click();
