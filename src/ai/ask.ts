@@ -58,9 +58,19 @@ export function stateBlock(draft: Draft, catalog: Catalog): Record<string, unkno
   };
 }
 
-function words(text: string, max: number): string {
-  const parts = text.trim().split(/\s+/);
-  return parts.length <= max ? text.trim() : `${parts.slice(0, max).join(" ")}…`;
+/**
+ * Keeps an answer within max words. A longer answer ends at its last full sentence inside the limit, so the buyer never
+ * reads a figure cut in half ("The fix adds 5…"); only when no sentence ends in the first half are the words cut, with "…".
+ */
+export function trimAnswer(text: string, max: number): string {
+  const trimmed = text.trim();
+  const parts = trimmed.split(/\s+/);
+  if (parts.length <= max) return trimmed;
+  const kept = parts.slice(0, max).join(" ");
+  const ends = [...kept.matchAll(/[.!?](?=\s|$)/g)];
+  const end = (ends.at(-1)?.index ?? -1) + 1;
+  const keptWords = end > 0 ? kept.slice(0, end).split(/\s+/).length : 0;
+  return keptWords * 2 >= max ? kept.slice(0, end) : `${kept}…`;
 }
 
 function template(locale: Locale, last: { name: string; output: Record<string, unknown> } | null): string {
@@ -80,7 +90,7 @@ export function buildAskRequest(messages: Param[], catalog: Catalog): Omit<Strea
     fallbacks: modelConfig.fallback.fallbacks as StreamParams["fallbacks"],
     thinking: { type: "adaptive" },
     output_config: { effort: modelConfig.tasks.ask.effort as Effort },
-    system: loadPrompt("ask"),
+    system: loadPrompt("ask").replaceAll("{maxAnswerWords}", String(limitsConfig.ask.maxAnswerWords)),
     tools: askTools(catalog),
     tool_choice: { type: "auto" },
     messages,
@@ -153,7 +163,7 @@ export async function askQuestion(question: string, draft: Draft, ctx: AskContex
     if (round === maxCalls) stopped = true;
   }
 
-  const answer = text ? words(text, limitsConfig.ask.maxAnswerWords) : "";
+  const answer = text ? trimAnswer(text, limitsConfig.ask.maxAnswerWords) : "";
   const grounded = Boolean(answer) && !stopped && numbersAreGrounded(answer, sources);
   return {
     ok: true,
