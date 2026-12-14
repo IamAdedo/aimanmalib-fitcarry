@@ -11,15 +11,15 @@ type T = (key: string, params?: Record<string, string | number>) => string;
 
 export function HowItWorks({ t }: { t: T }) {
   return (
-    <section className="block" id="how" aria-labelledby="how-title">
-      <h2 className="block__title" id="how-title">{t("landing.how.title")}</h2>
-      <p className="block__lead">{t("landing.how.lead")}</p>
-      <ol className="steps">
+    <section className="chapter" id="how" aria-labelledby="how-title">
+      <h2 className="chapter__title" id="how-title">{t("landing.how.title")}</h2>
+      <p className="chapter__lead">{t("landing.how.lead")}</p>
+      <ol className="how-steps">
         {landingConfig.steps.map((id, i) => (
-          <li className="steps__item" key={id}>
-            <span className="steps__count" aria-hidden="true">{i + 1}</span>
-            <h3 className="steps__title">{t(`landing.how.${id}.title`)}</h3>
-            <p className="steps__text">
+          <li className="how-steps__item" key={id}>
+            <span className="how-steps__count" aria-hidden="true">{i + 1}</span>
+            <h3 className="how-steps__title">{t(`landing.how.${id}.title`)}</h3>
+            <p className="how-steps__text">
               {t(`landing.how.${id}.text`, { a: t("verdict.looks_right"), b: t("verdict.check_before_you_pay"), c: t("verdict.dont_pay_yet") })}
             </p>
           </li>
@@ -32,9 +32,9 @@ export function HowItWorks({ t }: { t: T }) {
 export function WhatYouGet({ t, locale }: { t: T; locale: Locale }) {
   const shot = landingConfig.shots.desktop;
   return (
-    <section className="block" id="what" aria-labelledby="what-title">
-      <h2 className="block__title" id="what-title">{t("landing.gets.title")}</h2>
-      <p className="block__lead">{t("landing.gets.lead")}</p>
+    <section className="chapter" id="what" aria-labelledby="what-title">
+      <h2 className="chapter__title" id="what-title">{t("landing.gets.title")}</h2>
+      <p className="chapter__lead">{t("landing.gets.lead")}</p>
       <div className="gets">
         <DeviceFrame kind="browser" src={shotSrc("desktop", locale)} width={shot.width} height={shot.height} alt={t("landing.gets.browserAlt")} />
         <dl className="gets__list">
@@ -58,9 +58,9 @@ export function WhyItMatters({ t, facts, locale }: { t: T; facts: LandingFacts; 
     { id: "season", params: p.season, href: facts.season.source },
   ] as const;
   return (
-    <section className="block" id="why" aria-labelledby="why-title">
-      <h2 className="block__title" id="why-title">{t("landing.why.title")}</h2>
-      <p className="block__lead">{t("landing.why.lead")}</p>
+    <section className="chapter" id="why" aria-labelledby="why-title">
+      <h2 className="chapter__title" id="why-title">{t("landing.why.title")}</h2>
+      <p className="chapter__lead">{t("landing.why.lead")}</p>
       <ul className="ledger">
         {rows.map((row) => (
           <li className="ledger__row" key={row.id}>
@@ -79,10 +79,10 @@ export function WhyItMatters({ t, facts, locale }: { t: T; facts: LandingFacts; 
 export function DataWeUse({ t, facts, locale }: { t: T; facts: LandingFacts; locale: Locale }) {
   const params = factParams(facts, locale).data;
   return (
-    <section className="block block--split" id="data" aria-labelledby="data-title">
+    <section className="chapter chapter--split" id="data" aria-labelledby="data-title">
       <div>
-        <h2 className="block__title" id="data-title">{t("landing.data.title")}</h2>
-        <p className="block__lead">{t("landing.data.lead")}</p>
+        <h2 className="chapter__title" id="data-title">{t("landing.data.title")}</h2>
+        <p className="chapter__lead">{t("landing.data.lead")}</p>
       </div>
       <ul className="plain-list">
         {landingConfig.data.map((id) => (
@@ -95,8 +95,8 @@ export function DataWeUse({ t, facts, locale }: { t: T; facts: LandingFacts; loc
 
 export function Questions({ t }: { t: T }) {
   return (
-    <section className="block block--split" id="faq" aria-labelledby="faq-title">
-      <h2 className="block__title" id="faq-title">{t("landing.faq.title")}</h2>
+    <section className="chapter chapter--split" id="faq" aria-labelledby="faq-title">
+      <h2 className="chapter__title" id="faq-title">{t("landing.faq.title")}</h2>
       <div className="faq">
         {landingConfig.faq.map((id) => (
           <details className="faq__item" key={id}>
@@ -114,8 +114,8 @@ export function Questions({ t }: { t: T }) {
 
 export function HonestLimits({ t }: { t: T }) {
   return (
-    <section className="block block--split" id="limits" aria-labelledby="limits-title">
-      <h2 className="block__title" id="limits-title">{t("landing.limits.title")}</h2>
+    <section className="chapter chapter--split" id="limits" aria-labelledby="limits-title">
+      <h2 className="chapter__title" id="limits-title">{t("landing.limits.title")}</h2>
       <ul className="plain-list">
         {landingConfig.limits.map((id) => (
           <li key={id}>{t(`landing.limits.${id}`)}</li>

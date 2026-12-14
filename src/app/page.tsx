@@ -64,7 +64,7 @@ export default async function HomePage() {
         </section>
         <div className="paper">
           <HowItWorks t={t} />
-          <div className="block" id="samples">
+          <div className="chapter" id="samples">
             <SampleChoices samples={catalog.samples} locale={locale} t={t} />
           </div>
           <WhatYouGet t={t} locale={locale} />
