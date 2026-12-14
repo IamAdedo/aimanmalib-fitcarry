@@ -7,51 +7,21 @@ import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
 import ms from "../messages/ms.json";
 import { loadCatalog } from "@/check/load-catalog";
-import { newKey, toEngineInput, type Draft, type ItemRow, type LoadRow, type FuelAnswer } from "@/check/draft";
-import { runCheck, type Grid } from "@/engine";
+import { toEngineInput } from "@/check/draft";
+import { runCheck } from "@/engine";
+import { loadRealQuotes, realQuoteDir as dir, realQuoteDraft, realQuoteFiles } from "./support/real-quotes";
 
 const root = join(__dirname, "..");
-const dir = join(root, "data/real-quotes");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 const one = (n: number) => n.toFixed(1);
 
-interface RealQuote {
-  id: string;
-  source: { url: string; site: string; posted: string; by: "buyer" | "installer" };
-  seen: string;
-  quote: string;
-  assumed: string[];
-  cityId: string;
-  nightHours: number;
-  grid: Grid;
-  fuel: FuelAnswer;
-  presetId: string | null;
-  quoteTotal: number | null;
-  items: Omit<ItemRow, "key">[];
-  loads: LoadRow[];
-}
-
-const files = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
-const quotes: RealQuote[] = files.map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")));
+const files = realQuoteFiles();
+const quotes = loadRealQuotes();
 const catalog = loadCatalog();
 const report = readdirSync(join(root, "docs/eval")).filter((f) => f.startsWith("real-quotes-")).sort().pop()!;
 const reportText = read(`docs/eval/${report}`);
 const readme = read("README.md");
 const readmeMs = read("README.ms.md");
-
-function draftOf(q: RealQuote): Draft {
-  return {
-    version: 1,
-    items: q.items.map((i) => ({ ...i, key: newKey(i.category) })),
-    quoteTotal: q.quoteTotal,
-    loads: q.loads.map((l) => ({ ...l })),
-    presetId: q.presetId,
-    cityId: q.cityId,
-    nightHours: q.nightHours,
-    grid: q.grid,
-    fuel: q.fuel,
-  };
-}
 
 /** The lines of a markdown section from its heading to the next heading of the same level. */
 function sectionOf(text: string, heading: string): string {
@@ -73,7 +43,7 @@ describe("real quotes", () => {
 
   for (const q of quotes) {
     describe(q.id, () => {
-      const result = runCheck(toEngineInput(draftOf(q), catalog));
+      const result = runCheck(toEngineInput(realQuoteDraft(q, q.items, q.quoteTotal), catalog));
       const night = result.checks.nightBattery;
       const pv = result.checks.panelsWorstMonth.values as { pvKwh: number; needKwh: number; worstMonth: number };
       const section = sectionOf(reportText, `### ${q.id}`);
