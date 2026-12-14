@@ -10,7 +10,8 @@
   },
   "home": {
     "title": "Adakah sebut harga solar anda mampu menanggung rumah anda?",
-    "subtitle": "Semak sebelum anda bayar. Dibina untuk keluarga di Nigeria yang beralih daripada janakuasa kepada solar.",
+    "subtitle": "Semak sebelum anda bayar.",
+    "audience": "Dibina untuk keluarga di Nigeria yang beralih daripada janakuasa kepada solar.",
     "card": "Semak sebelum anda bayar.",
     "lead": "FitCarry membaca sebut harga pemasang, menyemaknya dengan peralatan rumah anda dan cahaya matahari bandar anda, lalu memberitahu sama ada sistem itu mampu menyalakan lampu anda sepanjang malam.",
     "status": "Masukkan item dalam sebut harga anda dan peralatan di rumah anda. Semakan berjalan dalam pelayar anda."
@@ -458,9 +459,9 @@
         "text": "{a}, {b} atau {c}, dengan kiraan di sebaliknya."
       },
       "reader": {
-        "caption": "Langkah 1 di laman sebenar, dalam bahasa Inggeris: sebut harga rekaan difoto, kemudian baris inverter yang FitCarry baca daripadanya, dengan perkataan dari kertas di atas kotak.",
-        "photoAlt": "Foto sebut harga rekaan daripada Made-up Solar Ltd di Lagos: inverter 5 kVA, dua bateri 200 Ah, dua panel 550 W dan pemasangan, jumlah ₦1,800,000.",
-        "linesAlt": "Baris inverter yang FitCarry isi daripada foto itu: pada sebut harga, 1 x 5KVA 48V Hybrid Inverter (4000W); kuantiti 1, 5 kVA, 4000 W, 48 V, ₦650,000, waranti 1 tahun."
+        "caption": "Langkah 1 di laman sebenar, dalam bahasa Inggeris: sebut harga rekaan dihantar kepada pembaca sebagai gambar yang dilukis dalam pelayar, kemudian baris inverter yang FitCarry baca daripadanya, dengan perkataan dari sebut harga di atas kotak.",
+        "photoAlt": "Gambar sebut harga rekaan daripada Made-up Solar Ltd di Lagos: inverter 5 kVA, dua bateri 200 Ah, dua panel 550 W dan pemasangan, jumlah ₦1,800,000.",
+        "linesAlt": "Baris inverter yang FitCarry isi daripada gambar itu: pada sebut harga, 1 x 5KVA 48V Hybrid Inverter (4000W); kuantiti 1, 5 kVA, 4000 W, 48 V, ₦650,000, waranti 1 tahun."
       }
     },
     "gets": {

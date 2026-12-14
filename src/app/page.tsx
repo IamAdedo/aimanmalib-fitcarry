@@ -49,6 +49,7 @@ export default async function HomePage() {
         <section className="hero">
           <h1 className="hero__title">{t("home.title")}</h1>
           <p className="hero__subtitle">{t("home.subtitle")}</p>
+          <p className="hero__audience">{t("home.audience")}</p>
           <div className="hero__actions">{actions}</div>
           <div className="hero__more">
             <p className="hero__lead">{t("home.lead")}</p>

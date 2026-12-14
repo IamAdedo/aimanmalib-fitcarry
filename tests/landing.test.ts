@@ -128,10 +128,27 @@ describe("landing story order and step 1 picture", () => {
     expect(existsSync(join(process.cwd(), landing.reader.record))).toBe(true);
   });
 
+  it("calls the step 1 picture what the record says it is: a picture drawn in the browser is never called a photo", () => {
+    const record = readFileSync(join(process.cwd(), landing.reader.record), "utf8");
+    if (!/drawn in the browser/.test(record)) return;
+    for (const locale of ["en", "ms"] as const) {
+      for (const key of ["caption", "photoAlt", "linesAlt"]) {
+        const text = formatMessage(locale, `landing.how.reader.${key}`);
+        expect(text).not.toMatch(/photograph|\bphoto\b|difoto|\bfoto\b/i);
+      }
+    }
+    expect(formatMessage("en", "landing.how.reader.caption")).toContain("drawn in the browser");
+    expect(formatMessage("ms", "landing.how.reader.caption")).toContain("dilukis dalam pelayar");
+  });
+
   it("names who it is for in the hero and lists Ask under What you get, in every language that has the line", () => {
-    expect(en.home.subtitle).toContain("families in Nigeria");
-    expect(ms.home.subtitle).toContain("keluarga di Nigeria");
-    expect(formatMessage("pcm", "home.subtitle")).toContain("families for Nigeria");
+    expect(en.home.audience).toContain("families in Nigeria");
+    expect(ms.home.audience).toContain("keluarga di Nigeria");
+    expect(formatMessage("pcm", "home.audience")).toContain("families for Nigeria");
+    // The yellow tagline stays one short line; who it is for sits below it at reading size.
+    for (const locale of ["en", "ms", "pcm"] as const) expect(formatMessage(locale, "home.subtitle").length).toBeLessThanOrEqual(32);
+    const page = readFileSync(join(process.cwd(), "src/app/page.tsx"), "utf8");
+    expect(page.indexOf('"home.audience"')).toBeGreaterThan(page.indexOf('"home.subtitle"'));
     expect(landing.gets).toContain("ask");
     for (const locale of ["en", "ms"] as const) {
       const text = formatMessage(locale, "landing.gets.ask.text", { ask: formatMessage(locale, "ask.title"), chip: formatMessage(locale, "ask.chips.ac") });
