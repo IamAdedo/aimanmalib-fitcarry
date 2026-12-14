@@ -19,9 +19,9 @@ Dibina untuk **Zura Hack: Beta Edition**, trek AI and agents. Kedua-dua gambar i
 1. Buka [fitcarry.sasateguh.com](https://fitcarry.sasateguh.com/lang/ms) di telefon atau komputer riba. Tiada akaun, tiada kunci.
 2. Di bawah «Tiada sebut harga di tangan?», ketik sebut harga rekaan 5 kVA untuk rumah keluarga di Lagos, bernilai ₦1,800,000.
 3. Keputusan terus dibuka: **Jangan bayar dulu**. Dua bateri 12 V menyimpan 2.2 kWh, kira-kira 5.1 daripada 12 jam malam, dan tidak boleh membentuk 48 V yang inverter perlukan. Pada Julai, bulan paling suram, panel menghasilkan 3.2 kWh sehari berbanding 10.7 kWh yang diperlukan.
-4. Ketik «Cara kami menyemak» atau «Tunjuk angka» di bawah mana-mana semakan untuk melihat formula, input dan sumber setiap angka.
-5. Tatal ke pembaikan: 8 bateri yang sama atau 2 bateri litium 51.2 V 100 Ah, dan 7 panel, berserta tambahan harga setiap satu. Di bawahnya ada soalan untuk dihantar kepada pemasang melalui WhatsApp.
-6. Ketik «Ubah sebut harga» untuk menyunting mana-mana baris, atau cuba dua sampel lain: satu yang nampak betul dan satu yang perlu disemak sebelum bayar.
+4. Ketik «Cara kami menyemak» atau «Tunjuk angka» di bawah mana-mana semakan untuk melihat formula, input dan sumber setiap angka. Di bawah semakan ada pembaikan: 8 bateri yang sama atau 2 bateri litium 51.2 V 100 Ah, dan 7 panel, berserta tambahan harga setiap satu, kemudian soalan untuk dihantar kepada pemasang melalui WhatsApp.
+5. Di bawah «Tanya FitCarry», ketik «Bagaimana jika saya tambah AC 1 HP?». Ia menjalankan semakan sekali lagi dengan perubahan itu dan menjawab daripada angka tersebut.
+6. Ketik «Buat pautan kongsi» untuk pautan yang menyimpan keputusan selama 30 hari.
 
 ## Masalahnya
 
