@@ -71,6 +71,7 @@ export function WhatYouGet({ t, locale }: { t: T; locale: Locale }) {
 export function WhyItMatters({ t, facts, locale }: { t: T; facts: LandingFacts; locale: Locale }) {
   const p = factParams(facts, locale);
   const rows = [
+    { id: "access", params: p.access, href: facts.access.source },
     { id: "petrol", params: p.petrol, href: facts.petrol.source },
     { id: "generator", params: p.generator, href: facts.generator.source },
     { id: "season", params: p.season, href: facts.season.source },

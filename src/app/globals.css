@@ -226,3 +226,81 @@ a {
   width: 1.5rem;
   height: 1.5rem;
 }
+
+/* Listen: a sample's result read aloud, on the landing sheet and on a sample's result. Colours follow the sheet it sits on. */
+.listen {
+  max-width: var(--measure);
+  margin: calc(var(--space) * 4) 0 0;
+}
+
+.listen__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 1.5) calc(var(--space) * 2);
+}
+
+.listen__play {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space);
+  min-height: 48px;
+  padding: 0 calc(var(--space) * 2.5) 0 calc(var(--space) * 2);
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-sun);
+  color: var(--on-sun);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+
+.listen__play .icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.listen__play:active {
+  transform: scale(0.97);
+}
+
+.listen__title {
+  display: grid;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.listen__meta {
+  font-size: 0.9375rem;
+}
+
+.listen__track {
+  height: 3px;
+  margin: calc(var(--space) * 1.5) 0 0;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  overflow: hidden;
+}
+
+.listen__track span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transform-origin: left center;
+  transition: transform 250ms linear;
+}
+
+.listen__text {
+  margin: calc(var(--space) * 1.5) 0 0;
+  padding-left: calc(var(--space) * 2);
+  border-left: 3px solid var(--color-sun);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listen__track span {
+    transition: none;
+  }
+}

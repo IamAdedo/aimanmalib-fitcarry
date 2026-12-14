@@ -18,6 +18,8 @@ import { ItemsStep } from "./ItemsStep";
 import { ResultView } from "./ResultView";
 import { AskPanel } from "./AskPanel";
 import { ShareBlock } from "./ShareBlock";
+import { ListenClip } from "@/components/ListenClip";
+import { listenProps } from "@/audio/script";
 
 // Step changes rewrite the address with the History API, which Next.js syncs with useSearchParams. router.push/replace
 // would fetch the page from the server first, and on a busy server the step waited seconds for it (e2e/sample.spec.ts).
@@ -113,6 +115,7 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
   const result = useMemo(() => (step === "result" && ready ? runCheck(toEngineInput(draft, catalog)) : null), [step, ready, draft, catalog]);
   const city = cityOf(catalog, draft);
   const monthNames = useMemo(() => monthNamesFor(locale), [locale]);
+  const listen = useMemo(() => (draft.sampleId ? listenProps(t, locale, draft.sampleId) : null), [draft.sampleId, t, locale]);
   const stepIndex = STEPS.indexOf(step);
   return (
     <div className="flow" data-step={step} data-ready={loaded ? "yes" : "no"}>
@@ -173,6 +176,7 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
             lead={resultLead(t, draft, city)}
             sources={resultSources(t, catalog, city, locale)}
           />
+          {listen ? <ListenClip {...listen} /> : null}
           {readerOn ? <AskPanel draft={draft} catalog={catalog} t={t} update={update} /> : null}
           <ShareBlock draft={draft} locale={locale} verdict={t(`verdict.${result.verdict}`)} t={t} />
           {draft.sampleId ? (

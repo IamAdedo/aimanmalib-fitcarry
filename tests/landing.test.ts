@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import landing from "@config/landing.json";
+import access from "@data/access.json";
 import fuel from "@data/fuel.json";
 import generators from "@data/generators.json";
 import en from "../messages/en.json";
@@ -44,8 +45,19 @@ describe("landing facts", () => {
     expect(facts.counts.cities).toBe(catalog.cities.length);
   });
 
+  it("works the people without electricity out from the World Bank figures", () => {
+    const without = 100 - access.percentWithAccess;
+    expect(facts.access.withoutMillions).toBe(Math.round((access.population * without) / 100 / 1e6));
+    expect(facts.access.percentWithout).toBeCloseTo(without, 6);
+    expect(facts.access.year).toBe(access.year);
+    expect(facts.access.source).toMatch(/^https:\/\/api\.worldbank\.org\/.*EG\.ELC\.ACCS\.ZS/);
+    expect(access.populationSource).toMatch(/SP\.POP\.TOTL.*date=/);
+    expect(access.populationSource).toContain(`date=${access.year}`);
+    expect(access.source).toContain(`date=${access.year}`);
+  });
+
   it("links every figure to an https source", () => {
-    for (const href of [facts.petrol.source, facts.generator.source, facts.season.source]) expect(href).toMatch(/^https:\/\//);
+    for (const href of [facts.access.source, facts.petrol.source, facts.generator.source, facts.season.source]) expect(href).toMatch(/^https:\/\//);
   });
 });
 
@@ -70,7 +82,7 @@ describe("landing copy", () => {
     for (const locale of ["en", "ms"] as const) {
       const p = factParams(facts, locale);
       const lines = [
-        ...(["petrol", "generator", "season"] as const).flatMap((id) =>
+        ...(["access", "petrol", "generator", "season"] as const).flatMap((id) =>
           ["value", "text", "source"].map((part) => formatMessage(locale, `landing.why.${id}.${part}`, p[id])),
         ),
         ...landing.data.map((id) => formatMessage(locale, `landing.data.${id}`, p.data)),

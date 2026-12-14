@@ -1,0 +1,13 @@
+{
+  "_doc": "Share of people in Nigeria with electricity at home and the population in the same year, from the World Bank World Development Indicators API. The landing page works out how many people had none: population × (100 − percent) / 100. Refresh both figures together from the two api URLs below.",
+  "version": 1,
+  "year": 2024,
+  "percentWithAccess": 62.5,
+  "population": 232679478,
+  "publisher": "World Bank, World Development Indicators",
+  "source": "https://api.worldbank.org/v2/country/NGA/indicator/EG.ELC.ACCS.ZS?format=json&date=2024",
+  "populationSource": "https://api.worldbank.org/v2/country/NGA/indicator/SP.POP.TOTL?format=json&date=2024",
+  "page": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=NG",
+  "retrieved": "2026-12-14",
+  "readAs": "Access to electricity (% of population), Nigeria, 2024: 62.5. Population, total, Nigeria, 2024: 232,679,478. Indicator last updated 2026-11-11."
+}
