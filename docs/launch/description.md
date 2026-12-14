@@ -22,7 +22,7 @@ Limits
 It doesn't replace an installer's site visit. The price check only appears where there are enough dated public prices. The reader has a daily cap to keep costs down. When it's resting you type the lines in and every check still works.
 
 What's next
-Read real quotes from the photos people actually get, from installers in Lagos and Abuja. Finish Pidgin, then add Hausa, Yoruba and Igbo.
+Read real quotes from the photos people actually get, from installers in Lagos and Abuja. Have native speakers read the Pidgin, Hausa, Yoruba and Igbo text, then give Hausa its own Listen clip.
 
 Solo build by Aiman, from Malaysia, during Zura Hack (7 to 20 Dec 2026).
 Credits: Next.js, React, NASA POWER API, NBS petrol price data, Anthropic Claude API (the quote reader and Ask FitCarry), Claude Code (coding help).

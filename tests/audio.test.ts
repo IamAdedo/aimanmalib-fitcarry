@@ -74,3 +74,20 @@ describe("listen clips", () => {
     expect(clipFor("en", "no-such-sample")).toBeNull();
   });
 });
+
+// The README says which languages the Listen clip is in; a clip added or removed in config/audio.json must change that
+// line too (docs/eval/voice-languages-2026-12-14.md).
+describe("README on the Listen languages", () => {
+  const names: Record<string, string> = { en: "English", pcm: "Pidgin", ha: "Hausa", yo: "Yoruba", ig: "Igbo" };
+  const line = readFileSync(join(__dirname, "..", "README.md"), "utf8")
+    .split("\n")
+    .find((l) => l.includes("The Listen clip is in"));
+
+  it("names exactly the languages that have a clip", () => {
+    expect(line).toBeDefined();
+    const clause = (line ?? "").split("The Listen clip is in ")[1]?.split(":")[0] ?? "";
+    const withClip = [...new Set(audio.clips.map((c) => names[c.locale]))].sort();
+    const named = Object.values(names).filter((n) => clause.includes(n)).sort();
+    expect(named).toEqual(withClip);
+  });
+});
