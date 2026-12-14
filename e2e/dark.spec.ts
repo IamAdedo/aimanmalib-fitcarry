@@ -67,7 +67,8 @@ for (const path of pages) {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto(path);
     if (path.includes("sample")) await expect(page.locator(".verdict")).toBeVisible({ timeout: 20_000 });
-    else if (path.startsWith("/check")) await expect(page.locator(".flow")).toHaveAttribute("data-ready", "yes");
+    // Same budget as the sample wait: on a loaded host the form hydrates after the default 5 s (live site, 14 Dec).
+    else if (path.startsWith("/check")) await expect(page.locator(".flow")).toHaveAttribute("data-ready", "yes", { timeout: 20_000 });
     const sheet = page.locator(path === "/" ? ".paper" : ".sheet__paper");
     await expect(sheet).toHaveCSS("background-color", rgb(brand.dark.paper));
     for (const d of await page.locator("details").all()) await d.evaluate((e) => ((e as HTMLDetailsElement).open = true));
