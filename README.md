@@ -52,15 +52,15 @@ The worst status sets the answer: *Looks right*, *Check before you pay* or *Don'
 
 The three samples are made up, so we also typed in five home solar quotes that people posted in public in Nigeria. Each one is entered line by line as the post gives it; anything the post leaves out (city, hours of use, grid) is filled with the site's defaults and listed in [`docs/eval/real-quotes-2026-12-13.md`](docs/eval/real-quotes-2026-12-13.md). Only the links are kept, with no names, numbers or pictures from the posts. [`tests/real-quotes.test.ts`](tests/real-quotes.test.ts) reruns the engine on all five.
 
-| Source | System | Answer | Main reason | Quote reader |
-| --- | --- | --- | --- | --- |
-| [Nairaland, installer, 2024](https://www.nairaland.com/8059336/lets-talk-solar-power-system) | 5 kVA, 4 tubular batteries, 9 × 400 W, ₦3,120,000 | Don't pay yet | Battery covers about 6.8 of 12 night hours | 4 lines, 4 of 4 prices right |
-| [Nairaland, buyer, 2024](https://www.nairaland.com/8003736/guys-using-solar-energy-instead/20) | 7.5 kVA, 2 tubular batteries, 8 × 250 W, ₦3,000,000 | Don't pay yet | 2 kWp of panels on a 7.5 kVA inverter | 7 lines, no prices per line in the post |
-| [Nairaland, buyer, 2025](https://www.nairaland.com/390522/solar-energy-complement-fta/2102) | 5 kVA, 7.5 kWh lithium, 5 × 550 W, ₦2,431,000 | Check before you pay | Battery voltage not stated; no earthing or labour line | 13 lines, 13 of 13 prices right |
-| [Nairaland, installer, 2023](https://www.nairaland.com/7729763/installation-5kva-24v-hybrid-inverter) | 5 kVA 24 V, 4 tubular batteries, 4 × 600 W, ₦1,850,000 | Don't pay yet | July panels make 6.9 kWh a day against 10.3 kWh needed | 3 lines, no prices per line in the post |
-| [Installer's website, 2025](https://www.thrillhouse.com.ng/thrill-active-mini-5kw-solar-inverter-package/) | 5 kW 48 V, 1 lithium battery, 6 × 605 W, ₦3,181,750 | Don't pay yet | July panels make 10.4 kWh a day against 15.6 kWh needed | 18 lines, 18 of 18 prices right |
+| Source | System | Answer | Main reason | Quote reader | What the reader missed |
+| --- | --- | --- | --- | --- | --- |
+| [Nairaland, installer, 2024](https://www.nairaland.com/8059336/lets-talk-solar-power-system) | 5 kVA, 4 tubular batteries, 9 × 400 W, ₦3,120,000 | Don't pay yet | Battery covers about 6.8 of 12 night hours | 4 lines, 4 of 4 prices right | Nothing; 1 of 4 lines marked unsure (accessories and labour are one line) |
+| [Nairaland, buyer, 2024](https://www.nairaland.com/8003736/guys-using-solar-energy-instead/20) | 7.5 kVA, 2 tubular batteries, 8 × 250 W, ₦3,000,000 | Don't pay yet | 2 kWp of panels on a 7.5 kVA inverter | 7 lines, no prices per line in the post | Nothing; battery voltage left empty, as the post gives none; 4 of 7 lines marked unsure |
+| [Nairaland, buyer, 2025](https://www.nairaland.com/390522/solar-energy-complement-fta/2102) | 5 kVA, 7.5 kWh lithium, 5 × 550 W, ₦2,431,000 | Check before you pay | Battery voltage not stated; no earthing or labour line | 13 lines, 13 of 13 prices right | Nothing; 8 of 13 lines marked unsure |
+| [Nairaland, installer, 2023](https://www.nairaland.com/7729763/installation-5kva-24v-hybrid-inverter) | 5 kVA 24 V, 4 tubular batteries, 4 × 600 W, ₦1,850,000 | Don't pay yet | July panels make 6.9 kWh a day against 10.3 kWh needed | 3 lines, no prices per line in the post | Nothing; battery voltage left empty, as the post gives none; 3 of 3 lines marked unsure |
+| [Installer's website, 2025](https://www.thrillhouse.com.ng/thrill-active-mini-5kw-solar-inverter-package/) | 5 kW 48 V, 1 lithium battery, 6 × 605 W, ₦3,181,750 | Don't pay yet | July panels make 10.4 kWh a day against 15.6 kWh needed | 18 lines, 18 of 18 prices right | Nothing; 2 of 18 lines marked unsure |
 
-In all five, the panels make less in a July day than the house uses. The quote reader on the live site then read all five posts, pasted in as text: it found every price and every total the posts give, and its lines give the same five answers. What it read and what it was unsure of is in [`docs/eval/reader-real-quotes-2026-12-14.md`](docs/eval/reader-real-quotes-2026-12-14.md).
+In all five, the panels make less in a July day than the house uses. The quote reader on the live site then read all five posts, pasted in as text: it found every price and every total the posts give, and its lines give the same five answers. The last column compares its reading with the typed quote: unsure lines are the ones it asks the buyer to confirm, and where a post gives no battery voltage it leaves that box empty instead of guessing 12 V as we did. What it read and what it was unsure of is in [`docs/eval/reader-real-quotes-2026-12-14.md`](docs/eval/reader-real-quotes-2026-12-14.md).
 
 ## Data and sources
 

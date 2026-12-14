@@ -111,6 +111,24 @@ describe("real quotes read by the live quote reader", () => {
         expect(section).toContain(en.verdict[runCheck(toEngineInput(draftOf(typed, typed.items, typed.quoteTotal), catalog)).verdict]);
         for (const note of reading.unreadable) expect(section).toContain(note);
       });
+
+      it("says in both READMEs what the reader missed against the typed quote", () => {
+        const lastCell = (text: string) =>
+          (text.split("\n").find((l) => l.includes(typed.source.url)) ?? "").split("|").slice(-2, -1)[0]?.trim() ?? "";
+        const cell = lastCell(readme);
+        const cellMs = lastCell(readmeMs);
+        // "Nothing" is only true while every priced line and the total match (the test above).
+        expect(cell.startsWith("Nothing;")).toBe(true);
+        expect(cellMs.startsWith("Tiada;")).toBe(true);
+        const unsure = reading.items.filter((i) => i.confidence !== "high").length;
+        expect(cell).toContain(`${unsure} of ${reading.items.length} lines marked unsure`);
+        expect(cellMs).toContain(`${unsure} daripada ${reading.items.length} baris ditanda kurang pasti`);
+        const typedVolts = typed.items.some((i) => i.category === "battery" && i.volts != null);
+        const readVolts = reading.items.some((i) => i.category === "battery" && i.spec.v != null);
+        const voltsLeftEmpty = typedVolts && !readVolts;
+        expect(cell.includes("battery voltage left empty")).toBe(voltsLeftEmpty);
+        expect(cellMs.includes("voltan bateri dibiar kosong")).toBe(voltsLeftEmpty);
+      });
     });
   }
 
