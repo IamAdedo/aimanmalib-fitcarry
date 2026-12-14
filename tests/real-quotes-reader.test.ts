@@ -10,8 +10,9 @@ import model from "../config/model.json";
 import { readingSchema } from "@/ai/reading";
 import { loadCatalog } from "@/check/load-catalog";
 import { linesFromReading } from "@/check/from-reading";
-import { newKey, toEngineInput, type Draft, type ItemRow } from "@/check/draft";
+import { toEngineInput, type Draft, type ItemRow } from "@/check/draft";
 import { runCheck } from "@/engine";
+import { realQuoteDraft as draftOf } from "./support/real-quotes";
 
 const root = join(__dirname, "..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
@@ -51,20 +52,6 @@ interface ReaderRun {
 }
 
 const lineTotals = (xs: (number | null)[]) => xs.filter((x): x is number => x !== null && x > 0).sort((a, b) => a - b);
-
-function draftOf(q: Typed, items: Omit<ItemRow, "key">[], quoteTotal: number | null): Draft {
-  return {
-    version: 1,
-    items: items.map((i) => ({ ...i, key: newKey(i.category) })),
-    quoteTotal,
-    loads: q.loads.map((l) => ({ ...l })),
-    presetId: q.presetId,
-    cityId: q.cityId,
-    nightHours: q.nightHours,
-    grid: q.grid,
-    fuel: q.fuel,
-  };
-}
 
 describe("real quotes read by the live quote reader", () => {
   it("has one reading for every typed quote", () => {
