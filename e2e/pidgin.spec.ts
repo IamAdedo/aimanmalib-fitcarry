@@ -3,7 +3,11 @@ import en from "../messages/en.json";
 import pcm from "../messages/pcm.json";
 
 // Pidgin (beta) carries the short strings only; everything else falls back to English (ADR 0023).
+// Each test walks a whole journey (landing, language switch, sample, result, back). Its 30 s wait for the result used to equal
+// the whole test budget, so a slow host ran out of time mid-wait (1 in 25 runs against the live site, 14 Dec). test.slow()
+// gives the journey three times the budget, so the inner wait can actually be used.
 test("Pidgin: switch language, open made-up sample A, read the verdict and questions in Pidgin, then go back to English", async ({ page }) => {
+  test.slow();
   await page.goto("/");
   await page.getByRole("link", { name: pcm.footer.pcm }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "pcm");
@@ -29,6 +33,7 @@ test("Pidgin: switch language, open made-up sample A, read the verdict and quest
 });
 
 test("Pidgin result has no side scroll at 320 px", async ({ browser }) => {
+  test.slow();
   const context = await browser.newContext({ viewport: { width: 320, height: 640 } });
   const page = await context.newPage();
   await page.goto("/lang/pcm?next=%2Fcheck%3Fsample%3Da");
