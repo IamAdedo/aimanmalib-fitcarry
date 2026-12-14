@@ -8,6 +8,15 @@ import en from "@messages/en.json";
 
 const root = join(__dirname, "..");
 
+function keyedFetch(status: number) {
+  const headers: Record<string, string>[] = [];
+  const fetch: Fetch = async (_url, init) => {
+    headers.push(init.headers);
+    return { ok: status === 200, status, json: async () => ({ choices: [{ message: { content: '{"findings": [], "summary": "ok"}' } }] }) };
+  };
+  return { fetch, headers };
+}
+
 function fakeFetch(answer: (sent: { key: string; text: string }[]) => string, status = 200) {
   const seen: { url: string; body: { model: string; stream: boolean; messages: { role: string; content: string }[] } }[] = [];
   const fetch: Fetch = async (url, init) => {
@@ -80,6 +89,26 @@ describe("language second reading", () => {
     expect((await reviewLocale({ root, locale: "ig", model: "m", fetch: fakeFetch(() => "", 502).fetch })).ok).toBe(false);
     expect((await reviewLocale({ root, locale: "ig", model: "m", fetch: fakeFetch(() => "I cannot help.").fetch })).ok).toBe(false);
     expect(parseReview('{"summary": "x"}')).toBeNull();
+  });
+
+  it("sends the router key as a Bearer token only when one is given", async () => {
+    const keyed = keyedFetch(200);
+    expect((await reviewLocale({ root, locale: "ha", model: "m", apiKey: "test-key", fetch: keyed.fetch })).ok).toBe(true);
+    expect(keyed.headers[0]!.authorization).toBe("Bearer test-key");
+    const bare = keyedFetch(200);
+    await reviewLocale({ root, locale: "ha", model: "m", fetch: bare.fetch });
+    expect(bare.headers[0]).not.toHaveProperty("authorization");
+    expect(bare.headers[0]!["content-type"]).toBe("application/json");
+  });
+
+  it("names the key variable when the router answers 401 or 403", async () => {
+    expect(languageConfig.keyEnv).toMatch(/^[A-Z][A-Z0-9_]+$/);
+    const none = await reviewLocale({ root, locale: "yo", model: "m", fetch: keyedFetch(401).fetch });
+    expect(none.ok ? "" : none.reason).toBe(`HTTP 401: the router wants a key; set ${languageConfig.keyEnv}`);
+    const refused = await reviewLocale({ root, locale: "yo", model: "m", apiKey: "k", fetch: keyedFetch(403).fetch });
+    expect(refused.ok ? "" : refused.reason).toContain(`refused the key in ${languageConfig.keyEnv}`);
+    const other = await reviewLocale({ root, locale: "yo", model: "m", fetch: keyedFetch(502).fetch });
+    expect(other.ok ? "" : other.reason).toBe("HTTP 502");
   });
 
   it("fills the prompt template with the language and its spelling source", () => {
