@@ -1,0 +1,87 @@
+{
+  "home": {
+    "title": "Ọnụahịa solar gị, ọ ga-ebu ụlọ gị?"
+  },
+  "footer": {
+    "language": "Asụsụ",
+    "ig": "Igbo (beta)"
+  },
+  "landing": {
+    "hero": {
+      "trySample": "Nwalee ihe atụ",
+      "check": "Lelee ọnụahịa m"
+    }
+  },
+  "check": {
+    "items": {
+      "next": "Gaa n'ụlọ gị"
+    },
+    "home": {
+      "next": "Lelee ọnụahịa a"
+    }
+  },
+  "verdict": {
+    "looks_right": "Ọ dị ka ọ dị mma",
+    "check_before_you_pay": "Lelee tupu ị kwụọ ụgwọ",
+    "dont_pay_yet": "Akwụla ụgwọ ugbu a"
+  },
+  "questionsBlock": {
+    "title": "Ajụjụ ị ga-ajụ onye na-etinye gị solar",
+    "copy": "Detuo ajụjụ ndị a",
+    "whatsapp": "Ziga na WhatsApp",
+    "intro": "Ajụjụ gbasara ọnụahịa solar m:"
+  },
+  "questions": {
+    "carry": {
+      "missing": "Ọnụahịa a edeghị inverter ọ bụla. Kedu inverter ga-arụ ụlọ ahụ, oleekwa watts ike ya ruru?",
+      "quantity_unknown": "Inverter ole dị n'ọnụahịa a?",
+      "no_rating": "Watts ole ka inverter ahụ na-enye mgbe niile, ọ bụghị naanị kVA?",
+      "low_margin": "Ngwa ọkụ gị nwere ike ịdọta {peakWatts} W n'otu oge, inverter ahụ bụkwa {inverterWatts} W. Gịnị ga-eme ma ihe niile gbanye ọnụ?",
+      "too_small": "Ngwa ọkụ gị nwere ike ịdọta {peakWatts} W n'otu oge, karịa {inverterWatts} W nke inverter. Kedu ngwa ọkụ ndị na-ekwesịghị ịrụ ọrụ ọnụ?",
+      "one_heavy_at_a_time": "FitCarry gụrụ ngwa ọkụ gị dị arọ ({loads}) otu otu. Ha kwesịrị ịrụ ọrụ naanị otu n'otu oge n'usoro a?"
+    },
+    "surge": {
+      "too_high": "Ịmalite moto kacha ibu nwere ike ịdọta {surgeWatts} W, karịa ike surge {capacityWatts} W nke inverter. Inverter ọ ga-anyụ mgbe pọmpụ ma ọ bụ friji malitere?",
+      "near_limit": "Ịmalite moto nwere ike iru {surgeWatts} W, ebe ike surge bụ {capacityWatts} W. Inverter ọ nwere ike ịmalite pọmpụ mgbe friji na-arụ ọrụ?"
+    },
+    "nightBattery": {
+      "missing": "Ọnụahịa a enweghị batrị. Gịnị ga-enye ụlọ ahụ ọkụ n'abalị?",
+      "quantity_unknown": "Batrị ole dị n'ọnụahịa a?",
+      "no_rating": "Kedu voltage na capacity nke batrị ọ bụla, n'Ah ma ọ bụ kWh?",
+      "short": "Batrị ndị ahụ na-ejide ihe dị ka {usableKwh} kWh ị nwere ike iji, abalị gị chọkwara {nightKwh} kWh. Awa ole ka ha ga-adịgide mgbe chi jiri?"
+    },
+    "panelsWorstMonth": {
+      "missing": "Ọnụahịa a enweghị solar panel. Kedu ka a ga-esi chaja batrị ndị ahụ?",
+      "quantity_unknown": "Solar panel ole dị n'ọnụahịa a?",
+      "no_rating": "Watts ole ka solar panel ọ bụla bụ?",
+      "short": "N'ọnwa anyanwụ kacha dị ntakịrị, panel ndị ahụ na-emepụta ihe dị ka {pvKwh} kWh kwa ụbọchị, ụlọ ahụ chọkwara {needKwh} kWh. Kedu ka batrị ga-esi juputa n'oge udu mmiri?",
+      "short_grid": "N'ọnwa anyanwụ kacha dị ntakịrị, panel ndị ahụ na-emepụta ihe dị ka {pvKwh} kWh kwa ụbọchị, ebe a chọrọ {needKwh} kWh. Ọkụ grid ọ ga-achaja batrị mgbe anyanwụ dị ntakịrị?"
+    },
+    "panelRatio": {
+      "low": "Panel ndị ahụ ruru {kwp} kWp maka inverter {inverterKw} kW. Gịnị mere panel ndị ahụ ji dị obere otu a?"
+    },
+    "voltage": {
+      "quantity_unknown": "Batrị ole dị n'ọnụahịa a, kedu ka a ga-esi jikọta ha?",
+      "no_voltage": "Kedu voltage nke batrị bank ahụ, ọ kwekọrọ na inverter?",
+      "mixed_voltage": "Ọnụahịa a gwakọtara batrị nwere voltage dị iche iche ({unitVoltsList} V). Kedu ka a ga-esi jikọta ha?",
+      "not_whole_series": "Batrị {unitVolts} V n'usoro series enweghị ike ikwekọ na inverter {inverterVolts} V. Kedu voltage batrị unu ga-eji?",
+      "qty_not_multiple": "Ọnụahịa gị nwere batrị {units} × {unitVolts} V maka inverter {inverterVolts} V, nke chọrọ ha n'ìgwè nke {series}. Kedu ka a ga-esi jikọta ha?",
+      "mixed_battery": "Ọnụahịa a gwakọtara ụdị ma ọ bụ nha batrị dị iche iche. Ha ga-ekerịta otu bank, kedu ka ịchaja ga-esi ha nhata?"
+    },
+    "mppt": {
+      "no_data": "Watts ole bụ ọkụ solar kacha elu charge controller ahụ nwere ike ịnara?",
+      "over_limit": "Panel ndị ahụ ruru {pvWatts} W, charge controller ahụ bụkwa {limitWatts} W. Ike panel fọdụrụ ọ ga-efu, ka ọ ga-ebubiga ya ibu?"
+    },
+    "safety": {
+      "missing_key": "Ọnụahịa a edeghị {missingKey}. Ha so n'ọnụahịa ahụ?",
+      "missing_other": "Ọnụahịa a edeghị {missingOther}. Ha so na ya, ka ọ bụ ụgwọ ọzọ?"
+    },
+    "warranty": {
+      "missing": "Afọ ole ka warranty dị maka {categories}, onye ga-elekọta arịrịọ: onye mepụtara ya ka ọ bụ gị?"
+    },
+    "priceCheck": {
+      "above_band": "Ọnụahịa {above} karịrị oke ọnụahịa a na-ekwusa n'ihu ọha. Gịnị mere o ji dị elu?",
+      "below_band": "Ọnụahịa {below} dị n'okpuru oke ọnụahịa a na-ekwusa n'ihu ọha. Kedu ụdị na model ya?"
+    }
+  }
+}

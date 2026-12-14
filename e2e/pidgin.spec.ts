@@ -20,7 +20,7 @@ test("Pidgin: switch language, open made-up sample A, read the verdict and quest
   await expect(page.getByText(pcm.verdict.dont_pay_yet, { exact: true }).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: pcm.questionsBlock.title })).toBeVisible();
   // A key Pidgin does not carry shows the English string, not a raw key.
-  await expect(page.getByText(en.chart.lead).first()).toBeVisible();
+  await expect(page.getByText(en.how.title).first()).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/\{\w+\}|questions\.\w+\./);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);

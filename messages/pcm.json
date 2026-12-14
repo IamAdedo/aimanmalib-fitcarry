@@ -90,11 +90,23 @@
   },
   "fix": {
     "title": "Wetin go make dis quote work",
-    "none": "Notin to add: di inverter, batteries and panels don cover your list."
+    "none": "Notin to add: di inverter, batteries and panels don cover your list.",
+    "inverter": "Use {kva} kVA inverter ({watts} W) or one wey big pass am.",
+    "batterySame": "Use {unitsTotal} of di same batteries ({series} for series × {parallel} strings), {unitsAdd} more pass di quote.",
+    "batteryLifepo4": "Or use {unitsTotal} × {volts} V {ah} Ah lithium (LiFePO4) batteries.",
+    "panels": "Use {total} panels of {panelWatts} W, {add} more pass di quote.",
+    "addedCost": "About ₦{cost} more, with di quote own prices."
   },
   "chart": {
     "title": "Solar power through di year",
-    "table": "Show di numbers"
+    "table": "Show di numbers",
+    "lead": "Bars: wetin di panels dey make every day for each month. Line: wetin your house need every day.",
+    "need": "Need {kwh} kWh a day",
+    "worst": "Month wey sun no plenty",
+    "month": "Month",
+    "made": "Panels make (kWh/day)",
+    "needCol": "House need (kWh/day)",
+    "none": "No panel power to show: di quote no get panels wey we fit read."
   },
   "questionsBlock": {
     "title": "Questions to ask your installer",
@@ -168,5 +180,117 @@
     "title": "Hear dis result",
     "script": "{lead} Wetin we find: {verdict}. Wetin no pass: {fails}. First question for your installer: {question}",
     "noFails": "nothing"
+  },
+  "disclaimer": "FitCarry dey check di numbers for quote. E no be electrical inspection. Always use installer wey sabi di work.",
+  "priceParts": {
+    "panel": "panels ₦{panelPerWatt}/W",
+    "battery": "batteries ₦{batteryPerUsableKwh} for each kWh wey you fit use",
+    "inverter": "inverter ₦{inverterPerKva}/kVA"
+  },
+  "result": {
+    "reason": {
+      "fallback": "We no fit read enough of di quote for dis check.",
+      "carry": {
+        "ok": "{inverterWatts} W inverter for peak of {peakWatts} W: {ratio} times wetin you need.",
+        "low_margin": "{inverterWatts} W inverter for peak of {peakWatts} W: e fit carry di load, but small space remain.",
+        "too_small": "Your appliances fit draw {peakWatts} W at once; di inverter dey give {inverterWatts} W.",
+        "missing": "Di quote no list inverter.",
+        "quantity_unknown": "Di quote no talk how many inverters.",
+        "no_rating": "Di quote no talk di inverter rating.",
+        "no_load": "No appliances to carry yet."
+      },
+      "surge": {
+        "ok": "Motor start dey reach {surgeWatts} W; di inverter fit give {capacityWatts} W for small time.",
+        "near_limit": "Motor start dey reach {surgeWatts} W, e near di {capacityWatts} W wey di inverter fit give for small time.",
+        "too_high": "Motor start fit pull {surgeWatts} W, pass di {capacityWatts} W wey di inverter fit give.",
+        "no_inverter": "We need di inverter rating to check am."
+      },
+      "nightBattery": {
+        "ok": "{usableKwh} kWh wey you fit use for {nightKwh} kWh of night use: about {hours} hours.",
+        "short": "{usableKwh} kWh wey you fit use for {nightKwh} kWh of night use: about {hours} of {nightHours} hours.",
+        "missing": "Di quote no get battery, so notin go run after dark.",
+        "quantity_unknown": "Di quote no talk how many batteries.",
+        "no_rating": "Di quote no talk di battery voltage and capacity.",
+        "no_night_load": "Notin for your list dey run for night."
+      },
+      "panelsWorstMonth": {
+        "ok": "{kwp} kWp dey make {pvKwh} kWh a day for di month wey sun no plenty; your house need {needKwh} kWh.",
+        "short": "{kwp} kWp dey make {pvKwh} kWh a day for di month wey sun no plenty; your house need {needKwh} kWh.",
+        "short_grid": "{kwp} kWp dey make {pvKwh} kWh a day for di month wey sun no plenty, against {needKwh} kWh; di grid go fill di gap.",
+        "missing": "Di quote no get solar panels to charge di batteries.",
+        "quantity_unknown": "Di quote no talk how many panels.",
+        "no_rating": "Di quote no talk di panel wattage.",
+        "no_load": "No appliances to power yet."
+      },
+      "panelRatio": {
+        "low": "{kwp} kWp of panels for {inverterKw} kW inverter: di panels small."
+      },
+      "mppt": {
+        "no_data": "Di quote no talk di maximum solar input of di charge controller.",
+        "over_limit": "{pvWatts} W of panels for {limitWatts} W charge controller."
+      },
+      "voltage": {
+        "ok": "{units} × {unitVolts} V batteries make {series} for series for di {inverterVolts} V inverter.",
+        "mixed_voltage": "Di batteries get different voltage.",
+        "not_whole_series": "{unitVolts} V batteries no fit add up to {inverterVolts} V.",
+        "qty_not_multiple": "{units} × {unitVolts} V batteries for {inverterVolts} V inverter: e need dem for groups of {series}.",
+        "mixed_battery": "Di quote mix battery types or sizes for one bank.",
+        "quantity_unknown": "Di quote no talk how many batteries.",
+        "no_voltage": "Di quote no talk di inverter or battery voltage.",
+        "no_battery": "No battery to match."
+      },
+      "safety": {
+        "ok": "Breakers, surge protection, earthing and fitting, all of dem dey di list.",
+        "missing_key": "E no dey di list: {missingKey}.",
+        "missing_other": "E no dey di list: {missingOther}."
+      },
+      "warranty": {
+        "missing": "No warranty years for di {categories}."
+      },
+      "payback": {
+        "estimate": "Fuel now na about ₦{generatorMonthly} a month; di system go cover about {meanCoverage}% of am. Di quote of ₦{total} go pay back for about {months} months.",
+        "no_savings": "With dis system, di gen go still run like now, so no saving dey to pay back di quote.",
+        "no_price": "Fuel now na about ₦{generatorMonthly} a month. Put prices for di quote lines to see di payback.",
+        "no_fuel": "Put how much you dey spend for fuel every week for di step before, to see di payback."
+      },
+      "priceCheck": {
+        "metrics_only": "{parts}. Public prices wey get date never plenty reach to compare.",
+        "within_band": "Di prices dey inside di range of public listings.",
+        "above_band": "E pass di range of public listings: {above}.",
+        "below_band": "E dey under di range of public listings: {below}.",
+        "no_price": "No prices for di quote lines."
+      }
+    }
+  },
+  "ask": {
+    "title": "Ask FitCarry",
+    "lead": "Ask wetin go change. FitCarry go run di checks again with your change and answer from those numbers. Di answer dey come for English.",
+    "chips": {
+      "ac": "Wetin go happun if I add 1 HP AC?",
+      "battery": "Wetin go fix di night battery?",
+      "panels": "Why di panel check red?"
+    },
+    "label": "Your question",
+    "placeholder": "Wetin go happun if I add fridge?",
+    "send": "Ask",
+    "busy": "We dey run di checks again…",
+    "you": "You ask",
+    "apply": "Use dis change",
+    "applied": "We don use di change. Di checks for up don add am.",
+    "fine": "Up to {max} characters. We use your answers for dis reply only; we no dey keep dem.",
+    "fallback": {
+      "run": "With dat change, FitCarry checks talk say: {verdict}. Use am to see every number.",
+      "fix": "Di “Wetin go make dis quote work” part show wetin di checks talk say go fix dis quote.",
+      "none": "FitCarry no fit answer dat one from di checks. Try one of di questions for up."
+    },
+    "error": {
+      "empty": "Type question first.",
+      "long": "Make di question no pass {max} characters.",
+      "limit": "You don ask all di questions for today. Every check for dis page still dey work.",
+      "resting": "Ask FitCarry dey off now. Every check for dis page still dey work.",
+      "unclear": "FitCarry no fit answer dat one. Try one of di questions for up.",
+      "api": "Ask FitCarry no answer. Try again after one minute.",
+      "network": "We no fit reach FitCarry. Check your connection and try again."
+    }
   }
 }

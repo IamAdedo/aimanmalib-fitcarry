@@ -38,7 +38,10 @@
     "language": "Bahasa",
     "en": "English",
     "ms": "Bahasa Melayu",
-    "pcm": "Pidgin (beta)"
+    "pcm": "Pidgin (beta)",
+    "ha": "Hausa (beta)",
+    "yo": "Yorùbá (beta)",
+    "ig": "Igbo (beta)"
   },
   "appliance": {
     "led_bulb": "Mentol LED",

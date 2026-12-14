@@ -21,8 +21,10 @@ const base = process.argv[2] ?? "https://fitcarry.sasateguh.com";
 const docsDir = join(root, "docs", "media");
 const landingDir = join(root, "public", "landing");
 const site = JSON.parse(readFileSync(join(root, "config", "site.json"), "utf8")) as { locales: string[]; localeCookie: string };
+const landing = JSON.parse(readFileSync(join(root, "config", "landing.json"), "utf8")) as { shots: { locales: string[] } };
 const only = process.argv[3]?.split(",").filter(Boolean);
-const locales = only ?? site.locales;
+// Languages listed in config/landing.json shots.locales have their own pictures; the others show the default language's.
+const locales = only ?? landing.shots.locales;
 const sample = "a";
 // The verdict banner fades in over about half a second; wait past it so the picture is not caught mid-fade.
 const settleMs = 900;

@@ -2,12 +2,15 @@ import { describe, expect, it } from "vitest";
 import en from "@messages/en.json";
 import ms from "@messages/ms.json";
 import pcm from "@messages/pcm.json";
+import ha from "@messages/ha.json";
+import yo from "@messages/yo.json";
+import ig from "@messages/ig.json";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { isPartialLocale, localeTag, locales, siteConfig } from "@/config/site";
 import { formatMessage } from "@/i18n/format";
 import { formatNaira } from "@/i18n/display";
-import { shotSrc } from "@/landing/view";
+import { shotLocale, shotSrc } from "@/landing/view";
 import { translate } from "@/i18n/translate";
 import { safeNextPath } from "@/i18n/safe-next";
 
@@ -68,6 +71,20 @@ describe("Pidgin (pcm), a partial catalog", () => {
     }
   });
 
+  it("covers the result: every check's reason, the fixes, the chart, the price parts and the disclaimer", () => {
+    const pcmKeys = new Set(pcmEntries.map(([k]) => k));
+    const must = [...enMap.keys()].filter((k) => /^(result\.reason|fix|chart|priceParts|disclaimer)(\.|$)/.test(k));
+    expect(must.length).toBeGreaterThan(40);
+    expect(must.filter((k) => !pcmKeys.has(k))).toEqual([]);
+  });
+
+  it("covers Ask FitCarry's chips, buttons and errors, and says the answer comes in English", () => {
+    const pcmKeys = new Set(pcmEntries.map(([k]) => k));
+    expect([...enMap.keys()].filter((k) => k.startsWith("ask.") && !pcmKeys.has(k))).toEqual([]);
+    expect(translate("pcm", "meta.languageName")).toBe(translate("en", "meta.languageName"));
+    expect(translate("pcm", "ask.lead")).toMatch(/English/);
+  });
+
   it("covers the verdict, the installer questions, the sample labels and the main buttons", () => {
     const pcmKeys = new Set(pcmEntries.map(([k]) => k));
     const must = [...enMap.keys()].filter((k) => /^(verdict|questions|samples\.[abc])\./.test(k));
@@ -89,6 +106,46 @@ describe("Pidgin (pcm), a partial catalog", () => {
   });
 });
 
+// Hausa, Yoruba and Igbo (ADR 0035): the verdict banner, the installer questions and the main buttons only, labelled beta.
+describe.each([
+  ["ha", ha],
+  ["yo", yo],
+  ["ig", ig],
+] as const)("%s, a short beta catalog", (locale, catalog) => {
+  const enMap = new Map(entries(en as Tree));
+  const list = entries(catalog as Tree);
+  const own = new Set(list.map(([k]) => k));
+
+  it("is a partial language in config/site.json, labelled beta in every switch", () => {
+    expect(locales).toContain(locale);
+    expect(isPartialLocale(locale)).toBe(true);
+    for (const l of ["en", "ms", locale] as const) expect(translate(l, `footer.${locale}`)).toMatch(/\(beta\)$/);
+  });
+
+  it("only uses English keys, keeps every {placeholder} and has no empty or accusing strings", () => {
+    const banned = /\b(scams?|cheat(ing|s)?|fraud(ulent)?|419)\b/i;
+    for (const [k, v] of list) {
+      expect(enMap.has(k), k).toBe(true);
+      expect(placeholders(v), k).toEqual(placeholders(enMap.get(k) ?? ""));
+      expect(v.trim(), k).not.toBe("");
+      expect(v, k).not.toMatch(banned);
+    }
+  });
+
+  it("covers the verdict banner, every installer question and the main buttons", () => {
+    const must = [...enMap.keys()].filter((k) => /^(verdict|questions)\./.test(k));
+    must.push("home.title", "landing.hero.trySample", "landing.hero.check", "check.items.next", "check.home.next", "questionsBlock.title", "questionsBlock.whatsapp");
+    expect(must.filter((k) => !own.has(k))).toEqual([]);
+  });
+
+  it("stays short: nothing outside the beta subset, and Ask answers in English", () => {
+    const allowed = /^(verdict|questions|home\.title|landing\.hero\.(trySample|check)|check\.(items|home)\.next|questionsBlock\.|footer\.)/;
+    expect([...own].filter((k) => !allowed.test(k))).toEqual([]);
+    expect(translate(locale, "meta.languageName")).toBe("English");
+    expect(translate(locale, "how.title")).toBe(translate("en", "how.title"));
+  });
+});
+
 describe("every language in config/site.json", () => {
   it("has a name in each full catalog's language switch", () => {
     for (const locale of locales) {
@@ -98,9 +155,11 @@ describe("every language in config/site.json", () => {
     }
   });
 
-  it("has its own landing pictures in public/", () => {
+  it("has landing pictures in public/: its own, or the default language's when config/landing.json lists none for it", () => {
     for (const locale of locales)
       for (const kind of ["phone", "desktop"] as const) expect(existsSync(join("public", shotSrc(kind, locale))), `${kind} ${locale}`).toBe(true);
+    expect(shotLocale("pcm")).toBe("pcm");
+    expect(shotLocale("ha")).toBe("en");
   });
 
   it("has an Intl tag", () => {

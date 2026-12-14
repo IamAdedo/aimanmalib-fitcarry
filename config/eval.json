@@ -27,5 +27,21 @@
     "reportPrefix": "pidgin-review",
     "effort": "high",
     "problems": ["meaning", "unnatural", "spelling", "tone"]
+  },
+  "languageReview": {
+    "_doc": "Second reading of the partial languages by a different model from the one that wrote them (ADR 0035): eval/languages/review.ts sends each locale's strings beside English to an OpenAI-compatible endpoint (the house model router, stream false, a named model; an alias may hang), with prompts/language-review.md. The report lists findings, dropped ones and token use; --apply writes the kept fixes into messages/<locale>.json. spelling: the public source each language's spelling is compared with.",
+    "endpoint": "http://127.0.0.1:20128/v1/chat/completions",
+    "model": "",
+    "timeoutMs": 180000,
+    "maxTokens": 8000,
+    "locales": ["pcm", "ha", "yo", "ig"],
+    "languages": {
+      "pcm": { "name": "Nigerian Pidgin (Naijá)", "spelling": "BBC News Pidgin (https://www.bbc.com/pidgin)" },
+      "ha": { "name": "Hausa", "spelling": "BBC News Hausa (https://www.bbc.com/hausa), with the hooked letters ɓ ɗ ƙ" },
+      "yo": { "name": "Yoruba", "spelling": "BBC News Yorùbá (https://www.bbc.com/yoruba), with full tone marks and underdots" },
+      "ig": { "name": "Igbo", "spelling": "BBC News Igbo (https://www.bbc.com/igbo), with the dotted vowels ị ọ ụ and ṅ" }
+    },
+    "reportDir": "docs/eval",
+    "reportPrefix": "languages"
   }
 }

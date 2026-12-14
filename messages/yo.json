@@ -1,0 +1,87 @@
+{
+  "home": {
+    "title": "Ṣé ìdíyelé sólà rẹ yóò gbé ilé rẹ?"
+  },
+  "footer": {
+    "language": "Èdè",
+    "yo": "Yorùbá (beta)"
+  },
+  "landing": {
+    "hero": {
+      "trySample": "Gbìyànjú àpẹẹrẹ kan",
+      "check": "Ṣàyẹ̀wò ìdíyelé mi"
+    }
+  },
+  "check": {
+    "items": {
+      "next": "Lọ sí ilé rẹ"
+    },
+    "home": {
+      "next": "Ṣàyẹ̀wò ìdíyelé yìí"
+    }
+  },
+  "verdict": {
+    "looks_right": "Ó dàbí pé ó tọ́",
+    "check_before_you_pay": "Ṣàyẹ̀wò kí o tó sanwó",
+    "dont_pay_yet": "Má ṣe sanwó síbẹ̀"
+  },
+  "questionsBlock": {
+    "title": "Ìbéèrè fún ẹni tí yóò ṣe iṣẹ́ sólà rẹ",
+    "copy": "Ṣe ẹ̀dà àwọn ìbéèrè",
+    "whatsapp": "Fi ránṣẹ́ lórí WhatsApp",
+    "intro": "Àwọn ìbéèrè nípa ìdíyelé sólà mi:"
+  },
+  "questions": {
+    "carry": {
+      "missing": "Ìdíyelé náà kò ka inverter kankan. Inverter wo ni yóò máa ṣiṣẹ́ ilé náà, wáàtì mélòó sì ni agbára rẹ̀?",
+      "quantity_unknown": "Inverter mélòó ló wà nínú ìdíyelé náà?",
+      "no_rating": "Wáàtì mélòó ni agbára inverter náà nígbà gbogbo, kì í ṣe kVA nìkan?",
+      "low_margin": "Àwọn ẹ̀rọ rẹ lè fa {peakWatts} W lẹ́ẹ̀kan náà, inverter náà sì jẹ́ {inverterWatts} W. Kí ló máa ṣẹlẹ̀ tí gbogbo nǹkan bá tàn papọ̀?",
+      "too_small": "Àwọn ẹ̀rọ rẹ lè fa {peakWatts} W lẹ́ẹ̀kan náà, ju {inverterWatts} W inverter náà lọ. Àwọn ẹ̀rọ wo ni kò gbọdọ̀ ṣiṣẹ́ papọ̀?",
+      "one_heavy_at_a_time": "FitCarry ka àwọn ẹ̀rọ rẹ tó wúwo ({loads}) ní ọ̀kọ̀ọ̀kan. Ṣé ọ̀kọ̀ọ̀kan ni wọ́n gbọdọ̀ máa ṣiṣẹ́ lórí ètò yìí?"
+    },
+    "surge": {
+      "too_high": "Bí mọ́tò tó tóbi jùlọ bá ń bẹ̀rẹ̀, ó lè fa {surgeWatts} W, ju {capacityWatts} W surge inverter náà lọ. Ṣé inverter náà yóò kú nígbà tí pọ́ǹpù tàbí fíríìjì bá bẹ̀rẹ̀?",
+      "near_limit": "Bíbẹ̀rẹ̀ mọ́tò lè dé {surgeWatts} W, nígbà tí surge inverter jẹ́ {capacityWatts} W. Ṣé inverter náà lè bẹ̀rẹ̀ pọ́ǹpù nígbà tí fíríìjì ń ṣiṣẹ́?"
+    },
+    "nightBattery": {
+      "missing": "Ìdíyelé náà kò ní bátírì. Kí ni yóò máa fún ilé náà ní iná lálẹ́?",
+      "quantity_unknown": "Bátírì mélòó ló wà nínú ìdíyelé náà?",
+      "no_rating": "Kí ni voltage àti capacity bátírì kọ̀ọ̀kan, ní Ah tàbí kWh?",
+      "short": "Àwọn bátírì náà ní nǹkan bí {usableKwh} kWh tí o lè lò, alẹ́ rẹ sì nílò {nightKwh} kWh. Wákàtí mélòó ni wọ́n máa pẹ́ lẹ́yìn tí ilẹ̀ bá ṣú?"
+    },
+    "panelsWorstMonth": {
+      "missing": "Ìdíyelé náà kò ní sólà pánẹ́lì. Báwo ni àwọn bátírì ṣe máa gba agbára?",
+      "quantity_unknown": "Sólà pánẹ́lì mélòó ló wà nínú ìdíyelé náà?",
+      "no_rating": "Wáàtì mélòó ni sólà pánẹ́lì kọ̀ọ̀kan?",
+      "short": "Ní oṣù tí oòrùn kéré jùlọ, àwọn pánẹ́lì ń ṣe nǹkan bí {pvKwh} kWh lójoojúmọ́, ilé náà sì nílò {needKwh} kWh. Báwo ni àwọn bátírì ṣe máa kún ní àsìkò òjò?",
+      "short_grid": "Ní oṣù tí oòrùn kéré jùlọ, àwọn pánẹ́lì ń ṣe nǹkan bí {pvKwh} kWh lójoojúmọ́, nígbà tí a nílò {needKwh} kWh. Ṣé iná grid yóò gba agbára sí àwọn bátírì nígbà tí oòrùn bá kéré?"
+    },
+    "panelRatio": {
+      "low": "Àwọn pánẹ́lì náà jẹ́ {kwp} kWp lápapọ̀ fún inverter {inverterKw} kW. Kí ló dé tí àwọn pánẹ́lì fi kéré tó báyìí?"
+    },
+    "voltage": {
+      "quantity_unknown": "Bátírì mélòó ló wà nínú ìdíyelé náà, báwo ni wọ́n ṣe máa so wọ́n pọ̀?",
+      "no_voltage": "Kí ni voltage bánkì bátírì náà, ṣé ó bá inverter mu?",
+      "mixed_voltage": "Ìdíyelé náà da bátírì tí voltage wọn yàtọ̀ síra pọ̀ ({unitVoltsList} V). Báwo ni wọ́n ṣe máa so wọ́n pọ̀?",
+      "not_whole_series": "Bátírì {unitVolts} V ní series kò lè bá inverter {inverterVolts} V mu. Voltage bátírì wo ni ẹ máa lò?",
+      "qty_not_multiple": "Ìdíyelé rẹ ní bátírì {units} × {unitVolts} V fún inverter {inverterVolts} V, tó nílò wọn ní ẹgbẹ́ {series}. Báwo ni wọ́n ṣe máa so wọ́n pọ̀?",
+      "mixed_battery": "Ìdíyelé náà da oríṣiríṣi bátírì tàbí ìwọ̀n pọ̀. Ṣé bánkì kan ni wọ́n máa pín, báwo sì ni gbígba agbára ṣe máa dọ́gba?"
+    },
+    "mppt": {
+      "no_data": "Wáàtì mélòó ni iná sólà tó pọ̀ jùlọ tí charge controller náà lè gbà?",
+      "over_limit": "Àwọn pánẹ́lì náà jẹ́ {pvWatts} W lápapọ̀, charge controller náà sì jẹ́ {limitWatts} W. Ṣé agbára pánẹ́lì tó ṣẹ́kù yóò ṣòfò, tàbí yóò pọ̀ jù fún un?"
+    },
+    "safety": {
+      "missing_key": "Ìdíyelé náà kò ka {missingKey}. Ṣé wọ́n wà nínú owó náà?",
+      "missing_other": "Ìdíyelé náà kò ka {missingOther}. Ṣé wọ́n wà nínú rẹ̀, àbí owó àfikún ni?"
+    },
+    "warranty": {
+      "missing": "Ọdún mélòó ni warranty fún {categories}, ta ni yóò sì bójú tó ìbéèrè àtúnṣe: ilé-iṣẹ́ tó ṣe é ni tàbí ìwọ?"
+    },
+    "priceCheck": {
+      "above_band": "Owó {above} ju ìwọ̀n owó tí wọ́n polówó ní gbangba lọ. Kí ló mú kó ga?",
+      "below_band": "Owó {below} kéré sí ìwọ̀n owó tí wọ́n polówó ní gbangba. Ilé-iṣẹ́ àti àwòṣe wo ni?"
+    }
+  }
+}
