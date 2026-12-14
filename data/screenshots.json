@@ -1,7 +1,7 @@
 {
   "_doc": "Written by scripts/readme-shots.ts; do not edit. The deploy the landing and README pictures were taken from, and the sha256 of the font and colour files at that commit.",
-  "commit": "7dee767",
-  "takenAt": "2026-12-14T11:43:06.166Z",
+  "commit": "981f874",
+  "takenAt": "2026-12-14T23:25:53.064Z",
   "inputs": {
     "config/brand.json": "3571d12174b8a21056fc51b09231c3e781a04b271fb4705f706ea17fe15d9a0f",
     "src/app/fonts.ts": "978f1d5c94b645f486e719a092bc8b8420ce852b68802eb892256e963af983e6"

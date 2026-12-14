@@ -42,6 +42,8 @@ test("every control on the landing page and each check step is at least 44 × 44
 
   await page.goto("/check?step=home");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.check.home.title);
+  // The server sends the step already drawn; a tap before React is ready is lost, so wait for it.
+  await expect(page.locator(".flow")).toHaveAttribute("data-ready", "yes");
   await page.getByRole("button", { name: en.preset.family_house }).click();
   await expect(page.locator(".selected__row")).not.toHaveCount(0);
   expect(await smallControls(page)).toEqual([]);

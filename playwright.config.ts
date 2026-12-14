@@ -2,10 +2,14 @@ import { defineConfig, devices } from "@playwright/test";
 
 const port = Number(process.env.E2E_PORT ?? 3417);
 const baseURL = process.env.E2E_BASE_URL ?? `http://127.0.0.1:${port}`;
+// Against the live site a page loads over the network before React marks it ready (measured 3.7–6.3 s on 14 Dec on a
+// loaded host), so web-first checks get longer than the local 5 s default; the test timeout grows with them.
+const remote = Boolean(process.env.E2E_BASE_URL);
 
 export default defineConfig({
   testDir: "e2e",
-  timeout: 30_000,
+  timeout: remote ? 60_000 : 30_000,
+  expect: { timeout: remote ? 15_000 : 5_000 },
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "dot" : "list",
   use: { baseURL, trace: "off" },

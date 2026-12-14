@@ -1,0 +1,6 @@
+{
+  "_doc": "The demo video the README links in its first lines (README.md and README.ms.md). url: where it plays; seconds: its length, read from the page that hosts it; measured: when. tests/readme-head.test.ts checks that both READMEs link this url with this length. Change it here and in the two READMEs when a new cut goes up.",
+  "url": "https://youtu.be/vCydPBYHhu4",
+  "seconds": 92,
+  "measured": "2026-12-14"
+}
