@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { runCheck } from "@/engine";
 import type { Locale } from "@/config/site";
 import type { Catalog } from "@/check/catalog";
+import type { TryOurs } from "@/check/try-ours";
 import { emptyDraft, isBlankItem, readyForResult, toEngineInput, type Draft } from "@/check/draft";
 import { readDraft, writeDraft } from "@/check/storage";
 import { sampleDraft } from "@/check/samples";
@@ -36,7 +37,17 @@ function moveSoon(href: string): () => void {
   return () => window.clearTimeout(id);
 }
 
-export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Catalog; locale: Locale; readerOn?: boolean }) {
+export function CheckFlow({
+  catalog,
+  locale,
+  readerOn = false,
+  tryOurs = null,
+}: {
+  catalog: Catalog;
+  locale: Locale;
+  readerOn?: boolean;
+  tryOurs?: TryOurs | null;
+}) {
   const pathname = usePathname();
   const params = useSearchParams();
   const sampleParam = params.get("sample");
@@ -149,6 +160,7 @@ export function CheckFlow({ catalog, locale, readerOn = false }: { catalog: Cata
           update={update}
           onNext={() => go("home")}
           readerOn={readerOn}
+          tryOurs={tryOurs}
           held={held}
           key={loaded ? "loaded" : "fresh"}
         />

@@ -4,6 +4,8 @@ import { join } from "node:path";
 import checkConfig from "@config/check.json";
 import { buildCatalog, type Catalog } from "./catalog";
 import { asSample, type Sample } from "./samples";
+import type { Reading } from "@/ai/reading";
+import type { TryOurs } from "./try-ours";
 
 let cached: Catalog | null = null;
 
@@ -39,4 +41,13 @@ export function readIrradianceSource(cityId: string): { source: string; period: 
     source: typeof file?.source === "string" ? file.source : "https://power.larc.nasa.gov/",
     period: typeof file?.period === "string" ? file.period : "",
   };
+}
+
+/** "Try ours" for the check form (config/check.json tryOurs); null when switched off. A missing saved reading leaves the live read only. */
+export function loadTryOurs(config: typeof checkConfig.tryOurs = checkConfig.tryOurs): TryOurs | null {
+  if (!config.enabled) return null;
+  const file = readJson("samples", config.savedReading) as { reading?: Reading; readAt?: unknown } | null;
+  const saved = file?.reading && Array.isArray(file.reading.items) ? file.reading : null;
+  const savedOn = saved && typeof file?.readAt === "string" ? file.readAt.slice(0, 10) : null;
+  return { photo: config.photo, thumb: config.thumb, saved, savedOn };
 }

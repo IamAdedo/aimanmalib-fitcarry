@@ -13,6 +13,7 @@ import { SampleChoices } from "@/components/SampleChoices";
 import type { Locale } from "@/config/site";
 import { NumberField, SelectField, TextField } from "./fields";
 import { QuoteReader, type Applied } from "./QuoteReader";
+import type { TryOurs } from "@/check/try-ours";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -91,6 +92,7 @@ export function ItemsStep({
   update,
   onNext,
   readerOn = false,
+  tryOurs = null,
   held = false,
 }: {
   draft: Draft;
@@ -101,6 +103,8 @@ export function ItemsStep({
   onNext: () => void;
   /** Offer "Read my quote" (server decides: config/limits.json aiEnabled and a key). Off = hand entry only. */
   readerOn?: boolean;
+  /** "No quote to hand? Try ours" inside the reader (config/check.json tryOurs); null hides it. */
+  tryOurs?: TryOurs | null;
   /** The URL asked for a later step while read lines still wait: open with the "still waiting" alert showing. */
   held?: boolean;
 }) {
@@ -149,7 +153,7 @@ export function ItemsStep({
       <p className="step__lead">{t(readerOn ? "check.items.leadReader" : "check.items.lead")}</p>
       {readerOn ? (
         <div className="group">
-          <QuoteReader t={t} apply={apply} onManual={toManual} />
+          <QuoteReader t={t} apply={apply} onManual={toManual} ours={tryOurs} locale={locale} />
         </div>
       ) : null}
       <div className="group">

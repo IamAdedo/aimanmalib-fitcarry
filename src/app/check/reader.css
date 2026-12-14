@@ -53,6 +53,102 @@
   color: var(--sheet-ink-soft);
 }
 
+/* "No quote to hand? Try ours": the quote photo itself is the button's picture, so it reads as "this paper", not a fourth way. */
+.reader__ours {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  margin-top: calc(var(--space) * 2);
+  padding: var(--space) calc(var(--space) * 1.5) var(--space) var(--space);
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--sheet-ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.reader__ours span {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.reader__ours img,
+.reader__photo img {
+  display: block;
+  height: auto;
+  border: 1px solid color-mix(in srgb, var(--color-night) 22%, var(--color-paper));
+  border-radius: 4px;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--color-night) 18%, transparent);
+}
+
+.reader__ours img {
+  flex: none;
+  width: 64px;
+  transform: rotate(-3deg);
+}
+
+.reader__ours:hover span {
+  text-decoration-thickness: 2.5px;
+}
+
+.reader__ours:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 2px;
+}
+
+.reader__ours:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* After "Try ours": the photo that was read sits beside the count, so the buyer can hold each line up to it. */
+.reader__done--ours {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 1.5);
+}
+
+.reader__photo {
+  margin: 0;
+  max-width: 15rem;
+}
+
+.reader__photo img {
+  width: 100%;
+}
+
+.reader__photo figcaption {
+  margin-top: calc(var(--space) * 0.75);
+  font-size: 0.875rem;
+  color: var(--sheet-ink-soft);
+}
+
+.reader__status .reader__saved {
+  margin-top: var(--space);
+  font-size: 0.9375rem;
+  color: var(--sheet-ink-soft);
+}
+
+@media (min-width: 40rem) {
+  .reader__done--ours {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .reader__done--ours > .reader__photo {
+    grid-row: 1 / span 4;
+  }
+
+  .reader__done--ours > :not(.reader__photo) {
+    grid-column: 2;
+  }
+}
+
 .reader__paste {
   display: grid;
   gap: var(--space);
@@ -127,11 +223,11 @@
   }
 }
 
-.reader__done > p:first-child {
+.reader__done > p:first-of-type {
   font-weight: 700;
 }
 
-.reader__done > p:first-child .icon {
+.reader__done > p:first-of-type .icon {
   color: var(--color-pass);
 }
 
