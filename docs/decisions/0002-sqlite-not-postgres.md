@@ -16,5 +16,5 @@ Retention periods live in `config/limits.json`.
 - Not suitable for multiple app instances writing at once; FitCarry runs one container.
 
 ## Rollback
-If accounts or institutions are added, move to Postgres with row-level security. Each table is small and self-contained, so the
+If accounts or institutions are added, move to Postgres with access rules on each row. Each table is small and self-contained, so the
 move is one table at a time.
