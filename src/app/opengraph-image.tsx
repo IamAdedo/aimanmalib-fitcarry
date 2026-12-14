@@ -24,7 +24,7 @@ export default async function OpengraphImage() {
             {translate(defaultLocale, "home.title")}
           </div>
           <div style={{ marginTop: 24, fontSize: 34, color: paper, opacity: 0.8, fontFamily: "Atkinson" }}>
-            {translate(defaultLocale, "home.subtitle")}
+            {translate(defaultLocale, "home.card")}
           </div>
         </div>
         <div

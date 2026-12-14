@@ -81,6 +81,15 @@ test("landing tells the story: real result in a phone frame, both buttons, at le
   expect(await phone.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   expect(await page.locator("h2").count()).toBeGreaterThanOrEqual(6);
   for (const id of ["how", "samples", "what", "why", "data", "faq", "limits"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+  // Problem before product: the first chapter heading is "Why it matters", then "How it works".
+  const titles = await page.locator(".paper h2").allInnerTexts();
+  expect(titles.indexOf(en.landing.why.title)).toBe(0);
+  expect(titles.indexOf(en.landing.how.title)).toBe(1);
+  await expect(page.locator(".hero__subtitle")).toContainText("families in Nigeria");
+  for (const img of await page.locator(".reading img").all()) {
+    await img.scrollIntoViewIfNeeded();
+    expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  }
 });
 
 test("landing has no sideways scroll at 320 px and every control is a 44 px target", async ({ page }) => {

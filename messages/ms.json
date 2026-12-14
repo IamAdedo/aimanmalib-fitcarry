@@ -10,7 +10,8 @@
   },
   "home": {
     "title": "Adakah sebut harga solar anda mampu menanggung rumah anda?",
-    "subtitle": "Semak sebelum anda bayar.",
+    "subtitle": "Semak sebelum anda bayar. Dibina untuk keluarga di Nigeria yang beralih daripada janakuasa kepada solar.",
+    "card": "Semak sebelum anda bayar.",
     "lead": "FitCarry membaca sebut harga pemasang, menyemaknya dengan peralatan rumah anda dan cahaya matahari bandar anda, lalu memberitahu sama ada sistem itu mampu menyalakan lampu anda sepanjang malam.",
     "status": "Masukkan item dalam sebut harga anda dan peralatan di rumah anda. Semakan berjalan dalam pelayar anda."
   },
@@ -445,8 +446,8 @@
       "title": "Cara ia berfungsi",
       "lead": "Tiga langkah pada satu telefon. Tiada akaun, tiada apa perlu dipasang.",
       "quote": {
-        "title": "Taip sebut harga anda",
-        "text": "Inverter, bateri, panel dan harga, baris demi baris, seperti yang ditulis pemasang."
+        "title": "Ambil foto atau taip sebut harga anda",
+        "text": "Ambil foto sebut harga atau tampal teksnya. FitCarry mengisi inverter, bateri, panel dan harga baris demi baris, dan anda menyemak setiap baris sebelum apa-apa dinilai."
       },
       "home": {
         "title": "Ceritakan tentang rumah anda",
@@ -455,6 +456,11 @@
       "result": {
         "title": "Baca keputusannya",
         "text": "{a}, {b} atau {c}, dengan kiraan di sebaliknya."
+      },
+      "reader": {
+        "caption": "Langkah 1 di laman sebenar, dalam bahasa Inggeris: sebut harga rekaan difoto, kemudian baris inverter yang FitCarry baca daripadanya, dengan perkataan dari kertas di atas kotak.",
+        "photoAlt": "Foto sebut harga rekaan daripada Made-up Solar Ltd di Lagos: inverter 5 kVA, dua bateri 200 Ah, dua panel 550 W dan pemasangan, jumlah ₦1,800,000.",
+        "linesAlt": "Baris inverter yang FitCarry isi daripada foto itu: pada sebut harga, 1 x 5KVA 48V Hybrid Inverter (4000W); kuantiti 1, 5 kVA, 4000 W, 48 V, ₦650,000, waranti 1 tahun."
       }
     },
     "gets": {
@@ -476,6 +482,10 @@
       "fix": {
         "title": "Apa perlu diubah, apa perlu ditanya",
         "text": "Perubahan paling kecil yang membolehkan sebut harga itu menampung rumah anda, dan soalan untuk pemasang."
+      },
+      "ask": {
+        "title": "Tanya apa yang akan berubah",
+        "text": "Taip soalan seperti “{chip}” di bawah {ask}. Ia menjalankan semakan semula dengan perubahan anda dan menjawab daripada nombor itu."
       }
     },
     "why": {
