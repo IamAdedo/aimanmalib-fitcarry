@@ -1,7 +1,8 @@
 "use client";
 
 // "Listen": a made-up sample's result read aloud (config/audio.json, public/audio), with the words written out below so
-// nobody has to play it to know what it says. Nothing loads until the button is pressed (preload="none").
+// nobody has to play it to know what it says. Nothing loads until the button is pressed: WebKit fetches a source even with
+// preload="none" (measured in e2e/listen.spec.ts), so the element gets its src in the press itself.
 import { useRef, useState } from "react";
 import type { ListenProps } from "@/audio/script";
 import { Icon } from "@/components/Icon";
@@ -13,6 +14,7 @@ export function ListenClip({ file, text, lang, labels }: ListenProps) {
   const toggle = () => {
     const el = audio.current;
     if (!el) return;
+    if (!el.getAttribute("src")) el.src = file;
     if (el.paused) void el.play().catch(() => setPlaying(false));
     else el.pause();
   };
@@ -39,7 +41,6 @@ export function ListenClip({ file, text, lang, labels }: ListenProps) {
       </p>
       <audio
         ref={audio}
-        src={file}
         preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
