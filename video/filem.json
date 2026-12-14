@@ -1,16 +1,53 @@
 {
  "_nota": "Film values you can change without touching code: length, start second of each voice line, caption limits, {{key}} texts. After a change: the video kit `bina <repo> --semak-sahaja`, then bash video/render-jauh.sh",
- "tempoh": 92,
- "sari": {"maks_perkataan": 7, "tanpa": ["tutup"]},
+ "tempoh": 105,
+ "sari": {
+  "maks_perkataan": 7,
+  "tanpa": [
+   "tutup"
+  ]
+ },
  "suara": [
-  {"id": "buka", "mula": 0.4},
-  {"id": "isi", "mula": 7.4},
-  {"id": "jawab", "mula": 18.0},
-  {"id": "baiki", "mula": 36.5},
-  {"id": "angka", "mula": 50.5},
-  {"id": "kongsi", "mula": 66.5},
-  {"id": "bahasa", "mula": 75.5},
-  {"id": "tutup", "mula": 86.0}
+  {
+   "id": "buka",
+   "mula": 0.4
+  },
+  {
+   "id": "isi",
+   "mula": 7.4
+  },
+  {
+   "id": "jawab",
+   "mula": 21.0
+  },
+  {
+   "id": "baiki",
+   "mula": 37.5
+  },
+  {
+   "id": "tanya",
+   "mula": 49.5
+  },
+  {
+   "id": "angka",
+   "mula": 60.5
+  },
+  {
+   "id": "sebenar",
+   "mula": 73.5
+  },
+  {
+   "id": "kongsi",
+   "mula": 83.0
+  },
+  {
+   "id": "bahasa",
+   "mula": 90.0
+  },
+  {
+   "id": "tutup",
+   "mula": 99.0
+  }
  ],
  "teks": {
   "tajuk": "FitCarry",

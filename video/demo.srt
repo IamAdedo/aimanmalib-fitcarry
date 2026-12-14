@@ -15,101 +15,145 @@ the night?
 On a phone,
 
 5
-00:00:07,630 --> 00:00:09,290
-I give FitCarry the quote.
+00:00:07,630 --> 00:00:08,800
+I take a photo of the quote.
 
 6
-00:00:09,300 --> 00:00:10,980
-Here I tap a made-up sample: a
+00:00:08,810 --> 00:00:10,960
+FitCarry reads every line,
 
 7
-00:00:10,990 --> 00:00:11,780
-5 kVA inverter,
+00:00:10,970 --> 00:00:12,320
+and I check each one against the
 
 8
-00:00:11,790 --> 00:00:13,560
-two batteries and two panels,
+00:00:12,330 --> 00:00:12,930
+paper.
 
 9
-00:00:13,570 --> 00:00:15,890
-for a family house in Lagos.
+00:00:12,920 --> 00:00:14,460
+This made-up quote is a 5 kVA
 
 10
-00:00:17,950 --> 00:00:19,680
-The answer: don't pay yet.
+00:00:14,470 --> 00:00:16,690
+inverter, two batteries and two panels,
 
 11
-00:00:19,690 --> 00:00:22,060
-The two batteries cover about 5 of
+00:00:16,700 --> 00:00:19,250
+for a family house in Lagos.
 
 12
-00:00:22,070 --> 00:00:23,660
-the 12 night hours.
+00:00:20,950 --> 00:00:22,680
+The answer: don't pay yet.
 
 13
-00:00:23,670 --> 00:00:25,490
-In July, the dullest month,
+00:00:22,690 --> 00:00:25,060
+The two batteries cover about 5 of
 
 14
-00:00:25,500 --> 00:00:27,530
-the panels make 3.2 kWh a day.
+00:00:25,070 --> 00:00:26,660
+the 12 night hours.
 
 15
-00:00:27,540 --> 00:00:29,530
-The house needs 10.7.
+00:00:26,670 --> 00:00:28,490
+In July, the dullest month,
 
 16
-00:00:36,450 --> 00:00:37,740
-Then it shows what would make the
+00:00:28,500 --> 00:00:30,530
+the panels make 3.2 kWh a day.
 
 17
-00:00:37,750 --> 00:00:39,430
-quote work, and what that adds to
+00:00:30,540 --> 00:00:32,530
+The house needs 10.7.
 
 18
-00:00:39,440 --> 00:00:40,040
-the price.
+00:00:37,450 --> 00:00:38,740
+Then it shows what would make the
 
 19
-00:00:39,640 --> 00:00:42,270
-And the questions to send the installer.
+00:00:38,750 --> 00:00:40,430
+quote work, and what that adds to
 
 20
-00:00:50,450 --> 00:00:52,440
-A fixed rules engine does every sum,
+00:00:40,440 --> 00:00:41,980
+the price, and the questions to send
 
 21
-00:00:52,450 --> 00:00:54,540
-with NASA sunlight data for the 36
+00:00:41,990 --> 00:00:43,270
+the installer.
 
 22
-00:00:54,550 --> 00:00:56,260
-state capitals and Abuja.
+00:00:49,450 --> 00:00:50,990
+I can ask what changes.
 
 23
-00:00:56,270 --> 00:00:58,500
-Show the numbers opens each one.
+00:00:51,000 --> 00:00:51,760
+What if I add a 1 HP
 
 24
-00:00:58,510 --> 00:01:00,750
-Same quote, same answer.
+00:00:51,770 --> 00:00:52,370
+AC?
 
 25
-00:01:06,450 --> 00:01:07,630
-I can send the result to family
+00:00:51,910 --> 00:00:55,020
+FitCarry runs its checks again and answers
 
 26
-00:01:07,640 --> 00:01:10,350
-as a read-only link on WhatsApp.
+00:00:55,030 --> 00:00:58,070
+from those numbers: still don't pay yet.
 
 27
-00:01:15,450 --> 00:01:16,300
-A quote that fits says so.
+00:01:00,450 --> 00:01:02,440
+A fixed rules engine does every sum,
 
 28
-00:01:16,310 --> 00:01:18,780
-The verdict and the installer questions also
+00:01:02,450 --> 00:01:04,540
+with NASA sunlight data for the 36
 
 29
-00:01:18,790 --> 00:01:20,710
+00:01:04,550 --> 00:01:06,260
+state capitals and Abuja.
+
+30
+00:01:06,270 --> 00:01:08,500
+Show the numbers opens each one.
+
+31
+00:01:08,510 --> 00:01:10,750
+Same quote, same answer.
+
+32
+00:01:13,450 --> 00:01:15,150
+I also tried five real quotes that
+
+33
+00:01:15,160 --> 00:01:17,330
+people posted in public in Nigeria.
+
+34
+00:01:17,340 --> 00:01:18,860
+Four came out don't pay yet,
+
+35
+00:01:18,870 --> 00:01:20,630
+one check before you pay.
+
+36
+00:01:22,950 --> 00:01:24,130
+I can send the result to family
+
+37
+00:01:24,140 --> 00:01:26,850
+as a read-only link on WhatsApp.
+
+38
+00:01:29,950 --> 00:01:30,800
+A quote that fits says so.
+
+39
+00:01:30,810 --> 00:01:33,280
+The verdict and the installer questions also
+
+40
+00:01:33,290 --> 00:01:35,210
 come in Nigerian Pidgin.

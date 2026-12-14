@@ -1,5 +1,5 @@
 {
- "_nota": "Voice lines for the demo film (vp suara): sari = on-screen caption, baca = what is read aloud (numbers spelled out). Every claim traces to the live site capture in video/assets (tangkap.json) or to docs/launch/description.md, which tests/launch-text.test.ts ties to the engine. Only features live on the site are shown; the photo reader and Ask are not in this cut.",
+ "_nota": "Voice lines for the demo film (vp suara): sari = on-screen caption, baca = what is read aloud (numbers spelled out). Every claim traces to the live site capture in video/assets (tangkap.json), to README.md (Tried on real quotes) or to docs/launch/description.md; tests/film-script.test.ts ties the numbers to the engine and the README. Only features live on the site are shown.",
  "baris": [
   {
    "id": "buka",
@@ -8,8 +8,8 @@
   },
   {
    "id": "isi",
-   "sari": "On a phone, I give FitCarry the quote. Here I tap a made-up sample: a 5 kVA inverter, two batteries and two panels, for a family house in Lagos.",
-   "baca": "On a phone, I give FitCarry the quote. Here I tap a made-up sample: a five K V A inverter, two batteries and two panels, for a family house in Lagos."
+   "sari": "On a phone, I take a photo of the quote. FitCarry reads every line, and I check each one against the paper. This made-up quote is a 5 kVA inverter, two batteries and two panels, for a family house in Lagos.",
+   "baca": "On a phone, I take a photo of the quote. FitCarry reads every line, and I check each one against the paper. This made-up quote is a five K V A inverter, two batteries and two panels, for a family house in Lagos."
   },
   {
    "id": "jawab",
@@ -18,13 +18,23 @@
   },
   {
    "id": "baiki",
-   "sari": "Then it shows what would make the quote work, and what that adds to the price. And the questions to send the installer.",
+   "sari": "Then it shows what would make the quote work, and what that adds to the price, and the questions to send the installer.",
    "baca": "Then it shows what would make the quote work, and what that adds to the price. And the questions to send the installer."
+  },
+  {
+   "id": "tanya",
+   "sari": "I can ask what changes. What if I add a 1 HP AC? FitCarry runs its checks again and answers from those numbers: still don't pay yet.",
+   "baca": "I can ask what changes. What if I add a one horsepower A C? FitCarry runs its checks again and answers from those numbers: still don't pay yet."
   },
   {
    "id": "angka",
    "sari": "A fixed rules engine does every sum, with NASA sunlight data for the 36 state capitals and Abuja. Show the numbers opens each one. Same quote, same answer.",
    "baca": "A fixed rules engine does every sum, with NASA sunlight data for the thirty-six state capitals and Abuja. Show the numbers opens each one. Same quote, same answer."
+  },
+  {
+   "id": "sebenar",
+   "sari": "I also tried five real quotes that people posted in public in Nigeria. Four came out don't pay yet, one check before you pay.",
+   "baca": "I also tried five real quotes that people posted in public in Nigeria. Four came out don't pay yet, one check before you pay."
   },
   {
    "id": "kongsi",

@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- SOURCE of the FitCarry demo film. index.html is GENERATED from this file by the video kit (`bina <repo>`).
-     Every screen image comes from video/tangkap.mjs run against the live site (video/assets/tangkap.json). Brand = config/brand.json. -->
+     Every screen image comes from video/tangkap.mjs run against the live site (video/assets/tangkap.json; p-ask.png keeps the last live Ask answer when the daily Ask cap is used up, see askFrom there). Brand = config/brand.json. -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -64,6 +64,16 @@
       .flat img { display: block; width: 430px; }
       .label { position: absolute; font: 700 38px/1 var(--body); color: var(--sun); }
 
+      .paper-shot { position: absolute; width: 1000px; height: 400px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 2px var(--line); }
+      .paper-shot img { display: block; width: 1000px; }
+      .side.dark { color: var(--night); }
+      .quotes { position: absolute; width: 1600px; display: flex; flex-direction: column; gap: 16px; }
+      .quotes .q { display: flex; justify-content: space-between; align-items: center; padding: 22px 32px; border-radius: 18px; box-shadow: 0 0 0 2px #e3d7c4; }
+      .quotes .q span { font: 700 38px/1.2 var(--body); color: var(--night); }
+      .quotes .q b { font: 800 40px/1 var(--display); color: var(--paper); padding: 12px 22px; border-radius: 12px; background: var(--fail); }
+      .quotes .q b.warn { background: #8a5a00; }
+      .note { position: absolute; font: 400 34px/1.3 var(--body); color: var(--ink-soft); }
+
       /* Closing card */
       .end-mark { position: absolute; left: 160px; top: 250px; width: 200px; height: 200px; }
       .end-title { position: absolute; left: 160px; top: 490px; font: 800 170px/1 var(--display); letter-spacing: -0.03em; color: var(--paper); }
@@ -85,24 +95,19 @@
         <div id="buka-sub" class="sub">A 5 kVA solar quote for a family house in Lagos</div>
       </div>
 
-      <div id="s-isi" class="clip scene" data-start="7" data-duration="10.5" data-track-index="1" data-track-kind="graphics">
-        <div class="side" style="left: 160px; top: 150px; width: 900px">The quote, as the installer wrote it</div>
-        <div class="rows" style="left: 160px; top: 390px">
-          <div class="r" id="isi-r0">1 × 5 kVA 48 V inverter</div>
-          <div class="r" id="isi-r1">2 × 12 V 200 Ah batteries</div>
-          <div class="r" id="isi-r2">2 × 550 W panels</div>
-          <div class="r" id="isi-r3">Family house, Lagos<small>23 appliances, 12 hours of night</small></div>
-        </div>
-        <div class="phone" style="left: 1240px; top: 70px">
+      <div id="s-isi" class="clip scene" data-start="7" data-duration="13.5" data-track-index="1" data-track-kind="graphics">
+        <div class="side" style="left: 120px; top: 110px; width: 1000px">The quote, as the installer wrote it</div>
+        <div id="isi-photo" class="paper-shot" style="left: 120px; top: 330px"><img src="assets/quote-photo.png" alt="" /></div>
+        <div class="phone" style="left: 1260px; top: 70px">
           <div class="screen">
-            <img id="isi-step1" src="assets/p-step1.png" alt="" />
-            <img id="isi-result" src="assets/p-result.png" alt="" style="opacity: 0" />
-            <div id="isi-tap" class="tap" style="left: 225px; top: 560px"></div>
+            <img id="isi-reader" src="assets/p-reader.png" alt="" />
+            <img id="isi-read" src="assets/p-read-full.png" alt="" style="opacity: 0" />
+            <div id="isi-tap" class="tap" style="left: 225px; top: 431px"></div>
           </div>
         </div>
       </div>
 
-      <div id="s-jawab" class="clip scene" data-start="17.5" data-duration="18.5" data-track-index="1" data-track-kind="graphics">
+      <div id="s-jawab" class="clip scene" data-start="20.5" data-duration="16.5" data-track-index="1" data-track-kind="graphics">
         <div class="browser" style="left: 64px; top: 64px">
           <div class="bar"><div class="addr">fitcarry.sasateguh.com/check</div></div>
           <div class="view"><img id="jawab-img" src="assets/d-result.png" alt="" /></div>
@@ -112,7 +117,7 @@
         <div id="jawab-c2" class="chip" style="left: 1400px; top: 640px"><b>10.7 kWh</b><span>a day the house needs</span></div>
       </div>
 
-      <div id="s-baiki" class="clip scene" data-start="36" data-duration="14" data-track-index="1" data-track-kind="graphics">
+      <div id="s-baiki" class="clip scene" data-start="37" data-duration="12" data-track-index="1" data-track-kind="graphics">
         <div class="phone" style="left: 220px; top: 70px">
           <div class="screen"><img id="baiki-img" src="assets/p-result-full.png" alt="" /></div>
         </div>
@@ -124,7 +129,19 @@
         </div>
       </div>
 
-      <div id="s-angka" class="clip scene light" data-start="50" data-duration="16" data-track-index="1" data-track-kind="graphics">
+      <div id="s-tanya" class="clip scene" data-start="49" data-duration="11" data-track-index="1" data-track-kind="graphics">
+        <div class="phone" style="left: 220px; top: 70px">
+          <div class="screen"><img id="tanya-img" src="assets/p-ask.png" alt="" /></div>
+        </div>
+        <div class="label" style="left: 900px; top: 170px">Ask FitCarry</div>
+        <div id="tanya-q" class="side" style="left: 900px; top: 240px; width: 900px">What if I add a 1 HP AC?</div>
+        <div class="rows" style="left: 900px; top: 520px; width: 860px">
+          <div class="r" id="tanya-r0">The checks run again with the AC<small>the answer quotes their numbers</small></div>
+          <div class="r" id="tanya-r1">Still don't pay yet<small>Apply this change puts it in the result</small></div>
+        </div>
+      </div>
+
+      <div id="s-angka" class="clip scene light" data-start="60" data-duration="13" data-track-index="1" data-track-kind="graphics">
         <div id="angka-card" class="card-shot"><img src="assets/d-numbers.png" alt="" /></div>
         <div class="facts">
           <div class="fact" id="angka-f0"><b>37</b><span>places with NASA POWER sunlight data</span></div>
@@ -133,14 +150,26 @@
         </div>
       </div>
 
-      <div id="s-kongsi" class="clip scene" data-start="66" data-duration="9" data-track-index="1" data-track-kind="graphics">
+      <div id="s-sebenar" class="clip scene light" data-start="73" data-duration="9.5" data-track-index="1" data-track-kind="graphics">
+        <div class="side dark" style="left: 160px; top: 90px; width: 1600px">Five real quotes, posted in public in Nigeria</div>
+        <div class="quotes" style="left: 160px; top: 250px">
+          <div class="q" id="seb-q0"><span>Nairaland, installer, 2024 · 5 kVA · ₦3,120,000</span><b class="bad">Don't pay yet</b></div>
+          <div class="q" id="seb-q1"><span>Nairaland, buyer, 2024 · 7.5 kVA · ₦3,000,000</span><b class="bad">Don't pay yet</b></div>
+          <div class="q" id="seb-q2"><span>Nairaland, buyer, 2025 · 5 kVA · ₦2,431,000</span><b class="warn">Check before you pay</b></div>
+          <div class="q" id="seb-q3"><span>Nairaland, installer, 2023 · 5 kVA · ₦1,850,000</span><b class="bad">Don't pay yet</b></div>
+          <div class="q" id="seb-q4"><span>Installer's website, 2025 · 5 kW · ₦3,181,750</span><b class="bad">Don't pay yet</b></div>
+        </div>
+        <div id="seb-note" class="note" style="left: 160px; top: 905px">The quote reader found every price and every total the posts give.</div>
+      </div>
+
+      <div id="s-kongsi" class="clip scene" data-start="82.5" data-duration="7" data-track-index="1" data-track-kind="graphics">
         <div id="kongsi-flat" class="flat" style="left: 380px; top: 110px"><img src="assets/p-share.png" alt="" /></div>
         <div id="kongsi-phone" class="phone" style="left: 1060px; top: 70px">
           <div class="screen"><img src="assets/p-shared.png" alt="" /></div>
         </div>
       </div>
 
-      <div id="s-bahasa" class="clip scene" data-start="75" data-duration="10" data-track-index="1" data-track-kind="graphics">
+      <div id="s-bahasa" class="clip scene" data-start="89.5" data-duration="8.5" data-track-index="1" data-track-kind="graphics">
         <div class="label" style="left: 420px; top: 50px">A quote that fits</div>
         <div id="bahasa-b" class="phone" style="left: 420px; top: 110px">
           <div class="screen"><img src="assets/p-result-b.png" alt="" /></div>
@@ -151,7 +180,7 @@
         </div>
       </div>
 
-      <div id="s-tutup" class="clip scene" data-start="85" data-duration="7" data-track-index="1" data-track-kind="graphics">
+      <div id="s-tutup" class="clip scene" data-start="98" data-duration="7" data-track-index="1" data-track-kind="graphics">
         <img id="tutup-mark" class="end-mark" src="assets/mark.svg" alt="" />
         <div id="tutup-tajuk" class="end-title">{{tajuk}}</div>
         <div id="tutup-slogan" class="end-slogan">{{slogan}}</div>
@@ -172,34 +201,45 @@
       tl.fromTo("#buka-total", { y: 20 }, { y: 0, duration: 0.8, ease: "expo.out" }, 0);
       tl.fromTo("#buka-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
       tl.to("#buka-sun", { y: 330, duration: 2.6, ease: "power2.inOut" }, 3.6);
-      // The quote, then one tap on the sample
-      ["#isi-r0", "#isi-r1", "#isi-r2", "#isi-r3"].forEach((s, i) => tl.fromTo(s, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 9.6 + i * 0.7));
-      tl.fromTo("#isi-tap", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, 13.2);
-      tl.to("#isi-tap", { opacity: 0, duration: 0.25 }, 13.9);
-      tl.to("#isi-result", { opacity: 1, duration: 0.3 }, 14.0);
+      // The paper quote, then one tap on Take a photo, then the lines the live reader filled in
+      tl.fromTo("#isi-photo", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 7.4);
+      tl.fromTo("#isi-tap", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, 9.8);
+      tl.to("#isi-tap", { opacity: 0, duration: 0.25 }, 10.5);
+      tl.set("#isi-read", { y: -2480 * fullScale }, 7);
+      tl.to("#isi-read", { opacity: 1, duration: 0.3 }, 10.7);
+      tl.to("#isi-read", { y: -4700 * fullScale, duration: 6, ease: "power1.inOut" }, 12.5);
       // The answer, then the chart
-      ["#jawab-c0", "#jawab-c1", "#jawab-c2"].forEach((s) => tl.set(s, { opacity: 0 }, 17.5));
-      tl.fromTo("#jawab-c0", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 21.6);
-      tl.to("#jawab-img", { scale: 1.7, duration: 1.6, ease: "power2.inOut" }, 23.6);
-      tl.fromTo("#jawab-c1", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 25.0);
-      tl.fromTo("#jawab-c2", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 28.0);
+      ["#jawab-c0", "#jawab-c1", "#jawab-c2"].forEach((s) => tl.set(s, { opacity: 0 }, 20.5));
+      tl.fromTo("#jawab-c0", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 24.4);
+      tl.to("#jawab-img", { scale: 1.7, duration: 1.6, ease: "power2.inOut" }, 26.4);
+      tl.fromTo("#jawab-c1", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 27.8);
+      tl.fromTo("#jawab-c2", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 30.8);
+      tl.to("#jawab-img", { scale: 1.45, duration: 3, ease: "power1.inOut" }, 33.2);
       // What fixes it: scroll the real result page from the fix list to the installer questions
-      tl.set("#baiki-img", { y: -4640 * fullScale }, 36);
-      tl.to("#baiki-img", { y: -5380 * fullScale, duration: 4.5, ease: "power1.inOut" }, 42.5);
-      ["#baiki-r0", "#baiki-r1", "#baiki-r2", "#baiki-r3"].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, [37.0, 38.6, 39.8, 43.0][i]));
+      tl.set("#baiki-img", { y: -4640 * fullScale }, 37);
+      tl.to("#baiki-img", { y: -5380 * fullScale, duration: 4.5, ease: "power1.inOut" }, 42.0);
+      ["#baiki-r0", "#baiki-r1", "#baiki-r2", "#baiki-r3"].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, [38.0, 39.4, 40.4, 42.6][i]));
+      // Ask: the live answer to the AC chip, scrolled from the chips to the answer
+      const askScale = 450 / 1074;
+      tl.fromTo("#tanya-q", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 50.6);
+      tl.to("#tanya-img", { y: -1640 * askScale, duration: 3.5, ease: "power1.inOut" }, 52.2);
+      ["#tanya-r0", "#tanya-r1"].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, [53.6, 56.2][i]));
       // Show the numbers
-      tl.fromTo("#angka-card", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 50.1);
-      ["#angka-f0", "#angka-f1", "#angka-f2"].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, [54.0, 58.0, 61.0][i]));
+      tl.fromTo("#angka-card", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 60.1);
+      ["#angka-f0", "#angka-f1", "#angka-f2"].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, [64.0, 67.5, 70.0][i]));
+      // Five real quotes
+      ["#seb-q0", "#seb-q1", "#seb-q2", "#seb-q3", "#seb-q4"].forEach((s, i) => tl.fromTo(s, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 75.4 + i * 0.5));
+      tl.fromTo("#seb-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 78.6);
       // Share
-      tl.fromTo("#kongsi-flat", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 66.1);
-      tl.fromTo("#kongsi-phone", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 69.0);
+      tl.fromTo("#kongsi-flat", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 82.6);
+      tl.fromTo("#kongsi-phone", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 84.8);
       // Looks right, then Pidgin
-      tl.fromTo("#bahasa-b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 75.1);
-      tl.fromTo(["#bahasa-p", "#bahasa-l"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 77.8);
+      tl.fromTo("#bahasa-b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 89.6);
+      tl.fromTo(["#bahasa-p", "#bahasa-l"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 92.0);
       // Close
-      tl.fromTo("#tutup-mark", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 85.1);
-      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 85.4);
-      tl.fromTo(["#tutup-slogan", "#tutup-url", "#tutup-tag"], { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.25 }, 86.2);
+      tl.fromTo("#tutup-mark", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 98.1);
+      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 98.4);
+      tl.fromTo(["#tutup-slogan", "#tutup-url", "#tutup-tag"], { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.25 }, 99.2);
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);

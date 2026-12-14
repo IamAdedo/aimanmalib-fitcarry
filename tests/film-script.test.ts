@@ -56,3 +56,46 @@ describe("demo film numbers match the engine", () => {
     expect(line("angka")).toContain(`the ${catalog.cities.length - 1} state capitals and Abuja`);
   });
 });
+
+describe("demo film scenes added for the final cut match the live captures and the README", () => {
+  const shots = JSON.parse(readFileSync(join(root, "video/assets/tangkap.json"), "utf8")) as {
+    readStatus?: string; readVerdict?: string; askAnswer?: string | null; askFrom?: { commit: string | null } | null;
+  };
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  const verdicts = JSON.parse(readFileSync(join(root, "messages/en.json"), "utf8")).verdict as Record<string, string>;
+
+  it("the photo the film reads was read on the live site and gave sample A's answer", () => {
+    expect(shots.readStatus).toMatch(/^Read \d+ lines from your quote\./);
+    expect(shots.readVerdict).toBe(verdicts.dont_pay_yet);
+    expect(film).toContain('src="assets/quote-photo.png"');
+    expect(film).toContain('src="assets/p-read-full.png"');
+  });
+
+  it("the Ask scene shows an answer the live site gave, and says what that answer says", () => {
+    expect(shots.askFrom?.commit).toBeTruthy();
+    expect(shots.askAnswer ?? "").toContain(`still ${verdicts.dont_pay_yet.toLowerCase()}`);
+    expect(line("tanya")).toContain("What if I add a 1 HP AC?");
+    expect(line("tanya")).toContain(`still ${verdicts.dont_pay_yet.toLowerCase()}`);
+    expect(film).toContain("What if I add a 1 HP AC?");
+  });
+
+  it("the five real quotes in the film are the README rows, with the same answers", () => {
+    const start = readme.indexOf("## Tried on real quotes");
+    const rows = readme.slice(start, readme.indexOf("\n## ", start + 3)).split("\n").filter((r) => r.startsWith("| ["));
+    expect(rows).toHaveLength(5);
+    const shown = [...film.matchAll(/<div class="q" id="seb-q\d"><span>([^<]+)<\/span><b[^>]*>([^<]+)<\/b>/g)];
+    expect(shown).toHaveLength(rows.length);
+    const count = (answer: string) => rows.filter((r) => r.split("|")[3]!.trim() === answer).length;
+    rows.forEach((r, i) => {
+      const cells = r.split("|").map((c) => c.trim());
+      const source = cells[1]!.match(/^\[([^\]]+)\]/)![1]!;
+      const total = cells[2]!.match(/₦[\d,]+/)![0];
+      expect(shown[i]![1]).toContain(source);
+      expect(shown[i]![1]).toContain(total);
+      expect(shown[i]![2]).toBe(cells[3]);
+    });
+    const words = ["Zero", "One", "Two", "Three", "Four", "Five"];
+    expect(line("sebenar")).toContain(`${words[count(verdicts.dont_pay_yet)]} came out ${verdicts.dont_pay_yet.toLowerCase()}`);
+    expect(line("sebenar")).toContain(`${words[count(verdicts.check_before_you_pay)]!.toLowerCase()} ${verdicts.check_before_you_pay.toLowerCase()}`);
+  });
+});
