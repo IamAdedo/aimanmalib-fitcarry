@@ -289,18 +289,18 @@
   text-decoration-thickness: 2px;
 }
 
-.block {
+.chapter {
   max-width: 72rem;
   margin-inline: auto;
   padding-block: var(--section);
   scroll-margin-top: calc(var(--space) * 2);
 }
 
-.block + .block {
+.chapter + .chapter {
   border-top: 1.5px solid var(--paper-line);
 }
 
-.block__title,
+.chapter__title,
 .paper .samples__title {
   margin: 0;
   font-family: var(--font-display), system-ui, sans-serif;
@@ -311,7 +311,7 @@
   text-wrap: balance;
 }
 
-.block__lead {
+.chapter__lead {
   margin: calc(var(--space) * 1.5) 0 0;
   max-width: 40rem;
   color: var(--paper-ink-soft);
@@ -329,7 +329,7 @@
 }
 
 /* How it works: a real three-step sequence, so the steps carry their numbers. */
-.steps {
+.how-steps {
   display: grid;
   gap: calc(var(--space) * 4);
   margin: calc(var(--space) * 5) 0 0;
@@ -337,13 +337,13 @@
   list-style: none;
 }
 
-.steps__item {
+.how-steps__item {
   min-width: 0;
   padding-top: calc(var(--space) * 2.5);
   border-top: 2px solid var(--paper-ink);
 }
 
-.steps__count {
+.how-steps__count {
   display: inline-grid;
   place-items: center;
   width: 2.5rem;
@@ -356,19 +356,19 @@
   font-variant-numeric: tabular-nums;
 }
 
-.steps__item:last-child .steps__count {
+.how-steps__item:last-child .how-steps__count {
   background: var(--color-sun);
   color: var(--color-night);
 }
 
-.steps__title {
+.how-steps__title {
   margin: calc(var(--space) * 2) 0 0;
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 1.375rem;
   letter-spacing: -0.015em;
 }
 
-.steps__text {
+.how-steps__text {
   margin: var(--space) 0 0;
   color: var(--paper-ink-soft);
 }
@@ -544,7 +544,7 @@
     display: flex;
   }
 
-  .steps {
+  .how-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
@@ -571,15 +571,15 @@
 }
 
 @media (min-width: 60rem) {
-  .block--split {
+  .chapter--split {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     column-gap: calc(var(--space) * 6);
     align-items: start;
   }
 
-  .block--split > .plain-list,
-  .block--split > .faq {
+  .chapter--split > .plain-list,
+  .chapter--split > .faq {
     margin-top: 0;
   }
 
