@@ -525,7 +525,7 @@
       },
       "photo": {
         "q": "Bolehkah saya muat naik foto sebut harga?",
-        "a": "Belum di laman sebenar. Buat masa ini anda menaip barisnya, atau mula dari contoh dan ubah."
+        "a": "Boleh. Ambil foto, muat naik PDF atau tampal mesej WhatsApp. FitCarry mengisi barisnya dan menunjukkan perkataan yang dibacanya, dan anda mengesahkannya sebelum apa-apa dinilai. Fail itu sendiri tidak disimpan."
       },
       "grid": {
         "q": "Adakah ia menyemak sistem bersambung grid?",
@@ -535,7 +535,7 @@
     "limits": {
       "title": "Had yang jujur",
       "visit": "FitCarry tidak menggantikan lawatan tapak pemasang. Ia menyemak sebut harga yang anda ada; ia tidak mereka bentuk sistem.",
-      "photo": "Hari ini anda menaip sebut harga, atau mula dari contoh. Membaca foto atau PDF sebut harga belum dihidupkan.",
+      "photo": "Pembaca sebut harga ada had harian. Apabila ia berehat, anda menaip barisnya dan setiap semakan tetap berjalan. Ia membaca sebut harga; enjin peraturan yang memutuskan jawapannya.",
       "price": "Semakan harga hanya muncul apabila ada cukup harga awam bertarikh untuk dibandingkan. Tanpanya ia disembunyikan, bukan diteka.",
       "sun": "Cahaya matahari ialah purata bulanan jangka panjang, jadi bumbung yang teduh atau tahun yang buruk boleh jadi lebih teruk.",
       "watts": "Watt peralatan ialah angka biasa. Peti sejuk atau pam anda sendiri mungkin menarik lebih."

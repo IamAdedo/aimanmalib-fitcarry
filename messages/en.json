@@ -525,7 +525,7 @@
       },
       "photo": {
         "q": "Can I upload a photo of my quote?",
-        "a": "Not on the live site yet. For now you type the lines in, or start from a sample and change it."
+        "a": "Yes. Take a photo, upload a PDF or paste the WhatsApp message. FitCarry fills in the lines and shows the words it read, and you confirm them before anything is judged. The file itself is not kept."
       },
       "grid": {
         "q": "Does it check grid-tied systems?",
@@ -535,7 +535,7 @@
     "limits": {
       "title": "Honest limits",
       "visit": "FitCarry does not replace an installer's site visit. It checks the quote you have; it does not design a system.",
-      "photo": "Today you type the quote in, or start from a sample. Reading a photo or a PDF of a quote is not switched on yet.",
+      "photo": "The quote reader has a daily cap. When it is resting you type the lines in and every check still works. It reads the quote; the rules engine decides the answer.",
       "price": "The price check appears only where there are enough dated public prices to compare with. Without them it is hidden, not guessed.",
       "sun": "Sunshine is a long-term monthly average, so a shaded roof or a bad year can do worse.",
       "watts": "Appliance watts are typical figures. Your own fridge or pump may draw more."

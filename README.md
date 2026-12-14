@@ -29,7 +29,7 @@ A solar quote in Nigeria is a list of parts and one big number. The family payin
 
 ## How it works
 
-You give FitCarry the quote line by line, say what the house runs (start from a small flat, a family house or a home office and change the counts) and pick your state. A fixed rules engine in TypeScript then checks:
+You give FitCarry the quote (a photo, a PDF, pasted text, or typed line by line), say what the house runs (start from a small flat, a family house or a home office and change the counts) and pick your state. A fixed rules engine in TypeScript then checks:
 
 - **Carry and starting surge**: can the inverter run the busiest hour and start the pump or the freezer?
 - **Night battery**: how many night hours the usable battery energy covers, by battery type.
@@ -42,7 +42,7 @@ The worst status sets the answer: *Looks right*, *Check before you pay* or *Don'
 ## Honest limits
 
 - FitCarry does not replace an installer's site visit. It checks the quote you have; it does not design a system.
-- Today you type the quote in, or start from a sample. Reading a photo or a PDF of a quote is not switched on on the live site.
+- The quote reader (photo, PDF or pasted text) has a daily cap. When it is resting you type the lines in and every check still works. It reads the quote; the rules engine decides the answer, and you confirm every line it read before anything is judged.
 - The price check appears only where there are enough dated public prices to compare with. Without them it is hidden, not guessed.
 - Sunshine is a long-term monthly average on a one-degree grid, so a shaded roof or a bad year can do worse.
 - Appliance watts are typical figures from published charts. Your own fridge or pump may draw more.
@@ -93,7 +93,7 @@ Design decisions and how to roll each one back are in [`docs/decisions/`](docs/d
 
 ## Credits
 
-Credits: Next.js, React, NASA POWER API, NBS petrol price data, Claude Code (coding help).
+Credits: Next.js, React, NASA POWER API, NBS petrol price data, Anthropic Claude API (the quote reader and Ask FitCarry), Claude Code (coding help).
 
 ## License
 
