@@ -13,8 +13,8 @@ below stops matching.
 - A post never says everything the checks need. Every input a post leaves out is listed under "Assumed" with what we used
   instead: the city (Lagos), the grid ("some grid"), and the hours of use, which are the site's default hours for each
   appliance tile. Change those and the numbers move, so read each answer together with its assumptions.
-- The quotes were typed in by hand. The photo and PDF reader has not read these quotes yet, so there is nothing to report
-  about what it would miss.
+- The quotes were typed in by hand. On 14 December the quote reader read the same five posts; what it read is in
+  [`reader-real-quotes-2026-12-14.md`](reader-real-quotes-2026-12-14.md).
 - Running the checks cost nothing: the engine runs in the browser and makes no API call.
 
 ## Results
@@ -134,4 +134,5 @@ can power is longer than one battery and six panels can carry through a rainy Ju
 
 - Five quotes are not a survey. They are the ones we could find with enough detail to type in.
 - The answers depend on the assumptions above. A buyer who enters their own hours and city may get a different answer.
-- The photo and PDF reader has not read these quotes yet.
+- This report covers the typed quotes only; the reader's results are in
+  [`reader-real-quotes-2026-12-14.md`](reader-real-quotes-2026-12-14.md).
