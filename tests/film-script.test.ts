@@ -62,7 +62,7 @@ describe("demo film scenes added for the final cut match the live captures and t
     readStatus?: string; readVerdict?: string; askAnswer?: string | null; askFrom?: { commit: string | null } | null;
   };
   const readme = readFileSync(join(root, "README.md"), "utf8");
-  const verdicts = JSON.parse(readFileSync(join(root, "messages/en.json"), "utf8")).verdict as Record<string, string>;
+  const verdicts = JSON.parse(readFileSync(join(root, "messages/en.json"), "utf8")).verdict as { dont_pay_yet: string; check_before_you_pay: string };
 
   it("the photo the film reads was read on the live site and gave sample A's answer", () => {
     expect(shots.readStatus).toMatch(/^Read \d+ lines from your quote\./);
