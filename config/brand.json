@@ -1,15 +1,24 @@
 {
-  "_doc": "Design tokens (ADR 0012). Values may only be adjusted to pass WCAG AA contrast; record any change in an ADR.",
+  "_doc": "Design tokens (ADR 0012, dark set ADR 0033). Values may only be adjusted to pass WCAG AA contrast; record any change in an ADR. 'dark' replaces the paper-sheet colours when the device asks for a dark scheme: paper is the sheet, night is the ink on it, lift is the field surface; the night bar and sun do not change.",
   "color": {
     "night": "#0E1A2B",
     "sun": "#F6B51E",
     "paper": "#FBF8F1",
     "pass": "#1E7F4F",
     "warn": "#9A5B00",
-    "fail": "#B3261E"
+    "fail": "#B3261E",
+    "lift": "#FFFFFF"
   },
   "font": {
     "display": "Bricolage Grotesque",
     "body": "Atkinson Hyperlegible"
+  },
+  "dark": {
+    "paper": "#1A1E23",
+    "night": "#F1ECE1",
+    "lift": "#252A31",
+    "pass": "#5CC28E",
+    "warn": "#E89B4C",
+    "fail": "#F28B82"
   }
 }

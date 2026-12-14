@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { bodyFont, displayFont } from "./fonts";
+import { bodyFont, digitsFont, displayFont } from "./fonts";
 import { brandColors, brandStyle } from "@/config/brand";
 import { siteConfig } from "@/config/site";
 import { getLocale } from "@/i18n/locale";
@@ -20,12 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: brandColors.night };
+// The page follows the device scheme on the paper sheets (ADR 0033); the night bar is the same in both.
+export const viewport: Viewport = { themeColor: brandColors.night, colorScheme: "light dark" };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getLocale();
   return (
-    <html lang={locale} className={`${displayFont.variable} ${bodyFont.variable}`} style={brandStyle()}>
+    <html lang={locale} className={`${displayFont.variable} ${bodyFont.variable} ${digitsFont.variable}`} style={brandStyle()}>
       <body>{children}</body>
     </html>
   );

@@ -1,11 +1,18 @@
 /* The check flow: a paper sheet under the night bar, like the installer's quote on a table. Colours come from
    config/brand.json (ADR 0012); tints are mixed from those tokens, never typed in. */
-.sheet {
+/* Tints of the sheet, evaluated again on the paper (and on the Ask panel, which keeps the light set) so the dark set in
+   globals.css (ADR 0033) reaches them. */
+.sheet,
+.sheet__paper,
+.ask {
   --sheet-ink: var(--color-night);
   --sheet-ink-soft: color-mix(in srgb, var(--color-night) 72%, var(--color-paper));
   --sheet-line: color-mix(in srgb, var(--color-night) 18%, var(--color-paper));
   --sheet-fill: color-mix(in srgb, var(--color-night) 4%, var(--color-paper));
-  --field: color-mix(in srgb, white 70%, var(--color-paper));
+  --field: color-mix(in srgb, var(--color-lift) 70%, var(--color-paper));
+}
+
+.sheet {
   --radius: 12px;
   min-height: 100dvh;
   display: grid;
@@ -28,7 +35,7 @@
 
 .sheet__paper ::selection {
   background: var(--color-sun);
-  color: var(--color-night);
+  color: var(--on-sun);
 }
 
 .sheet__paper :focus-visible {
@@ -121,7 +128,7 @@
 
 .steps__item--now .steps__num {
   background: var(--color-sun);
-  color: var(--color-night);
+  color: var(--on-sun);
 }
 
 .steps__item--done .steps__num {
@@ -317,7 +324,7 @@
 .btn--primary {
   background: var(--color-sun);
   border-color: var(--color-sun);
-  color: var(--color-night);
+  color: var(--on-sun);
   font-size: 1.0625rem;
 }
 

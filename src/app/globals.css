@@ -6,7 +6,34 @@
   --space: 8px;
   --measure: 34rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Text on a sun-filled control: the brand night in both schemes. */
+  --on-sun: var(--brand-night);
   color-scheme: dark;
+}
+
+/* Dark scheme (ADR 0033): the night bar, the hero and the sun stay as they are; the paper sheets turn to the dark set
+   from config/brand.json, so every tint mixed from paper and night follows. The Ask panel keeps its night colours. */
+@media (prefers-color-scheme: dark) {
+  html .paper,
+  html .sheet__paper {
+    --color-paper: var(--dark-paper);
+    --color-night: var(--dark-night);
+    --color-lift: var(--dark-lift);
+    --color-pass: var(--dark-pass);
+    --color-warn: var(--dark-warn);
+    --color-fail: var(--dark-fail);
+    color-scheme: dark;
+  }
+
+  html .ask {
+    --color-paper: var(--brand-paper);
+    --color-night: var(--brand-night);
+    --color-lift: var(--brand-lift);
+    --color-pass: var(--brand-pass);
+    --color-warn: var(--brand-warn);
+    --color-fail: var(--brand-fail);
+    box-shadow: inset 0 0 0 1.5px var(--ask-line);
+  }
 }
 
 *,
@@ -18,7 +45,8 @@
 html {
   background: var(--ground);
   color: var(--ink);
-  font-family: var(--font-body), system-ui, sans-serif;
+  /* Digits come from the display face (an open zero; the body face slashes it), everything else from the body face. */
+  font-family: var(--font-digits), var(--font-body), system-ui, sans-serif;
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
 }
@@ -31,7 +59,7 @@ body {
 
 ::selection {
   background: var(--color-sun);
-  color: var(--color-night);
+  color: var(--on-sun);
 }
 
 a {

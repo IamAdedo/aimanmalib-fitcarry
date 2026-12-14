@@ -2,12 +2,17 @@
    (the same sheet the check sits on) carrying the story, then night again for the last call. Colours come from
    config/brand.json (ADR 0012); tints are mixed from those tokens. One moving moment: the sun settling behind the phone. */
 .landing {
-  --paper-ink: var(--color-night);
-  --paper-ink-soft: color-mix(in srgb, var(--color-night) 74%, var(--color-paper));
-  --paper-line: color-mix(in srgb, var(--color-night) 16%, var(--color-paper));
   --gutter: clamp(calc(var(--space) * 2.5), 5vw, calc(var(--space) * 8));
   --section: 65px;
   overflow-x: clip;
+}
+
+/* Tints of the sheet, evaluated again on .paper so the dark set (globals.css, ADR 0033) reaches them. */
+.landing,
+.paper {
+  --paper-ink: var(--color-night);
+  --paper-ink-soft: color-mix(in srgb, var(--color-night) 74%, var(--color-paper));
+  --paper-line: color-mix(in srgb, var(--color-night) 16%, var(--color-paper));
 }
 
 .masthead,
@@ -157,7 +162,7 @@
 
 .button--primary {
   background: var(--color-sun);
-  color: var(--color-night);
+  color: var(--on-sun);
 }
 
 .button--secondary {
@@ -289,7 +294,7 @@
 
 .paper ::selection {
   background: var(--color-sun);
-  color: var(--color-night);
+  color: var(--on-sun);
 }
 
 .paper :focus-visible {
@@ -370,7 +375,7 @@
 
 .how-steps__item:last-child .how-steps__count {
   background: var(--color-sun);
-  color: var(--color-night);
+  color: var(--on-sun);
 }
 
 .how-steps__title {
