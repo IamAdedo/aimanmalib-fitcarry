@@ -307,3 +307,8 @@
     animation: none;
   }
 }
+
+/* Reader switched off: the panel holds "Try ours" alone, so the button starts at the top of the panel. */
+.reader--ours-only .reader__ours {
+  margin-top: 0;
+}

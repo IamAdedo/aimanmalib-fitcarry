@@ -151,9 +151,9 @@ export function ItemsStep({
     <section className="step" aria-labelledby="step-title" ref={formRef}>
       <h1 id="step-title" className="step__title">{t("check.items.title")}</h1>
       <p className="step__lead">{t(readerOn ? "check.items.leadReader" : "check.items.lead")}</p>
-      {readerOn ? (
+      {readerOn || tryOurs ? (
         <div className="group">
-          <QuoteReader t={t} apply={apply} onManual={toManual} ours={tryOurs} locale={locale} />
+          <QuoteReader t={t} apply={apply} onManual={toManual} ours={tryOurs} locale={locale} live={readerOn} />
         </div>
       ) : null}
       <div className="group">
