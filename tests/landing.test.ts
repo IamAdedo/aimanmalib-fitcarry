@@ -98,3 +98,45 @@ describe("landing screenshots", () => {
     }
   });
 });
+
+describe("landing story order and step 1 picture", () => {
+  const webpSize = (file: string) => {
+    const b = readFileSync(file);
+    expect(b.toString("ascii", 0, 4)).toBe("RIFF");
+    expect(b.toString("ascii", 8, 16)).toBe("WEBPVP8 ");
+    return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff, bytes: b.byteLength };
+  };
+
+  it("puts the problem before the product on the page", () => {
+    const page = readFileSync(join(process.cwd(), "src/app/page.tsx"), "utf8");
+    const why = page.indexOf("<WhyItMatters");
+    const how = page.indexOf("<HowItWorks");
+    expect(why).toBeGreaterThan(0);
+    expect(how).toBeGreaterThan(why);
+    expect(page.match(/<WhyItMatters/g)).toHaveLength(1);
+  });
+
+  it("shows the live read pictures at the configured size, under 200 KB together, from a recorded read", () => {
+    let bytes = 0;
+    for (const kind of ["photo", "lines"] as const) {
+      const shot = landing.reader[kind];
+      const size = webpSize(join(process.cwd(), "public", shot.file));
+      expect([size.width, size.height]).toEqual([shot.width, shot.height]);
+      bytes += size.bytes;
+    }
+    expect(bytes).toBeLessThan(200 * 1024);
+    expect(existsSync(join(process.cwd(), landing.reader.record))).toBe(true);
+  });
+
+  it("names who it is for in the hero and lists Ask under What you get, in every language that has the line", () => {
+    expect(en.home.subtitle).toContain("families in Nigeria");
+    expect(ms.home.subtitle).toContain("keluarga di Nigeria");
+    expect(formatMessage("pcm", "home.subtitle")).toContain("families for Nigeria");
+    expect(landing.gets).toContain("ask");
+    for (const locale of ["en", "ms"] as const) {
+      const text = formatMessage(locale, "landing.gets.ask.text", { ask: formatMessage(locale, "ask.title"), chip: formatMessage(locale, "ask.chips.ac") });
+      expect(text).toContain(formatMessage(locale, "ask.chips.ac"));
+      expect(text).not.toMatch(/[{}]/);
+    }
+  });
+});

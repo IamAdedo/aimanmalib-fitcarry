@@ -63,12 +63,12 @@ export default async function HomePage() {
           </figure>
         </section>
         <div className="paper">
+          <WhyItMatters t={t} facts={facts} locale={locale} />
           <HowItWorks t={t} />
           <div className="chapter" id="samples">
             <SampleChoices samples={catalog.samples} locale={locale} t={t} />
           </div>
           <WhatYouGet t={t} locale={locale} />
-          <WhyItMatters t={t} facts={facts} locale={locale} />
           <DataWeUse t={t} facts={facts} locale={locale} />
           <Questions t={t} />
           <HonestLimits t={t} />

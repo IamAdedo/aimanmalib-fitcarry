@@ -373,6 +373,52 @@
   color: var(--paper-ink-soft);
 }
 
+/* Step 1 on the live site: the quote on paper, then the line the reader filled in. The two touch the arrow, no rules. */
+.reading {
+  max-width: 60rem;
+  margin: calc(var(--space) * 5) 0 0;
+}
+
+.reading__pair {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--space) * 1.5);
+}
+
+.reading__photo,
+.reading__lines {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  border: 1.5px solid var(--paper-line);
+}
+
+.reading__photo {
+  width: 100%;
+  border-radius: 4px;
+  transform: rotate(-1.2deg);
+}
+
+.reading__lines {
+  width: min(100%, 20rem);
+  border-radius: 14px;
+}
+
+.reading__arrow {
+  width: 2rem;
+  height: 2rem;
+  color: var(--paper-ink);
+  transform: rotate(90deg);
+}
+
+.reading__caption {
+  margin: calc(var(--space) * 2) 0 0;
+  max-width: 40rem;
+  color: var(--paper-ink-soft);
+  font-size: 0.9375rem;
+}
+
 /* What you get: the laptop result beside what each part means. */
 .gets {
   display: grid;
@@ -555,6 +601,16 @@
 
   .ledger__source {
     grid-column: 2;
+  }
+
+  .reading__pair {
+    grid-template-columns: minmax(0, 1.6fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: calc(var(--space) * 3);
+  }
+
+  .reading__arrow {
+    transform: none;
   }
 }
 

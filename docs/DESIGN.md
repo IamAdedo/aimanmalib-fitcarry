@@ -18,8 +18,9 @@ engineer. The screen must answer one question in a glance: can I pay this quote?
   type and its main reason in one sentence. Nothing else on the results page competes with it.
 
 - **The landing page** (ADR 0019) starts on night with the sun setting behind a phone that holds a real screenshot of a
-  result, then lays the story on the paper sheet, then closes on night with the sun on the horizon. Device frames only
-  ever hold real screenshots of the live site.
+  result, then lays the story on the paper sheet, problem first ("Why it matters", sourced figures), then the product
+  ("How it works", with step 1 shown as the photographed quote beside the line the live reader filled in), then closes
+  on night with the sun on the horizon. Device frames and step pictures only ever hold real screenshots of the live site.
 
 ## Colour
 

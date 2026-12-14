@@ -10,7 +10,8 @@
   },
   "home": {
     "title": "Will your solar quote carry your home?",
-    "subtitle": "Check before you pay.",
+    "subtitle": "Check before you pay. Made for families in Nigeria moving from the generator to solar.",
+    "card": "Check before you pay.",
     "lead": "FitCarry reads an installer's quote, checks it against your appliances and your city's sunshine, and tells you whether the system will keep your lights on through the night.",
     "status": "Enter the items on your quote and the appliances in your home. The check runs in your browser."
   },
@@ -445,8 +446,8 @@
       "title": "How it works",
       "lead": "Three steps on one phone. No account, nothing to install.",
       "quote": {
-        "title": "Type in your quote",
-        "text": "The inverter, batteries, panels and price, line by line, as the installer wrote them."
+        "title": "Snap or type your quote",
+        "text": "Take a photo of the quote or paste its text. FitCarry fills in the inverter, batteries, panels and price line by line, and you check each line before anything is judged."
       },
       "home": {
         "title": "Tell it about your home",
@@ -455,6 +456,11 @@
       "result": {
         "title": "Read the verdict",
         "text": "{a}, {b} or {c}, with the sums behind it."
+      },
+      "reader": {
+        "caption": "Step 1 on the live site, in English: a made-up quote photographed, then the inverter line FitCarry read from it, with the words from the paper above the boxes.",
+        "photoAlt": "Photo of a made-up quote from Made-up Solar Ltd in Lagos: a 5 kVA inverter, two 200 Ah batteries, two 550 W panels and installation, total ₦1,800,000.",
+        "linesAlt": "The inverter line FitCarry filled in from that photo: on the quote, 1 x 5KVA 48V Hybrid Inverter (4000W); quantity 1, 5 kVA, 4000 W, 48 V, ₦650,000, 1 year warranty."
       }
     },
     "gets": {
@@ -476,6 +482,10 @@
       "fix": {
         "title": "What to change, what to ask",
         "text": "The smallest change that makes the quote carry your home, and the questions to put to the installer."
+      },
+      "ask": {
+        "title": "Ask what would change",
+        "text": "Type a question such as “{chip}” under {ask}. It runs the checks again with your change and answers from those numbers."
       }
     },
     "why": {

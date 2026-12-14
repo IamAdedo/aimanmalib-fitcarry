@@ -1,5 +1,5 @@
-// The landing page's story below the hero, on the paper sheet: how it works, what you get, why it matters, the data,
-// questions and honest limits. Copy comes from messages/<locale>.json (landing.*); lists and their order from
+// The landing page's story below the hero, on the paper sheet: why it matters (the problem) first, then how it works,
+// what you get, the data, questions and honest limits. Copy comes from messages/<locale>.json (landing.*); lists and their order from
 // config/landing.json; figures from src/landing/facts.ts.
 import { DeviceFrame } from "@/components/landing/DeviceFrame";
 import { Icon } from "@/components/Icon";
@@ -25,7 +25,25 @@ export function HowItWorks({ t }: { t: T }) {
           </li>
         ))}
       </ol>
+      <ReaderShot t={t} />
     </section>
+  );
+}
+
+/** Step 1 seen on the live site: the photographed quote, then the line the reader filled in from it (real capture). */
+function ReaderShot({ t }: { t: T }) {
+  const { photo, lines } = landingConfig.reader;
+  return (
+    <figure className="reading">
+      <div className="reading__pair">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static screenshots; no resizing service is needed */}
+        <img className="reading__photo" src={photo.file} width={photo.width} height={photo.height} alt={t("landing.how.reader.photoAlt")} decoding="async" />
+        <Icon name="next" className="reading__arrow" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- static screenshots; no resizing service is needed */}
+        <img className="reading__lines" src={lines.file} width={lines.width} height={lines.height} alt={t("landing.how.reader.linesAlt")} decoding="async" />
+      </div>
+      <figcaption className="reading__caption">{t("landing.how.reader.caption")}</figcaption>
+    </figure>
   );
 }
 
@@ -41,7 +59,7 @@ export function WhatYouGet({ t, locale }: { t: T; locale: Locale }) {
           {landingConfig.gets.map((id) => (
             <div className="gets__item" key={id}>
               <dt>{t(`landing.gets.${id}.title`)}</dt>
-              <dd>{t(`landing.gets.${id}.text`, { how: t("how.title"), table: t("chart.table") })}</dd>
+              <dd>{t(`landing.gets.${id}.text`, { how: t("how.title"), table: t("chart.table"), ask: t("ask.title"), chip: t("ask.chips.ac") })}</dd>
             </div>
           ))}
         </dl>
