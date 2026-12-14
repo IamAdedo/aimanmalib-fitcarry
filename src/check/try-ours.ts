@@ -20,8 +20,17 @@ export type OursOutcome =
 
 type Read = (input: File) => Promise<ReadOutcome>;
 
-/** Fetches our photo, sends it to the reader, and falls back to the saved reading when the live read fails. */
-export async function readOurs(ours: TryOurs, read: Read = readQuoteFrom, get: typeof fetch = fetch): Promise<OursOutcome> {
+/**
+ * Fetches our photo, sends it to the reader, and falls back to the saved reading when the live read fails. With the reader
+ * switched off (`live` false) nothing is fetched or sent: the saved reading answers at once.
+ */
+export async function readOurs(
+  ours: TryOurs,
+  read: Read = readQuoteFrom,
+  get: typeof fetch = fetch,
+  live = true,
+): Promise<OursOutcome> {
+  if (!live) return ours.saved ? { ok: true, reading: ours.saved, saved: true, problem: "resting" } : { ok: false, problem: "resting" };
   let outcome: ReadOutcome;
   try {
     const response = await get(ours.photo);

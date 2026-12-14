@@ -29,6 +29,7 @@ export function QuoteReader({
   onManual,
   ours = null,
   locale = "en",
+  live = true,
 }: {
   t: T;
   apply: (reading: Reading) => Applied;
@@ -36,6 +37,8 @@ export function QuoteReader({
   /** "No quote to hand? Try ours": our made-up quote photo, read live, or its saved reading when the reader is off. */
   ours?: TryOurs | null;
   locale?: Locale;
+  /** False when the reader is switched off: only "Try ours" shows, and it answers from the saved reading without a call. */
+  live?: boolean;
 }) {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [pasteOpen, setPasteOpen] = useState(false);
@@ -58,7 +61,7 @@ export function QuoteReader({
 
   async function tryOurs(photo: TryOurs) {
     setState({ kind: "busy" });
-    const outcome = await readOurs(photo);
+    const outcome = await readOurs(photo, undefined, undefined, live);
     if (!outcome.ok) setState({ kind: "error", problem: outcome.problem });
     else show(outcome.reading, { ours: true, saved: outcome.saved });
   }
@@ -72,39 +75,48 @@ export function QuoteReader({
   const busy = state.kind === "busy";
 
   return (
-    <section className="reader" aria-labelledby={`${id}-title`} aria-busy={busy}>
-      <h2 id={`${id}-title`} className="reader__title">
-        {t("check.reader.title")}
-      </h2>
-      <p className="reader__lead">{t("check.reader.lead")}</p>
+    <section
+      className={live ? "reader" : "reader reader--ours-only"}
+      aria-labelledby={live ? `${id}-title` : undefined}
+      aria-label={live ? undefined : t("check.reader.ours")}
+      aria-busy={busy}
+    >
+      {live ? (
+        <>
+          <h2 id={`${id}-title`} className="reader__title">
+            {t("check.reader.title")}
+          </h2>
+          <p className="reader__lead">{t("check.reader.lead")}</p>
 
-      <div className="reader__ways">
-        <label className={busy ? "btn btn--ghost reader__way is-off" : "btn btn--ghost reader__way"}>
-          <input className="sr-only" type="file" accept="image/*" capture="environment" disabled={busy} onChange={onFile} data-reader="photo" />
-          <Icon name="camera" />
-          {t("check.reader.photo")}
-        </label>
-        <label className={busy ? "btn btn--ghost reader__way is-off" : "btn btn--ghost reader__way"}>
-          <input className="sr-only" type="file" accept={acceptTypes} disabled={busy} onChange={onFile} data-reader="file" />
-          <Icon name="upload" />
-          {t("check.reader.upload")}
-        </label>
-        <button
-          type="button"
-          className="btn btn--ghost reader__way"
-          aria-expanded={pasteOpen}
-          aria-controls={`${id}-paste`}
-          disabled={busy}
-          onClick={() => {
-            setPasteOpen((o) => !o);
-            requestAnimationFrame(() => pasteRef.current?.focus());
-          }}
-        >
-          <Icon name="paste" />
-          {t("check.reader.paste")}
-        </button>
-      </div>
-      <p className="reader__fine">{t("check.reader.fine", readerLimits)}</p>
+          <div className="reader__ways">
+            <label className={busy ? "btn btn--ghost reader__way is-off" : "btn btn--ghost reader__way"}>
+              <input className="sr-only" type="file" accept="image/*" capture="environment" disabled={busy} onChange={onFile} data-reader="photo" />
+              <Icon name="camera" />
+              {t("check.reader.photo")}
+            </label>
+            <label className={busy ? "btn btn--ghost reader__way is-off" : "btn btn--ghost reader__way"}>
+              <input className="sr-only" type="file" accept={acceptTypes} disabled={busy} onChange={onFile} data-reader="file" />
+              <Icon name="upload" />
+              {t("check.reader.upload")}
+            </label>
+            <button
+              type="button"
+              className="btn btn--ghost reader__way"
+              aria-expanded={pasteOpen}
+              aria-controls={`${id}-paste`}
+              disabled={busy}
+              onClick={() => {
+                setPasteOpen((o) => !o);
+                requestAnimationFrame(() => pasteRef.current?.focus());
+              }}
+            >
+              <Icon name="paste" />
+              {t("check.reader.paste")}
+            </button>
+          </div>
+          <p className="reader__fine">{t("check.reader.fine", readerLimits)}</p>
+        </>
+      ) : null}
       {ours ? (
         <button type="button" className="reader__ours" disabled={busy} onClick={() => void tryOurs(ours)} data-reader="ours">
           {/* eslint-disable-next-line @next/next/no-img-element -- a 4 KB WebP; next/image adds nothing here */}
@@ -150,7 +162,7 @@ export function QuoteReader({
             <p>
               <Icon name="pass" />
               <span>
-                {t("check.reader.done", { count: state.count })}
+                {t(state.ours ? "check.reader.oursDone" : "check.reader.done", { count: state.count })}
                 {state.low > 0 ? ` ${t("check.reader.doneLow", { count: state.low })}` : ""}
               </span>
             </p>

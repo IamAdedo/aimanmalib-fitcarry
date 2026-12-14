@@ -11,7 +11,7 @@ const r = en.check.reader;
 async function openItems(page: Page) {
   await page.goto("/check?step=items");
   await expect(page.locator(".flow")).toHaveAttribute("data-ready", "yes");
-  test.skip((await page.locator(".reader").count()) === 0, "quote reader is off on this server");
+  test.skip((await page.locator('[data-reader="photo"]').count()) === 0, "quote reader is off on this server");
 }
 
 async function noSideScroll(page: Page) {

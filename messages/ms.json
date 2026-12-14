@@ -186,6 +186,7 @@
       "ours": "Tiada sebut harga di tangan? Cuba yang kami sediakan",
       "oursAlt": "Foto sebut harga rekaan yang dibaca FitCarry: empat baris dan jumlah ₦1,800,000",
       "oursCaption": "Sebut harga rekaan yang kami baca",
+      "oursDone": "{count} baris dibaca dari sebut harga rekaan kami. Setiap baris menunjukkan perkataan asalnya, jadi anda boleh membandingnya dengan foto.",
       "oursSaved": "Pembaca sebut harga sedang berehat, jadi baris ini ialah bacaan tersimpannya bagi sebut harga rekaan yang sama pada {date}.",
       "onQuote": "Dalam sebut harga: “{text}”",
       "checkThis": "Semak ini",
