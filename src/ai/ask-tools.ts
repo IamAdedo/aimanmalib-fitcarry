@@ -12,7 +12,7 @@ import { translate } from "@/i18n/translate";
 
 type Tool = Anthropic.Beta.Messages.BetaTool;
 
-const CHECK_IDS: CheckId[] = [
+export const CHECK_IDS: CheckId[] = [
   "carry", "surge", "nightBattery", "panelsWorstMonth", "panelRatio", "voltage", "mppt", "safety", "warranty", "payback", "priceCheck",
 ];
 const GRIDS = rulesConfig.inputs.gridOptions;
