@@ -34,10 +34,15 @@ engineer. The screen must answer one question in a glance: can I pay this quote?
 Tints are mixed from these tokens with `color-mix()`; components never carry colour literals. Status is always colour +
 icon + word together, never colour alone.
 
+**Dark scheme** (ADR 0033): when the device asks for dark, the paper sheets swap to the `dark` set in `config/brand.json`
+(a charcoal sheet, warm light ink, lighter status tones); the night bar, the hero, the sun and the Ask panel stay as they
+are. Text on a sun fill is always the brand night (`--on-sun`).
+
 ## Type
 
-- Display: Bricolage Grotesque (headings, the verdict, step counts). Body: Atkinson Hyperlegible (everything else; its
-  distinct digits matter for numbers). Both self-hosted.
+- Display: Bricolage Grotesque (headings, the verdict, step counts). Body: Atkinson Hyperlegible (everything else).
+  Digits everywhere come from the display face: the body face slashes its zero, which read as "4,Ø00 W" in prices and
+  watts (ADR 0033). Both self-hosted.
 - Scale: verdict up to 5.5 rem, step titles up to 3.25 rem, block titles up to 2.2 rem, card titles 1.25 rem, body 1 rem,
   small 0.875 rem. Numbers use tabular figures.
 - No uppercase eyebrow labels above headings.
