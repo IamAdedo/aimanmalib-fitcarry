@@ -116,7 +116,7 @@ test.describe("Try ours", () => {
       await route.fulfill({ json: { ok: true, reading: fixture, cached: false, servedBy: "fixture" } });
     });
     await page.getByRole("button", { name: r.ours }).click();
-    await expect(page.getByRole("status").filter({ hasText: r.done.replace("{count}", "4") })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: r.oursDone.replace("{count}", "4") })).toBeVisible();
     expect(sent).toHaveLength(1);
     expect(sent[0]!).toContain('filename="quote-a.jpg"');
     expect(sent[0]!).toContain("image/jpeg");
@@ -131,7 +131,7 @@ test.describe("Try ours", () => {
     await page.route("**/api/extract", (route) => route.fulfill({ status: 503, json: { ok: false, reason: "no_key" } }));
     await page.setViewportSize({ width: 320, height: 700 });
     await page.getByRole("button", { name: r.ours }).click();
-    await expect(page.getByRole("status").filter({ hasText: r.done.replace("{count}", "4") })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: r.oursDone.replace("{count}", "4") })).toBeVisible();
     await expect(page.locator(".reader__saved")).toContainText(r.oursSaved.split("{date}")[0]!.trim());
     await expect.poll(() => thumbLoaded(page)).toBe(true);
     await noSideScroll(page);
