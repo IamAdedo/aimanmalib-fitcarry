@@ -229,6 +229,10 @@
   min-width: 0;
 }
 
+.device__picture {
+  display: contents;
+}
+
 .device__screen {
   display: block;
   width: 100%;

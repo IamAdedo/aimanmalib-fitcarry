@@ -1,0 +1,4 @@
+{
+  "_doc": "Files whose change alters how the screenshots in public/landing and docs/media look (fonts and colour tokens). scripts/readme-shots.ts records their sha256 at the deployed commit in data/screenshots.json; tests/screenshots.test.ts fails when a file here no longer matches, which means: deploy, then run the script again.",
+  "inputs": ["config/brand.json", "src/app/fonts.ts"]
+}

@@ -54,7 +54,7 @@ export function WhatYouGet({ t, locale }: { t: T; locale: Locale }) {
       <h2 className="chapter__title" id="what-title">{t("landing.gets.title")}</h2>
       <p className="chapter__lead">{t("landing.gets.lead")}</p>
       <div className="gets">
-        <DeviceFrame kind="browser" src={shotSrc("desktop", locale)} width={shot.width} height={shot.height} alt={t("landing.gets.browserAlt")} />
+        <DeviceFrame kind="browser" src={shotSrc("desktop", locale)} darkSrc={shotSrc("desktop", locale, "dark")} width={shot.width} height={shot.height} alt={t("landing.gets.browserAlt")} />
         <dl className="gets__list">
           {landingConfig.gets.map((id) => (
             <div className="gets__item" key={id}>

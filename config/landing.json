@@ -1,10 +1,10 @@
 {
-  "_doc": "Landing page settings. 'Why it matters' comes first (the problem), then 'How it works' (the product). The hero phone and the 'What you get' browser show real screenshots of the live result (taken by scripts/readme-shots.ts into public/landing, one per language). 'Why it matters' figures are computed from data/ files; this file only picks which city, generator size and sample they use. Each list names the message keys under landing.* in messages/<locale>.json, in display order.",
+  "_doc": "Landing page settings. 'Why it matters' comes first (the problem), then 'How it works' (the product). The hero phone and the 'What you get' browser show real screenshots of the live result (taken by scripts/readme-shots.ts into public/landing, one per language, a light and a dark one; the dark one shows when the visitor's device is set to dark). data/screenshots.json records which deploy they came from and the font and colour files it had; a test fails when those files change and the pictures were not retaken. 'Why it matters' figures are computed from data/ files; this file only picks which city, generator size and sample they use. Each list names the message keys under landing.* in messages/<locale>.json, in display order.",
   "version": 1,
   "heroSample": "a",
   "shots": {
-    "phone": { "file": "/landing/result-phone-{locale}.png", "width": 780, "height": 1328 },
-    "desktop": { "file": "/landing/result-desktop-{locale}.png", "width": 1280, "height": 860 }
+    "phone": { "file": "/landing/result-phone-{locale}.png", "dark": "/landing/result-phone-{locale}-dark.png", "width": 780, "height": 1328 },
+    "desktop": { "file": "/landing/result-desktop-{locale}.png", "dark": "/landing/result-desktop-{locale}-dark.png", "width": 1280, "height": 860 }
   },
   "reader": {
     "_doc": "Step 1 of 'How it works': the made-up quote picture (drawn in the browser, not a camera photo) and the inverter line the live reader filled in from it, cropped from the WebKit iPhone 13 capture of the read recorded in the file named by record. The screen is in English for every language; the caption says so.",
