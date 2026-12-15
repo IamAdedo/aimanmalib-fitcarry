@@ -3,6 +3,7 @@ import type { Locale } from "@/config/site";
 import type { Sample } from "@/check/samples";
 import { Icon } from "@/components/Icon";
 import { formatNaira } from "@/i18n/display";
+import { isPlainClick } from "@/check/plain-click";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -10,7 +11,8 @@ const VERDICT_TONE = { looks_right: "pass", check_before_you_pay: "warn", dont_p
 
 /**
  * "Try a made-up quote": one link per sample in data/samples. Each opens /check straight on its result. Already on /check,
- * `inPlace` changes the address with the History API instead, so the sample opens without a server round trip.
+ * `inPlace` changes the address with the History API instead, so the sample opens without a server round trip. Clicks
+ * with a modifier key (new tab, new window) are left to the browser.
  */
 export function SampleChoices({
   samples,
@@ -46,6 +48,7 @@ export function SampleChoices({
               onClick={
                 inPlace
                   ? (e) => {
+                      if (!isPlainClick(e)) return;
                       e.preventDefault();
                       window.history.pushState(null, "", e.currentTarget.getAttribute("href"));
                     }
