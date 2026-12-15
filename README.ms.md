@@ -6,7 +6,7 @@
 
 <p align="center"><b>Semak sebut harga solar rumah sebelum anda bayar.</b> · <i>Check a home solar quote against your house before you pay.</i><br>
 <a href="https://fitcarry.sasateguh.com/lang/ms">Laman hidup</a> · <a href="https://fitcarry.sasateguh.com/check?sample=a">Demo: sebut harga rekaan</a> · <a href="README.md">English</a><br>
-<a href="https://youtu.be/vCydPBYHhu4">▶︎ Video demo (1 min 32 s)</a> · Pos X: pautannya diletak di sini selepas disiarkan<br>
+<a href="https://youtu.be/Yr5tsvAmfhM">▶︎ Video demo (1 min 45 s)</a> · <a href="https://x.com/aimanmalib_/status/2132873056108646439">Pos X</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 FitCarry menjalankan 11 semakan ke atas sebut harga, memakai cahaya matahari bulanan untuk 37 bandar Nigeria, dan memberi satu daripada tiga jawapan.
