@@ -76,6 +76,7 @@ Every number the engine uses lives in a data file with the page it came from and
 
 - **Golden cases:** 37 quotes in [`tests/golden/`](tests/golden/), each with its expected numbers worked out by hand or with a separate calculator, not by running the engine. [`tests/golden.test.ts`](tests/golden.test.ts) compares the engine with every one.
 - **Unit tests** (Vitest) cover the engine, the config files, the samples, the English, Malay, Pidgin, Hausa, Yoruba and Igbo text, and the submission texts.
+- **Public CI:** <a href="https://github.com/aimanmalib/fitcarry/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/fitcarry/actions/workflows/ci.yml/badge.svg" alt="CI"></a> GitHub Actions runs lint, types and every unit test on each push and pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), with no secrets. Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
 - **Browser tests** (Playwright) run every flow on WebKit as an iPhone 13 and on Chromium at 1440 px, including each sample from the landing page and from step 1, and check that no page scrolls sideways.
 
 ## Run it locally

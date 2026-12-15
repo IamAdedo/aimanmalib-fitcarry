@@ -1,0 +1,32 @@
+# Public CI for FitCarry: lint, types and the unit tests (engine, golden cases, config, every language file and the
+# submission texts in docs/launch/). No secrets and no browser tests; the full gate with browsers runs on Depot
+# (.depot/workflows/gerbang.yml). The job runs once the repository is public (ADR 0037); while it is private,
+# pushes record a skipped run and spend no Actions minutes.
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: "1"
+      NO_COLOR: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run -s lint
+      - run: npm run -s typecheck
+      - run: npx vitest run --reporter=dot
