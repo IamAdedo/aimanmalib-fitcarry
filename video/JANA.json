@@ -1,14 +1,14 @@
 {
  "enjin": "pakej-juri",
  "versi": "3cb5045e2ae4",
- "masa": "2026-12-14T05:42:32Z",
+ "masa": "2026-12-15T19:10:06Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "ef05b8af0094927f9ac0f3b468b7c3c4c53527a6ccb90a351c4eb3ad5dcb7679",
- "bait_mp4": 13100273,
+ "sha256_mp4": "4c4ad5b95b08823d4a9f3d7ffce94a6abf6ee7cf3dfc4b89eda72d789cd55062",
+ "bait_mp4": 13797509,
  "ukur": {
   "fail": "video/demo.mp4",
-  "tempoh_video": 105.0,
-  "tempoh_audio": 104.981,
+  "tempoh_video": 112.5,
+  "tempoh_audio": 112.49,
   "lufs": -16.5,
   "puncak_dbtp": -3.5,
   "lebar": 1920,
@@ -21,8 +21,8 @@
   "lulus": true
  },
  "sebelum": {
-  "lufs": -14.1,
-  "puncak_dbtp": -1.2
+  "lufs": -14.2,
+  "puncak_dbtp": -1.1
  },
  "suara": {
   "penjana": "vp",
@@ -32,11 +32,11 @@
   "baris": [
    {
     "id": "buka",
-    "sha256": "68356319cf875b5b68de67f6133409bb2801ab7fa47c1951985644e526fa2a36"
+    "sha256": "74177d653462add72907743ef934e2d13e00d5e69ec910cf9a400793954ebb6d"
    },
    {
     "id": "isi",
-    "sha256": "ea766c61195a8a3ef24fd4d3c16b84642c5c216aef1582e0e44d684bf13fd4ae"
+    "sha256": "9be099ba1dd6afdc8613ae72b3ec839024bd42055e510f2282067498e54d9d83"
    },
    {
     "id": "jawab",
@@ -44,7 +44,7 @@
    },
    {
     "id": "baiki",
-    "sha256": "514a667d5a38c9935a4a9c9b9c84306b536173c114cf7d7660a53bd0a9babc9a"
+    "sha256": "1dbe75822f5d13f9698626432ad2ad2b67cd8960cab43dde815cb7bce04108e2"
    },
    {
     "id": "tanya",
@@ -52,7 +52,7 @@
    },
    {
     "id": "angka",
-    "sha256": "e6324878a1f055c17671e3abb7b3b204629b99ba30c3d1a8bce670d7a619e934"
+    "sha256": "fe1c765038a643bc1885315bbed54a36fa4884e4d7373b4883bcd02dc0a361da"
    },
    {
     "id": "sebenar",
@@ -67,15 +67,19 @@
     "sha256": "2bd5551a63ff8ad64939d7780d73c9d3b04d46d72715918d63086e67c11fec85"
    },
    {
+    "id": "next",
+    "sha256": "52f1c636fe342105ba157c3af95ee20c83004602b86a8e8fc9eb54e654491572"
+   },
+   {
     "id": "tutup",
-    "sha256": "bc330be7f554a00f98e1a000e68cd5401c9d6b21230f0ecc06d7522f60a26caa"
+    "sha256": "83e9ed215a4a1d81271b9c0a8e7610c73d530ca7558abe52b4c70a415f6cf3ff"
    }
   ]
  },
  "hyperframes": "0.9.52",
  "filem": {
   "fail": "video/filem.json",
-  "sha256": "f73d28a7201cc955e3e784e44e1a8eb03d0afc37e5196f51c6574072fde2f938"
+  "sha256": "8d28d9587051b1fd222b4dd2606f8bb6d03adcc858a18f9e68067fd2c4d4c066"
  },
  "tema": {
   "fail": [],
