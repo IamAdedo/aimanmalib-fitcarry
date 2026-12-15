@@ -6,7 +6,7 @@
 
 <p align="center"><b>Check a home solar quote against your house before you pay.</b> · <i>Semak sebut harga solar rumah sebelum anda bayar.</i><br>
 <a href="https://fitcarry.sasateguh.com">Live site</a> · <a href="https://fitcarry.sasateguh.com/check?sample=a">Demo: a made-up quote</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
-<a href="https://youtu.be/vCydPBYHhu4">▶︎ Demo video (1 min 32 s)</a> · X post: the link goes here once it is up<br>
+<a href="https://youtu.be/Yr5tsvAmfhM">▶︎ Demo video (1 min 45 s)</a> · <a href="https://x.com/aimanmalib_/status/2132873056108646439">X post</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 FitCarry runs 11 checks on a quote, using monthly sunshine for 37 Nigerian cities, and gives one of three answers.

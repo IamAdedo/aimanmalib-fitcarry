@@ -1,6 +1,6 @@
-// The first lines of each README carry the demo video link and its length (a judge reads the top of the README first).
-// The link and length live in data/video.json; this test fails when a README names a different link or length, or moves
-// the line below line 25.
+// The first lines of each README carry the demo video link with its length and the link to the X post (a judge reads the
+// top of the README first). Both live in data/video.json; this test fails when a README names a different link or length,
+// links a different post, or moves the line below line 25.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -23,8 +23,13 @@ describe("README head links the demo video", () => {
     expect(head(file)).toContain(`<a href="${video.url}">▶︎ ${label} (${length(video.seconds)})</a>`);
   });
 
-  it.each(["README.md", "README.ms.md"])("%s mentions the X post without a made-up link", (file) => {
-    expect(head(file)).toMatch(/X post|Pos X/);
-    expect(head(file)).not.toMatch(/https:\/\/(x|twitter)\.com\//);
+  it.each([
+    ["README.md", "X post"],
+    ["README.ms.md", "Pos X"],
+  ])("%s links the one X post and no other", (file, label) => {
+    expect(video.xPost).toMatch(/^https:\/\/x\.com\/[A-Za-z0-9_]+\/status\/\d+$/);
+    expect(head(file)).toContain(`<a href="${video.xPost}">${label}</a>`);
+    const posts = head(file).match(/https:\/\/(x|twitter)\.com\/[^"\s)]+/g) ?? [];
+    expect(posts).toEqual([video.xPost]);
   });
 });
