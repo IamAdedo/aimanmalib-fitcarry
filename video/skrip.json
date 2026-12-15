@@ -1,15 +1,15 @@
 {
- "_nota": "Voice lines for the demo film (vp suara): sari = on-screen caption, baca = what is read aloud (numbers spelled out). Every claim traces to the live site capture in video/assets (tangkap.json), to README.md (Tried on real quotes) or to docs/launch/description.md; tests/film-script.test.ts ties the numbers to the engine and the README. Only features live on the site are shown.",
+ "_nota": "Voice lines for the demo film (vp suara): sari = on-screen caption, baca = what is read aloud (numbers spelled out). Every claim traces to the live site capture in video/assets (tangkap.json), to README.md (Tried on real quotes) or to docs/launch/description.md; tests/film-script.test.ts ties the numbers to the engine and the README. Only features live on the site are shown. Singular quote is said and captioned as quotation: faster-whisper large-v3 heard this voice say quote as code or coat and FitCarry as Feed Carry in some takes (docs/eval/film-voice-2026-12-15.md); each line's take is the one the transcript heard right.",
  "baris": [
   {
    "id": "buka",
-   "sari": "This solar quote costs ₦1.8 million. Will it carry this family house through the night?",
-   "baca": "This solar quote costs one point eight million naira. Will it carry this family house through the night?"
+   "sari": "This solar quotation costs ₦1.8 million. Will it carry this family house through the night?",
+   "baca": "This solar quotation costs one point eight million naira. Will it carry this family house through the night?"
   },
   {
    "id": "isi",
-   "sari": "On a phone, I take a photo of the quote. FitCarry reads every line, and I check each one against the paper. This made-up quote is a 5 kVA inverter, two batteries and two panels, for a family house in Lagos.",
-   "baca": "On a phone, I take a photo of the quote. FitCarry reads every line, and I check each one against the paper. This made-up quote is a five K V A inverter, two batteries and two panels, for a family house in Lagos."
+   "sari": "On a phone, I take a photo of the quotation. FitCarry reads every line, and I check each one against the paper. This made-up quotation is a 5 kVA inverter, two batteries and two panels, for a family house in Lagos.",
+   "baca": "On a phone, I take a photo of the quotation. FitCarry reads every line, and I check each one against the paper. This made-up quotation is a five K V A inverter, two batteries and two panels, for a family house in Lagos."
   },
   {
    "id": "jawab",
@@ -18,8 +18,8 @@
   },
   {
    "id": "baiki",
-   "sari": "Then it shows what would make the quote work, and what that adds to the price, and the questions to send the installer.",
-   "baca": "Then it shows what would make the quote work, and what that adds to the price. And the questions to send the installer."
+   "sari": "Then it shows what would make the quotation work, and what that adds to the price, and the questions to send the installer.",
+   "baca": "Then it shows what would make the quotation work, and what that adds to the price. And the questions to send the installer."
   },
   {
    "id": "tanya",
@@ -28,8 +28,8 @@
   },
   {
    "id": "angka",
-   "sari": "A fixed rules engine does every sum, with NASA sunlight data for the 36 state capitals and Abuja. Show the numbers opens each one. Same quote, same answer.",
-   "baca": "A fixed rules engine does every sum, with NASA sunlight data for the thirty-six state capitals and Abuja. Show the numbers opens each one. Same quote, same answer."
+   "sari": "A fixed rules engine does every sum, with NASA sunlight data for the 36 state capitals and Abuja. Show the numbers opens each one. Same quotation, same answer.",
+   "baca": "A fixed rules engine does every sum, with NASA sunlight data for the thirty-six state capitals and Abuja. Show the numbers opens each one. Same quotation, same answer."
   },
   {
    "id": "sebenar",
@@ -47,9 +47,13 @@
    "baca": "A quote that fits says so. The verdict and the installer questions also come in Nigerian Pidgin."
   },
   {
+   "id": "next",
+   "sari": "Next: real quote photos from installers in Lagos and Abuja, and native speakers checking the Pidgin, Hausa, Yoruba and Igbo text.",
+   "baca": "Next: real kwote photos from installers in Lagos and Abuja, and native speakers checking the Pidgin, Hausa, Yoruba and Igbo text."
+  },
+  {
    "id": "tutup",
-   "sari": "FitCarry. Check before you pay.",
-   "baca": "FitCarry. Check before you pay."
+   "sari": "FitCarry. Check before you pay."
   }
  ]
 }

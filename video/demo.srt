@@ -1,13 +1,13 @@
 1
-00:00:00,350 --> 00:00:02,300
-This solar quote costs ₦1.8 million.
+00:00:00,350 --> 00:00:03,340
+This solar quotation costs ₦1.8 million.
 
 2
-00:00:02,310 --> 00:00:04,620
+00:00:03,350 --> 00:00:05,330
 Will it carry this family house through
 
 3
-00:00:04,630 --> 00:00:05,690
+00:00:05,340 --> 00:00:06,490
 the night?
 
 4
@@ -15,31 +15,31 @@ the night?
 On a phone,
 
 5
-00:00:07,630 --> 00:00:08,800
-I take a photo of the quote.
+00:00:07,640 --> 00:00:09,040
+I take a photo of the quotation.
 
 6
-00:00:08,810 --> 00:00:10,960
+00:00:09,050 --> 00:00:11,440
 FitCarry reads every line,
 
 7
-00:00:10,970 --> 00:00:12,320
+00:00:11,450 --> 00:00:12,880
 and I check each one against the
 
 8
-00:00:12,330 --> 00:00:12,930
+00:00:12,890 --> 00:00:13,580
 paper.
 
 9
-00:00:12,920 --> 00:00:14,460
-This made-up quote is a 5 kVA
+00:00:13,590 --> 00:00:15,580
+This made-up quotation is a 5 kVA
 
 10
-00:00:14,470 --> 00:00:16,690
+00:00:15,590 --> 00:00:18,290
 inverter, two batteries and two panels,
 
 11
-00:00:16,700 --> 00:00:19,250
+00:00:18,300 --> 00:00:20,370
 for a family house in Lagos.
 
 12
@@ -67,19 +67,19 @@ the panels make 3.2 kWh a day.
 The house needs 10.7.
 
 18
-00:00:37,450 --> 00:00:38,740
+00:00:37,450 --> 00:00:38,980
 Then it shows what would make the
 
 19
-00:00:38,750 --> 00:00:40,430
-quote work, and what that adds to
+00:00:38,990 --> 00:00:41,010
+quotation work, and what that adds to
 
 20
-00:00:40,440 --> 00:00:41,980
+00:00:41,020 --> 00:00:43,020
 the price, and the questions to send
 
 21
-00:00:41,990 --> 00:00:43,270
+00:00:43,030 --> 00:00:44,310
 the installer.
 
 22
@@ -107,20 +107,20 @@ from those numbers: still don't pay yet.
 A fixed rules engine does every sum,
 
 28
-00:01:02,450 --> 00:01:04,540
+00:01:02,450 --> 00:01:04,380
 with NASA sunlight data for the 36
 
 29
-00:01:04,550 --> 00:01:06,260
+00:01:04,390 --> 00:01:06,020
 state capitals and Abuja.
 
 30
-00:01:06,270 --> 00:01:08,500
+00:01:06,030 --> 00:01:07,850
 Show the numbers opens each one.
 
 31
-00:01:08,510 --> 00:01:10,750
-Same quote, same answer.
+00:01:07,860 --> 00:01:10,430
+Same quotation, same answer.
 
 32
 00:01:13,450 --> 00:01:15,150
@@ -157,3 +157,19 @@ The verdict and the installer questions also
 40
 00:01:33,290 --> 00:01:35,210
 come in Nigerian Pidgin.
+
+41
+00:01:38,550 --> 00:01:41,010
+Next: real quote photos from installers in
+
+42
+00:01:41,020 --> 00:01:41,620
+Lagos and Abuja,
+
+43
+00:01:41,510 --> 00:01:43,880
+and native speakers checking the Pidgin,
+
+44
+00:01:43,890 --> 00:01:46,370
+Hausa, Yoruba and Igbo text.

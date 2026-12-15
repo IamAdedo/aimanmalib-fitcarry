@@ -99,3 +99,63 @@ describe("demo film scenes added for the final cut match the live captures and t
     expect(line("sebenar")).toContain(`${words[count(verdicts.check_before_you_pay)]!.toLowerCase()} ${verdicts.check_before_you_pay.toLowerCase()}`);
   });
 });
+
+describe("demo film v3: words the voice says, the What's next scene and the length", () => {
+  const raw = JSON.parse(readFileSync(join(root, "video/skrip.json"), "utf8")) as { baris: { id: string; sari: string; baca?: string }[] };
+  const timing = JSON.parse(readFileSync(join(root, "video/filem.json"), "utf8")) as {
+    tempoh: number; suara: { id: string; mula: number }[];
+    peta: { lonMin: number; lonMax: number; latMin: number; latMax: number; pxPerDegree: number; pins: string[] };
+  };
+  const { cities } = JSON.parse(readFileSync(join(root, "data/cities.json"), "utf8")) as { cities: { id: string; name: string; lat: number; lon: number }[] };
+  const description = readFileSync(join(root, "docs/launch/description.md"), "utf8");
+
+  it("the voice is heard saying the caption's words for the quotation and the name, take by take", () => {
+    const heard = JSON.parse(readFileSync(join(root, "video/dengar.json"), "utf8")) as { model: string; lines: { id: string; sha256: string; heard: string }[] };
+    const takes = JSON.parse(readFileSync(join(root, "video/JANA.json"), "utf8")).suara.baris as { id: string; sha256: string }[];
+    expect(heard.model).toContain("large-v3");
+    const words = (t: string) => t.toLowerCase().match(/\b(quotes?|quotation|fitcarry|fit carry)\b/g)?.map((w) => w.replace(" ", "")) ?? [];
+    for (const b of raw.baris) {
+      const h = heard.lines.find((l) => l.id === b.id);
+      expect(h, b.id).toBeDefined();
+      expect(h!.sha256, b.id).toBe(takes.find((t) => t.id === b.id)?.sha256);
+      expect(words(h!.heard), b.id).toEqual(words(b.sari));
+      expect(h!.heard, b.id).not.toMatch(/\b(coat|code|quad)\b|feed carry/i);
+    }
+  });
+
+  it("the What's next line says what the write-up says is next, and each language has a messages file", () => {
+    const next = line("next");
+    const plan = description.slice(description.indexOf("What's next"));
+    expect(plan).toContain("installers in Lagos and Abuja");
+    expect(next).toContain("installers in Lagos and Abuja");
+    for (const lang of ["Pidgin", "Hausa", "Yoruba", "Igbo"]) {
+      expect(next).toContain(lang);
+      expect(plan).toContain(lang);
+    }
+    for (const code of ["pcm", "ha", "yo", "ig"]) expect(readdirSync(join(root, "messages"))).toContain(`${code}.json`);
+  });
+
+  it("the dot map holds one dot per place, placed by latitude and longitude, with the pins named", () => {
+    const circles = [...film.matchAll(/<circle class="(dot|pin)" data-id="([a-z-]+)" cx="(\d+)" cy="(\d+)"/g)];
+    expect(circles).toHaveLength(cities.length);
+    const p = timing.peta;
+    for (const [, kind, id, cx, cy] of circles) {
+      const c = cities.find((x) => x.id === id)!;
+      expect(Number(cx)).toBe(Math.round((c.lon - p.lonMin) * p.pxPerDegree));
+      expect(Number(cy)).toBe(Math.round((p.latMax - c.lat) * p.pxPerDegree));
+      expect(kind).toBe(p.pins.includes(id!) ? "pin" : "dot");
+      if (kind === "pin") expect(film).toContain(`>${c.name}</text>`);
+    }
+  });
+
+  it("the film is at most 115 s, every voice line starts inside it, and the real quote rows land within a second", () => {
+    expect(timing.tempoh).toBeLessThanOrEqual(115);
+    expect(raw.baris.map((b) => b.id).sort()).toEqual(timing.suara.map((s) => s.id).sort());
+    for (const s of timing.suara) expect(s.mula).toBeLessThan(timing.tempoh - 2);
+    const sceneStart = Number(film.match(/id="s-sebenar"[^>]*data-start="([\d.]+)"/)![1]);
+    const [, first, step] = film.match(/"#seb-q4"\].forEach[^\n]*\}, ([\d.]+) \+ i \* ([\d.]+)\)\);/)!.map(Number);
+    expect(first! + 4 * step! - sceneStart).toBeLessThanOrEqual(1);
+    const ends = [...film.matchAll(/class="clip scene[^"]*" data-start="([\d.]+)" data-duration="([\d.]+)"/g)].map((m) => Number(m[1]) + Number(m[2]));
+    expect(Math.max(...ends)).toBeCloseTo(timing.tempoh, 5);
+  });
+});

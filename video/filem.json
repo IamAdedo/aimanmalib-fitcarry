@@ -1,6 +1,6 @@
 {
  "_nota": "Film values you can change without touching code: length, start second of each voice line, caption limits, {{key}} texts. After a change: the video kit `bina <repo> --semak-sahaja`, then bash video/render-jauh.sh",
- "tempoh": 105,
+ "tempoh": 112.5,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -45,8 +45,12 @@
    "mula": 90.0
   },
   {
+   "id": "next",
+   "mula": 98.6
+  },
+  {
    "id": "tutup",
-   "mula": 99.0
+   "mula": 107.4
   }
  ],
  "teks": {
@@ -56,5 +60,18 @@
   "acara": "Zura Hack: Beta Edition",
   "tag": "#zurahack @zura_hack",
   "label_ai": ""
+ },
+ "peta": {
+  "_nota": "Dot map of the What's next scene (video/places.mjs): one dot per place in data/cities.json, pins = city ids.",
+  "lonMin": 3.0,
+  "lonMax": 13.6,
+  "latMin": 4.4,
+  "latMax": 13.4,
+  "pxPerDegree": 76,
+  "pins": [
+   "lagos",
+   "abuja"
+  ],
+  "legend": "Each dot is a place FitCarry has NASA sunlight data for"
  }
 }
