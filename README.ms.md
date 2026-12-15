@@ -76,6 +76,7 @@ Setiap angka yang enjin pakai ada dalam fail data bersama halaman asalnya dan ta
 
 - **Kes emas:** 37 sebut harga dalam [`tests/golden/`](tests/golden/), setiap satu dengan angka jangkaan yang dikira tangan atau dengan kalkulator berasingan, bukan dengan menjalankan enjin. [`tests/golden.test.ts`](tests/golden.test.ts) membandingkan enjin dengan setiap satu.
 - **Ujian unit** (Vitest) meliputi enjin, fail config, sampel, teks bahasa Inggeris, Melayu, Pidgin, Hausa, Yoruba dan Igbo, dan teks penyertaan.
+- **CI awam:** <a href="https://github.com/aimanmalib/fitcarry/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/fitcarry/actions/workflows/ci.yml/badge.svg" alt="CI"></a> GitHub Actions menjalankan lint, semakan jenis dan setiap ujian unit pada setiap push dan pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), tanpa sebarang kunci atau token. Perubahan disenaraikan dalam [`CHANGELOG.md`](CHANGELOG.md).
 - **Ujian pelayar** (Playwright) menjalankan setiap aliran pada WebKit sebagai iPhone 13 dan Chromium pada 1440 px, termasuk setiap sampel dari halaman utama dan dari langkah 1, dan memastikan tiada halaman menatal ke sisi.
 
 ## Jalankan di komputer sendiri
