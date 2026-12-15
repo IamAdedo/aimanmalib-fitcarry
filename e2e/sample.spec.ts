@@ -105,3 +105,14 @@ test("a sample and the step buttons answer while the server is slow", async ({ p
   await expect(page.getByRole("heading", { level: 1 })).toContainText(verdictText[other.verdict]!);
   await expect(page).toHaveURL(/\?step=result$/);
 });
+
+test("a sample from step 1 opened with ctrl or cmd leaves this page where it was", async ({ page, context }) => {
+  const sample = samples[0]!;
+  await page.goto("/check?step=items");
+  await expect(page.locator(".flow")).toHaveAttribute("data-ready", "yes");
+  const opened = context.waitForEvent("page", { timeout: 5_000 }).catch(() => null);
+  await page.locator(`a[data-sample="${sample.id}"]`).click({ modifiers: ["ControlOrMeta"] });
+  await opened.then((p) => p?.close());
+  await expect(page).toHaveURL(/\/check\?step=items$/);
+  await expect(page.locator(`a[data-sample="${sample.id}"]`)).toBeVisible();
+});
