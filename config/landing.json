@@ -7,7 +7,7 @@
     "_webpDoc": "webp: smaller copies of each picture, made by scripts/landing-webp.ts (npm run shots:webp; readme-shots.ts runs it too) next to the PNG as <name>-<width>.webp. widths = the copies, sizes = how wide the picture shows so the browser can choose, quality = WebP quality. The PNG stays as the fallback; data/landing-webp.json records the PNG each copy came from and a test fails when they no longer match.",
     "locales": ["en", "ms", "pcm"],
     "phone": { "file": "/landing/result-phone-{locale}.png", "dark": "/landing/result-phone-{locale}-dark.png", "width": 780, "height": 1328,
-      "webp": { "widths": [480, 780], "sizes": "(min-width: 434px) 304px, 70vw", "quality": 82 } },
+      "webp": { "widths": [480, 600, 780], "sizes": "(min-width: 434px) 304px, 70vw", "quality": 82 } },
     "desktop": { "file": "/landing/result-desktop-{locale}.png", "dark": "/landing/result-desktop-{locale}-dark.png", "width": 1280, "height": 860,
       "webp": { "widths": [800, 1280], "sizes": "(min-width: 1100px) 760px, 100vw", "quality": 82 } }
   },
