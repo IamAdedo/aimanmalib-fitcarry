@@ -1,0 +1,234 @@
+{
+  "_doc": "Lighthouse mobile (default phone profile, simulated slow 4G and 4x CPU) against the live site on a Depot sandbox (2 vCPU), not the shared host, after ADR 0046 sent the sample result from the server. Three runs per page; the sample page's run 3 stopped with Lighthouse's own NO_NAVSTART trace error and was run again (runs 4 and 5), and the median is taken over its valid runs. Summary of the full reports.",
+  "_categories": "Worst page median per category across the measured pages, in the Lighthouse report shape (categories.<id>.score).",
+  "categories": {
+    "performance": {
+      "score": 0.98
+    },
+    "accessibility": {
+      "score": 1.0
+    },
+    "best-practices": {
+      "score": 1.0
+    },
+    "seo": {
+      "score": 0.63
+    }
+  },
+  "deploy": "f2147a6-202612161445",
+  "lighthouse": "13.8.0",
+  "date": "2026-12-16",
+  "pages": {
+    "check-sample-a": {
+      "runs": [
+        {
+          "run": 1,
+          "url": "https://fitcarry.sasateguh.com/check?sample=a",
+          "benchmarkIndex": 4595,
+          "scores": {
+            "performance": 0.99,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "lcpMs": 1611,
+          "fcpMs": 1611,
+          "tbtMs": 14,
+          "cls": 0,
+          "lcpElement": "div.result__grid > section.result__cards > article.card > p.card__text",
+          "renderDelayMs": 836
+        },
+        {
+          "run": 2,
+          "url": "https://fitcarry.sasateguh.com/check?sample=a",
+          "benchmarkIndex": 4491.5,
+          "scores": {
+            "performance": 0.98,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "lcpMs": 1663,
+          "fcpMs": 1663,
+          "tbtMs": 14,
+          "cls": 0,
+          "lcpElement": "div.result__grid > section.result__cards > article.card > p.card__text",
+          "renderDelayMs": 884
+        },
+        {
+          "run": 3,
+          "url": "https://fitcarry.sasateguh.com/check?sample=a",
+          "error": "NO_NAVSTART"
+        },
+        {
+          "run": 4,
+          "url": "https://fitcarry.sasateguh.com/check?sample=a",
+          "benchmarkIndex": 4567,
+          "scores": {
+            "performance": 0.98,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "lcpMs": 1645,
+          "fcpMs": 1645,
+          "tbtMs": 14,
+          "cls": 0,
+          "lcpElement": "div.result__grid > section.result__cards > article.card > p.card__text",
+          "renderDelayMs": 841
+        },
+        {
+          "run": 5,
+          "url": "https://fitcarry.sasateguh.com/check?sample=a",
+          "benchmarkIndex": 4441,
+          "scores": {
+            "performance": 0.99,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "lcpMs": 1590,
+          "fcpMs": 1590,
+          "tbtMs": 10,
+          "cls": 0,
+          "lcpElement": "div.result__grid > section.result__cards > article.card > p.card__text",
+          "renderDelayMs": 768
+        }
+      ],
+      "median": {
+        "performance": 0.985,
+        "accessibility": 1.0,
+        "bestPractices": 1.0,
+        "seo": 0.63,
+        "lcpMs": 1628,
+        "validRuns": 4
+      }
+    },
+    "home": {
+      "runs": [
+        {
+          "run": 1,
+          "url": "https://fitcarry.sasateguh.com/",
+          "benchmarkIndex": 4624,
+          "scores": {
+            "performance": 0.98,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.66
+          },
+          "lcpMs": 2116,
+          "fcpMs": 1666,
+          "tbtMs": 10,
+          "cls": 0,
+          "lcpElement": "figure.stage > div.device > picture.device__picture > img.device__screen",
+          "renderDelayMs": 51
+        },
+        {
+          "run": 2,
+          "url": "https://fitcarry.sasateguh.com/",
+          "benchmarkIndex": 4614.5,
+          "scores": {
+            "performance": 0.98,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.66
+          },
+          "lcpMs": 2105,
+          "fcpMs": 1655,
+          "tbtMs": 18,
+          "cls": 0,
+          "lcpElement": "figure.stage > div.device > picture.device__picture > img.device__screen",
+          "renderDelayMs": 33
+        },
+        {
+          "run": 3,
+          "url": "https://fitcarry.sasateguh.com/",
+          "benchmarkIndex": 4452,
+          "scores": {
+            "performance": 0.98,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.66
+          },
+          "lcpMs": 2085,
+          "fcpMs": 1635,
+          "tbtMs": 14,
+          "cls": 0,
+          "lcpElement": "figure.stage > div.device > picture.device__picture > img.device__screen",
+          "renderDelayMs": 29
+        }
+      ],
+      "median": {
+        "performance": 0.98,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.66,
+        "lcpMs": 2105,
+        "validRuns": 3
+      }
+    },
+    "how-it-works": {
+      "runs": [
+        {
+          "run": 1,
+          "url": "https://fitcarry.sasateguh.com/how-it-works",
+          "benchmarkIndex": 4398,
+          "scores": {
+            "performance": 0.99,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "lcpMs": 1666,
+          "fcpMs": 1666,
+          "tbtMs": 10,
+          "cls": 0,
+          "lcpElement": "main > section.story__top > figure.sky > figcaption.sky__caption",
+          "renderDelayMs": 770
+        },
+        {
+          "run": 2,
+          "url": "https://fitcarry.sasateguh.com/how-it-works",
+          "benchmarkIndex": 4578,
+          "scores": {
+            "performance": 0.99,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "lcpMs": 1624,
+          "fcpMs": 1624,
+          "tbtMs": 13,
+          "cls": 0,
+          "lcpElement": "main > section.story__top > figure.sky > figcaption.sky__caption",
+          "renderDelayMs": 845
+        },
+        {
+          "run": 3,
+          "url": "https://fitcarry.sasateguh.com/how-it-works",
+          "benchmarkIndex": 4436,
+          "scores": {
+            "performance": 0.99,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "lcpMs": 1632,
+          "fcpMs": 1632,
+          "tbtMs": 12,
+          "cls": 0,
+          "lcpElement": "main > section.story__top > figure.sky > figcaption.sky__caption",
+          "renderDelayMs": 839
+        }
+      ],
+      "median": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.63,
+        "lcpMs": 1632,
+        "validRuns": 3
+      }
+    }
+  }
+}
