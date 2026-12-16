@@ -13,7 +13,7 @@ FitCarry menjalankan 11 semakan ke atas sebut harga, memakai cahaya matahari bul
 
 <p align="center"><img src="docs/media/result-desktop.png" width="640" alt="Keputusan FitCarry bagi sebut harga rekaan di Lagos dalam pelayar desktop: Don't pay yet, bateri malam kira-kira 5.1 daripada 12 jam"> <img src="docs/media/result-phone.png" width="200" alt="Keputusan yang sama pada iPhone 13"></p>
 
-Dibina untuk **Zura Hack: Beta Edition**, trek AI and agents. Kedua-dua gambar ialah laman hidup, dibuka pada sampel rekaan A (paparan bahasa Inggeris).
+Dibina untuk **Zura Hack: Beta Edition**, trek AI and agents. Dibina seorang diri oleh Aiman semasa Zura Hack (7 hingga 20 Dis 2026). Repo dicipta pada 9 Dis. Kedua-dua gambar ialah laman hidup, dibuka pada sampel rekaan A (paparan bahasa Inggeris).
 
 ## Juri dalam 2 minit
 
@@ -48,6 +48,11 @@ Status paling teruk menentukan jawapan: *Nampak betul*, *Semak sebelum bayar* at
 - Cahaya matahari ialah purata bulanan jangka panjang pada grid satu darjah, jadi bumbung teduh atau tahun buruk boleh jadi lebih teruk.
 - Watt perkakas ialah angka biasa dari carta yang diterbitkan. Peti sejuk atau pam anda mungkin menarik lebih.
 - Laman ini dalam bahasa Inggeris dan Bahasa Melayu. Pidgin (beta) meliputi seluruh keputusan dan butang Ask; Ask masih menjawab dalam bahasa Inggeris. Hausa, Yoruba dan Igbo (beta) hanya meliputi keputusan, soalan untuk pemasang dan butang utama; selebihnya kekal dalam bahasa Inggeris. Belum ada penutur asli yang membacanya. Klip Listen dalam bahasa Inggeris dan Pidgin: model suara boleh membaca Hausa tetapi tidak Yoruba atau Igbo.
+
+## Apa seterusnya
+
+- Membaca foto sebut harga sebenar daripada pemasang di Lagos dan Abuja, jenis yang memang diterima keluarga melalui WhatsApp.
+- Meminta penutur asli membaca teks Pidgin, Hausa, Yoruba dan Igbo, kemudian memberi Hausa klip Listen sendiri.
 
 ## Dicuba pada sebut harga sebenar
 
