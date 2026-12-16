@@ -278,6 +278,13 @@
   font-weight: 700;
 }
 
+/* The drawing is 600 units wide and shrinks with the phone: 25 units is 15 px on an iPhone 13 and 12 px at 320 px. */
+@media (max-width: 40rem) {
+  .chart__month {
+    font-size: 25px;
+  }
+}
+
 .chart__legend {
   display: flex;
   flex-wrap: wrap;
