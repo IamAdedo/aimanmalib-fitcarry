@@ -1,4 +1,4 @@
-// Makes the WebP copies of the landing pictures (config/landing.json shots.*.webp): for every language and colour
+// Makes the WebP copies of the landing pictures (config/landing.json shots.*.webp, crops.webp): for every language and colour
 // scheme, <name>-<width>.webp next to <name>.png, and data/landing-webp.json with the sha256 of each source PNG. Also cuts
 // the quote slip of "How it works" step 1 (config/landing.json slip) from the picture "Try ours" sends.
 //   npm run shots:webp        (scripts/readme-shots.ts runs it after taking new pictures)
@@ -9,14 +9,16 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import landing from "../config/landing.json";
 
-type Shot = { file: string; dark: string; webp: { widths: number[]; quality: number } };
+type Pattern = { file: string; dark: string };
 
 /** Public paths of every landing PNG with the WebP widths made from it. */
-export function landingPngs(config = landing.shots): { png: string; widths: number[]; quality: number }[] {
-  const shots = [config.phone, config.desktop, config.quote, config.home, config.result] as Shot[];
-  return shots.flatMap((shot) =>
-    config.locales.flatMap((locale) =>
-      [shot.file, shot.dark].map((pattern) => ({ png: pattern.replace("{locale}", locale), widths: shot.webp.widths, quality: shot.webp.quality })),
+export function landingPngs(config = landing): { png: string; widths: number[]; quality: number }[] {
+  const { shots, crops } = config;
+  const phones = [shots.phone, shots.quote, shots.home, shots.result].map((shot) => ({ shot: shot as Pattern, webp: shot.webp }));
+  const parts = [crops.verdict, crops.checks, crops.year].map((shot) => ({ shot: shot as Pattern, webp: crops.webp }));
+  return [...phones, ...parts].flatMap(({ shot, webp }) =>
+    shots.locales.flatMap((locale) =>
+      [shot.file, shot.dark].map((pattern) => ({ png: pattern.replace("{locale}", locale), widths: webp.widths, quality: webp.quality })),
     ),
   );
 }

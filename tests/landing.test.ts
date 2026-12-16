@@ -14,7 +14,7 @@ import en from "../messages/en.json";
 import ms from "../messages/ms.json";
 import { loadCatalog, readIrradianceSource } from "@/check/load-catalog";
 import { extremes, landingFacts, yearsOf } from "@/landing/facts";
-import { factParams, shotKinds, shotSrc, stepKinds } from "@/landing/view";
+import { cropKinds, cropProps, cropSrc, factParams, shotKinds, shotSrc, stepKinds } from "@/landing/view";
 import { formatMessage } from "@/i18n/format";
 
 const catalog = loadCatalog();
@@ -66,7 +66,8 @@ describe("landing facts", () => {
 describe("landing copy", () => {
   const groups: [string, string[], string[]][] = [
     ["how", landing.steps, ["title", "text", "alt"]],
-    ["gets", landing.gets, ["title", "text"]],
+    ["gets", landing.gets, ["title", "text", "alt"]],
+    ["gets", landing.getsMore, ["title", "text"]],
     ["faq", landing.faq, ["q", "a"]],
   ];
 
@@ -110,6 +111,40 @@ describe("landing screenshots", () => {
         expect(png.byteLength).toBeLessThan(300 * 1024);
       }
     }
+  });
+});
+
+describe("what you get: large pieces of one result", () => {
+  const each = (check: (kind: (typeof cropKinds)[number], locale: "en" | "ms" | "pcm") => void) => {
+    for (const kind of cropKinds) for (const locale of ["en", "ms", "pcm"] as const) check(kind, locale);
+  };
+
+  it("has every picture, light and dark, at its recorded size, each copy the browser can pick under 200 KB", () => {
+    each((kind, locale) => {
+      const { picture } = cropProps(kind, locale);
+      for (const scheme of ["light", "dark"] as const) {
+        const src = cropSrc(kind, locale, scheme);
+        const png = readFileSync(join(process.cwd(), "public", src));
+        expect([png.readUInt32BE(16), png.readUInt32BE(20)], src).toEqual([picture.width, picture.height]);
+        expect(png.byteLength, src).toBeLessThan(300 * 1024);
+        for (const width of landing.crops.webp.widths)
+          expect(readFileSync(join(process.cwd(), "public", src.replace(/\.png$/, `-${width}.webp`))).byteLength, src).toBeLessThan(200 * 1024);
+      }
+    });
+  });
+
+  it("gives every numbered tab a note in each language, top to bottom and clear of each other on a 320 px phone", () => {
+    each((kind, locale) => {
+      const { picture, marks } = cropProps(kind, locale);
+      const shown = (280 / picture.width) * picture.height;
+      marks.forEach((mark, i) => {
+        const key = `landing.gets.${kind}.notes.${mark.id}`;
+        expect(formatMessage(locale, key)).not.toContain("landing.");
+        if (locale !== "en") expect(formatMessage(locale, key)).not.toBe(formatMessage("en", key));
+        expect(mark.top).toBeLessThan(100);
+        expect(((mark.top - (marks[i - 1]?.top ?? 0)) / 100) * shown, `${kind} ${locale} ${mark.id}`).toBeGreaterThanOrEqual(i ? 30 : 14);
+      });
+    });
   });
 });
 
@@ -165,7 +200,7 @@ describe("landing story order and step 1 picture", () => {
     for (const locale of ["en", "ms", "pcm"] as const) expect(formatMessage(locale, "home.subtitle").length).toBeLessThanOrEqual(32);
     const page = readFileSync(join(process.cwd(), "src/app/page.tsx"), "utf8");
     expect(page.indexOf('"home.audience"')).toBeGreaterThan(page.indexOf('"home.subtitle"'));
-    expect(landing.gets).toContain("ask");
+    expect(landing.getsMore).toContain("ask");
     for (const locale of ["en", "ms"] as const) {
       const text = formatMessage(locale, "landing.gets.ask.text", { ask: formatMessage(locale, "ask.title"), chip: formatMessage(locale, "ask.chips.ac") });
       expect(text).toContain(formatMessage(locale, "ask.chips.ac"));

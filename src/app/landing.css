@@ -122,7 +122,7 @@
 
 .hero__lead {
   margin: calc(var(--space) * 4) 0 0;
-  max-width: var(--measure);
+  max-width: var(--read);
   font-size: clamp(1rem, 1.6vw, 1.125rem);
   color: var(--ink-soft);
 }
@@ -229,7 +229,7 @@
   min-width: 0;
 }
 
-.device__picture {
+.shot {
   display: contents;
 }
 
@@ -263,29 +263,6 @@
 
 .device--phone .device__screen {
   border-radius: 0.6rem 0.6rem 2.2rem 2.2rem;
-}
-
-.device--browser {
-  overflow: hidden;
-  border: 1.5px solid var(--paper-line);
-  border-radius: 14px;
-  background: var(--color-paper);
-}
-
-.device__chrome {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  height: 32px;
-  padding-inline: 14px;
-  border-bottom: 1.5px solid var(--paper-line);
-}
-
-.device__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--paper-line);
 }
 
 /* The paper sheet. */
@@ -360,6 +337,10 @@
   font-weight: 700;
 }
 
+.paper .listen__text {
+  max-width: var(--read);
+}
+
 /* How it works: a real three-step sequence, so the steps carry their numbers. */
 .how-steps {
   display: grid;
@@ -432,32 +413,99 @@
   color: var(--paper-ink-soft);
 }
 
-/* What you get: the laptop result beside what each part means. */
+/* What you get: three large pieces of one result. The tall check card stands beside the verdict and the year chart. */
 .gets {
   display: grid;
-  gap: calc(var(--space) * 5);
+  gap: calc(var(--space) * 8) calc(var(--space) * 7);
   margin-top: calc(var(--space) * 5);
-  align-items: start;
 }
 
-.gets__list {
-  display: grid;
-  gap: calc(var(--space) * 3);
+.gets__part {
+  min-width: 0;
+}
+
+.gets__title {
   margin: 0;
-}
-
-.gets__item dt {
   font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
-.gets__item dd {
-  margin: calc(var(--space) * 0.75) 0 0;
+.gets__text {
+  margin: var(--space) 0 0;
   max-width: var(--read);
   font-size: 1.0625rem;
   color: var(--paper-ink-soft);
+}
+
+.gets__shot {
+  position: relative;
+  margin-top: calc(var(--space) * 3);
+}
+
+.gets__picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The chart has no edge of its own on the result page; the line makes it a piece of paper with a side for the tabs. */
+.gets__part--year .gets__picture {
+  border: 1.5px solid var(--paper-line);
+  border-radius: 14px;
+}
+
+/* An index tab: the same shape on the picture's edge and in front of its note. */
+.tab {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px 14px 14px 4px;
+  background: var(--color-sun);
+  color: var(--on-sun);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Half on the picture's margin, half out of it: it never covers a word, and stays inside the page gutter at 320 px. */
+.gets__tab {
+  position: absolute;
+  right: -15px;
+  margin-top: -14px;
+}
+
+.gets__notes {
+  display: grid;
+  gap: calc(var(--space) * 1.25);
+  margin: calc(var(--space) * 2.5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gets__notes li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: calc(var(--space) * 1.5);
+}
+
+.gets__notes p {
+  margin: 0;
+  padding-top: 1px;
+  max-width: var(--read);
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.gets__more {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  align-content: start;
 }
 
 /* Why it matters: a short ledger, each figure with its source, ruled like the lines of a quote. */
@@ -636,6 +684,24 @@
     width: 100%;
   }
 
+  .gets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+  }
+
+  /* Left: verdict, year. Right: the tall check card, then the two parts told in words. */
+  .gets__part--checks {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  .gets__part--year {
+    grid-area: 2 / 1 / span 2;
+  }
+
+  .gets__more {
+    grid-area: 3 / 2;
+  }
+
   .ledger__row {
     grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
     align-items: baseline;
@@ -683,9 +749,6 @@
     margin-top: calc(var(--space) * 4);
   }
 
-  .gets {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

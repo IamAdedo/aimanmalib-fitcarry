@@ -1,0 +1,155 @@
+{
+  "_doc": "Written by scripts/readme-shots.ts; do not edit. The size of each 'What you get' picture and how far down its numbered tabs sit, in percent of its height.",
+  "crops": {
+    "/landing/crop-verdict-en.png": {
+      "width": 1170,
+      "height": 702,
+      "marks": {
+        "answer": 47,
+        "reason": 67.5
+      }
+    },
+    "/landing/crop-checks-en.png": {
+      "width": 1074,
+      "height": 1401,
+      "marks": {
+        "numbers": 14.3,
+        "formula": 37.5,
+        "source": 68.9
+      }
+    },
+    "/landing/crop-year-en.png": {
+      "width": 1170,
+      "height": 1032,
+      "marks": {
+        "need": 38.2,
+        "dull": 79.1
+      }
+    },
+    "/landing/crop-verdict-en-dark.png": {
+      "width": 1170,
+      "height": 702,
+      "marks": {
+        "answer": 47,
+        "reason": 67.5
+      }
+    },
+    "/landing/crop-checks-en-dark.png": {
+      "width": 1074,
+      "height": 1401,
+      "marks": {
+        "numbers": 14.3,
+        "formula": 37.5,
+        "source": 68.9
+      }
+    },
+    "/landing/crop-year-en-dark.png": {
+      "width": 1170,
+      "height": 1032,
+      "marks": {
+        "need": 38.2,
+        "dull": 79.1
+      }
+    },
+    "/landing/crop-verdict-ms.png": {
+      "width": 1170,
+      "height": 912,
+      "marks": {
+        "answer": 50.6,
+        "reason": 66.4
+      }
+    },
+    "/landing/crop-checks-ms.png": {
+      "width": 1074,
+      "height": 1539,
+      "marks": {
+        "numbers": 13,
+        "formula": 39,
+        "source": 67.6
+      }
+    },
+    "/landing/crop-year-ms.png": {
+      "width": 1170,
+      "height": 1128,
+      "marks": {
+        "need": 35,
+        "dull": 80.7
+      }
+    },
+    "/landing/crop-verdict-ms-dark.png": {
+      "width": 1170,
+      "height": 912,
+      "marks": {
+        "answer": 50.6,
+        "reason": 66.4
+      }
+    },
+    "/landing/crop-checks-ms-dark.png": {
+      "width": 1074,
+      "height": 1539,
+      "marks": {
+        "numbers": 13,
+        "formula": 39,
+        "source": 67.6
+      }
+    },
+    "/landing/crop-year-ms-dark.png": {
+      "width": 1170,
+      "height": 1128,
+      "marks": {
+        "need": 35,
+        "dull": 80.7
+      }
+    },
+    "/landing/crop-verdict-pcm.png": {
+      "width": 1170,
+      "height": 702,
+      "marks": {
+        "answer": 47,
+        "reason": 67.5
+      }
+    },
+    "/landing/crop-checks-pcm.png": {
+      "width": 1074,
+      "height": 1401,
+      "marks": {
+        "numbers": 14.3,
+        "formula": 37.5,
+        "source": 68.9
+      }
+    },
+    "/landing/crop-year-pcm.png": {
+      "width": 1170,
+      "height": 1125,
+      "marks": {
+        "need": 35,
+        "dull": 80.8
+      }
+    },
+    "/landing/crop-verdict-pcm-dark.png": {
+      "width": 1170,
+      "height": 702,
+      "marks": {
+        "answer": 47,
+        "reason": 67.5
+      }
+    },
+    "/landing/crop-checks-pcm-dark.png": {
+      "width": 1074,
+      "height": 1401,
+      "marks": {
+        "numbers": 14.3,
+        "formula": 37.5,
+        "source": 68.9
+      }
+    },
+    "/landing/crop-year-pcm-dark.png": {
+      "width": 1170,
+      "height": 1125,
+      "marks": {
+        "need": 35,
+        "dull": 80.8
+      }
+    }
+  }
+}

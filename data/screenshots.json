@@ -1,7 +1,7 @@
 {
   "_doc": "Written by scripts/readme-shots.ts; do not edit. The deploy the landing and README pictures were taken from, and the sha256 of the font and colour files at that commit.",
-  "commit": "1b4426d",
-  "takenAt": "2026-12-16T16:55:43.604Z",
+  "commit": "efaeaaf",
+  "takenAt": "2026-12-16T18:08:59.428Z",
   "inputs": {
     "config/brand.json": "3571d12174b8a21056fc51b09231c3e781a04b271fb4705f706ea17fe15d9a0f",
     "src/app/fonts.ts": "978f1d5c94b645f486e719a092bc8b8420ce852b68802eb892256e963af983e6"
@@ -9,17 +9,11 @@
   "pictures": [
     "docs/media/result-desktop.png",
     "docs/media/result-phone.png",
-    "public/landing/result-desktop-en.png",
     "public/landing/result-phone-en.png",
-    "public/landing/result-desktop-en-dark.png",
     "public/landing/result-phone-en-dark.png",
-    "public/landing/result-desktop-ms.png",
     "public/landing/result-phone-ms.png",
-    "public/landing/result-desktop-ms-dark.png",
     "public/landing/result-phone-ms-dark.png",
-    "public/landing/result-desktop-pcm.png",
     "public/landing/result-phone-pcm.png",
-    "public/landing/result-desktop-pcm-dark.png",
     "public/landing/result-phone-pcm-dark.png",
     "public/landing/step-quote-en.png",
     "public/landing/step-home-en.png",
@@ -38,6 +32,24 @@
     "public/landing/step-result-pcm.png",
     "public/landing/step-quote-pcm-dark.png",
     "public/landing/step-home-pcm-dark.png",
-    "public/landing/step-result-pcm-dark.png"
+    "public/landing/step-result-pcm-dark.png",
+    "public/landing/crop-verdict-en.png",
+    "public/landing/crop-checks-en.png",
+    "public/landing/crop-year-en.png",
+    "public/landing/crop-verdict-en-dark.png",
+    "public/landing/crop-checks-en-dark.png",
+    "public/landing/crop-year-en-dark.png",
+    "public/landing/crop-verdict-ms.png",
+    "public/landing/crop-checks-ms.png",
+    "public/landing/crop-year-ms.png",
+    "public/landing/crop-verdict-ms-dark.png",
+    "public/landing/crop-checks-ms-dark.png",
+    "public/landing/crop-year-ms-dark.png",
+    "public/landing/crop-verdict-pcm.png",
+    "public/landing/crop-checks-pcm.png",
+    "public/landing/crop-year-pcm.png",
+    "public/landing/crop-verdict-pcm-dark.png",
+    "public/landing/crop-checks-pcm-dark.png",
+    "public/landing/crop-year-pcm-dark.png"
   ]
 }

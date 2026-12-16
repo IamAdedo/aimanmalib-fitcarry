@@ -479,18 +479,33 @@
     "gets": {
       "title": "Apa yang anda dapat",
       "lead": "Satu jawapan yang boleh dibaca sekali pandang, kemudian kiraan di sebaliknya.",
-      "browserAlt": "FitCarry pada komputer riba: keputusan untuk contoh rekaan A, dengan kad semakan di sebelah carta setahun.",
       "verdict": {
         "title": "Keputusan dalam satu baris",
-        "text": "Jalur di atas menyatakan sama ada perlu bayar, dan sebab utamanya dalam satu ayat."
+        "text": "Jalur di atas keputusan menyatakan sama ada perlu bayar, dan sebabnya, sebelum yang lain.",
+        "alt": "Jawapan FitCarry untuk contoh rekaan A, dalam jalur merah: Jangan bayar dulu. Bateri malam: 2.2 kWh boleh guna untuk 5 kWh penggunaan malam, kira-kira 5.1 daripada 12 jam.",
+        "notes": {
+          "answer": "Jawapannya, dalam perkataan. Warna hanya mengulanginya.",
+          "reason": "Semakan yang menentukannya, dengan nombor dari sebut harga dan rumah ini."
+        }
       },
       "checks": {
         "title": "Sehingga 11 semakan bersama kiraannya",
-        "text": "Dari saiz inverter hingga jam bateri pada waktu malam. Buka {how} pada mana-mana kad untuk melihat formula, nombor anda dan sumbernya."
+        "text": "Dari saiz inverter hingga jam bateri pada waktu malam. Buka {how} pada mana-mana kad untuk melihat formula, nombor anda dan sumbernya.",
+        "alt": "Semakan bateri malam, bertanda Tidak cukup, dengan Cara kami menyemak dibuka: formula, kemudian dari mana watt peralatan dan hadnya datang.",
+        "notes": {
+          "numbers": "Apa yang bateri beri, apa yang malam guna, dan berapa lama ia tahan.",
+          "formula": "Kiraannya, supaya anda atau pemasang boleh mengira semula.",
+          "source": "Dari mana watt dan had itu datang."
+        }
       },
       "year": {
         "title": "Matahari anda, bulan demi bulan",
-        "text": "Apa yang panel hasilkan setiap bulan berbanding apa yang rumah anda guna, dengan bulan paling suram dinamakan. {table} menukar carta menjadi jadual."
+        "text": "Apa yang panel hasilkan setiap bulan berbanding apa yang rumah anda guna, dengan bulan paling suram dinamakan. {table} menukar carta menjadi jadual.",
+        "alt": "Carta setahun untuk contoh A: dua belas bar, semuanya di bawah garis putus-putus pada 10.7 kWh sehari, dengan Julai dinamakan bulan paling suram.",
+        "notes": {
+          "need": "Apa yang rumah ini guna sehari. Dalam sebut harga ini setiap bar tidak sampai ke garis itu.",
+          "dull": "Bulan yang paling kurang matahari. Panel mesti menampung rumah pada bulan itu juga."
+        }
       },
       "fix": {
         "title": "Apa perlu diubah, apa perlu ditanya",
