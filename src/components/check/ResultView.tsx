@@ -136,7 +136,9 @@ export function ResultView({
       </section>
 
       <div className="result__grid">
-        <section className="result__cards" aria-label={t("check.result.cards")}>
+        <section className="result__cards" aria-labelledby="cards-title">
+          {/* Named for screen readers so the card titles (h3) sit under an h2, not straight under the verdict's h1. */}
+          <h2 id="cards-title" className="sr-only">{t("check.result.cards")}</h2>
           {cards.map((c) => (
             <Card key={c.id} card={c} t={t} sources={cardSources[c.id] ?? []} />
           ))}

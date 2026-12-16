@@ -5,7 +5,7 @@ import Link from "next/link";
 import { DeviceFrame } from "@/components/landing/DeviceFrame";
 import { Icon } from "@/components/Icon";
 import type { LandingFacts } from "@/landing/facts";
-import { factParams, landingConfig, shotSrc } from "@/landing/view";
+import { factParams, landingConfig, shotSrc, shotWebp } from "@/landing/view";
 import type { Locale } from "@/config/site";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
@@ -56,7 +56,7 @@ export function WhatYouGet({ t, locale }: { t: T; locale: Locale }) {
       <h2 className="chapter__title" id="what-title">{t("landing.gets.title")}</h2>
       <p className="chapter__lead">{t("landing.gets.lead")}</p>
       <div className="gets">
-        <DeviceFrame kind="browser" src={shotSrc("desktop", locale)} darkSrc={shotSrc("desktop", locale, "dark")} width={shot.width} height={shot.height} alt={t("landing.gets.browserAlt")} />
+        <DeviceFrame kind="browser" src={shotSrc("desktop", locale)} darkSrc={shotSrc("desktop", locale, "dark")} webp={shotWebp("desktop", locale)} darkWebp={shotWebp("desktop", locale, "dark")} width={shot.width} height={shot.height} alt={t("landing.gets.browserAlt")} />
         <dl className="gets__list">
           {landingConfig.gets.map((id) => (
             <div className="gets__item" key={id}>
