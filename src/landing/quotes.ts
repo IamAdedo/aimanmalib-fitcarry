@@ -79,3 +79,11 @@ export function quoteTally(cards: readonly QuoteCard[]): QuoteTally[] {
     })
     .filter((x) => x.count > 0);
 }
+
+/** The section title as a full sentence for this many quotes (landing.quotes.titleByCount, "We checked five real
+ *  quotes"), or the digits template when the catalog has no sentence for that count, so it still follows the data. */
+export function quotesTitle(locale: Locale, count: number): string {
+  const key = `landing.quotes.titleByCount.${count}`;
+  const title = formatMessage(locale, key);
+  return title === key ? formatMessage(locale, "landing.quotes.title", { count }) : title;
+}

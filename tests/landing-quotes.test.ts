@@ -14,7 +14,7 @@ import { cardViews, leadCard, toneOf } from "@/check/present";
 import { loadRealQuotes, realQuoteDraft, realQuoteFiles, type RealQuote } from "@/check/real-quotes";
 import { formatNaira } from "@/i18n/display";
 import { runCheck } from "@/engine";
-import { quoteTally, realQuoteCards, type QuoteCard } from "@/landing/quotes";
+import { quoteTally, quotesTitle, realQuoteCards, type QuoteCard } from "@/landing/quotes";
 
 const root = process.cwd();
 const read = (path: string) => readFileSync(join(root, path), "utf8");
@@ -120,5 +120,20 @@ describe("We checked five real quotes", () => {
     const at = (tag: string) => page.indexOf(tag);
     expect(at("<RealQuotes")).toBeGreaterThan(at('<div className="paper">'));
     expect(at("<RealQuotes")).toBeLessThan(at("<WhyItMatters"));
+  });
+});
+
+describe("the section title", () => {
+  it("spells the number of quotes as a word in English and Malay, and falls back to digits past the catalog", () => {
+    const n = realQuoteFiles().length;
+    const sentence = (en.landing.quotes.titleByCount as Record<string, string>)[String(n)];
+    expect(quotesTitle("en", n)).toBe(sentence);
+    expect(quotesTitle("en", n)).not.toMatch(/\d/);
+    expect(quotesTitle("ms", n)).toBe((ms.landing.quotes.titleByCount as Record<string, string>)[String(n)]);
+    expect(quotesTitle("pcm", n)).toBe(sentence);
+    expect(quotesTitle("en", 5)).toBe("We checked five real quotes");
+    expect(quotesTitle("en", 1)).toBe("We checked one real quote");
+    expect(quotesTitle("en", 11)).toBe("We checked 11 real quotes");
+    expect(quotesTitle("ms", 11)).toBe("Kami menyemak 11 sebut harga sebenar");
   });
 });

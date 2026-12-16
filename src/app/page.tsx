@@ -15,7 +15,7 @@ import { pidginListen, pidginVerdict } from "@/landing/pidgin";
 import { PidginSection } from "@/components/landing/PidginSection";
 import { RealQuotes } from "@/components/landing/RealQuotes";
 import { loadRealQuotes } from "@/check/real-quotes";
-import { quoteTally, realQuoteCards, realQuotesConfig } from "@/landing/quotes";
+import { quoteTally, quotesTitle, realQuoteCards, realQuotesConfig } from "@/landing/quotes";
 import "./landing.css";
 import "./landing-pidgin.css";
 import "./landing-quotes.css";
@@ -77,7 +77,7 @@ export default async function HomePage() {
           </figure>
         </section>
         <div className="paper">
-          <RealQuotes t={t} cards={quoteCards} tally={quoteTally(quoteCards)} more={realQuotesConfig.more} />
+          <RealQuotes t={t} title={quotesTitle(locale, quoteCards.length)} cards={quoteCards} tally={quoteTally(quoteCards)} more={realQuotesConfig.more} />
           <WhyItMatters t={t} facts={facts} locale={locale} />
           <HowItWorks t={t} locale={locale} />
           <div className="chapter" id="samples">

@@ -456,6 +456,18 @@
     },
     "quotes": {
       "title": "We checked {count} real quotes",
+      "titleByCount": {
+        "1": "We checked one real quote",
+        "2": "We checked two real quotes",
+        "3": "We checked three real quotes",
+        "4": "We checked four real quotes",
+        "5": "We checked five real quotes",
+        "6": "We checked six real quotes",
+        "7": "We checked seven real quotes",
+        "8": "We checked eight real quotes",
+        "9": "We checked nine real quotes",
+        "10": "We checked ten real quotes"
+      },
       "lead": "People in Nigeria posted these home solar quotes in public. We typed each one in, line by line, and ran the same checks you get on your own quote.",
       "tally": "{count} of {total}",
       "also": "Also look at: {cards}",

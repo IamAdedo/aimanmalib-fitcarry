@@ -7,13 +7,13 @@ import type { QuoteCard, QuoteTally } from "@/landing/quotes";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
-export function RealQuotes({ t, cards, tally, more }: { t: T; cards: QuoteCard[]; tally: QuoteTally[]; more: string }) {
+export function RealQuotes({ t, title, cards, tally, more }: { t: T; title: string; cards: QuoteCard[]; tally: QuoteTally[]; more: string }) {
   if (cards.length === 0) return null;
   return (
     <section className="chapter realq" id="quotes" aria-labelledby="quotes-title">
       <div className="realq__head">
         <div>
-          <h2 className="chapter__title" id="quotes-title">{t("landing.quotes.title", { count: cards.length })}</h2>
+          <h2 className="chapter__title" id="quotes-title">{title}</h2>
           <p className="chapter__lead">{t("landing.quotes.lead")}</p>
         </div>
         <ul className="realq__tally">

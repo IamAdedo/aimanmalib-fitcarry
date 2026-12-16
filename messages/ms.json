@@ -456,6 +456,18 @@
     },
     "quotes": {
       "title": "Kami menyemak {count} sebut harga sebenar",
+      "titleByCount": {
+        "1": "Kami menyemak satu sebut harga sebenar",
+        "2": "Kami menyemak dua sebut harga sebenar",
+        "3": "Kami menyemak tiga sebut harga sebenar",
+        "4": "Kami menyemak empat sebut harga sebenar",
+        "5": "Kami menyemak lima sebut harga sebenar",
+        "6": "Kami menyemak enam sebut harga sebenar",
+        "7": "Kami menyemak tujuh sebut harga sebenar",
+        "8": "Kami menyemak lapan sebut harga sebenar",
+        "9": "Kami menyemak sembilan sebut harga sebenar",
+        "10": "Kami menyemak sepuluh sebut harga sebenar"
+      },
       "lead": "Orang di Nigeria menyiarkan sebut harga solar rumah ini secara terbuka. Kami menaip setiap satu, baris demi baris, dan menjalankan semakan yang sama seperti untuk sebut harga anda.",
       "tally": "{count} daripada {total}",
       "also": "Lihat juga: {cards}",

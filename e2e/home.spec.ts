@@ -96,7 +96,7 @@ test("landing tells the story: real result in a phone frame, both buttons, at le
   for (const id of ["how", "samples", "what", "why", "data", "faq", "limits"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
   // Evidence and problem before product: the five real quotes first (ADR 0050), then "Why it matters", then "How it works".
   const titles = await page.locator(".paper h2").allInnerTexts();
-  expect(titles[0]).toMatch(/^We checked \d+ real quotes$/);
+  expect(titles[0]).toMatch(/^We checked (\w+|\d+) real quotes?$/);
   expect(titles.indexOf(en.landing.why.title)).toBe(1);
   expect(titles.indexOf(en.landing.how.title)).toBe(2);
   await expect(page.locator(".hero__audience")).toContainText("families in Nigeria");
