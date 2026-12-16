@@ -1,5 +1,20 @@
 {
   "_doc": "Lighthouse mobile (default phone profile, simulated slow 4G and 4x CPU) against the live site, three runs per page on a Depot sandbox (2 vCPU), not the shared host: its load of 27-35 made host runs swing from 0.29 to 0.60 performance. Summary of the full reports; ADR 0045.",
+  "_categories": "Worst page median per category across the measured pages, in the Lighthouse report shape (categories.<id>.score).",
+  "categories": {
+    "performance": {
+      "score": 0.93
+    },
+    "accessibility": {
+      "score": 1
+    },
+    "best-practices": {
+      "score": 1
+    },
+    "seo": {
+      "score": 0.63
+    }
+  },
   "deploy": "9e587f6-202612161330",
   "lighthouse": "13.8.0",
   "date": "2026-12-16",
