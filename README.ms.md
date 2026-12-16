@@ -49,11 +49,6 @@ Status paling teruk menentukan jawapan: *Nampak betul*, *Semak sebelum bayar* at
 
 Ada dua atau tiga sebut harga? Tambah di bawah keputusan pertama dan FitCarry membandingkannya untuk rumah yang sama: satu baris bagi setiap sebut harga pada setiap semakan, dan berapa kos setiap satu selepas dicukupkan pada harganya sendiri. Jawapan semakan yang menentukan mana paling sesuai, bukan harga semata-mata ([ADR 0043](docs/decisions/0043-compare-quotes.md)).
 
-## Apa seterusnya
-
-- Membaca foto sebut harga sebenar daripada pemasang di Lagos dan Abuja, jenis yang memang diterima keluarga melalui WhatsApp.
-- Meminta penutur asli membaca teks Pidgin, Hausa, Yoruba dan Igbo, kemudian memberi Hausa klip Listen sendiri.
-
 ## Dicuba pada sebut harga sebenar
 
 Tiga sampel itu rekaan, jadi kami juga menaip lima sebut harga solar rumah yang dikongsi secara terbuka di Nigeria. Setiap satu dimasukkan baris demi baris seperti dalam hantaran asal; apa yang tidak disebut (bandar, jam penggunaan, grid) diisi dengan nilai lalai laman dan disenaraikan dalam [`docs/eval/real-quotes-2026-12-13.md`](docs/eval/real-quotes-2026-12-13.md) (bahasa Inggeris). Hanya pautan disimpan, tanpa nama, nombor atau gambar dari hantaran itu. [`tests/real-quotes.test.ts`](tests/real-quotes.test.ts) menjalankan semula enjin pada kelima-limanya.
@@ -76,6 +71,11 @@ Dalam kelima-limanya, panel menjana kurang pada satu hari Julai daripada yang ru
 - Cahaya matahari ialah purata bulanan jangka panjang pada grid satu darjah, jadi bumbung teduh atau tahun buruk boleh jadi lebih teruk.
 - Watt perkakas ialah angka biasa dari carta yang diterbitkan. Peti sejuk atau pam anda mungkin menarik lebih.
 - Laman ini dalam bahasa Inggeris dan Bahasa Melayu. Pidgin (beta) meliputi seluruh keputusan dan butang Ask; Ask masih menjawab dalam bahasa Inggeris. Hausa, Yoruba dan Igbo (beta) hanya meliputi keputusan, soalan untuk pemasang dan butang utama; selebihnya kekal dalam bahasa Inggeris. Belum ada penutur asli yang membacanya. Klip Listen dalam bahasa Inggeris dan Pidgin: model suara boleh membaca Hausa tetapi tidak Yoruba atau Igbo.
+
+## Apa seterusnya
+
+- Membaca foto sebut harga sebenar daripada pemasang di Lagos dan Abuja.
+- Kemudian meminta penutur asli membaca teks Pidgin, Hausa, Yoruba dan Igbo, dan memberi Hausa klip Listen sendiri.
 
 ## Data dan sumber
 

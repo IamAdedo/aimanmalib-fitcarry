@@ -96,11 +96,20 @@ describe("write-up claims match the repo", () => {
 
   it("gives the same public-quote count and verdict in the X post", () => {
     const post = section(launch("x-post.md"), "## X post");
-    expect(post).toContain(`I put ${word(quotes.length)} solar quotes that people posted in public in Nigeria through FitCarry. ${cap(word(dontPay.length))} came back ${en.verdict.dont_pay_yet}.`);
+    expect(post).toContain(`I checked ${word(quotes.length)} solar quotes people posted in public in Nigeria. ${cap(word(dontPay.length))} came back ${en.verdict.dont_pay_yet}.`);
   });
 
-  it("says what is next", () => {
-    expect(text).toMatch(/\nWhat's next\n\S/);
+  it("says what is next, in the same words as the README, which has it right after the honest limits", () => {
+    const next = text.split("\nWhat's next\n")[1]?.split("\n\n")[0] ?? "";
+    expect(next).not.toBe("");
+    const readme = readFileSync(join(root, "README.md"), "utf8");
+    const bullets = section(readme, "## What's next").split("\n").map((l) => l.replace(/^- /, "").trim());
+    expect(bullets.join(" ")).toBe(next);
+    for (const [file, limits, plans] of [["README.md", "## Honest limits", "## What's next"], ["README.ms.md", "## Had yang jujur", "## Apa seterusnya"]] as const) {
+      const heads = readFileSync(join(root, file), "utf8").split("\n").filter((l) => l.startsWith("## "));
+      expect(heads.indexOf(limits)).toBeGreaterThanOrEqual(0);
+      expect(heads.indexOf(plans), file).toBe(heads.indexOf(limits) + 1);
+    }
   });
 
   it("says which languages cover the whole site and which are partial", () => {
@@ -142,12 +151,21 @@ describe("submission form limits", () => {
     expect(launch("description.md").replace(/\r?\n/g, "\r\n").length).toBeLessThanOrEqual(4000);
   });
 
-  it("keeps the tagline about checking a quote against the house and the sunshine before paying", () => {
+  it("keeps the tagline about snapping a quote, the house and paying, with no promise to design a system", () => {
     const line = section(launch("tagline.md"), "## Tagline");
-    expect(line).not.toMatch(/type in/i);
-    expect(line).not.toMatch(/snap/i);
-    expect(line).toMatch(/^Check a home solar quote against your house/);
+    expect(line).not.toMatch(/type in|design/i);
+    expect(line).toMatch(/^Snap a solar quote, say what your house runs/);
     expect(line).toMatch(/before you pay\.$/);
+  });
+
+  it("keeps earlier wording out of the sections that are pasted", () => {
+    for (const [file, heading] of [["tagline.md", "## Tagline"], ["x-post.md", "## X post"]] as const) {
+      const text = launch(file);
+      expect(text.trimEnd().split("\n").filter((l) => l.startsWith("## ")).at(-1)).toBe("## Earlier wording (not used)");
+      const unused = section(text, "## Earlier wording (not used)");
+      expect(unused).not.toBe("");
+      expect(section(text, heading)).not.toContain(unused);
+    }
   });
 
   it("keeps the X post under 280 with links counted as 23 and tags the event", () => {

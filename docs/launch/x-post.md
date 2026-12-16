@@ -1,7 +1,7 @@
 # FitCarry: X post
 
-The entry has one public post on X with the demo video attached. It is up and stays up as it is, so the wording under
-"X post" is for a share of that post, not for a second post.
+The entry has one public post on X with the demo video attached. It is up and stays up as it is. The wording under
+"X post" goes with the newer demo video, if that is posted too.
 
 ## Posted on 15 December 2026
 
@@ -12,6 +12,12 @@ I built FitCarry for #zurahack. Snap a photo of a solar quote, tell it what your
 ```
 
 ## X post
+
+```text
+FitCarry, my #zurahack build. I checked five solar quotes people posted in public in Nigeria. Four came back Don't pay yet. Snap your quote, say what your house runs, and see if it carries your home through the night. fitcarry.sasateguh.com @zura_hack
+```
+
+## Earlier wording (not used)
 
 ```text
 I put five solar quotes that people posted in public in Nigeria through FitCarry. Four came back Don't pay yet.

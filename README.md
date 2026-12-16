@@ -49,11 +49,6 @@ The worst status sets the answer: *Looks right*, *Check before you pay* or *Don'
 
 Got two or three quotes? Add them under the first result and FitCarry compares them for the same home: one line per quote on every check, and what each would cost once it is big enough, at its own prices. The answer decides which does best, never the price alone ([ADR 0043](docs/decisions/0043-compare-quotes.md)).
 
-## What's next
-
-- Read real quote photos from installers in Lagos and Abuja, the kind families actually get on WhatsApp.
-- Have native speakers read the Pidgin, Hausa, Yoruba and Igbo text, then give Hausa its own Listen clip.
-
 ## Tried on real quotes
 
 The three samples are made up, so we also typed in five home solar quotes that people posted in public in Nigeria. Each one is entered line by line as the post gives it; anything the post leaves out (city, hours of use, grid) is filled with the site's defaults and listed in [`docs/eval/real-quotes-2026-12-13.md`](docs/eval/real-quotes-2026-12-13.md). Only the links are kept, with no names, numbers or pictures from the posts. [`tests/real-quotes.test.ts`](tests/real-quotes.test.ts) reruns the engine on all five.
@@ -76,6 +71,11 @@ In all five, the panels make less in a July day than the house uses. The quote r
 - Sunshine is a long-term monthly average on a one-degree grid, so a shaded roof or a bad year can do worse.
 - Appliance watts are typical figures from published charts. Your own fridge or pump may draw more.
 - The site is in English and Bahasa Melayu. Pidgin (beta) covers the whole result and the Ask buttons; Ask still answers in English. Hausa, Yoruba and Igbo (beta) cover only the verdict, the questions for the installer and the main buttons; the rest stays in English. No native speaker has read them yet. The Listen clip is in English and Pidgin: the voice model reads Hausa but not Yoruba or Igbo.
+
+## What's next
+
+- Read real quote photos from installers in Lagos and Abuja.
+- Then have native speakers read the Pidgin, Hausa, Yoruba and Igbo text, and give Hausa its own Listen clip.
 
 ## Data and sources
 
