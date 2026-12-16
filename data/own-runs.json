@@ -6,6 +6,7 @@
     { "from": "2026-12-14T02:55:00Z", "to": "2026-12-14T03:30:00Z", "what": "Ask FitCarry on the live site (docs/eval/ask-live-2026-12-14.md)" },
     { "from": "2026-12-14T03:55:00Z", "to": "2026-12-14T04:00:00Z", "what": "The reader on the five public quotes (docs/eval/reader-real-quotes-2026-12-14.md)" },
     { "from": "2026-12-14T23:00:00Z", "to": "2026-12-14T23:30:00Z", "what": "Walk-through of the live site" },
-    { "from": "2026-12-15T23:20:00Z", "to": "2026-12-15T23:30:00Z", "what": "Walk-through of the live site with a new made-up quote photo and one Ask question" }
+    { "from": "2026-12-15T23:20:00Z", "to": "2026-12-15T23:30:00Z", "what": "Walk-through of the live site with a new made-up quote photo and one Ask question" },
+    { "from": "2026-12-16T02:10:00Z", "to": "2026-12-16T02:25:00Z", "what": "Reader, Ask and browser tests on the live site after a deploy (docs/eval/live-check-2026-12-16.md)" }
   ]
 }
