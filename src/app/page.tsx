@@ -10,7 +10,7 @@ import { loadCatalog, readIrradianceSource } from "@/check/load-catalog";
 import { formatMessage } from "@/i18n/format";
 import { getLocale } from "@/i18n/locale";
 import { landingFacts } from "@/landing/facts";
-import { landingConfig, shotSrc } from "@/landing/view";
+import { landingConfig, shotSrc, shotWebp } from "@/landing/view";
 import "./landing.css";
 
 export default async function HomePage() {
@@ -62,7 +62,7 @@ export default async function HomePage() {
             <svg className="stage__sun" viewBox="0 0 200 200" aria-hidden="true">
               <circle cx="100" cy="100" r="100" />
             </svg>
-            <DeviceFrame kind="phone" src={shotSrc("phone", locale)} darkSrc={shotSrc("phone", locale, "dark")} width={phone.width} height={phone.height} alt={t("landing.hero.phoneAlt")} priority />
+            <DeviceFrame kind="phone" src={shotSrc("phone", locale)} darkSrc={shotSrc("phone", locale, "dark")} webp={shotWebp("phone", locale)} darkWebp={shotWebp("phone", locale, "dark")} width={phone.width} height={phone.height} alt={t("landing.hero.phoneAlt")} priority />
             <figcaption className="stage__caption">{t("landing.hero.phoneCaption")}</figcaption>
           </figure>
         </section>

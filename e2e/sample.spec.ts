@@ -116,3 +116,15 @@ test("a sample from step 1 opened with ctrl or cmd leaves this page where it was
   await expect(page).toHaveURL(/\/check\?step=items$/);
   await expect(page.locator(`a[data-sample="${sample.id}"]`)).toBeVisible();
 });
+
+// Lighthouse heading-order (ADR 0045): going down, a heading is at most one level below the one before it.
+for (const path of ["/", `/check?sample=${samples[0]!.id}`]) {
+  test(`headings on ${path} never skip a level`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    if (path !== "/") await expect(page.locator("article.card")).not.toHaveCount(0);
+    const levels = await page.locator("h1, h2, h3, h4, h5, h6").evaluateAll((els) => els.map((e) => Number(e.tagName[1])));
+    const skips = levels.flatMap((level, i) => (i > 0 && level > levels[i - 1]! + 1 ? [`h${levels[i - 1]} → h${level}`] : []));
+    expect(skips).toEqual([]);
+  });
+}

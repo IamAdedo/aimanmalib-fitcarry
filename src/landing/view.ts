@@ -16,6 +16,13 @@ export function shotSrc(kind: "phone" | "desktop", locale: Locale, scheme: "ligh
   return (scheme === "dark" ? shot.dark : shot.file).replace("{locale}", shotLocale(locale));
 }
 
+/** The WebP copies of one landing picture (config/landing.json shots.*.webp) as a srcset, with the sizes to choose by. */
+export function shotWebp(kind: "phone" | "desktop", locale: Locale, scheme: "light" | "dark" = "light"): { srcSet: string; sizes: string } {
+  const { widths, sizes } = landing.shots[kind].webp;
+  const png = shotSrc(kind, locale, scheme);
+  return { srcSet: widths.map((w) => `${png.replace(/\.png$/, `-${w}.webp`)} ${w}w`).join(", "), sizes };
+}
+
 export function factParams(facts: LandingFacts, locale: Locale) {
   const tag = localeTag(locale);
   const n = (value: number, digits: number) =>

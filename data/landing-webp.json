@@ -1,0 +1,17 @@
+{
+  "_doc": "Written by scripts/landing-webp.ts; do not edit. The sha256 of each landing PNG its WebP copies were made from.",
+  "sources": {
+    "/landing/result-phone-en.png": "51ec4344717676107486355ae10318aa7e3ad57c85f0dacb440184c3a06c654a",
+    "/landing/result-phone-en-dark.png": "966b71a1ee4251ca518ba87e38699076b7ad40c48dedfde22f742a26be854969",
+    "/landing/result-phone-ms.png": "074da4d78ba113c3fd1a078bf16b490f1a1041c31580a0ad701124b9424d71ef",
+    "/landing/result-phone-ms-dark.png": "dfa9f149268718dc368fb6877fcf973f463f9bccc6a19d8b65ff92cb007f3f41",
+    "/landing/result-phone-pcm.png": "8c0b458b68abd700b6c4372992e3c77df4baa82527c4882801b46b29112db084",
+    "/landing/result-phone-pcm-dark.png": "240e08e76151c1829f55fe2d3c212b797228bcfb342802d759b5aeec94e4a730",
+    "/landing/result-desktop-en.png": "45bbda309484af62bd9819e4d7fe86cd5e36b37de272bd5cfedd918e89f511e5",
+    "/landing/result-desktop-en-dark.png": "428d4d645fab82e258ded4635168fb5dd6eccf6ad2ca02ed0e90c35c48188318",
+    "/landing/result-desktop-ms.png": "42fdc7a10c0c2d2336e1d40865c84f26d02f70a7b7b6e2d55cd4e0bba8c8c2b0",
+    "/landing/result-desktop-ms-dark.png": "865520d9e62098e94bfd406a4c4253d2da9a52369ff9f56a78e037a6b1b96506",
+    "/landing/result-desktop-pcm.png": "42d6a72e07e9206928b625a1a6319939dc0ebc3f78e4561dd920790b3853e722",
+    "/landing/result-desktop-pcm-dark.png": "ec855bf7f9f3fda577ba0f2f5c32906b595da603545f927278412936d20447e8"
+  }
+}

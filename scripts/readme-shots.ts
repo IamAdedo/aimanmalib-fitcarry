@@ -10,6 +10,7 @@
 // after the pictures were taken, so a font or colour change cannot ship with pictures of the old look.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { makeWebp } from "./landing-webp";
 import { readFileSync, writeFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -113,3 +114,6 @@ if (!only) {
   writeFileSync(join(root, "data", "screenshots.json"), `${JSON.stringify(record, null, 2)}\n`);
   console.log(`recorded data/screenshots.json for ${after}`);
 }
+// The landing page serves WebP copies of these pictures (ADR 0045); make them from the new PNGs.
+await makeWebp(root);
+console.log("made the landing WebP copies (data/landing-webp.json)");
