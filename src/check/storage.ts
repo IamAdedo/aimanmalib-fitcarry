@@ -3,13 +3,13 @@
 import { asCompareSet, type CompareSet } from "./compare";
 import type { Draft } from "./draft";
 
-const KEY = "fitcarry.draft.v1";
+const DRAFT_SLOT = "fitcarry.draft.v1";
 /** The other quotes of a comparison; absent when there is only one. */
-const SET_KEY = "fitcarry.compare";
+const COMPARE_SLOT = "fitcarry.compare";
 
 export function readDraft(): Draft | null {
   try {
-    const raw = window.sessionStorage.getItem(KEY);
+    const raw = window.sessionStorage.getItem(DRAFT_SLOT);
     if (!raw) return null;
     const value = JSON.parse(raw) as Draft;
     return value && value.version === 1 && Array.isArray(value.items) && Array.isArray(value.loads) ? value : null;
@@ -20,7 +20,7 @@ export function readDraft(): Draft | null {
 
 export function writeDraft(draft: Draft): void {
   try {
-    window.sessionStorage.setItem(KEY, JSON.stringify(draft));
+    window.sessionStorage.setItem(DRAFT_SLOT, JSON.stringify(draft));
   } catch {
     // Private mode or a full store: the form still works, it just forgets on reload.
   }
@@ -28,7 +28,7 @@ export function writeDraft(draft: Draft): void {
 
 export function readCompareSet(): CompareSet | null {
   try {
-    return asCompareSet(JSON.parse(window.sessionStorage.getItem(SET_KEY) ?? "null"));
+    return asCompareSet(JSON.parse(window.sessionStorage.getItem(COMPARE_SLOT) ?? "null"));
   } catch {
     return null;
   }
@@ -36,8 +36,8 @@ export function readCompareSet(): CompareSet | null {
 
 export function writeCompareSet(set: CompareSet | null): void {
   try {
-    if (set) window.sessionStorage.setItem(SET_KEY, JSON.stringify(set));
-    else window.sessionStorage.removeItem(SET_KEY);
+    if (set) window.sessionStorage.setItem(COMPARE_SLOT, JSON.stringify(set));
+    else window.sessionStorage.removeItem(COMPARE_SLOT);
   } catch {
     // As above: the comparison still works until the page is reloaded.
   }
