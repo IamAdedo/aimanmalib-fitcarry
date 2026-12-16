@@ -7,6 +7,7 @@ import { loadCatalog } from "@/check/load-catalog";
 import { toEngineInput } from "@/check/draft";
 import { sampleDraft } from "@/check/samples";
 import { runCheck } from "@/engine";
+import site from "../config/site.json";
 import en from "../messages/en.json";
 import readerDocs from "../eval/extract/docs/manifest.json";
 import { loadRealQuotes, realQuoteDraft } from "./support/real-quotes";
@@ -17,6 +18,7 @@ const naira = (n: number) => Math.round(n).toLocaleString("en-US");
 const one = (n: number) => n.toFixed(1);
 const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const word = (n: number) => words[n] ?? String(n);
+const ordinal = (n: number) => ["zeroth", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"][n] ?? `${n}th`;
 const cap = (w: string) => w[0]!.toUpperCase() + w.slice(1);
 
 /** Body of a `## Heading` section, without a surrounding code fence. */
@@ -32,7 +34,7 @@ describe("write-up example matches the engine", () => {
   const sample = catalog.samples.find((s) => s.id === "a")!;
   const result = runCheck(toEngineInput(sampleDraft(sample), catalog));
   const text = launch("description.md");
-  const example = text.split("Example on the live site")[1]?.split("\n\n")[0] ?? "";
+  const example = text.split("Example (made-up quote on the live site)")[1]?.split("\n\n")[0] ?? "";
 
   it("describes sample A with its verdict and total", () => {
     expect(result.verdict).toBe("dont_pay_yet");
@@ -61,7 +63,7 @@ describe("write-up example matches the engine", () => {
   it("counts golden cases and places from the repo", () => {
     expect(text).toContain(`tested on ${readdirSync(join(root, "tests/golden")).filter((f) => f.endsWith(".json")).length} golden cases`);
     expect(catalog.cities.length).toBe(37);
-    expect(text).toContain("all 36 state capitals and Abuja");
+    expect(text).toContain(`the ${catalog.cities.length - 1} state capitals and Abuja`);
   });
 });
 
@@ -70,16 +72,44 @@ describe("write-up claims match the repo", () => {
   const text = launch("description.md");
   const sample = catalog.samples.find((s) => s.id === "a")!;
 
-  it("counts the sample quotes and the checks the engine runs", () => {
-    expect(text).toContain(`tap one of ${word(catalog.samples.length)} made-up sample quotes`);
+  it("counts the checks the engine runs", () => {
     const checks = Object.keys(runCheck(toEngineInput(sampleDraft(sample), catalog)).checks).length;
     expect(text).toContain(`up to ${checks} checks with their numbers`);
   });
 
-  it("gives the verdicts of the five public quotes as the engine answers them", () => {
-    const quotes = loadRealQuotes();
-    const dont = quotes.filter((q) => runCheck(toEngineInput(realQuoteDraft(q, q.items, q.quoteTotal), catalog)).verdict === "dont_pay_yet").length;
-    expect(text).toContain(`I also typed in ${word(quotes.length)} quotes people posted in public in Nigeria. ${cap(word(dont))} came back ${en.verdict.dont_pay_yet}.`);
+  const quotes = loadRealQuotes();
+  const answers = quotes.map((q) => runCheck(toEngineInput(realQuoteDraft(q, q.items, q.quoteTotal), catalog)));
+  const dontPay = answers.filter((r) => r.verdict === "dont_pay_yet");
+
+  it("gives the verdicts of the public quotes as the engine answers them, and where they were posted", () => {
+    const at = (site: string) => word(quotes.filter((q) => q.source.site === site).length);
+    expect(text).toContain(`I typed in ${word(quotes.length)} home solar quotes posted in public in Nigeria (${at("Nairaland")} on Nairaland, ${at("Installer's website")} on an installer's website)`);
+    expect(text).toContain(`${cap(word(dontPay.length))} came back ${en.verdict.dont_pay_yet}`);
+    const rest = answers.filter((r) => r.verdict !== "dont_pay_yet");
+    expect(rest).toHaveLength(1);
+    expect(text).toContain(`The ${ordinal(quotes.length)} was ${en.verdict[rest[0]!.verdict]}.`);
+  });
+
+  it("gives a night battery or July panels that fall short as the reason for every Don't pay yet", () => {
+    for (const r of dontPay) expect([r.checks.nightBattery.status, r.checks.panelsWorstMonth.status]).toContain("fail");
+  });
+
+  it("gives the same public-quote count and verdict in the X post", () => {
+    const post = section(launch("x-post.md"), "## X post");
+    expect(post).toContain(`I put ${word(quotes.length)} solar quotes that people posted in public in Nigeria through FitCarry. ${cap(word(dontPay.length))} came back ${en.verdict.dont_pay_yet}.`);
+  });
+
+  it("says what is next", () => {
+    expect(text).toMatch(/\nWhat's next\n\S/);
+  });
+
+  it("says which languages cover the whole site and which are partial", () => {
+    expect(site.locales.filter((l) => !site.partialLocales.includes(l)).sort()).toEqual(["en", "ms"]);
+    expect(text).toContain("English and Bahasa Melayu cover the whole site.");
+    const names: Record<string, string> = { pcm: "Pidgin", ha: "Hausa", yo: "Yoruba", ig: "Igbo" };
+    const part = section(text, "Languages").split("\n\n")[0]!;
+    for (const l of site.partialLocales) expect(part).toContain(names[l]);
+    expect(part).toContain(`All ${word(site.partialLocales.length)} are beta`);
   });
 
   it("counts the made-up test quotes the reader is scored on", () => {
@@ -109,10 +139,12 @@ describe("submission form limits", () => {
     expect(launch("description.md").replace(/\r?\n/g, "\r\n").length).toBeLessThanOrEqual(4000);
   });
 
-  it("keeps the tagline about snapping a quote, not typing it in", () => {
+  it("keeps the tagline about checking a quote against the house and the sunshine before paying", () => {
     const line = section(launch("tagline.md"), "## Tagline");
     expect(line).not.toMatch(/type in/i);
-    expect(line).toMatch(/^Snap a solar quote/);
+    expect(line).not.toMatch(/snap/i);
+    expect(line).toMatch(/^Check a home solar quote against your house/);
+    expect(line).toMatch(/before you pay\.$/);
   });
 
   it("keeps the X post under 280 with links counted as 23 and tags the event", () => {
