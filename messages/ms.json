@@ -537,8 +537,15 @@
       "season": {
         "value": "{drop}% kurang matahari",
         "text": "Di {city} pada bulan {dull} berbanding {bright}. Sistem yang disaiz ikut purata setahun tidak cukup pada bulan hujan.",
-        "source": "NASA POWER, purata bulanan {years}"
+        "source": "NASA POWER, purata bulanan {years}",
+        "chart": "Cahaya matahari di {city} setiap bulan, kWj setiap meter persegi sehari"
       }
+    },
+    "pidgin": {
+      "title": "E fit carry?",
+      "text": "Itu bahasa Pidgin Nigeria untuk «boleh tampung bebannya?», soalan yang dijawab setiap semakan. Ini jawapan untuk sampel rekaan A dalam Pidgin, dikira dengan peraturan yang sama, serta rakaman yang membacanya.",
+      "listen": "Dengar dalam Pidgin",
+      "note": "Pidgin masih beta: belum dibaca oleh penutur asli."
     },
     "data": {
       "title": "Data yang kami guna",

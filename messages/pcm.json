@@ -71,6 +71,12 @@
         "title": "Ask wetin go change",
         "text": "Type question like “{chip}” for {ask}. E go run di checks again with your change and answer from those numbers."
       }
+    },
+    "pidgin": {
+      "title": "E fit carry?",
+      "text": "Na di question wey every check dey answer. See di answer for sample A wey we make up, from di same rules, and hear am.",
+      "listen": "Hear am for Pidgin",
+      "note": "Pidgin still dey beta: native speaker never read am yet."
     }
   },
   "samples": {

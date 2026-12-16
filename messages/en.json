@@ -537,8 +537,15 @@
       "season": {
         "value": "{drop}% less sun",
         "text": "In {city} in {dull} than in {bright}. A system sized on the yearly average comes up short in the rainy months.",
-        "source": "NASA POWER, monthly averages {years}"
+        "source": "NASA POWER, monthly averages {years}",
+        "chart": "Sun in {city} each month, kWh per square metre a day"
       }
+    },
+    "pidgin": {
+      "title": "E fit carry?",
+      "text": "That is Nigerian Pidgin for “can it carry the load?”, the question every check answers. Here is the answer for made-up sample A in Pidgin, worked out by the same rules, and a recording of it read aloud.",
+      "listen": "Hear it in Pidgin",
+      "note": "Pidgin is in beta: a native speaker has not read it yet."
     },
     "data": {
       "title": "Data we use",
