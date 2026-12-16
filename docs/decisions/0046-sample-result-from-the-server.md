@@ -26,6 +26,10 @@ server sent only the step rail and the result (the largest paint, a check card) 
   (red on the old deploy for all three samples in WebKit iPhone 13 and Chromium 1440), then loads it normally and fails on
   any hydration error.
 - The slow-server step test from ADR 0030 stays as it was.
+- Lighthouse mobile on a Depot sandbox against deploy `f2147a6`: `/check?sample=a` LCP median 1.63 s over four valid runs
+  (1.59–1.66 s; was 3.04 s), performance 0.98–0.99, accessibility 1. One run stopped with Lighthouse's own `NO_NAVSTART`
+  trace error and was run again. The landing page (2.11 s) and `/how-it-works` (1.63 s) were measured in the same pass
+  (`docs/eval/lighthouse-2026-12-16T1452.json`).
 
 ## Rollback
 
