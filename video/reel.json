@@ -1,0 +1,40 @@
+{
+  "_nota": "Upright (9:16) cut of the demo film for Instagram, LinkedIn and WhatsApp. Values you can change without touching code: length, start second of each voice line (takes, captions and caption timing come from skrip.json, work/suara and index.html of the film), and the texts on screen. Numbers here must also be in index.tmpl, which tests tie to the engine (tests/reel.test.ts). After a change: node video/reel.mjs, then bash video/render-reel.sh",
+  "width": 1080,
+  "height": 1920,
+  "seconds": 51,
+  "maxSeconds": 60,
+  "voice": [
+    { "id": "buka", "start": 0.3 },
+    { "id": "isi", "start": 6.8 },
+    { "id": "jawab", "start": 20.1 },
+    { "id": "baiki", "start": 32.0 },
+    { "id": "sebenar", "start": 39.2 },
+    { "id": "tutup", "start": 47.2 }
+  ],
+  "scenes": { "buka": 0, "isi": 6.5, "jawab": 19.8, "baiki": 31.7, "sebenar": 38.9, "tutup": 46.8 },
+  "loudness": { "lufs": -16, "truePeak": -2 },
+  "text": {
+    "total": "₦1,800,000",
+    "house": "A 5 kVA solar quote for a family house in Lagos",
+    "night": "5.1 of 12 h",
+    "nightNote": "night hours the two batteries cover",
+    "panels": "3.2 kWh",
+    "panelsNote": "a day from the panels in July",
+    "need": "10.7 kWh",
+    "needNote": "a day the house needs",
+    "fixBattery": "8 batteries, 6 more than quoted",
+    "fixBatteryNote": "about ₦2,280,000 more at the quote's own prices",
+    "fixPanels": "7 panels of 550 W, 5 more",
+    "fixPanelsNote": "about ₦600,000 more",
+    "fixAsk": "Questions to ask your installer",
+    "fixAskNote": "written from these numbers",
+    "realTitle": "Five real quotes, posted in public in Nigeria",
+    "name": "FitCarry",
+    "slogan": "Check before you pay.",
+    "url": "fitcarry.sasateguh.com",
+    "more": "Full demo on X: @aimanmalib_",
+    "event": "Zura Hack: Beta Edition",
+    "tags": "#zurahack @zura_hack"
+  }
+}
