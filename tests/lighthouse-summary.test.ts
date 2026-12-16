@@ -26,7 +26,7 @@ describe("Lighthouse summaries", () => {
       const d = JSON.parse(readFileSync(join(dir, f), "utf8")) as Summary;
       expect(d.categories).toBeDefined();
       for (const [id, field] of Object.entries(ids)) {
-        const worst = Math.min(...Object.values(d.pages).map((p) => p.median[field]));
+        const worst = Math.min(...Object.values(d.pages).map((p) => p.median[field] ?? Number.NaN));
         expect(d.categories?.[id]?.score).toBe(worst);
       }
     });
