@@ -169,7 +169,7 @@ function FuelFields({ draft, catalog, t, update }: { draft: Draft; catalog: Cata
   );
 }
 
-export function HomeStep({ draft, catalog, t, update, onNext }: { draft: Draft; catalog: Catalog; t: T; update: Update; onNext: () => void }) {
+export function HomeStep({ draft, catalog, t, update, onNext, nextLabel }: { draft: Draft; catalog: Catalog; t: T; update: Update; onNext: () => void; nextLabel: string }) {
   return (
     <section className="step" aria-labelledby="step-title">
       <h1 id="step-title" className="step__title">{t("check.home.title")}</h1>
@@ -233,7 +233,7 @@ export function HomeStep({ draft, catalog, t, update, onNext }: { draft: Draft; 
 
       <StepActions>
         <button type="button" className="btn btn--primary" onClick={onNext}>
-          {t("check.home.next")}
+          {nextLabel}
           <Icon name="next" />
         </button>
       </StepActions>

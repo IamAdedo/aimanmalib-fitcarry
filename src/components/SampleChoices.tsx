@@ -1,5 +1,7 @@
+import type { MouseEvent } from "react";
 import Link from "next/link";
 import type { Locale } from "@/config/site";
+import { compareConfig, samplesToCompare } from "@/check/compare";
 import type { Sample } from "@/check/samples";
 import { Icon } from "@/components/Icon";
 import { formatNaira } from "@/i18n/display";
@@ -27,6 +29,15 @@ export function SampleChoices({
   inPlace?: boolean;
 }) {
   if (samples.length === 0) return null;
+  const pair = samplesToCompare(compareConfig.samples.join(","), samples).map((s) => s.id);
+  // Already on /check, change the address in place; a click with a modifier key stays the browser's.
+  const onClick = inPlace
+    ? (e: MouseEvent<HTMLAnchorElement>) => {
+        if (!isPlainClick(e)) return;
+        e.preventDefault();
+        window.history.pushState(null, "", e.currentTarget.getAttribute("href"));
+      }
+    : undefined;
   const Heading = `h${headingLevel}` as const;
   return (
     <section className="samples" aria-labelledby="samples-title">
@@ -44,15 +55,7 @@ export function SampleChoices({
               // /check is rendered per request, so a prefetch is fetched again on the tap; three of them only queue in
               // front of the tap on a slow line (measured: about 6 s from the landing page on the live site).
               prefetch={false}
-              onClick={
-                inPlace
-                  ? (e) => {
-                      if (!isPlainClick(e)) return;
-                      e.preventDefault();
-                      window.history.pushState(null, "", e.currentTarget.getAttribute("href"));
-                    }
-                  : undefined
-              }
+              onClick={onClick}
             >
               <span className="sample__text">
                 <span className="sample__title">{t(`samples.${s.id}.title`)}</span>
@@ -69,6 +72,11 @@ export function SampleChoices({
           </li>
         ))}
       </ul>
+      {pair.length > 0 ? (
+        <Link className="samples__compare" href={`/check?compare=${pair.join(",")}`} prefetch={false} onClick={onClick}>
+          {t("compare.samplesLink")}
+        </Link>
+      ) : null}
     </section>
   );
 }

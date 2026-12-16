@@ -52,7 +52,8 @@
   margin: 0 auto;
 }
 
-.flow[data-step="result"] {
+.flow[data-step="result"],
+.flow[data-step="compare"] {
   max-width: 80rem;
 }
 

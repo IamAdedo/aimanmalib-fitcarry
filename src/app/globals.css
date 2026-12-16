@@ -151,6 +151,16 @@ a {
   list-style: none;
 }
 
+.samples__compare {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--space);
+  font-weight: 700;
+  text-decoration-color: var(--color-sun);
+  text-decoration-thickness: 2px;
+}
+
 .sample {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

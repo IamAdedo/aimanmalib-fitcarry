@@ -12,6 +12,7 @@ import "./result.css";
 import "./reader.css";
 import "./ask.css";
 import "./share.css";
+import "./compare.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();

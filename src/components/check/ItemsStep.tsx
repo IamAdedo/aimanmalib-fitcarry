@@ -6,6 +6,7 @@ import type { Category } from "@/engine";
 import type { Reading } from "@/ai/reading";
 import { linesFromReading, unconfirmed } from "@/check/from-reading";
 import type { Catalog } from "@/check/catalog";
+import type { Sample } from "@/check/samples";
 import { emptyItem, type Draft, type ItemRow } from "@/check/draft";
 import { Icon } from "@/components/Icon";
 import { StepActions } from "./StepActions";
@@ -94,6 +95,8 @@ export function ItemsStep({
   readerOn = false,
   tryOurs = null,
   held = false,
+  nextLabel,
+  samples = catalog.samples,
 }: {
   draft: Draft;
   catalog: Catalog;
@@ -107,6 +110,9 @@ export function ItemsStep({
   tryOurs?: TryOurs | null;
   /** The URL asked for a later step while read lines still wait: open with the "still waiting" alert showing. */
   held?: boolean;
+  nextLabel: string;
+  /** Made-up quotes to offer; none while this is one of several quotes, because a sample brings its own home. */
+  samples?: Sample[];
 }) {
   const categories = checkConfig.categories as Category[];
   const [blocked, setBlocked] = useState(held);
@@ -156,9 +162,11 @@ export function ItemsStep({
           <QuoteReader t={t} apply={apply} onManual={toManual} ours={tryOurs} locale={locale} live={readerOn} />
         </div>
       ) : null}
-      <div className="group">
-        <SampleChoices samples={catalog.samples} locale={locale} t={t} inPlace />
-      </div>
+      {samples.length > 0 ? (
+        <div className="group">
+          <SampleChoices samples={samples} locale={locale} t={t} inPlace />
+        </div>
+      ) : null}
 
       <div className="manual" ref={manualRef}>
         {categories.map((category) => {
@@ -211,7 +219,7 @@ export function ItemsStep({
       ) : null}
       <StepActions>
         <button type="button" className="btn btn--primary" onClick={next}>
-          {t("check.items.next")}
+          {nextLabel}
           <Icon name="next" />
         </button>
       </StepActions>

@@ -6,6 +6,7 @@ All notable changes to FitCarry are listed here. The format follows [Keep a Chan
 
 ### Added
 
+- Compare quotes: two or three quotes for one home, with one line per quote on every check, what each costs once it is big enough at its own prices, and which does best. "Compare two made-up quotes for one house" opens an example.
 - `/how-it-works`: a made-up quote worked out sum by sum, every check in words, the sources and dated shop prices, and what is kept for how long, under a sky of 37 cities sized by their dullest month.
 - `/about`: who builds FitCarry, who pays, and its answers to five quotes posted in public in Nigeria.
 

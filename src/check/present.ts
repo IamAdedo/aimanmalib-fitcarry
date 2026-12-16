@@ -144,3 +144,24 @@ export function leadCard(cards: CardView[]): CardView | undefined {
 export function questionTexts(locale: Locale, result: EngineResult): string[] {
   return result.questions.map((q) => formatMessage(locale, q.key, displayParams(locale, q.params)));
 }
+
+/** "To make this quote work", one sentence per part to change; empty when nothing needs adding. */
+export function fixLines(result: EngineResult, t: (key: string, params?: Record<string, string | number>) => string, format: (n: number) => string): string[] {
+  const { inverter, battery, panels } = result.fix;
+  const lines: string[] = [];
+  if (inverter) lines.push(t("fix.inverter", { kva: format(inverter.kva), watts: format(inverter.watts) }));
+  if (battery?.sameType) {
+    const s = battery.sameType;
+    const cost = s.addedCost ? ` ${t("fix.addedCost", { cost: format(s.addedCost) })}` : "";
+    lines.push(t("fix.batterySame", { unitsTotal: s.unitsTotal, series: s.series, parallel: s.parallel, unitsAdd: s.unitsAdd }) + cost);
+  }
+  if (battery?.lifepo4) {
+    const l = battery.lifepo4;
+    lines.push(t("fix.batteryLifepo4", { unitsTotal: l.unitsTotal, volts: format(l.volts), ah: format(l.ah) }));
+  }
+  if (panels) {
+    const cost = panels.addedCost ? ` ${t("fix.addedCost", { cost: format(panels.addedCost) })}` : "";
+    lines.push(t("fix.panels", { total: panels.total, panelWatts: format(panels.panelWatts), add: panels.add }) + cost);
+  }
+  return lines;
+}

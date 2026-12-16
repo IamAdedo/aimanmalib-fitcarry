@@ -23,6 +23,7 @@ Dibina untuk **Zura Hack: Beta Edition**, trek AI and agents. Dibina seorang dir
 4. Ketik «Cara kami menyemak» atau «Tunjuk angka» di bawah mana-mana semakan untuk melihat formula, input dan sumber setiap angka. Di bawah semakan ada pembaikan: 8 bateri yang sama atau 2 bateri litium 51.2 V 100 Ah, dan 7 panel, berserta tambahan harga setiap satu, kemudian soalan untuk dihantar kepada pemasang melalui WhatsApp.
 5. Di bawah «Tanya FitCarry», ketik «Bagaimana jika saya tambah AC 1 HP?». Ia menjalankan semakan sekali lagi dengan perubahan itu dan menjawab daripada angka tersebut.
 6. Ketik «Buat pautan kongsi» untuk pautan yang menyimpan keputusan selama 30 hari.
+7. Kembali ke halaman utama, ketik «Bandingkan dua sebut harga rekaan untuk satu rumah». Sebut harga ₦1,800,000 nampak ₦2,640,000 lebih murah daripada yang ₦4,440,000, tetapi selepas bateri dan panelnya sendiri dicukupkan untuk rumah ini, jumlahnya kira-kira ₦4,680,000.
 
 ## Masalahnya
 
@@ -39,6 +40,8 @@ Anda berikan sebut harga (foto, PDF, teks yang ditampal, atau ditaip baris demi 
 - **Komponen keselamatan, waranti, pengawal cas dan tempoh pulangan** berbanding belanja minyak anda sekarang.
 
 Status paling teruk menentukan jawapan: *Nampak betul*, *Semak sebelum bayar* atau *Jangan bayar dulu*. Sebut harga yang sama sentiasa mendapat jawapan yang sama, di pelayar dan di pelayan. Setiap ambang ada dalam [`config/rules.json`](config/rules.json), dan [`docs/ENGINE.md`](docs/ENGINE.md) menunjukkan setiap formula dengan contoh kiraan.
+
+Ada dua atau tiga sebut harga? Tambah di bawah keputusan pertama dan FitCarry membandingkannya untuk rumah yang sama: satu baris bagi setiap sebut harga pada setiap semakan, dan berapa kos setiap satu selepas dicukupkan pada harganya sendiri. Jawapan semakan yang menentukan mana paling sesuai, bukan harga semata-mata ([ADR 0043](docs/decisions/0043-compare-quotes.md)).
 
 ## Had yang jujur
 

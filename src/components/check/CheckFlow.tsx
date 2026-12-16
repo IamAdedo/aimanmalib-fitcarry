@@ -1,15 +1,27 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, startTransition, type ReactNode } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { runCheck } from "@/engine";
 import type { Locale } from "@/config/site";
 import type { Catalog } from "@/check/catalog";
 import type { TryOurs } from "@/check/try-ours";
 import { emptyDraft, isBlankItem, readyForResult, toEngineInput, type Draft } from "@/check/draft";
-import { readDraft, writeDraft } from "@/check/storage";
+import {
+  addQuote,
+  atSampleHome,
+  compareConfig,
+  compareSamples,
+  compareSides,
+  dropQuote,
+  openQuote,
+  samplesToCompare,
+  type CompareSet,
+  type Working,
+} from "@/check/compare";
+import { readCompareSet, readDraft, writeCompareSet, writeDraft } from "@/check/storage";
 import { sampleDraft } from "@/check/samples";
-import { STEPS, requestedStep, stepHref, type Step } from "@/check/steps";
+import { requestedView, stepHref, type Step, type View } from "@/check/steps";
 import { unconfirmed } from "@/check/from-reading";
 import { cityOf, monthNamesFor, resultLead, resultSources } from "@/check/result-context";
 import { formatMessage } from "@/i18n/format";
@@ -17,8 +29,11 @@ import { Icon } from "@/components/Icon";
 import { HomeStep } from "./HomeStep";
 import { ItemsStep } from "./ItemsStep";
 import { ResultView } from "./ResultView";
+import { CompareBlock, QuoteStrip } from "./CompareParts";
+import { CompareView } from "./CompareView";
 import { AskPanel } from "./AskPanel";
 import { ShareBlock } from "./ShareBlock";
+import { StepRail } from "./StepRail";
 import { ListenClip } from "@/components/ListenClip";
 import { listenProps } from "@/audio/script";
 
@@ -52,7 +67,11 @@ export function CheckFlow({
   const params = useSearchParams();
   const sampleParam = params.get("sample");
   const sampleIds = useMemo(() => catalog.samples.map((s) => s.id), [catalog.samples]);
-  const requested = requestedStep(params.get("step"), sampleParam, sampleIds);
+  const compareParam = params.get("compare");
+  const toCompare = useMemo(() => samplesToCompare(compareParam, catalog.samples), [compareParam, catalog.samples]);
+  const requested = requestedView(params.get("step"), sampleParam, sampleIds, compareParam === null ? null : toCompare.length > 0);
+  // Null while there is one quote; with more, the form holds one of them and this holds the rest.
+  const [set, setSet] = useState<CompareSet | null>(null);
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(catalog));
   const [loaded, setLoaded] = useState(false);
   const t = useCallback(
@@ -65,7 +84,15 @@ export function CheckFlow({
     // Restoring the tab's saved answers after hydration; the server always renders an empty form.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (saved) setDraft(saved);
+    setSet(readCompareSet());
     setLoaded(true);
+  }, []);
+
+  const work = useCallback((next: Working) => {
+    writeDraft(next.draft);
+    writeCompareSet(next.set);
+    setDraft(next.draft);
+    setSet(next.set);
   }, []);
 
   // "Try a made-up quote" links to /check?sample=<id>: fill the form with that sample and open its result.
@@ -73,15 +100,24 @@ export function CheckFlow({
     if (sampleParam === null) return;
     const sample = catalog.samples.find((s) => s.id === sampleParam);
     if (sample) {
-      const next = sampleDraft(sample);
-      writeDraft(next);
       // Loading the chosen sample is a response to the URL, which only the browser sees.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setDraft(next);
+      work({ draft: sampleDraft(sample), set: null });
     }
     window.scrollTo({ top: 0 });
     return moveSoon(stepHref(pathname, sample ? "result" : "items"));
-  }, [sampleParam, catalog.samples, pathname]);
+  }, [sampleParam, catalog.samples, pathname, work]);
+
+  // "Compare two made-up quotes" links to /check?compare=<id>,<id>.
+  useEffect(() => {
+    if (compareParam === null) return;
+    const next = compareSamples(toCompare);
+    // As above: the URL asked for these quotes.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (next) work(next);
+    window.scrollTo({ top: 0 });
+    return moveSoon(stepHref(pathname, next ? "compare" : "items"));
+  }, [compareParam, toCompare, pathname, work]);
 
   // Any edit makes the quote the buyer's own, so the made-up note goes away.
   const update = useCallback((fn: (d: Draft) => Draft) => {
@@ -94,12 +130,10 @@ export function CheckFlow({
   }, []);
 
   const startOwn = useCallback(() => {
-    const next = emptyDraft(catalog);
-    writeDraft(next);
-    setDraft(next);
+    work({ draft: emptyDraft(catalog), set: null });
     moveTo(stepHref(pathname, "items"), "push");
     window.scrollTo({ top: 0 });
-  }, [catalog, pathname]);
+  }, [catalog, pathname, work]);
 
   // The result needs a quote line and an appliance; otherwise show the step that is missing.
   const ready = readyForResult(draft);
@@ -107,8 +141,17 @@ export function CheckFlow({
   // Lines the reader was unsure about hold the buyer on step 1 until each is confirmed, fixed or removed,
   // whichever step the URL asks for (back/forward, reload, a typed ?step=result): the engine never sees them.
   const waiting = loaded && unconfirmed(draft.items).length > 0;
-  const step: Step =
-    waiting && requested !== "items" ? "items" : requested === "result" && loaded && !ready ? (hasItems ? "home" : "items") : requested;
+  const sides = useMemo(
+    () => (requested === "compare" && set && !waiting && ready ? compareSides({ draft, set }, catalog) : null),
+    [requested, set, waiting, ready, draft, catalog],
+  );
+  const asksResult = requested === "result" || requested === "compare";
+  const missing: Step = hasItems ? "home" : "items";
+  let step: View = requested;
+  if (waiting) step = "items";
+  else if (asksResult && loaded && !ready) step = missing;
+  // An old address can ask for a comparison of one quote: its own result answers it.
+  else if (requested === "compare" && loaded && !sides && compareParam === null) step = "result";
   const held = waiting && requested !== "items";
   // Point the address at step 1 too, so confirming the last line does not jump to the step the URL asked for.
   useEffect(() => {
@@ -116,7 +159,7 @@ export function CheckFlow({
   }, [held, pathname]);
 
   const go = useCallback(
-    (s: Step) => {
+    (s: View) => {
       moveTo(stepHref(pathname, s), "push");
       window.scrollTo({ top: 0 });
     },
@@ -126,31 +169,43 @@ export function CheckFlow({
   const result = useMemo(() => (step === "result" && ready ? runCheck(toEngineInput(draft, catalog)) : null), [step, ready, draft, catalog]);
   const city = cityOf(catalog, draft);
   const monthNames = useMemo(() => monthNamesFor(locale), [locale]);
-  const listen = useMemo(() => (draft.sampleId ? listenProps(t, locale, draft.sampleId) : null), [draft.sampleId, t, locale]);
-  const stepIndex = STEPS.indexOf(step);
+  const listen = useMemo(() => {
+    const sample = catalog.samples.find((s) => s.id === draft.sampleId);
+    // The clip reads out the sample's own home, so it is left out when the quote is being held against another one.
+    return sample && atSampleHome(draft, sample) ? listenProps(t, locale, sample.id) : null;
+  }, [draft, catalog.samples, t, locale]);
+  const count = set?.quotes.length ?? 1;
+  // Next.js applies an address change in a transition; putting the quotes in the same one keeps the old step from
+  // showing the new quote for a moment ("Add at least one line…" flashed on an untouched form).
+  const change = (next: Working, to: View) =>
+    startTransition(() => {
+      work(next);
+      go(to);
+    });
+  const add = (lines: Draft, to: View) => change(addQuote({ draft, set }, lines), to);
+  const drop = (index: number) => {
+    const next = dropQuote({ draft, set }, index);
+    change(next, next.set ? "compare" : "result");
+  };
+  const strip = (children: ReactNode) => (set ? <QuoteStrip n={set.active + 1} count={count} t={t}>{children}</QuoteStrip> : null);
+  const backToCompare = (
+    <button type="button" className="btn btn--ghost" onClick={() => go("compare")}>
+      <Icon name="back" />
+      {t("compare.back")}
+    </button>
+  );
   return (
     <div className="flow" data-step={step} data-ready={loaded ? "yes" : "no"}>
-      <nav className="steps" aria-label={t("check.steps.label")}>
-        <ol>
-          {STEPS.map((s, i) => (
-            <li key={s} className={i < stepIndex ? "steps__item steps__item--done" : i === stepIndex ? "steps__item steps__item--now" : "steps__item"}>
-              {i < stepIndex ? (
-                <button type="button" onClick={() => go(s)}>
-                  <span className="steps__num">{i + 1}</span>
-                  {t(`check.steps.${s}`)}
-                </button>
-              ) : (
-                <span aria-current={i === stepIndex ? "step" : undefined}>
-                  <span className="steps__num">{i + 1}</span>
-                  {t(`check.steps.${s}`)}
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
+      {step === "compare" ? null : <StepRail step={step} t={t} go={go} />}
 
-      {step === "items" && requested === "result" && !waiting ? <p className="hint hint--alert" role="status">{t("check.items.empty")}</p> : null}
+      {step === "items"
+        ? strip(
+            <button type="button" className="btn btn--ghost" onClick={() => drop(set?.active ?? 0)}>
+              {t("compare.drop")}
+            </button>,
+          )
+        : null}
+      {step === "items" && asksResult && !waiting ? <p className="hint hint--alert" role="status">{t("check.items.empty")}</p> : null}
       {step === "items" ? (
         <ItemsStep
           draft={draft}
@@ -158,7 +213,9 @@ export function CheckFlow({
           locale={locale}
           t={t}
           update={update}
-          onNext={() => go("home")}
+          onNext={() => go(set ? "compare" : "home")}
+          nextLabel={t(set ? "compare.next" : "check.items.next")}
+          samples={set ? [] : catalog.samples}
           readerOn={readerOn}
           tryOurs={tryOurs}
           held={held}
@@ -172,14 +229,16 @@ export function CheckFlow({
             catalog={catalog}
             t={t}
             update={update}
-            onNext={() => go("result")}
+            onNext={() => go(set ? "compare" : "result")}
+            nextLabel={t(set ? "compare.next" : "check.home.next")}
             key={loaded ? "loaded" : "fresh"}
           />
-          {requested === "result" && !ready ? <p className="hint hint--alert" role="status">{t("check.home.empty")}</p> : null}
+          {asksResult && !ready ? <p className="hint hint--alert" role="status">{t("check.home.empty")}</p> : null}
         </>
       ) : null}
       {step === "result" && result && city ? (
         <>
+          {strip(backToCompare)}
           <ResultView
             locale={locale}
             result={result}
@@ -189,9 +248,17 @@ export function CheckFlow({
             sources={resultSources(t, catalog, city, locale)}
           />
           {listen ? <ListenClip {...listen} /> : null}
+          {!set && compareConfig.max > 1 ? (
+            <CompareBlock
+              t={t}
+              onAdd={() => add(emptyDraft(catalog), "items")}
+              samples={draft.sampleId ? catalog.samples.filter((s) => s.id !== draft.sampleId) : []}
+              onSample={(s) => add(sampleDraft(s), "compare")}
+            />
+          ) : null}
           {readerOn ? <AskPanel draft={draft} catalog={catalog} t={t} update={update} /> : null}
           <ShareBlock draft={draft} locale={locale} verdict={t(`verdict.${result.verdict}`)} t={t} />
-          {draft.sampleId ? (
+          {draft.sampleId && !set ? (
             <div className="sample-note" role="note">
               <p>{t("samples.notice")}</p>
               <button type="button" className="btn btn--ghost" onClick={startOwn}>
@@ -204,6 +271,31 @@ export function CheckFlow({
               <Icon name="back" />
               {t("check.result.edit")}
             </button>
+            <button type="button" className="btn btn--ghost" onClick={() => go("home")}>
+              <Icon name="back" />
+              {t("check.result.editHome")}
+            </button>
+            {set ? backToCompare : null}
+          </div>
+        </>
+      ) : null}
+      {step === "compare" && sides && city ? (
+        <>
+          <CompareView
+            sides={sides}
+            lead={t("compare.lead", { count, loads: draft.loads.reduce((s, l) => s + l.qty, 0), city: city.name, nightHours: draft.nightHours })}
+            locale={locale}
+            t={t}
+            onOpen={(i) => change(openQuote({ draft, set }, i), "result")}
+            onDrop={drop}
+          />
+          <div className="step__actions step__actions--split">
+            {count < compareConfig.max ? (
+              <button type="button" className="btn btn--ghost" onClick={() => add(emptyDraft(catalog), "items")}>
+                <Icon name="plus" />
+                {t("compare.block.add")}
+              </button>
+            ) : null}
             <button type="button" className="btn btn--ghost" onClick={() => go("home")}>
               <Icon name="back" />
               {t("check.result.editHome")}
