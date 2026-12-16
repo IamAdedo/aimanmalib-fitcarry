@@ -19,8 +19,9 @@ engineer. The screen must answer one question in a glance: can I pay this quote?
 
 - **The landing page** (ADR 0019) starts on night with the sun setting behind a phone that holds a real screenshot of a
   result, then lays the story on the paper sheet, problem first ("Why it matters", sourced figures), then the product
-  ("How it works", with step 1 shown as the photographed quote beside the line the live reader filled in), then closes
-  on night with the sun on the horizon. Device frames and step pictures only ever hold real screenshots of the live site.
+  ("How it works": three steps, each on its own phone, with the made-up quote laid over the first one like paper held up
+  to the screen, ADR 0047), then closes on night with the sun on the horizon. Device frames only ever hold real
+  screenshots of the live site, and stay brand night in both schemes.
 
 - **The reading pages** (`/how-it-works`, `/about`, ADR 0042) put the title on night and the text on the sheet. On
   `/how-it-works` the sky is the data: one sun per city at its real place, sized by its dullest month. The sums of the
@@ -49,6 +50,8 @@ are. Text on a sun fill is always the brand night (`--on-sun`).
   watts (ADR 0033). Both self-hosted.
 - Scale: verdict up to 5.5 rem, step titles up to 3.25 rem, block titles up to 2.2 rem, card titles 1.25 rem, body 1 rem,
   small 0.875 rem. Numbers use tabular figures.
+- Landing text is 16 to 17 px, captions and sources included, and no line runs past 75 characters (`--read`, 31em;
+  measured in `e2e/home.spec.ts`).
 - No uppercase eyebrow labels above headings.
 
 ## Layout

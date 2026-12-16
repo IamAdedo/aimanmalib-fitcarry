@@ -4,6 +4,8 @@
 .landing {
   --gutter: clamp(calc(var(--space) * 2.5), 5vw, calc(var(--space) * 8));
   --section: 65px;
+  /* The longest line of running text: about 75 characters of the body face at any size. */
+  --read: 31em;
   overflow-x: clip;
 }
 
@@ -127,9 +129,8 @@
 
 .hero__status {
   margin: calc(var(--space) * 2) 0 0;
-  max-width: var(--measure);
+  max-width: var(--read);
   color: var(--ink-soft);
-  font-size: 0.9375rem;
 }
 
 .actions {
@@ -219,7 +220,6 @@
 .stage__caption {
   margin-top: calc(var(--space) * 2);
   color: var(--ink-soft);
-  font-size: 0.875rem;
   text-align: center;
 }
 
@@ -235,6 +235,7 @@
 
 .device__screen {
   display: block;
+  background: var(--color-paper);
   width: 100%;
   height: auto;
 }
@@ -243,9 +244,9 @@
   width: min(70vw, 19rem);
   padding: 30px 9px 9px;
   border-radius: 2.75rem;
-  background: var(--color-night);
-  border: 2px solid color-mix(in srgb, var(--color-paper) 30%, var(--color-night));
-  box-shadow: 0 32px 64px -24px color-mix(in srgb, var(--color-night) 85%, transparent);
+  background: var(--brand-night);
+  border: 2px solid color-mix(in srgb, var(--brand-paper) 30%, var(--brand-night));
+  box-shadow: 0 32px 64px -24px color-mix(in srgb, var(--brand-night) 85%, transparent);
 }
 
 .device--phone::before {
@@ -257,7 +258,7 @@
   height: 12px;
   margin-left: -13%;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--color-paper) 22%, var(--color-night));
+  background: color-mix(in srgb, var(--brand-paper) 22%, var(--brand-night));
 }
 
 .device--phone .device__screen {
@@ -334,7 +335,7 @@
 
 .chapter__lead {
   margin: calc(var(--space) * 1.5) 0 0;
-  max-width: 40rem;
+  max-width: var(--read);
   color: var(--paper-ink-soft);
   font-size: 1.0625rem;
 }
@@ -344,6 +345,8 @@
 }
 
 .paper .samples__lead {
+  max-width: var(--read);
+  font-size: 1.0625rem;
   margin-top: calc(var(--space) * 1.5);
   color: var(--paper-ink-soft);
   opacity: 1;
@@ -360,7 +363,7 @@
 /* How it works: a real three-step sequence, so the steps carry their numbers. */
 .how-steps {
   display: grid;
-  gap: calc(var(--space) * 4);
+  gap: calc(var(--space) * 7);
   margin: calc(var(--space) * 5) 0 0;
   padding: 0;
   list-style: none;
@@ -399,53 +402,34 @@
 
 .how-steps__text {
   margin: var(--space) 0 0;
+  max-width: var(--read);
+  font-size: 1.0625rem;
   color: var(--paper-ink-soft);
 }
 
-/* Step 1 on the live site: the quote on paper, then the line the reader filled in. The two touch the arrow, no rules. */
-.reading {
-  max-width: 60rem;
-  margin: calc(var(--space) * 5) 0 0;
+/* Each step's screen. The slip is the made-up quote, laid over the top of the first phone like paper held up to it. */
+.how-steps__screen {
+  position: relative;
+  width: min(70vw, 19rem);
+  margin-top: calc(var(--space) * 6);
 }
 
-.reading__pair {
-  display: grid;
-  justify-items: center;
-  gap: calc(var(--space) * 1.5);
-}
-
-.reading__photo,
-.reading__lines {
-  display: block;
-  min-width: 0;
-  max-width: 100%;
+.how-steps__slip {
+  position: absolute;
+  top: calc(var(--space) * -3);
+  left: 22%;
+  width: 92%;
+  max-width: none;
   height: auto;
-  border: 1.5px solid var(--paper-line);
-}
-
-.reading__photo {
-  width: 100%;
   border-radius: 4px;
-  transform: rotate(-1.2deg);
+  transform: rotate(2.5deg);
+  box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--brand-night) 60%, transparent);
 }
 
-.reading__lines {
-  width: min(100%, 20rem);
-  border-radius: 14px;
-}
-
-.reading__arrow {
-  width: 2rem;
-  height: 2rem;
-  color: var(--paper-ink);
-  transform: rotate(90deg);
-}
-
-.reading__caption {
-  margin: calc(var(--space) * 2) 0 0;
-  max-width: 40rem;
+.how-steps__caption {
+  margin: calc(var(--space) * 4) 0 0;
+  max-width: var(--read);
   color: var(--paper-ink-soft);
-  font-size: 0.9375rem;
 }
 
 /* What you get: the laptop result beside what each part means. */
@@ -471,6 +455,8 @@
 
 .gets__item dd {
   margin: calc(var(--space) * 0.75) 0 0;
+  max-width: var(--read);
+  font-size: 1.0625rem;
   color: var(--paper-ink-soft);
 }
 
@@ -504,24 +490,26 @@
 
 .ledger__text {
   margin: 0;
-  max-width: 38rem;
+  max-width: var(--read);
+  font-size: 1.0625rem;
 }
 
 .ledger__source {
+  max-width: var(--read);
   justify-self: start;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: var(--paper-ink-soft);
-  font-size: 0.9375rem;
 }
 
 .plain-list {
   display: grid;
   gap: calc(var(--space) * 1.5);
-  max-width: 46rem;
+  max-width: calc(var(--read) + 1.25rem);
   margin: calc(var(--space) * 3) 0 0;
   padding-left: 1.25rem;
+  font-size: 1.0625rem;
 }
 
 .plain-list li::marker {
@@ -570,7 +558,8 @@
 .faq__a {
   margin: 0;
   padding-bottom: calc(var(--space) * 2.5);
-  max-width: 40rem;
+  max-width: var(--read);
+  font-size: 1.0625rem;
   color: var(--paper-ink-soft);
 }
 
@@ -621,6 +610,30 @@
 
   .how-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    gap: 0 calc(var(--space) * 4);
+  }
+
+  /* The four parts of a step share rows across the three, so the phones stand level under texts of any length. */
+  .how-steps__item {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    justify-items: start;
+  }
+
+  .how-steps__screen {
+    width: min(100%, 19rem);
+  }
+
+  /* Columns: keep the slip clear of the next phone. */
+  .how-steps__slip {
+    left: 14%;
+    width: 90%;
+  }
+
+  .how-steps__screen .device--phone {
+    width: 100%;
   }
 
   .ledger__row {
@@ -630,16 +643,6 @@
 
   .ledger__source {
     grid-column: 2;
-  }
-
-  .reading__pair {
-    grid-template-columns: minmax(0, 1.6fr) auto minmax(0, 1fr);
-    align-items: center;
-    gap: calc(var(--space) * 3);
-  }
-
-  .reading__arrow {
-    transform: none;
   }
 }
 

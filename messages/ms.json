@@ -459,21 +459,21 @@
       "lead": "Tiga langkah pada satu telefon. Tiada akaun, tiada apa perlu dipasang.",
       "quote": {
         "title": "Ambil foto atau taip sebut harga anda",
-        "text": "Ambil foto sebut harga atau tampal teksnya. FitCarry mengisi inverter, bateri, panel dan harga baris demi baris, dan anda menyemak setiap baris sebelum apa-apa dinilai."
+        "text": "Ambil foto sebut harga atau tampal teksnya. FitCarry mengisi inverter, bateri, panel dan harga baris demi baris, dan anda menyemak setiap baris sebelum apa-apa dinilai.",
+        "alt": "Pembaca sebut harga pada telefon: baris inverter, dengan perkataan dari sebut harga (inverter hibrid 5 kVA) di atas kotak yang sudah diisi."
       },
       "home": {
         "title": "Ceritakan tentang rumah anda",
-        "text": "Pilih bandar anda dan peralatan yang anda guna, dengan jam ia berjalan pada waktu malam."
+        "text": "Pilih bandar anda dan peralatan yang anda guna, dengan jam ia berjalan pada waktu malam.",
+        "alt": "Rumah anda pada telefon: pratetap rumah keluarga dipilih dan peralatannya dikira, dengan butang tambah dan tolak."
       },
       "result": {
         "title": "Baca keputusannya",
-        "text": "{a}, {b} atau {c}, dengan kiraan di sebaliknya."
+        "text": "{a}, {b} atau {c}, dengan kiraan di sebaliknya.",
+        "alt": "Keputusan pada telefon: Jangan bayar dulu. Bateri malam tahan kira-kira 5.1 daripada 12 jam; kad semakan bermula di bawahnya."
       },
-      "reader": {
-        "caption": "Langkah 1 di laman sebenar, dalam bahasa Inggeris: sebut harga rekaan dihantar kepada pembaca sebagai gambar yang dilukis dalam pelayar, kemudian baris inverter yang FitCarry baca daripadanya, dengan perkataan dari sebut harga di atas kotak.",
-        "photoAlt": "Gambar sebut harga rekaan daripada Made-up Solar Ltd di Lagos: inverter 5 kVA, dua bateri 200 Ah, dua panel 550 W dan pemasangan, jumlah ₦1,800,000.",
-        "linesAlt": "Baris inverter yang FitCarry isi daripada gambar itu: pada sebut harga, 1 x 5KVA 48V Hybrid Inverter (4000W); kuantiti 1, 5 kVA, 4000 W, 48 V, ₦650,000, waranti 1 tahun."
-      },
+      "slipAlt": "Sebut harga rekaan daripada Sample Solar Ltd: inverter, bateri, panel dan pemasangan, jumlah ₦1,800,000.",
+      "caption": "Skrin sebenar dari laman ini. Sebut harga itu rekaan; telefon pertama menunjukkan satu baris yang FitCarry baca daripadanya.",
       "more": "Lihat kiraan dan sumbernya"
     },
     "gets": {

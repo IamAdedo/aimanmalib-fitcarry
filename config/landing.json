@@ -9,13 +9,18 @@
     "phone": { "file": "/landing/result-phone-{locale}.png", "dark": "/landing/result-phone-{locale}-dark.png", "width": 780, "height": 1328,
       "webp": { "widths": [480, 600, 780], "sizes": "(min-width: 434px) 304px, 70vw", "quality": 82 } },
     "desktop": { "file": "/landing/result-desktop-{locale}.png", "dark": "/landing/result-desktop-{locale}-dark.png", "width": 1280, "height": 860,
-      "webp": { "widths": [800, 1280], "sizes": "(min-width: 1100px) 760px, 100vw", "quality": 82 } }
+      "webp": { "widths": [800, 1280], "sizes": "(min-width: 1100px) 760px, 100vw", "quality": 82 } },
+    "_stepsDoc": "The phones in 'How it works', one per entry in steps below: quote = the first line the live reader filled in from the made-up quote, home = the family house preset, result = the answer for heroSample. scroll says which part of the page is at the top of the screen: the element, and the space left above it in CSS px.",
+    "quote": { "file": "/landing/step-quote-{locale}.png", "dark": "/landing/step-quote-{locale}-dark.png", "width": 780, "height": 1328,
+      "scroll": { "to": ".line", "above": 176 }, "webp": { "widths": [480, 600, 780], "sizes": "(min-width: 434px) 304px, 70vw", "quality": 82 } },
+    "home": { "file": "/landing/step-home-{locale}.png", "dark": "/landing/step-home-{locale}-dark.png", "width": 780, "height": 1328,
+      "scroll": { "to": ".presets", "above": 64 }, "webp": { "widths": [480, 600, 780], "sizes": "(min-width: 434px) 304px, 70vw", "quality": 82 } },
+    "result": { "file": "/landing/step-result-{locale}.png", "dark": "/landing/step-result-{locale}-dark.png", "width": 780, "height": 1328,
+      "scroll": { "to": ".verdict", "above": 16 }, "webp": { "widths": [480, 600, 780], "sizes": "(min-width: 434px) 304px, 70vw", "quality": 82 } }
   },
-  "reader": {
-    "_doc": "Step 1 of 'How it works': the made-up quote picture (drawn in the browser, not a camera photo) and the inverter line the live reader filled in from it, cropped from the WebKit iPhone 13 capture of the read recorded in the file named by record. The screen is in English for every language; the caption says so.",
-    "photo": { "file": "/landing/reader-photo.webp", "width": 900, "height": 360 },
-    "lines": { "file": "/landing/reader-lines.webp", "width": 780, "height": 1040 },
-    "record": "docs/eval/reader-live-2026-12-13.md"
+  "slip": {
+    "_doc": "Step 1 of 'How it works': the made-up quote that 'No quote to hand? Try ours' sends to the reader (config/check.json tryOurs), laid over the phone that shows a line read from it. scripts/landing-webp.ts makes file from source.",
+    "source": "/try/quote-a.jpg", "file": "/landing/quote-slip.webp", "width": 600, "height": 327, "quality": 80
   },
   "facts": {
     "city": "lagos",

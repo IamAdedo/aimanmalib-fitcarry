@@ -6,13 +6,15 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import landing from "@config/landing.json";
 import access from "@data/access.json";
+import check from "@config/check.json";
+import readA from "@data/samples/read-a.json";
 import fuel from "@data/fuel.json";
 import generators from "@data/generators.json";
 import en from "../messages/en.json";
 import ms from "../messages/ms.json";
 import { loadCatalog, readIrradianceSource } from "@/check/load-catalog";
 import { extremes, landingFacts, yearsOf } from "@/landing/facts";
-import { factParams, shotSrc } from "@/landing/view";
+import { factParams, shotKinds, shotSrc, stepKinds } from "@/landing/view";
 import { formatMessage } from "@/i18n/format";
 
 const catalog = loadCatalog();
@@ -63,7 +65,7 @@ describe("landing facts", () => {
 
 describe("landing copy", () => {
   const groups: [string, string[], string[]][] = [
-    ["how", landing.steps, ["title", "text"]],
+    ["how", landing.steps, ["title", "text", "alt"]],
     ["gets", landing.gets, ["title", "text"]],
     ["faq", landing.faq, ["q", "a"]],
   ];
@@ -98,7 +100,7 @@ describe("landing copy", () => {
 
 describe("landing screenshots", () => {
   it("has each device picture in both languages at the configured size", () => {
-    for (const kind of ["phone", "desktop"] as const) {
+    for (const kind of shotKinds) {
       for (const locale of ["en", "ms"] as const) {
         const file = join(process.cwd(), "public", shotSrc(kind, locale));
         expect(existsSync(file)).toBe(true);
@@ -128,29 +130,31 @@ describe("landing story order and step 1 picture", () => {
     expect(page.match(/<WhyItMatters/g)).toHaveLength(1);
   });
 
-  it("shows the live read pictures at the configured size, under 200 KB together, from a recorded read", () => {
-    let bytes = 0;
-    for (const kind of ["photo", "lines"] as const) {
-      const shot = landing.reader[kind];
-      const size = webpSize(join(process.cwd(), "public", shot.file));
-      expect([size.width, size.height]).toEqual([shot.width, shot.height]);
-      bytes += size.bytes;
-    }
-    expect(bytes).toBeLessThan(200 * 1024);
-    expect(existsSync(join(process.cwd(), landing.reader.record))).toBe(true);
+  it("gives every step its own phone picture, each copy the browser can pick under 200 KB", () => {
+    expect(stepKinds).toEqual(["quote", "home", "result"]);
+    for (const kind of stepKinds)
+      for (const locale of landing.shots.locales)
+        for (const pattern of [landing.shots[kind].file, landing.shots[kind].dark])
+          for (const width of landing.shots[kind].webp.widths) {
+            const file = join(process.cwd(), "public", pattern.replace("{locale}", locale).replace(/\.png$/, `-${width}.webp`));
+            expect(readFileSync(file).byteLength, file).toBeLessThan(200 * 1024);
+          }
   });
 
-  it("calls the step 1 picture what the record says it is: a picture drawn in the browser is never called a photo", () => {
-    const record = readFileSync(join(process.cwd(), landing.reader.record), "utf8");
-    if (!/drawn in the browser/.test(record)) return;
-    for (const locale of ["en", "ms"] as const) {
-      for (const key of ["caption", "photoAlt", "linesAlt"]) {
-        const text = formatMessage(locale, `landing.how.reader.${key}`);
-        expect(text).not.toMatch(/photograph|\bphoto\b|difoto|\bfoto\b/i);
-      }
-    }
-    expect(formatMessage("en", "landing.how.reader.caption")).toContain("drawn in the browser");
-    expect(formatMessage("ms", "landing.how.reader.caption")).toContain("dilukis dalam pelayar");
+  it("lays the quote 'Try ours' sends over the first phone, at the configured size", () => {
+    expect(landing.slip.source).toBe(check.tryOurs.photo);
+    const size = webpSize(join(process.cwd(), "public", landing.slip.file));
+    expect([size.width, size.height]).toEqual([landing.slip.width, landing.slip.height]);
+    expect(size.bytes).toBeLessThan(60 * 1024);
+  });
+
+  it("says the quote is made up, never calls the drawn picture a photo, and gives its real total", () => {
+    for (const locale of ["en", "ms", "pcm"] as const)
+      for (const key of ["caption", "slipAlt", "quote.alt"]) expect(formatMessage(locale, `landing.how.${key}`)).not.toMatch(/photograph|\bphoto\b|difoto|\bfoto\b/i);
+    expect(formatMessage("en", "landing.how.caption")).toContain("made up");
+    expect(formatMessage("ms", "landing.how.caption")).toContain("rekaan");
+    const total = new Intl.NumberFormat("en").format(readA.reading.quote_total);
+    for (const locale of ["en", "ms", "pcm"] as const) expect(formatMessage(locale, "landing.how.slipAlt")).toContain(total);
   });
 
   it("names who it is for in the hero and lists Ask under What you get, in every language that has the line", () => {

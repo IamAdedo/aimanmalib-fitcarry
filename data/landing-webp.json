@@ -1,8 +1,8 @@
 {
-  "_doc": "Written by scripts/landing-webp.ts; do not edit. The sha256 of each landing PNG its WebP copies were made from.",
+  "_doc": "Written by scripts/landing-webp.ts; do not edit. The sha256 of each landing picture its WebP copies were made from.",
   "sources": {
-    "/landing/result-phone-en.png": "51ec4344717676107486355ae10318aa7e3ad57c85f0dacb440184c3a06c654a",
-    "/landing/result-phone-en-dark.png": "966b71a1ee4251ca518ba87e38699076b7ad40c48dedfde22f742a26be854969",
+    "/landing/result-phone-en.png": "184e0040ddd69eaa11e3f610d24c52646e655f92656f3de97d53c85a6cf414bd",
+    "/landing/result-phone-en-dark.png": "4b6df2a6d61d9983613102488305e4ec159edd55fbc637082a4a1cffe6302433",
     "/landing/result-phone-ms.png": "074da4d78ba113c3fd1a078bf16b490f1a1041c31580a0ad701124b9424d71ef",
     "/landing/result-phone-ms-dark.png": "dfa9f149268718dc368fb6877fcf973f463f9bccc6a19d8b65ff92cb007f3f41",
     "/landing/result-phone-pcm.png": "8c0b458b68abd700b6c4372992e3c77df4baa82527c4882801b46b29112db084",
@@ -12,6 +12,25 @@
     "/landing/result-desktop-ms.png": "42fdc7a10c0c2d2336e1d40865c84f26d02f70a7b7b6e2d55cd4e0bba8c8c2b0",
     "/landing/result-desktop-ms-dark.png": "865520d9e62098e94bfd406a4c4253d2da9a52369ff9f56a78e037a6b1b96506",
     "/landing/result-desktop-pcm.png": "42d6a72e07e9206928b625a1a6319939dc0ebc3f78e4561dd920790b3853e722",
-    "/landing/result-desktop-pcm-dark.png": "ec855bf7f9f3fda577ba0f2f5c32906b595da603545f927278412936d20447e8"
+    "/landing/result-desktop-pcm-dark.png": "ec855bf7f9f3fda577ba0f2f5c32906b595da603545f927278412936d20447e8",
+    "/landing/step-quote-en.png": "a1fd2efb32f9806b3bfd26717171a9a66fbdbf3856fddf2d78283f20cbfcfa37",
+    "/landing/step-quote-en-dark.png": "eb9761aa3f181f26a7a0caef2ad7f65f9190b7254be0566f6401d9721a37fd98",
+    "/landing/step-quote-ms.png": "7763057c2d5f3ce96fee7cd7337bb543ad652d6bd887aee0d60d48e903bd4436",
+    "/landing/step-quote-ms-dark.png": "02b999eb43721130881f1b59547dcc0684af08722c09999e905eebc5560bf8bb",
+    "/landing/step-quote-pcm.png": "404aff60b638fd1f891a40f10d1b95785b068d0ec2a3c3f2af51b3915cbe8091",
+    "/landing/step-quote-pcm-dark.png": "9f7ee0bc703e1b5f4d31862922acf8cb2712ca6754d3b36eeb9d89b94aeb905a",
+    "/landing/step-home-en.png": "63b0e539f197a4232f8c941a5ca47f031d711ece2246fb24c195eba0f454eb0c",
+    "/landing/step-home-en-dark.png": "e3cf7e6278c878dc26949120d21a0e930949ff30be6aae2eaf0a1361f8caa878",
+    "/landing/step-home-ms.png": "aa13be4a08d15d231b44cba535f20092c7642d243624f974530d6ae459cf4b22",
+    "/landing/step-home-ms-dark.png": "f8dd92d780fccff72944049e5846e15b360bff4218e0fe9fdbd2c4ff4e37eff1",
+    "/landing/step-home-pcm.png": "ff31c8135c5f02306752eccc475044fc5bcf66333def439b09a24e5bcbd50d13",
+    "/landing/step-home-pcm-dark.png": "6fd0176c55f23d57e2fa3ee93895c6e3f6a0c465c0b51c38b856fb3776de3a05",
+    "/landing/step-result-en.png": "e1597ffdcf5a9f90d9034b38c29806a43b482df8cfd0896dc5c8baafb94fc3f6",
+    "/landing/step-result-en-dark.png": "1d5b854095b5a0d5af05f87ce018a56221994c3753d65ad7105df111951b98d4",
+    "/landing/step-result-ms.png": "1cc08e9ef1eaa2e38de7b5c5e0809caaa5eb9338b766614f7a8d74f49a9f0955",
+    "/landing/step-result-ms-dark.png": "a2138b375be7a21eea3b1e71fe6797a68a34c0a9c1f58aadecfaecd34f0fc5b4",
+    "/landing/step-result-pcm.png": "447cc600c3383bcb8baeb001974c0f29946d2637f1b275b5a17f602110a88f76",
+    "/landing/step-result-pcm-dark.png": "cfc2cd920bc74a8d68b12ab9b9786baf739f4298a6f37b67904bfc6cd76c3aa8",
+    "/try/quote-a.jpg": "2077430ad096e64ed0846c3b27f3aa58a54a56711facecbd6857b0ced0956dec"
   }
 }

@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import en from "../messages/en.json";
 import ms from "../messages/ms.json";
 import site from "../config/site.json";
+import landing from "../config/landing.json";
 
 test("health endpoint answers ok", async ({ request }) => {
   const response = await request.get("/api/health");
@@ -87,7 +88,7 @@ test("landing tells the story: real result in a phone frame, both buttons, at le
   await page.goto("/");
   await expect(page.getByRole("link", { name: en.landing.hero.trySample }).first()).toBeVisible();
   await expect(page.getByRole("link", { name: en.landing.hero.check }).first()).toBeVisible();
-  const phone = page.locator(".device--phone img");
+  const phone = page.locator(".stage .device--phone img");
   await expect(phone).toBeVisible();
   expect(await phone.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   expect(await page.locator("h2").count()).toBeGreaterThanOrEqual(6);
@@ -97,10 +98,47 @@ test("landing tells the story: real result in a phone frame, both buttons, at le
   expect(titles.indexOf(en.landing.why.title)).toBe(0);
   expect(titles.indexOf(en.landing.how.title)).toBe(1);
   await expect(page.locator(".hero__audience")).toContainText("families in Nigeria");
-  for (const img of await page.locator(".reading img").all()) {
+  // Every step of "How it works" shows its own screen, and they stand level when the steps sit side by side.
+  const steps = page.locator(".how-steps__item");
+  await expect(steps).toHaveCount(landing.steps.length);
+  const seen = new Set<string>();
+  for (const img of await page.locator(".how-steps img").all()) {
     await img.scrollIntoViewIfNeeded();
-    expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    // Decoded with the page: WebKit leaves an async picture blank in a capture taken before it is scrolled to.
+    await expect(img).toHaveAttribute("decoding", "sync");
+    seen.add(await img.evaluate((el: HTMLImageElement) => el.currentSrc));
   }
+  expect(seen.size).toBe(landing.steps.length + 1);
+  if ((page.viewportSize()?.width ?? 0) >= 768) {
+    const tops = await page.locator(".how-steps .device--phone").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(1);
+  }
+});
+
+test("landing text is at least 16 px and no line runs past 75 characters", async ({ page }) => {
+  await page.goto("/");
+  for (const d of await page.locator("details").all()) await d.evaluate((el) => ((el as HTMLDetailsElement).open = true));
+  const bad = await page.evaluate(() => {
+    const out: string[] = [];
+    for (const el of document.querySelectorAll(".landing main p, .landing main dd, .landing main .plain-list li, .landing main figcaption")) {
+      const size = Number.parseFloat(getComputedStyle(el).fontSize);
+      const perLine = new Map<number, number>();
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let t = walker.nextNode(); t; t = walker.nextNode())
+        for (let i = 0; i < (t.textContent ?? "").length; i++) {
+          const range = document.createRange();
+          range.setStart(t, i);
+          range.setEnd(t, i + 1);
+          const box = range.getBoundingClientRect();
+          if (box.height > 0) perLine.set(Math.round(box.bottom / 8), (perLine.get(Math.round(box.bottom / 8)) ?? 0) + 1);
+        }
+      const longest = Math.max(0, ...perLine.values());
+      if (size < 16 || longest > 75) out.push(`${size}px ${longest} «${(el.textContent ?? "").slice(0, 30)}»`);
+    }
+    return out;
+  });
+  expect(bad).toEqual([]);
 });
 
 test("landing has no sideways scroll at 320 px and every control is a 44 px target", async ({ page }) => {
