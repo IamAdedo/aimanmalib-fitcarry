@@ -122,10 +122,13 @@ describe("write-up claims match the repo", () => {
     for (const q of asked) expect(Object.values(en.ask.chips)).toContain(q);
   });
 
-  it("credits the Claude API for the reader and Ask on one Credits line", () => {
-    const credits = text.split("\n").filter((l) => l.startsWith("Credits:"));
-    expect(credits).toHaveLength(1);
-    expect(credits[0]).toContain("Anthropic Claude API (the quote reader and Ask FitCarry)");
+  it("credits the Claude API for the reader and Ask under one Credits heading", () => {
+    const lines = text.split("\n");
+    const headings = lines.flatMap((l, i) => (/^#+ *Credits\s*$/.test(l) ? [i] : []));
+    expect(headings).toHaveLength(1);
+    const credits = lines[headings[0]! + 1] ?? "";
+    expect(credits).toContain("Anthropic Claude API (the quote reader and Ask FitCarry)");
+    expect(credits).toContain("Claude Code");
   });
 });
 
