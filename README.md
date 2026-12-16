@@ -13,7 +13,7 @@ FitCarry runs 11 checks on a quote, using monthly sunshine for 37 Nigerian citie
 
 <p align="center"><img src="docs/media/result-desktop.png" width="640" alt="FitCarry result for a made-up quote in Lagos on a desktop browser: Don't pay yet, with the night battery at about 5.1 of 12 hours"> <img src="docs/media/result-phone.png" width="200" alt="The same result on an iPhone 13"></p>
 
-Built for **Zura Hack: Beta Edition**, track AI and agents. Both pictures are the live site, opened on made-up sample A.
+Built for **Zura Hack: Beta Edition**, track AI and agents. Built solo by Aiman during Zura Hack (7 to 20 Dec 2026). The repo was created on 9 Dec. Both pictures are the live site, opened on made-up sample A.
 
 ## Judges in 2 minutes
 
@@ -48,6 +48,11 @@ The worst status sets the answer: *Looks right*, *Check before you pay* or *Don'
 - Sunshine is a long-term monthly average on a one-degree grid, so a shaded roof or a bad year can do worse.
 - Appliance watts are typical figures from published charts. Your own fridge or pump may draw more.
 - The site is in English and Bahasa Melayu. Pidgin (beta) covers the whole result and the Ask buttons; Ask still answers in English. Hausa, Yoruba and Igbo (beta) cover only the verdict, the questions for the installer and the main buttons; the rest stays in English. No native speaker has read them yet. The Listen clip is in English and Pidgin: the voice model reads Hausa but not Yoruba or Igbo.
+
+## What's next
+
+- Read real quote photos from installers in Lagos and Abuja, the kind families actually get on WhatsApp.
+- Have native speakers read the Pidgin, Hausa, Yoruba and Igbo text, then give Hausa its own Listen clip.
 
 ## Tried on real quotes
 
