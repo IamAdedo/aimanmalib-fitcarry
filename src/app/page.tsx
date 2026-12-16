@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
-import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { SiteFooter } from "@/components/SiteFooter";
 import { ListenClip } from "@/components/ListenClip";
 import { SampleChoices } from "@/components/SampleChoices";
 import { DeviceFrame } from "@/components/landing/DeviceFrame";
@@ -87,9 +87,7 @@ export default async function HomePage() {
           </svg>
         </section>
       </main>
-      <footer className="footer">
-        <LanguageSwitch current={locale} path="/" />
-      </footer>
+      <SiteFooter locale={locale} path="/" className="footer" />
     </div>
   );
 }

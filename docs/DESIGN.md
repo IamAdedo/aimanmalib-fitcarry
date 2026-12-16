@@ -22,6 +22,10 @@ engineer. The screen must answer one question in a glance: can I pay this quote?
   ("How it works", with step 1 shown as the photographed quote beside the line the live reader filled in), then closes
   on night with the sun on the horizon. Device frames and step pictures only ever hold real screenshots of the live site.
 
+- **The reading pages** (`/how-it-works`, `/about`, ADR 0042) put the title on night and the text on the sheet. On
+  `/how-it-works` the sky is the data: one sun per city at its real place, sized by its dullest month. The sums of the
+  worked example are the display type; nothing around them is boxed.
+
 ## Colour
 
 | Token | Use |

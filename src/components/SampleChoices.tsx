@@ -4,10 +4,9 @@ import type { Sample } from "@/check/samples";
 import { Icon } from "@/components/Icon";
 import { formatNaira } from "@/i18n/display";
 import { isPlainClick } from "@/check/plain-click";
+import { verdictTone } from "@/check/present";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
-
-const VERDICT_TONE = { looks_right: "pass", check_before_you_pay: "warn", dont_pay_yet: "fail" } as const;
 
 /**
  * "Try a made-up quote": one link per sample in data/samples. Each opens /check straight on its result. Already on /check,
@@ -59,8 +58,8 @@ export function SampleChoices({
                 <span className="sample__title">{t(`samples.${s.id}.title`)}</span>
                 <span className="sample__meta">
                   {s.quoteTotal ? <span className="sample__total">{formatNaira(locale, s.quoteTotal)}</span> : null}
-                  <span className={`sample__verdict sample__verdict--${VERDICT_TONE[s.verdict]}`}>
-                    <Icon name={VERDICT_TONE[s.verdict]} />
+                  <span className={`sample__verdict sample__verdict--${verdictTone[s.verdict]}`}>
+                    <Icon name={verdictTone[s.verdict]} />
                     {t(`verdict.${s.verdict}`)}
                   </span>
                 </span>

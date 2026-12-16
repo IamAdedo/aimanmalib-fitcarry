@@ -3,13 +3,11 @@
 import { useState } from "react";
 import type { EngineResult } from "@/engine";
 import { localeTag, type Locale } from "@/config/site";
-import { cardViews, leadCard, questionTexts, toneOf, type CardView } from "@/check/present";
+import { cardViews, leadCard, questionTexts, toneOf, verdictTone, type CardView } from "@/check/present";
 import { Icon } from "@/components/Icon";
 import { MonthChart } from "./MonthChart";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
-
-const VERDICT_TONE = { looks_right: "pass", check_before_you_pay: "warn", dont_pay_yet: "fail" } as const;
 
 function Card({ card, t, sources }: { card: CardView; t: T; sources: string[] }) {
   return (
@@ -123,7 +121,7 @@ export function ResultView({
 }) {
   const cards = cardViews(locale, result);
   const top = leadCard(cards);
-  const tone = VERDICT_TONE[result.verdict];
+  const tone = verdictTone[result.verdict];
   const nf = new Intl.NumberFormat(localeTag(locale), { maximumFractionDigits: 1 });
   const format = (n: number) => nf.format(n);
   const worstMonth = result.checks.panelsWorstMonth.values.worstMonth;

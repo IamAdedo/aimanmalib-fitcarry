@@ -27,6 +27,9 @@ const SEVERITY: Record<Status, number> = { na: 0, info: 1, pass: 2, question: 3,
 
 export type Tone = "pass" | "warn" | "fail" | "neutral";
 
+/** The tone of the verdict band, chips and cards. */
+export const verdictTone = { looks_right: "pass", check_before_you_pay: "warn", dont_pay_yet: "fail" } as const;
+
 export function toneOf(status: Status): Tone {
   if (status === "fail") return "fail";
   if (status === "tight" || status === "warn" || status === "check" || status === "question") return "warn";

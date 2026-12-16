@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SheetBar } from "@/components/SheetBar";
-import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SharedResult } from "@/components/share/SharedResult";
 import { loadCatalog } from "@/check/load-catalog";
 import { getLocale } from "@/i18n/locale";
@@ -56,9 +56,7 @@ export default async function SharedPage({ params }: Props) {
           </section>
         </div>
       </main>
-      <footer className="sheet__foot">
-        <LanguageSwitch current={locale} path={`/s/${id}`} />
-      </footer>
+      <SiteFooter locale={locale} path={`/s/${id}`} className="sheet__foot" />
     </div>
   );
 }

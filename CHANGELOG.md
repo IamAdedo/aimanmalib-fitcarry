@@ -2,6 +2,17 @@
 
 All notable changes to FitCarry are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- `/how-it-works`: a made-up quote worked out sum by sum, every check in words, the sources and dated shop prices, and what is kept for how long, under a sky of 37 cities sized by their dullest month.
+- `/about`: who builds FitCarry, who pays, and its answers to five quotes posted in public in Nigeria.
+
+### Changed
+
+- The AI spend cap per day is $8 and a visitor can have 10 quotes read per day; the $40 total is unchanged.
+
 ## [0.1.0] - 2026-12-14
 
 First release, built for Zura Hack: Beta Edition.

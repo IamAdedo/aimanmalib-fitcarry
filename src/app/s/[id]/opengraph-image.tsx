@@ -5,6 +5,7 @@ import { cardViews, type Tone } from "@/check/present";
 import { formatMessage } from "@/i18n/format";
 import { formatNaira } from "@/i18n/display";
 import { cardFonts } from "@/og/fonts";
+import { verdictTone } from "@/check/present";
 import { sharedView } from "./load";
 
 // Link-preview card of one shared check (PRD 5.6): the verdict band in its colour, the quote total and city, and the
@@ -15,7 +16,6 @@ export const runtime = "nodejs";
 
 const SUN = 180;
 const RANK: Record<Tone, number> = { fail: 3, warn: 2, neutral: 1, pass: 0 };
-const VERDICT_TONE = { looks_right: "pass", check_before_you_pay: "warn", dont_pay_yet: "fail" } as const;
 
 export async function generateImageMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -40,7 +40,7 @@ export default async function SharedCard({ params }: { params: Promise<{ id: str
   }
   const { locale, draft } = view.shared;
   const t = (key: string, p?: Record<string, string | number>) => formatMessage(locale, key, p);
-  const tone = VERDICT_TONE[view.result.verdict];
+  const tone = verdictTone[view.result.verdict];
   const total = draft.quoteTotal ? formatNaira(locale, draft.quoteTotal) : t("shared.noTotal");
   const top = cardViews(locale, view.result)
     .filter((c) => c.tone !== "neutral")

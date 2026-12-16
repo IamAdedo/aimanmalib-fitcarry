@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   // the quote reader and Ask FitCarry read their prompts (Ask also reads the city data).
   outputFileTracingIncludes: {
     "/": ["./data/irradiance/*.json", "./data/samples/*.json"],
+    "/how-it-works": ["./data/irradiance/*.json", "./data/samples/*.json"],
+    "/about": ["./data/irradiance/*.json", "./data/samples/*.json", "./data/real-quotes/*.json"],
     "/check": ["./data/irradiance/*.json", "./data/samples/*.json"],
     "/api/extract": ["./prompts/*.md"],
     "/api/ask": ["./prompts/*.md", "./data/irradiance/*.json", "./data/samples/*.json"],
