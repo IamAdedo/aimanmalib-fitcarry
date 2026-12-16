@@ -19,3 +19,4 @@ Short decision log. Architecture records with context and rollback live in `docs
 | D13 | 2026-12-16 | Compare quotes: one home, up to three quotes, kept in the browser tab; the checks decide which does best, never the price: ADR 0043. |
 | D14 | 2026-12-16 | Demo film: every voice line says quotation, plural too; two takes made again, film still 112.5 s: ADR 0044. |
 | D15 | 2026-12-16 | Red team as a script against the live site, hardening headers from config, gitleaks baseline instead of rewriting history, WebP copies of the landing pictures: ADR 0045. |
+| D16 | 2026-12-16 | A sample's result is rendered by the server from the address, steps stay client state: ADR 0046. |
