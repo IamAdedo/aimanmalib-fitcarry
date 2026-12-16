@@ -19,6 +19,18 @@
       "trySample": "Try one sample",
       "check": "Check my quote",
       "phoneCaption": "Sample A wey we make up, we check am for di live site."
+    },
+    "how": {
+      "quote": {
+        "alt": "Di quote reader for phone: di inverter line, with di word wey dey for di quote (5 kVA hybrid inverter) on top di box wey don full."
+      },
+      "home": {
+        "alt": "Your house for phone: dem don pick Family house and count di appliance, with button to add or remove."
+      },
+      "result": {
+        "alt": "Di result for phone: No pay yet. Di night battery go last like 5.1 out of 12 hours; di check cards dey start for down."
+      },
+      "slipAlt": "One quote wey we make up from Sample Solar Ltd: inverter, battery, panel and installation, total ₦1,800,000."
     }
   },
   "samples": {

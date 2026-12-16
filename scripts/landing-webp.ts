@@ -1,5 +1,6 @@
 // Makes the WebP copies of the landing pictures (config/landing.json shots.*.webp): for every language and colour
-// scheme, <name>-<width>.webp next to <name>.png, and data/landing-webp.json with the sha256 of each source PNG.
+// scheme, <name>-<width>.webp next to <name>.png, and data/landing-webp.json with the sha256 of each source PNG. Also cuts
+// the quote slip of "How it works" step 1 (config/landing.json slip) from the picture "Try ours" sends.
 //   npm run shots:webp        (scripts/readme-shots.ts runs it after taking new pictures)
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -12,7 +13,7 @@ type Shot = { file: string; dark: string; webp: { widths: number[]; quality: num
 
 /** Public paths of every landing PNG with the WebP widths made from it. */
 export function landingPngs(config = landing.shots): { png: string; widths: number[]; quality: number }[] {
-  const shots = [config.phone, config.desktop] as Shot[];
+  const shots = [config.phone, config.desktop, config.quote, config.home, config.result] as Shot[];
   return shots.flatMap((shot) =>
     config.locales.flatMap((locale) =>
       [shot.file, shot.dark].map((pattern) => ({ png: pattern.replace("{locale}", locale), widths: shot.webp.widths, quality: shot.webp.quality })),
@@ -35,7 +36,11 @@ export async function makeWebp(root: string): Promise<Record<string, string>> {
       writeFileSync(join(root, "public", webpPath(png, width)), out);
     }
   }
-  const file = { _doc: "Written by scripts/landing-webp.ts; do not edit. The sha256 of each landing PNG its WebP copies were made from.", sources: record };
+  const { slip } = landing;
+  const source = readFileSync(join(root, "public", slip.source));
+  record[slip.source] = sha256(source);
+  writeFileSync(join(root, "public", slip.file), await sharp(source).resize({ width: slip.width }).webp({ quality: slip.quality, effort: 6 }).toBuffer());
+  const file = { _doc: "Written by scripts/landing-webp.ts; do not edit. The sha256 of each landing picture its WebP copies were made from.", sources: record };
   writeFileSync(join(root, "data", "landing-webp.json"), `${JSON.stringify(file, null, 2)}\n`);
   return record;
 }

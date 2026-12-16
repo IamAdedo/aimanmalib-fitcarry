@@ -1,7 +1,7 @@
 {
   "_doc": "Written by scripts/readme-shots.ts; do not edit. The deploy the landing and README pictures were taken from, and the sha256 of the font and colour files at that commit.",
-  "commit": "981f874",
-  "takenAt": "2026-12-14T23:25:53.064Z",
+  "commit": "1b4426d",
+  "takenAt": "2026-12-16T16:55:43.604Z",
   "inputs": {
     "config/brand.json": "3571d12174b8a21056fc51b09231c3e781a04b271fb4705f706ea17fe15d9a0f",
     "src/app/fonts.ts": "978f1d5c94b645f486e719a092bc8b8420ce852b68802eb892256e963af983e6"
@@ -20,6 +20,24 @@
     "public/landing/result-desktop-pcm.png",
     "public/landing/result-phone-pcm.png",
     "public/landing/result-desktop-pcm-dark.png",
-    "public/landing/result-phone-pcm-dark.png"
+    "public/landing/result-phone-pcm-dark.png",
+    "public/landing/step-quote-en.png",
+    "public/landing/step-home-en.png",
+    "public/landing/step-result-en.png",
+    "public/landing/step-quote-en-dark.png",
+    "public/landing/step-home-en-dark.png",
+    "public/landing/step-result-en-dark.png",
+    "public/landing/step-quote-ms.png",
+    "public/landing/step-home-ms.png",
+    "public/landing/step-result-ms.png",
+    "public/landing/step-quote-ms-dark.png",
+    "public/landing/step-home-ms-dark.png",
+    "public/landing/step-result-ms-dark.png",
+    "public/landing/step-quote-pcm.png",
+    "public/landing/step-home-pcm.png",
+    "public/landing/step-result-pcm.png",
+    "public/landing/step-quote-pcm-dark.png",
+    "public/landing/step-home-pcm-dark.png",
+    "public/landing/step-result-pcm-dark.png"
   ]
 }

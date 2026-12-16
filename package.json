@@ -20,6 +20,7 @@
     "eval:extract": "tsx eval/extract/run.ts",
     "eval:samples": "tsx eval/extract/read-samples.ts",
     "usage:count": "tsx scripts/usage-count.ts",
+    "shots": "tsx scripts/readme-shots.ts",
     "shots:webp": "tsx scripts/landing-webp.ts"
   },
   "dependencies": {

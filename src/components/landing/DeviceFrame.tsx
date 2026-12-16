@@ -2,7 +2,8 @@
  *  The frame is CSS only; the picture is a plain <img> with its real size so the page does not jump while it loads.
  *  With darkSrc, a capture of the same screen in the dark scheme shows on devices set to dark, so the frame matches the page.
  *  webp / darkWebp: smaller WebP copies in several widths (ADR 0045); browsers pick one by `sizes`, the PNG stays the fallback.
- *  Not lazy-loaded: WebKit left the lower picture blank in full-page captures, and both pictures are small. */
+ *  Not lazy-loaded and decoded with the page: WebKit left pictures further down blank in full-page captures, and every
+ *  picture is small. */
 export function DeviceFrame({
   kind,
   src,
@@ -46,7 +47,7 @@ export function DeviceFrame({
           height={height}
           alt={alt}
           fetchPriority={priority ? "high" : "auto"}
-          decoding="async"
+          decoding="sync"
         />
       </picture>
     </div>

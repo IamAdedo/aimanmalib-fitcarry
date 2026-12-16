@@ -5,58 +5,50 @@ import Link from "next/link";
 import { DeviceFrame } from "@/components/landing/DeviceFrame";
 import { Icon } from "@/components/Icon";
 import type { LandingFacts } from "@/landing/facts";
-import { factParams, landingConfig, shotSrc, shotWebp } from "@/landing/view";
+import { factParams, landingConfig, shotProps, stepKinds } from "@/landing/view";
 import type { Locale } from "@/config/site";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
-export function HowItWorks({ t }: { t: T }) {
+/** Three steps, each with the screen it happens on (real captures). The made-up quote lies over the first phone, whose
+ *  screen shows the line the reader filled in from it. */
+export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
+  const { slip } = landingConfig;
   return (
     <section className="chapter" id="how" aria-labelledby="how-title">
       <h2 className="chapter__title" id="how-title">{t("landing.how.title")}</h2>
       <p className="chapter__lead">{t("landing.how.lead")}</p>
       <ol className="how-steps">
-        {landingConfig.steps.map((id, i) => (
+        {stepKinds.map((id, i) => (
           <li className="how-steps__item" key={id}>
             <span className="how-steps__count" aria-hidden="true">{i + 1}</span>
             <h3 className="how-steps__title">{t(`landing.how.${id}.title`)}</h3>
             <p className="how-steps__text">
               {t(`landing.how.${id}.text`, { a: t("verdict.looks_right"), b: t("verdict.check_before_you_pay"), c: t("verdict.dont_pay_yet") })}
             </p>
+            <div className="how-steps__screen">
+              <DeviceFrame kind="phone" {...shotProps(id, locale)} alt={t(`landing.how.${id}.alt`)} />
+              {id === "quote" ? (
+                // eslint-disable-next-line @next/next/no-img-element -- static picture; no resizing service is needed
+                <img className="how-steps__slip" src={slip.file} width={slip.width} height={slip.height} alt={t("landing.how.slipAlt")} decoding="sync" />
+              ) : null}
+            </div>
           </li>
         ))}
       </ol>
-      <ReaderShot t={t} />
+      <p className="how-steps__caption">{t("landing.how.caption")}</p>
       <Link className="chapter__more" href="/how-it-works">{t("landing.how.more")}</Link>
     </section>
   );
 }
 
-/** Step 1 seen on the live site: the photographed quote, then the line the reader filled in from it (real capture). */
-function ReaderShot({ t }: { t: T }) {
-  const { photo, lines } = landingConfig.reader;
-  return (
-    <figure className="reading">
-      <div className="reading__pair">
-        {/* eslint-disable-next-line @next/next/no-img-element -- static screenshots; no resizing service is needed */}
-        <img className="reading__photo" src={photo.file} width={photo.width} height={photo.height} alt={t("landing.how.reader.photoAlt")} decoding="async" />
-        <Icon name="next" className="reading__arrow" />
-        {/* eslint-disable-next-line @next/next/no-img-element -- static screenshots; no resizing service is needed */}
-        <img className="reading__lines" src={lines.file} width={lines.width} height={lines.height} alt={t("landing.how.reader.linesAlt")} decoding="async" />
-      </div>
-      <figcaption className="reading__caption">{t("landing.how.reader.caption")}</figcaption>
-    </figure>
-  );
-}
-
 export function WhatYouGet({ t, locale }: { t: T; locale: Locale }) {
-  const shot = landingConfig.shots.desktop;
   return (
     <section className="chapter" id="what" aria-labelledby="what-title">
       <h2 className="chapter__title" id="what-title">{t("landing.gets.title")}</h2>
       <p className="chapter__lead">{t("landing.gets.lead")}</p>
       <div className="gets">
-        <DeviceFrame kind="browser" src={shotSrc("desktop", locale)} darkSrc={shotSrc("desktop", locale, "dark")} webp={shotWebp("desktop", locale)} darkWebp={shotWebp("desktop", locale, "dark")} width={shot.width} height={shot.height} alt={t("landing.gets.browserAlt")} />
+        <DeviceFrame kind="browser" {...shotProps("desktop", locale)} alt={t("landing.gets.browserAlt")} />
         <dl className="gets__list">
           {landingConfig.gets.map((id) => (
             <div className="gets__item" key={id}>

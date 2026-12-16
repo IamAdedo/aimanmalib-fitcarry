@@ -5,22 +5,40 @@ import type { LandingFacts } from "./facts";
 
 export const landingConfig = landing;
 
+/** The pictures in config/landing.json shots: the hero phone, the desktop result and one phone per step. */
+export type ShotKind = "phone" | "desktop" | "quote" | "home" | "result";
+export const shotKinds: readonly ShotKind[] = ["phone", "desktop", "quote", "home", "result"];
+/** The steps of "How it works", in page order; each has its own phone picture. */
+export const stepKinds = landing.steps as ("quote" | "home" | "result")[];
 
 /** A language with no pictures of its own (landing.json shots.locales) shows the default language's pictures. */
 export function shotLocale(locale: Locale): Locale {
   return (landing.shots.locales as string[]).includes(locale) ? locale : defaultLocale;
 }
 
-export function shotSrc(kind: "phone" | "desktop", locale: Locale, scheme: "light" | "dark" = "light"): string {
+export function shotSrc(kind: ShotKind, locale: Locale, scheme: "light" | "dark" = "light"): string {
   const shot = landing.shots[kind];
   return (scheme === "dark" ? shot.dark : shot.file).replace("{locale}", shotLocale(locale));
 }
 
 /** The WebP copies of one landing picture (config/landing.json shots.*.webp) as a srcset, with the sizes to choose by. */
-export function shotWebp(kind: "phone" | "desktop", locale: Locale, scheme: "light" | "dark" = "light"): { srcSet: string; sizes: string } {
+export function shotWebp(kind: ShotKind, locale: Locale, scheme: "light" | "dark" = "light"): { srcSet: string; sizes: string } {
   const { widths, sizes } = landing.shots[kind].webp;
   const png = shotSrc(kind, locale, scheme);
   return { srcSet: widths.map((w) => `${png.replace(/\.png$/, `-${w}.webp`)} ${w}w`).join(", "), sizes };
+}
+
+/** Everything a device frame needs to show one picture: its light and dark files, their WebP copies and the size. */
+export function shotProps(kind: ShotKind, locale: Locale) {
+  const { width, height } = landing.shots[kind];
+  return {
+    src: shotSrc(kind, locale),
+    darkSrc: shotSrc(kind, locale, "dark"),
+    webp: shotWebp(kind, locale),
+    darkWebp: shotWebp(kind, locale, "dark"),
+    width,
+    height,
+  };
 }
 
 export function factParams(facts: LandingFacts, locale: Locale) {

@@ -102,7 +102,7 @@ test("device frames on the landing page show the screenshot taken in the visitor
       await img.scrollIntoViewIfNeeded();
       // The PNG or one of its WebP copies (<name>-<width>.webp, ADR 0045), from the visitor's scheme.
       const dark = /-dark(?:-\d+\.webp|\.png)$/;
-      const light = /\/result-[a-z]+-[a-z]+(?:-\d+\.webp|\.png)$/;
+      const light = /\/(?:result|step)-[a-z]+-[a-z]+(?:-\d+\.webp|\.png)$/;
       await expect.poll(() => img.evaluate((e) => (e as HTMLImageElement).currentSrc)).toMatch(scheme === "dark" ? dark : light);
       expect(await img.evaluate((e) => (e as HTMLImageElement).currentSrc)).toMatch(scheme === "dark" ? dark : light);
     }

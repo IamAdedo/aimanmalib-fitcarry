@@ -459,21 +459,21 @@
       "lead": "Three steps on one phone. No account, nothing to install.",
       "quote": {
         "title": "Snap or type your quote",
-        "text": "Take a photo of the quote or paste its text. FitCarry fills in the inverter, batteries, panels and price line by line, and you check each line before anything is judged."
+        "text": "Take a photo of the quote or paste its text. FitCarry fills in the inverter, batteries, panels and price line by line, and you check each line before anything is judged.",
+        "alt": "The quote reader on a phone: the inverter line, with the words from the quote (5 kVA hybrid inverter) above boxes already filled in."
       },
       "home": {
         "title": "Tell it about your home",
-        "text": "Pick your city and the appliances you run, with the hours they run at night."
+        "text": "Pick your city and the appliances you run, with the hours they run at night.",
+        "alt": "Your home on a phone: the Family house preset is chosen and its appliances are counted, with buttons to add or take away."
       },
       "result": {
         "title": "Read the verdict",
-        "text": "{a}, {b} or {c}, with the sums behind it."
+        "text": "{a}, {b} or {c}, with the sums behind it.",
+        "alt": "The result on a phone: Don't pay yet. The night battery lasts about 5.1 of 12 hours; the check cards start below."
       },
-      "reader": {
-        "caption": "Step 1 on the live site, in English: a made-up quote sent to the reader as a picture drawn in the browser, then the inverter line FitCarry read from it, with the words from the quote above the boxes.",
-        "photoAlt": "Picture of a made-up quote from Made-up Solar Ltd in Lagos: a 5 kVA inverter, two 200 Ah batteries, two 550 W panels and installation, total ₦1,800,000.",
-        "linesAlt": "The inverter line FitCarry filled in from that picture: on the quote, 1 x 5KVA 48V Hybrid Inverter (4000W); quantity 1, 5 kVA, 4000 W, 48 V, ₦650,000, 1 year warranty."
-      },
+      "slipAlt": "A made-up quote from Sample Solar Ltd: inverter, batteries, panels and installation, total ₦1,800,000.",
+      "caption": "Real screens from the live site. The quote is made up; the first phone shows a line FitCarry read from it.",
       "more": "See the sums and the sources"
     },
     "gets": {

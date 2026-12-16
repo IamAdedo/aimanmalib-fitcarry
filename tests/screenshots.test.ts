@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import landing from "@config/landing.json";
 import site from "@config/site.json";
 import watched from "@config/screenshots.json";
-import { shotLocale, shotSrc } from "@/landing/view";
+import { shotKinds, shotLocale, shotSrc } from "@/landing/view";
 import type { Locale } from "@/config/site";
 
 const root = process.cwd();
@@ -32,7 +32,7 @@ describe("screenshots match the current fonts and colours", () => {
 
   it("lists every landing picture, light and dark, for each language, and the README pictures", () => {
     const expected = [...new Set(site.locales.map((locale) => shotLocale(locale as Locale)))].flatMap((locale) =>
-      (["phone", "desktop"] as const).flatMap((kind) =>
+      shotKinds.flatMap((kind) =>
         (["light", "dark"] as const).map((scheme) => `public${shotSrc(kind, locale as Locale, scheme)}`),
       ),
     );
@@ -42,7 +42,7 @@ describe("screenshots match the current fonts and colours", () => {
 
   it("has every dark picture at the configured size", () => {
     for (const locale of site.locales)
-      for (const kind of ["phone", "desktop"] as const) {
+      for (const kind of shotKinds) {
         const file = join(root, "public", shotSrc(kind, locale as Locale, "dark"));
         expect(existsSync(file)).toBe(true);
         const png = readFileSync(file);
