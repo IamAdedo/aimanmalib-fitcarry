@@ -4,6 +4,12 @@
   "defaultCity": "lagos",
   "startingItems": ["inverter", "battery", "panel"],
   "samples": ["a", "b", "c"],
+  "compare": {
+    "_doc": "Compare quotes for one home: at most max quotes side by side (below 2 switches it off). samples: the made-up quotes the 'compare two made-up quotes' link opens; the first one's home is used for all. barFull: how many times the home's need a full bar stands for, so the need line sits at 1/barFull of every bar.",
+    "max": 3,
+    "samples": ["a", "b"],
+    "barFull": 2
+  },
   "tryOurs": {
     "_doc": "'No quote to hand? Try ours' in Read my quote: one tap sends a photo of a made-up quote (never a real installer's) to the live reader. scripts/make-try-photo.ts cuts the top share cropTop of the source photo and writes the photo the button sends and its small picture; tests/try-ours.test.ts checks both against maxBytes. When the reader is off or refuses, the lines come from savedReading (data/samples/<savedReading>.json, the model's kept reading of the same made-up quote) and the buyer is told so. enabled false hides the button.",
     "enabled": true,

@@ -62,9 +62,10 @@ describe("Judges in 2 minutes", () => {
     { file: "README.ms.md", heading: "Juri dalam 2 minit", m: ms, quote: (s: string) => `«${s}»`, days: "hari" },
   ];
 
-  it.each(cases)("$file has six steps, with the Ask chip and the share button the site shows", ({ file, heading, m, quote, days }) => {
+  it.each(cases)("$file has seven steps, with the Ask chip, the share button and the comparison link the site shows", ({ file, heading, m, quote, days }) => {
     const list = steps(read(file), heading);
-    expect(list).toHaveLength(6);
+    expect(list).toHaveLength(7);
+    expect(list[6]).toContain(quote(m.compare.samplesLink));
     expect(list[4]).toContain(quote(m.ask.title));
     expect(list[4]).toContain(quote(m.ask.chips.ac));
     expect(list[5]).toContain(quote(m.share.make));

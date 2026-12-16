@@ -71,6 +71,9 @@ are. Text on a sun fill is always the brand night (`--on-sun`).
   "Check this" with the warning icon, the words from the quote and a "This line is right" button.
 - **Check card:** title, status badge (icon + word), one sentence with the numbers, notes from related checks, and a
   "How we checked" disclosure with the formula and its sources.
+- **Comparison** (ADR 0043): each quote is a slip with its verdict as a coloured head; the checks below are hairline rows
+  with one line per quote. Bars are drawn in units of the home's need, so the need line stands at one place on every bar
+  down the page. `sun` fills, `fail` when the check fails, and the status badge repeats it in words.
 - **Year chart:** hand-drawn SVG (ADR 0013): twelve bars, a dashed need line, the dullest month outlined and named in the
   legend, with the same numbers in a table.
 - **Icons:** one drawn set in `src/components/Icon.tsx`, 24 px grid, 1.75 stroke. No emoji as icons.

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { EngineResult } from "@/engine";
 import { localeTag, type Locale } from "@/config/site";
-import { cardViews, leadCard, questionTexts, toneOf, verdictTone, type CardView } from "@/check/present";
+import { cardViews, fixLines, leadCard, questionTexts, toneOf, verdictTone, type CardView } from "@/check/present";
 import { Icon } from "@/components/Icon";
 import { MonthChart } from "./MonthChart";
 
@@ -35,22 +35,7 @@ function Card({ card, t, sources }: { card: CardView; t: T; sources: string[] })
 }
 
 function FixBlock({ result, t, format }: { result: EngineResult; t: T; format: (n: number) => string }) {
-  const { inverter, battery, panels } = result.fix;
-  const lines: string[] = [];
-  if (inverter) lines.push(t("fix.inverter", { kva: format(inverter.kva), watts: format(inverter.watts) }));
-  if (battery?.sameType) {
-    const s = battery.sameType;
-    const cost = s.addedCost ? ` ${t("fix.addedCost", { cost: format(s.addedCost) })}` : "";
-    lines.push(t("fix.batterySame", { unitsTotal: s.unitsTotal, series: s.series, parallel: s.parallel, unitsAdd: s.unitsAdd }) + cost);
-  }
-  if (battery?.lifepo4) {
-    const l = battery.lifepo4;
-    lines.push(t("fix.batteryLifepo4", { unitsTotal: l.unitsTotal, volts: format(l.volts), ah: format(l.ah) }));
-  }
-  if (panels) {
-    const cost = panels.addedCost ? ` ${t("fix.addedCost", { cost: format(panels.addedCost) })}` : "";
-    lines.push(t("fix.panels", { total: panels.total, panelWatts: format(panels.panelWatts), add: panels.add }) + cost);
-  }
+  const lines = fixLines(result, t, format);
   return (
     <section className="block" aria-labelledby="fix-title">
       <h2 id="fix-title" className="block__title">{t("fix.title")}</h2>

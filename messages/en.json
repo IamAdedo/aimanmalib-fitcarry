@@ -768,5 +768,56 @@
       "text": "Tell the builder through either of these sites.",
       "method": "See how the sums work"
     }
+  },
+  "compare": {
+    "block": {
+      "title": "Got another quote for this home?",
+      "lead": "Add it and see both next to each other, checked against the same appliances and the same sunshine.",
+      "add": "Add another quote",
+      "madeUp": "Or compare it with a made-up quote:"
+    },
+    "samplesLink": "Compare two made-up quotes for one house",
+    "strip": "Quote {n} of {count}. Your home and appliances stay the same for each quote.",
+    "drop": "Drop this quote",
+    "dropNamed": "Drop quote {n}",
+    "next": "Compare the quotes",
+    "back": "Back to the comparison",
+    "open": "See quote {n} in full",
+    "quote": "Quote {n}",
+    "quoteMadeUp": "Quote {n} (made up)",
+    "quotes": "The quotes",
+    "lead": "{count} quotes for the same home: {loads} appliances in {city}, {nightHours} hours of night.",
+    "total": "Total",
+    "noTotal": "No total stated",
+    "afterFix": "Made big enough",
+    "fixed": {
+      "none": "Big enough as quoted",
+      "unknown": "Not known from the prices on this quote"
+    },
+    "fixedNote": "\"Made big enough\" adds more of the quote's own batteries and panels at the quote's own prices until they cover this home. It leaves out labour and any safety parts the quote does not list.",
+    "title": {
+      "best": "Quote {n} does best for this home",
+      "level": "Quotes {list} get the same answer",
+      "none_ready": "None of these quotes is ready to pay"
+    },
+    "why": {
+      "dearer": "Quote {rival} is {gap} cheaper, but falls short on: {cards}.",
+      "dearerFixed": "Quote {rival} is {gap} cheaper, but falls short on: {cards}. Made big enough at its own prices, it comes to about {fixed}.",
+      "dearerCheck": "Quote {rival} is {gap} cheaper, but has more to check before you pay.",
+      "cheaper": "It also has the lowest total, {gap} below quote {rival}.",
+      "only": "The checks below show where the other quotes fall behind.",
+      "level": "The checks below show where they differ.",
+      "levelLow": "Quote {n} is the cheaper of them at {total}. The checks below show where they differ.",
+      "none_ready": "Each one falls short of what this home needs. The checks below show where, and what would fix it."
+    },
+    "checks": "Check by check",
+    "need": "The line on each bar marks what this home needs. A full bar is {times} times that, or more.",
+    "has": {
+      "carry": "{have} W, needs {need} W",
+      "surge": "{have} W for a moment, needs {need} W",
+      "nightBattery": "{have} hours, needs {need}",
+      "panels": "{have} kWh a day, needs {need} kWh"
+    },
+    "months": "About {months} months"
   }
 }

@@ -23,6 +23,7 @@ Built for **Zura Hack: Beta Edition**, track AI and agents. Built solo by Aiman 
 4. Tap "How we checked" or "Show the numbers" under any check to see the formula, the inputs and the source of each figure. Below the checks is the fix: 8 of the same batteries or 2 lithium 51.2 V 100 Ah batteries, and 7 panels, with what each adds to the price, then the questions to send the installer on WhatsApp.
 5. Under "Ask FitCarry", tap "What if I add a 1 HP AC?". It runs the checks again with that change and answers from those numbers.
 6. Tap "Make a share link" for a link that keeps the result for 30 days.
+7. Back on the home page, tap "Compare two made-up quotes for one house". The ₦1,800,000 quote looks ₦2,640,000 cheaper than the ₦4,440,000 one, but with enough of its own batteries and panels for this house it comes to about ₦4,680,000.
 
 ## The problem
 
@@ -39,6 +40,8 @@ You give FitCarry the quote (a photo, a PDF, pasted text, or typed line by line)
 - **Safety parts, warranty, charge controller and payback** against what you spend on fuel today.
 
 The worst status sets the answer: *Looks right*, *Check before you pay* or *Don't pay yet*. The same quote always gets the same answer, in the browser and on the server. Every threshold sits in [`config/rules.json`](config/rules.json), and [`docs/ENGINE.md`](docs/ENGINE.md) shows each formula with a worked example.
+
+Got two or three quotes? Add them under the first result and FitCarry compares them for the same home: one line per quote on every check, and what each would cost once it is big enough, at its own prices. The answer decides which does best, never the price alone ([ADR 0043](docs/decisions/0043-compare-quotes.md)).
 
 ## Honest limits
 

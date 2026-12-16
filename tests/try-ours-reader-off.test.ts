@@ -22,7 +22,7 @@ function step(readerOn: boolean, withOurs: boolean): string {
       locale: "en",
       t,
       update: () => {},
-      onNext: () => {},
+      onNext: () => {}, nextLabel: "next",
       readerOn,
       tryOurs: withOurs ? loadTryOurs() : null,
     }),

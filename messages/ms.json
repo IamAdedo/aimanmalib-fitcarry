@@ -768,5 +768,56 @@
       "text": "Beritahu pembinanya melalui mana-mana laman ini.",
       "method": "Lihat cara kiraannya"
     }
+  },
+  "compare": {
+    "block": {
+      "title": "Ada sebut harga lain untuk rumah ini?",
+      "lead": "Tambah dan lihat kedua-duanya bersebelahan, disemak terhadap peralatan dan cahaya matahari yang sama.",
+      "add": "Tambah sebut harga lain",
+      "madeUp": "Atau bandingkan dengan sebut harga rekaan:"
+    },
+    "samplesLink": "Bandingkan dua sebut harga rekaan untuk satu rumah",
+    "strip": "Sebut harga {n} daripada {count}. Rumah dan peralatan anda kekal sama untuk setiap sebut harga.",
+    "drop": "Buang sebut harga ini",
+    "dropNamed": "Buang sebut harga {n}",
+    "next": "Bandingkan sebut harga",
+    "back": "Kembali ke perbandingan",
+    "open": "Lihat sebut harga {n} sepenuhnya",
+    "quote": "Sebut harga {n}",
+    "quoteMadeUp": "Sebut harga {n} (rekaan)",
+    "quotes": "Sebut harga",
+    "lead": "{count} sebut harga untuk rumah yang sama: {loads} peralatan di {city}, {nightHours} jam malam.",
+    "total": "Jumlah",
+    "noTotal": "Jumlah tidak dinyatakan",
+    "afterFix": "Selepas dicukupkan",
+    "fixed": {
+      "none": "Sudah cukup seperti ditawarkan",
+      "unknown": "Tidak diketahui daripada harga dalam sebut harga ini"
+    },
+    "fixedNote": "\"Selepas dicukupkan\" menambah bateri dan panel yang sama pada harga dalam sebut harga itu sendiri sehingga cukup untuk rumah ini. Upah dan item keselamatan yang tidak disenaraikan tidak dikira.",
+    "title": {
+      "best": "Sebut harga {n} paling sesuai untuk rumah ini",
+      "level": "Sebut harga {list} mendapat jawapan yang sama",
+      "none_ready": "Belum ada sebut harga yang sedia dibayar"
+    },
+    "why": {
+      "dearer": "Sebut harga {rival} lebih murah {gap}, tetapi tidak cukup pada: {cards}.",
+      "dearerFixed": "Sebut harga {rival} lebih murah {gap}, tetapi tidak cukup pada: {cards}. Selepas dicukupkan pada harganya sendiri, jumlahnya kira-kira {fixed}.",
+      "dearerCheck": "Sebut harga {rival} lebih murah {gap}, tetapi ada lebih banyak perkara perlu disemak sebelum bayar.",
+      "cheaper": "Jumlahnya juga paling rendah, {gap} kurang daripada sebut harga {rival}.",
+      "only": "Semakan di bawah menunjukkan di mana sebut harga lain ketinggalan.",
+      "level": "Semakan di bawah menunjukkan perbezaannya.",
+      "levelLow": "Sebut harga {n} lebih murah antara semuanya, pada {total}. Semakan di bawah menunjukkan perbezaannya.",
+      "none_ready": "Setiap satu tidak cukup untuk keperluan rumah ini. Semakan di bawah menunjukkan di mana, dan apa yang boleh membaikinya."
+    },
+    "checks": "Satu demi satu semakan",
+    "need": "Garis pada setiap bar menandakan keperluan rumah ini. Bar penuh ialah {times} kali ganda atau lebih.",
+    "has": {
+      "carry": "{have} W, perlu {need} W",
+      "surge": "{have} W seketika, perlu {need} W",
+      "nightBattery": "{have} jam, perlu {need}",
+      "panels": "{have} kWh sehari, perlu {need} kWh"
+    },
+    "months": "Kira-kira {months} bulan"
   }
 }

@@ -27,7 +27,7 @@ describe("route stylesheets", () => {
 
   it("story.css (/how-it-works, /about) shares no class name with the landing or check pages, but for the surfaces it sits on", () => {
     const story = classes(join(app, "story.css"));
-    const others = ["landing.css", "check/check.css", "check/result.css", "check/reader.css", "check/ask.css", "check/share.css"];
+    const others = ["landing.css", "check/check.css", "check/result.css", "check/reader.css", "check/ask.css", "check/share.css", "check/compare.css"];
     const shared = others.flatMap((f) => [...classes(join(app, f))].filter((c) => story.has(c) && c !== "btn" && c !== "chart").map((c) => `${f}: .${c}`));
     expect(shared).toEqual([]);
   });

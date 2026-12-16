@@ -1,0 +1,285 @@
+/* Compare quotes (ADR 0043): the quotes as slips side by side, then one hairline row per check with a bar per quote. Every
+   bar carries the home's need at the same place, so the eye reads the quotes against one line. */
+.vs__why {
+  margin: calc(var(--space) * 2) 0 0;
+  max-width: 44rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.vs__lead,
+.vs__fine {
+  margin: calc(var(--space) * 1.5) 0 0;
+  max-width: 44rem;
+  color: var(--sheet-ink-soft);
+}
+
+.vs__fine {
+  font-size: 0.9375rem;
+}
+
+.vs-quotes {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+  margin: calc(var(--space) * 4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vs-quote {
+  --tone: var(--color-pass);
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  border: 1.5px solid var(--tone);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--field);
+}
+
+.vs-quote--warn {
+  --tone: var(--color-warn);
+}
+
+.vs-quote--fail {
+  --tone: var(--color-fail);
+}
+
+.vs-quote__head {
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  background: var(--tone);
+  color: var(--color-paper);
+}
+
+.vs-quote__name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.vs-quote__verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  margin: calc(var(--space) * 0.25) 0 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.625rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.vs-quote__sums {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+  margin: 0;
+  padding: calc(var(--space) * 2);
+}
+
+.vs-quote__sums dt {
+  color: var(--sheet-ink-soft);
+  font-size: 0.9375rem;
+}
+
+.vs-quote__sums dd {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.vs-quote__sums .vs-quote__words {
+  font-family: inherit;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.vs-quote__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 calc(var(--space) * 2);
+  padding: 0 calc(var(--space) * 2) calc(var(--space) * 1.5);
+}
+
+.vs-quote__acts .line__remove {
+  margin-top: 0;
+}
+
+.vs-quote__acts .btn {
+  min-height: 44px;
+  padding-inline: calc(var(--space) * 2);
+}
+
+.vs-checks {
+  margin-top: calc(var(--space) * 7);
+}
+
+.vs-check {
+  padding: calc(var(--space) * 2.5) 0;
+  border-top: 1.5px solid var(--sheet-line);
+}
+
+.vs__lead + .vs-check {
+  margin-top: calc(var(--space) * 2.5);
+}
+
+.vs-check ul {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  margin: calc(var(--space) * 1.5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vs-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--space) * 0.75) calc(var(--space) * 1.5);
+}
+
+.vs-line .badge--pass {
+  --tone: var(--color-pass);
+}
+
+.vs-line .badge--warn {
+  --tone: var(--color-warn);
+}
+
+.vs-line .badge--fail {
+  --tone: var(--color-fail);
+}
+
+.vs-line .badge--neutral {
+  --tone: var(--sheet-ink-soft);
+}
+
+.vs-line__who {
+  font-weight: 700;
+}
+
+.vs-line__what {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.vs-line__what p {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.vs-line__what .vs-line__note {
+  color: var(--sheet-ink-soft);
+  font-size: 0.9375rem;
+}
+
+.vs-bar {
+  display: block;
+  width: 100%;
+  height: 14px;
+  margin-block: calc(var(--space) * 0.75) calc(var(--space) * 1.25);
+  overflow: visible;
+}
+
+.vs-bar__track {
+  fill: color-mix(in srgb, var(--color-night) 9%, var(--color-paper));
+}
+
+.vs-bar__fill {
+  fill: var(--color-sun);
+}
+
+.vs-bar--fail .vs-bar__fill {
+  fill: var(--color-fail);
+}
+
+.vs-bar__need {
+  stroke: var(--color-night);
+  stroke-width: 3;
+}
+
+/* One line while several quotes are held: which one is open, and the way back. */
+.vs-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space) calc(var(--space) * 2);
+  margin: 0 0 calc(var(--space) * 3);
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-sun) 14%, var(--color-paper));
+}
+
+.vs-strip p {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+.vs-strip .btn {
+  min-height: 44px;
+}
+
+.vs-add {
+  margin-top: calc(var(--space) * 6);
+  padding-top: calc(var(--space) * 4);
+  border-top: 1.5px solid var(--sheet-line);
+}
+
+.vs-add p {
+  margin: calc(var(--space) * 2) 0 0;
+  max-width: 44rem;
+}
+
+.vs-add .block__title + p {
+  margin-top: 0;
+}
+
+.vs-add__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  margin-top: calc(var(--space) * 2);
+}
+
+.vs-add__acts .btn {
+  max-width: 100%;
+}
+
+@media (min-width: 48rem) {
+  .vs-quotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vs-quotes[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .vs-check {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: calc(var(--space) * 4);
+  }
+
+  .vs-check ul {
+    margin-top: 0;
+  }
+
+  .vs-line {
+    grid-template-columns: 7rem minmax(0, 1fr) 8.5rem;
+    align-items: start;
+  }
+
+  /* A fixed status column keeps the need line at one place down the page. */
+  .vs-line__badge {
+    justify-self: end;
+  }
+
+  .vs-line__what {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

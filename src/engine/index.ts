@@ -10,6 +10,7 @@ import type { CheckId, CheckResult, EngineInput, EngineResult, Question, Status,
 
 export type * from "./types";
 export { defaultRules, type Rules } from "./rules";
+export { quoteTotal } from "./system";
 
 const ASKS: Status[] = ["tight", "warn", "check", "fail", "question"];
 
