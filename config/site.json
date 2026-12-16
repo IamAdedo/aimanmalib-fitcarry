@@ -3,11 +3,11 @@
   "url": "https://fitcarry.sasateguh.com",
   "locales": [
     "en",
-    "ms",
     "pcm",
     "ha",
     "yo",
-    "ig"
+    "ig",
+    "ms"
   ],
   "localeTags": {
     "en": "en-NG",

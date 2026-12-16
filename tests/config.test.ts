@@ -10,6 +10,14 @@ describe("config/site.json", () => {
     expect(site.locales).toContain(site.defaultLocale);
   });
 
+  it("puts the default language first and every language of Nigeria before the others", () => {
+    expect(site.locales[0]).toBe(site.defaultLocale);
+    const tags = site.localeTags as Record<string, string>;
+    const nigerian = site.locales.map((locale) => tags[locale]?.endsWith("-NG") ?? false);
+    expect(nigerian).toEqual([...nigerian].sort((a, b) => Number(b) - Number(a)));
+    expect(nigerian).toContain(false);
+  });
+
   it("has a boolean search-index switch", () => {
     expect(typeof site.seo.index).toBe("boolean");
   });
