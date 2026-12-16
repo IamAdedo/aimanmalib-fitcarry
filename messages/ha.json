@@ -14,7 +14,7 @@
   },
   "check": {
     "items": {
-      "next": "Je zuwa gidanka"
+      "next": "Ci gaba zuwa gidanka"
     },
     "home": {
       "next": "Duba wannan ƙiyasin"
@@ -64,7 +64,7 @@
       "quantity_unknown": "Batir nawa ne a cikin ƙiyasin, kuma ta yaya za a haɗa su?",
       "no_voltage": "Mene ne voltage na bankin batir, kuma ya dace da inverter?",
       "mixed_voltage": "Ƙiyasin ya haɗa batir masu voltage daban-daban ({unitVoltsList} V). Ta yaya za a haɗa su tare?",
-      "not_whole_series": "Batir {unitVolts} V a series ba za su iya daidaita da inverter {inverterVolts} V ba. Wane voltage na batir za ku yi amfani da shi?",
+      "not_whole_series": "Batir {unitVolts} V a series ba za su iya daidaitawa da inverter {inverterVolts} V ba. Wane voltage na batir za ku yi amfani da shi?",
       "qty_not_multiple": "Ƙiyasinka yana da batir {units} × {unitVolts} V ga inverter {inverterVolts} V, wanda ke buƙatar su a rukuni na {series}. Ta yaya za a haɗa su?",
       "mixed_battery": "Ƙiyasin ya haɗa irin batir ko girma daban-daban. Shin za su raba banki ɗaya, kuma ta yaya caji zai daidaita?"
     },
