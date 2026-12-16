@@ -5,7 +5,7 @@ import type { Draft } from "./draft";
 
 const DRAFT_SLOT = "fitcarry.draft.v1";
 /** The other quotes of a comparison; absent when there is only one. */
-const COMPARE_SLOT = "fitcarry.compare";
+const COMPARE_SLOT = "fitcarry.compare.v2";
 
 export function readDraft(): Draft | null {
   try {

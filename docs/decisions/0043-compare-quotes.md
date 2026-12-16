@@ -12,7 +12,7 @@ planned on condition that everything before it was finished by 16 December 12:00
 ## Decision
 
 - The home (appliances, city, nights, grid, fuel) exists once. The form keeps holding one quote, and a second record in the
-  browser tab (`fitcarry.compare`) holds the lines of the others (`src/check/compare.ts`). Nothing is sent to the server.
+  browser tab (`COMPARE_SLOT` in `src/check/storage.ts`) holds the lines of the others (`src/check/compare.ts`). Nothing is sent to the server.
 - The comparison is a view after the three steps (`?step=compare`), and every quote in it is the same `runCheck` on the
   same home. There is no second engine and no score.
 - The verdict decides which quote does best. Price only orders quotes that share a verdict, and when every quote falls
