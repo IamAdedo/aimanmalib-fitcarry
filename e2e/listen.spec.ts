@@ -2,14 +2,16 @@ import { expect, test, type Page } from "@playwright/test";
 import made from "../data/audio/clips.json";
 import site from "../config/site.json";
 import en from "../messages/en.json";
+import pcm from "../messages/pcm.json";
+import sampleA from "../data/samples/a.json";
 
 // Listen (config/audio.json): sample A's result read aloud. Nothing is fetched until the button is pressed; pressing it
 // loads the recorded mp3 and plays it; the transcript is on the page; Pidgin plays its own clip on the sample's result.
 
 const clip = (locale: string) => made.clips.find((c) => c.sample === "a" && c.locale === locale)!;
 
-async function pressAndHear(page: Page, file: string) {
-  const block = page.locator(".listen");
+async function pressAndHear(page: Page, file: string, where = "") {
+  const block = page.locator(`${where} .listen`.trim());
   await expect(block).toBeVisible();
   await expect(block.locator("audio")).toHaveAttribute("preload", "none");
   const response = page.waitForResponse((r) => r.url().endsWith(file));
@@ -32,9 +34,26 @@ test("landing: Listen plays sample A's result in English and shows the words", a
   });
   await page.goto("/");
   const a = clip("en");
-  await expect(page.locator(".listen__text")).toHaveText(a.text);
+  await expect(page.locator("#samples .listen__text")).toHaveText(a.text);
   expect(asked).toEqual([]);
-  await pressAndHear(page, a.file);
+  await pressAndHear(page, a.file, "#samples");
+});
+
+// "E fit carry?" (config/landing.json pidgin): sample A's verdict band in Pidgin and its own clip, on the English page.
+test("landing: E fit carry? shows sample A's verdict in Pidgin and plays the Pidgin clip", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("#pidgin");
+  await expect(section.getByRole("heading", { level: 2 })).toHaveText(en.landing.pidgin.title);
+  await expect(section.locator(".pidgin__verdict")).toHaveText(pcm.verdict[sampleA.verdict as keyof typeof pcm.verdict]);
+  const p = clip("pcm");
+  await expect(section.locator(".listen__text")).toHaveText(p.text);
+  await expect(section.locator(".listen__text")).toHaveAttribute("lang", "pcm");
+  await pressAndHear(page, p.file, "#pidgin");
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  }
 });
 
 test("sample A's result in Pidgin plays the Pidgin clip", async ({ page, context, baseURL }) => {

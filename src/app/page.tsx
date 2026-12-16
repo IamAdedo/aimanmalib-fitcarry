@@ -11,7 +11,10 @@ import { formatMessage } from "@/i18n/format";
 import { getLocale } from "@/i18n/locale";
 import { landingFacts } from "@/landing/facts";
 import { landingConfig, shotProps } from "@/landing/view";
+import { pidginListen, pidginVerdict } from "@/landing/pidgin";
+import { PidginSection } from "@/components/landing/PidginSection";
 import "./landing.css";
+import "./landing-pidgin.css";
 
 export default async function HomePage() {
   const locale = await getLocale();
@@ -23,7 +26,10 @@ export default async function HomePage() {
     readIrradianceSource(landingConfig.facts.city),
   );
   const sampleHref = `/check?sample=${encodeURIComponent(landingConfig.heroSample)}`;
-  const listen = listenProps(t, locale, landingConfig.heroSample);
+  const pidginClip = pidginListen(t);
+  const ownListen = listenProps(t, locale, landingConfig.heroSample);
+  // On a Pidgin page the sample's own clip is the one "E fit carry?" plays, so it is not shown twice.
+  const listen = ownListen && pidginClip && ownListen.file === pidginClip.file ? null : ownListen;
   const actions = (
     <div className="actions">
       <Link className="button button--primary" href={sampleHref} prefetch={false}>
@@ -72,6 +78,7 @@ export default async function HomePage() {
             <SampleChoices samples={catalog.samples} locale={locale} t={t} />
             {listen ? <ListenClip {...listen} /> : null}
           </div>
+          <PidginSection t={t} verdict={pidginVerdict(catalog)} listen={pidginClip} />
           <WhatYouGet t={t} locale={locale} />
           <DataWeUse t={t} facts={facts} locale={locale} />
           <Questions t={t} />

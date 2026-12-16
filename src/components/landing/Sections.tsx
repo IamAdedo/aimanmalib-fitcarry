@@ -5,9 +5,11 @@ import Link from "next/link";
 import { DeviceFrame } from "@/components/landing/DeviceFrame";
 import { ShotPicture } from "@/components/landing/ShotPicture";
 import { Icon } from "@/components/Icon";
+import { SunYear } from "@/components/landing/SunYear";
 import type { LandingFacts } from "@/landing/facts";
 import { cropKinds, cropProps, factParams, landingConfig, shotProps, stepKinds } from "@/landing/view";
-import type { Locale } from "@/config/site";
+import { localeTag, type Locale } from "@/config/site";
+import { monthNamesFor } from "@/check/result-context";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -105,6 +107,17 @@ export function WhyItMatters({ t, facts, locale }: { t: T; facts: LandingFacts; 
           <li className="ledger__row" key={row.id}>
             <p className="ledger__value">{t(`landing.why.${row.id}.value`, row.params)}</p>
             <p className="ledger__text">{t(`landing.why.${row.id}.text`, row.params)}</p>
+            {row.id === "season" ? (
+              <SunYear
+                monthly={facts.season.monthly}
+                dull={facts.season.dullMonth}
+                bright={facts.season.brightMonth}
+                city={facts.season.city}
+                monthNames={monthNamesFor(locale)}
+                format={(n) => new Intl.NumberFormat(localeTag(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n)}
+                t={t}
+              />
+            ) : null}
             <a className="ledger__source" href={row.href} rel="noopener noreferrer" target="_blank">
               {t(`landing.why.${row.id}.source`, row.params)}
             </a>

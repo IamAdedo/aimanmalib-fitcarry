@@ -1,0 +1,138 @@
+/* Two parts of the landing sheet that answer the product's name: the year of sunshine under "Why it matters" (the
+   drop the ledger names, drawn) and "E fit carry?", a made-up sample's verdict band in Pidgin with its recording.
+   Colours are the sheet's tints and the verdict tones from config/brand.json (ADR 0012, dark set ADR 0033). */
+
+/* Year of sunshine: twelve sun bars on a ruled baseline, the dullest month outlined like the result page's worst month. */
+.sunyear {
+  max-width: var(--read);
+  margin: calc(var(--space) * 1.5) 0 0;
+}
+
+.sunyear__svg {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  overflow: visible;
+}
+
+.sunyear__base {
+  stroke: var(--paper-line);
+  stroke-width: 1.5;
+}
+
+.sunyear__bar {
+  fill: var(--color-sun);
+}
+
+.sunyear__bar--dull {
+  fill: color-mix(in srgb, var(--color-sun) 30%, var(--color-paper));
+  stroke: var(--paper-ink);
+  stroke-width: 2;
+}
+
+.sunyear__value,
+.sunyear__month {
+  fill: var(--paper-ink-soft);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sunyear__value,
+.sunyear__month--marked {
+  fill: var(--paper-ink);
+  font-weight: 750;
+}
+
+.sunyear__caption {
+  margin: var(--space) 0 0;
+  color: var(--paper-ink-soft);
+  font-size: 1rem;
+}
+
+/* E fit carry?: the verdict band as the result page draws it, at landing size, beside its recording. */
+.pidgin__body {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  margin: calc(var(--space) * 4) 0 0;
+}
+
+.pidgin__body > * {
+  min-width: 0;
+}
+
+.pidgin__band {
+  --tone: var(--color-night);
+  padding: calc(var(--space) * 3.5) calc(var(--space) * 3) calc(var(--space) * 4);
+  border-radius: 16px;
+  background: var(--tone);
+  color: var(--color-paper);
+}
+
+.pidgin__band--pass {
+  --tone: var(--color-pass);
+}
+
+.pidgin__band--warn {
+  --tone: var(--color-warn);
+}
+
+.pidgin__band--fail {
+  --tone: var(--color-fail);
+}
+
+.pidgin__lead {
+  margin: 0;
+  max-width: var(--read);
+  font-size: 1rem;
+}
+
+.pidgin__verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 1.25);
+  margin: calc(var(--space) * 1.5) 0 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 8vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.pidgin__icon {
+  width: 0.8em;
+  height: 0.8em;
+  stroke-width: 2.25;
+}
+
+.pidgin__why {
+  margin: calc(var(--space) * 2) 0 0;
+  max-width: var(--read);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.pidgin .listen {
+  margin: 0;
+}
+
+.pidgin__note {
+  margin: calc(var(--space) * 3) 0 0;
+  max-width: var(--read);
+  color: var(--paper-ink-soft);
+  font-size: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .ledger__row .sunyear {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 60rem) {
+  .pidgin__body {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+}

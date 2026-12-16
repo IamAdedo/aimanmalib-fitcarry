@@ -10,7 +10,7 @@ export interface LandingFacts {
   access: { withoutMillions: number; percentWithout: number; year: number; publisher: string; source: string };
   petrol: { nairaPerLitre: number; period: string; publisher: string; source: string };
   generator: { kva: number; litresPerHour: number; nairaPerHour: number; models: number; source: string };
-  season: { city: string; dullMonth: number; brightMonth: number; dropPercent: number; source: string; years: string };
+  season: { city: string; monthly: number[]; dullMonth: number; brightMonth: number; dropPercent: number; source: string; years: string };
   counts: { cities: number; appliances: number };
 }
 
@@ -61,6 +61,7 @@ export function landingFacts(catalog: Catalog, inputs: FactInputs, irradianceSou
     },
     season: {
       city: city.name,
+      monthly: [...city.psh],
       dullMonth: low,
       brightMonth: high,
       dropPercent: Math.round((1 - (city.psh[low] ?? 0) / (city.psh[high] || 1)) * 100),

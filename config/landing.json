@@ -29,6 +29,11 @@
     "_doc": "Step 1 of 'How it works': the made-up quote that 'No quote to hand? Try ours' sends to the reader (config/check.json tryOurs), laid over the phone that shows a line read from it. scripts/landing-webp.ts makes file from source.",
     "source": "/try/quote-a.jpg", "file": "/landing/quote-slip.webp", "width": 600, "height": 327, "quality": 80
   },
+  "pidgin": {
+    "_doc": "The 'E fit carry?' section: one made-up sample's verdict worked out by the engine in this language, with its Listen clip (config/audio.json clips). Shown in every language, since the name of the product is this question.",
+    "locale": "pcm",
+    "sample": "a"
+  },
   "facts": {
     "city": "lagos",
     "generatorKva": 5
