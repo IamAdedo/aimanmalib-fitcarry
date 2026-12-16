@@ -151,6 +151,8 @@ describe("submission form limits", () => {
     const post = section(launch("x-post.md"), "## X post");
     const counted = post.replace(/\b[\w.-]+\.(com|ng|org)\S*/g, "x".repeat(23));
     expect(counted.length).toBeLessThanOrEqual(280);
+    // The stricter count too: the link in full and two characters per line break, as a web form sends them.
+    expect(post.replace(/\r?\n/g, "\r\n").length).toBeLessThanOrEqual(280);
     expect(post).toContain("#zurahack");
     expect(post).toContain("@zura_hack");
   });

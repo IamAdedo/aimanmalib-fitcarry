@@ -15,9 +15,7 @@ I built FitCarry for #zurahack. Snap a photo of a solar quote, tell it what your
 
 ```text
 I put five solar quotes that people posted in public in Nigeria through FitCarry. Four came back Don't pay yet.
-
 It checks a quote against your house and your city's sunshine, before you pay. Demo below.
 
-Built solo for #zurahack @zura_hack
-fitcarry.sasateguh.com
+Built solo for #zurahack @zura_hack fitcarry.sasateguh.com
 ```
