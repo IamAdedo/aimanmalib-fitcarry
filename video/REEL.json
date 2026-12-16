@@ -1,0 +1,39 @@
+{
+  "_nota": "Written by video/render-reel.sh: the upright cut as rendered.",
+  "sha256": "48ce0e60b0f83fe41e7a01dc8b53a4fea8c539217a6a0913a62cf933c4d33d64",
+  "bytes": 4443754,
+  "seconds": 51.01,
+  "width": 1080,
+  "height": 1920,
+  "codec": "h264",
+  "pixels": "yuv420p",
+  "lufs": -16.02,
+  "truePeak": -2.71,
+  "html": "1ccc744844aeccf7b4255a0c3509a0fbe725600464cb9293a72579e545b15407",
+  "voice": [
+    {
+      "id": "buka",
+      "sha256": "74177d653462add72907743ef934e2d13e00d5e69ec910cf9a400793954ebb6d"
+    },
+    {
+      "id": "isi",
+      "sha256": "9be099ba1dd6afdc8613ae72b3ec839024bd42055e510f2282067498e54d9d83"
+    },
+    {
+      "id": "jawab",
+      "sha256": "69955b41ee5877174b9b07ebac73e03c29f45656f28e8a1b7a08fc33c8b56428"
+    },
+    {
+      "id": "baiki",
+      "sha256": "1dbe75822f5d13f9698626432ad2ad2b67cd8960cab43dde815cb7bce04108e2"
+    },
+    {
+      "id": "sebenar",
+      "sha256": "844b0317a04b517f9eecaab2ccee6a18077ab39d4e4d9b07b28ff49cdf5bb059"
+    },
+    {
+      "id": "tutup",
+      "sha256": "83e9ed215a4a1d81271b9c0a8e7610c73d530ca7558abe52b4c70a415f6cf3ff"
+    }
+  ]
+}
