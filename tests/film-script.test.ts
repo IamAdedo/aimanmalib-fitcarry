@@ -123,8 +123,24 @@ describe("demo film v3: words the voice says, the What's next scene and the leng
     }
   });
 
+  it("Whisper large-v3 run over the rendered film hears no coat and at least seven quote words, for this exact file", () => {
+    const w = JSON.parse(readFileSync(join(root, "video/whisper.json"), "utf8")) as {
+      model: string; fail: string; sha256_mp4: string; coat: number; quote: number; heard: string;
+    };
+    const made = JSON.parse(readFileSync(join(root, "video/JANA.json"), "utf8")) as { mp4: string; sha256_mp4: string };
+    const heardFilm = (JSON.parse(readFileSync(join(root, "video/dengar.json"), "utf8")) as { lines: { sha256: string; heard: string }[] })
+      .lines.find((l) => l.sha256 === made.sha256_mp4);
+    expect(w.model).toContain("large-v3");
+    expect([w.fail, w.sha256_mp4]).toEqual([made.mp4, made.sha256_mp4]);
+    expect(w.heard).toBe(heardFilm?.heard);
+    expect(w.coat).toBe(w.heard.match(/\bcoats?\b/gi)?.length ?? 0);
+    expect(w.quote).toBe(w.heard.match(/\bquot(?:e|es|ation|ations)\b/gi)?.length ?? 0);
+    expect(w.coat).toBe(0);
+    expect(w.quote).toBeGreaterThanOrEqual(7);
+  });
+
   it("the What's next line says what the write-up says is next, and each language has a messages file", () => {
-    const next = line("next");
+    const next = line("seterusnya");
     const plan = description.slice(description.indexOf("What's next"));
     expect(plan).toContain("installers in Lagos and Abuja");
     expect(next).toContain("installers in Lagos and Abuja");
