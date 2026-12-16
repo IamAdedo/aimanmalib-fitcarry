@@ -41,7 +41,10 @@
     "pcm": "Pidgin (beta)",
     "ha": "Hausa (beta)",
     "yo": "Yorùbá (beta)",
-    "ig": "Igbo (beta)"
+    "ig": "Igbo (beta)",
+    "site": "Tentang laman ini",
+    "how": "Cara ia berfungsi",
+    "about": "Tentang"
   },
   "appliance": {
     "led_bulb": "Mentol LED",
@@ -470,7 +473,8 @@
         "caption": "Langkah 1 di laman sebenar, dalam bahasa Inggeris: sebut harga rekaan dihantar kepada pembaca sebagai gambar yang dilukis dalam pelayar, kemudian baris inverter yang FitCarry baca daripadanya, dengan perkataan dari sebut harga di atas kotak.",
         "photoAlt": "Gambar sebut harga rekaan daripada Made-up Solar Ltd di Lagos: inverter 5 kVA, dua bateri 200 Ah, dua panel 550 W dan pemasangan, jumlah ₦1,800,000.",
         "linesAlt": "Baris inverter yang FitCarry isi daripada gambar itu: pada sebut harga, 1 x 5KVA 48V Hybrid Inverter (4000W); kuantiti 1, 5 kVA, 4000 W, 48 V, ₦650,000, waranti 1 tahun."
-      }
+      },
+      "more": "Lihat kiraan dan sumbernya"
     },
     "gets": {
       "title": "Apa yang anda dapat",
@@ -639,5 +643,130 @@
     "otherLanguage": "Dibaca dalam bahasa Inggeris.",
     "script": "{lead} Jawapannya: {verdict}. Yang gagal: {fails}. Soalan pertama untuk pemasang anda: {question}",
     "noFails": "tiada"
+  },
+  "method": {
+    "metaTitle": "Cara FitCarry mengira jawapan",
+    "metaDescription": "Kiraan, ambang dan sumber bertarikh di sebalik keputusan FitCarry, ditunjukkan pada satu sebut harga rekaan.",
+    "title": "Cara FitCarry mengira jawapan",
+    "lead": "Model bahasa membaca sebut harga. Peraturan tetap membuat kiraan, jadi sebut harga yang sama sentiasa mendapat jawapan yang sama.",
+    "sky": {
+      "alt": "Peta {cities} bandar yang dilukis sebagai matahari di tempat sebenarnya. Matahari di utara lebih besar daripada matahari di pantai.",
+      "caption": "{cities} bandar dalam FitCarry, setiap satu dengan mataharinya sendiri. Lebih besar mataharinya, lebih banyak cahaya pada bulan paling suram: {dull} {low} jam sehari pada {dullMonth}, {bright} {high} pada {brightMonth}. Satu jam di sini bermakna sejam cahaya matahari penuh.",
+      "table": "Tunjukkan semua {cities} bandar",
+      "city": "Bandar",
+      "month": "Bulan paling suram",
+      "hours": "Jam matahari sehari",
+      "note": "Petak grid NASA selebar satu darjah, jadi bandar yang berjiran boleh berkongsi angka."
+    },
+    "roles": {
+      "title": "Siapa buat apa",
+      "read": {
+        "title": "Model membaca",
+        "text": "Ia menukar foto, PDF atau mesej yang ditampal menjadi baris sebut harga, menunjukkan perkataan yang dibacanya dan menanda baris yang ia tidak pasti."
+      },
+      "confirm": {
+        "title": "Anda mengesahkan",
+        "text": "Tiada apa-apa dinilai sehingga anda mengesahkan, membetulkan atau membuang setiap baris yang tidak pasti."
+      },
+      "decide": {
+        "title": "Peraturan memutuskan",
+        "text": "Sehingga {checks} semakan dijalankan ke atas baris anda, peralatan anda dan cahaya matahari bandar anda. Model tidak menentukan keputusan."
+      },
+      "ask": {
+        "title": "Tanya mengira semula",
+        "text": "“{chip}” mengubah senarai anda dan menjalankan semakan yang sama. Jika jawapannya ada nombor yang tidak diberi oleh peraturan, anda mendapat kata-kata peraturan itu sendiri."
+      }
+    },
+    "worked": {
+      "title": "Satu sebut harga, dikira satu per satu",
+      "lead": "Contoh rekaan A: {total} untuk rumah keluarga di {city}. Tiga kiraan ini menentukan sama ada lampu terus menyala.",
+      "carry": {
+        "title": "Bolehkah inverter menampung rumah ini?",
+        "sum": "{watts} W ÷ {peak} W = {ratio}",
+        "text": "Inverter memberi {watts} W, dan paling banyak rumah ini tarik serentak ialah {peak} W. {pass} atau lebih adalah OK."
+      },
+      "nightBattery": {
+        "title": "Adakah bateri tahan sepanjang malam?",
+        "sum": "{nominal} kWh × {share}% × {efficiency}% = {usable} kWh",
+        "text": "Hanya {share}% daripada bateri jenis ini selamat digunakan, dan inverter menyampaikan {efficiency}% daripadanya. Malam perlukan {need} kWh, jadi kuasa habis selepas kira-kira {hours} daripada {night} jam."
+      },
+      "panels": {
+        "title": "Bolehkah panel mengisinya semula pada musim hujan?",
+        "sum": "{kwp} kWp × {sun} jam × {factor} = {made} kWh",
+        "text": "Itu sehari pada {month}, bulan paling suram di {city}; {factor} mengambil kira haba, habuk dan pendawaian. Rumah ini perlukan {need} kWh sehari, jadi panel menampung {percent}%."
+      },
+      "open": "Buka contoh A"
+    },
+    "checks": {
+      "title": "Setiap semakan, dalam perkataan"
+    },
+    "sources": {
+      "title": "Dari mana nombor ini datang",
+      "open": "Buka sumber",
+      "nasa": "Data diperoleh daripada projek Prediction Of Worldwide Energy Resources (POWER) di Pusat Penyelidikan Langley, National Aeronautics and Space Administration (NASA), yang dibiayai melalui NASA Earth Science Division.",
+      "prices": {
+        "title": "Harga kedai",
+        "text": "Harga pada halaman produk kedai di Nigeria sendiri, dibaca pada {date}. Semakan harga membandingkan sebut harga anda dengan julat yang diberinya."
+      },
+      "item": "Produk",
+      "price": "Harga"
+    },
+    "privacy": {
+      "title": "Apa jadi kepada sebut harga anda",
+      "typed": {
+        "title": "Ditaip",
+        "text": "Semakan berjalan dalam pelayar anda dan jawapan kekal dalam tab itu. Jika anda guna Tanya, soalan dan kes anda dihantar untuk dijawab dan tidak disimpan."
+      },
+      "file": {
+        "title": "Foto, PDF atau teks yang ditampal",
+        "text": "Ia dihantar sekali kepada Claude daripada Anthropic untuk dibaca, dan FitCarry tidak menyimpan failnya. Baris yang dibaca disimpan sehingga {cacheDays} hari dengan nombor telefon dan akaun disembunyikan, supaya fail yang sama tidak dibaca dua kali."
+      },
+      "share": {
+        "title": "Pautan kongsi",
+        "text": "Jawapan yang anda kongsi disimpan selama {shareDays} hari. Selepas itu pautan berhenti berfungsi."
+      },
+      "address": {
+        "title": "Alamat internet anda",
+        "text": "Ia dikaburkan dengan kunci yang bertukar setiap hari dan digunakan hanya untuk mengira had harian."
+      }
+    }
+  },
+  "about": {
+    "metaTitle": "Tentang FitCarry",
+    "metaDescription": "Siapa membina FitCarry, siapa membayarnya, dan apa katanya tentang lima sebut harga solar yang disiarkan kepada umum di Nigeria.",
+    "title": "Siapa di sebalik FitCarry",
+    "lead": "Binaan seorang diri, dibuat untuk {event}, dan dicuba pada sebut harga yang orang di Nigeria siarkan kepada umum.",
+    "facts": {
+      "who": {
+        "title": "Siapa membinanya",
+        "text": "Aiman Malib, bekerja seorang diri."
+      },
+      "where": {
+        "title": "Di mana ia dibina",
+        "text": "Di Malaysia. Angka Nigeria datang dari sumber yang anda boleh buka: cahaya matahari NASA untuk {cities} bandar, harga petrol National Bureau of Statistics, dan harga dari {shops} kedai di Nigeria."
+      },
+      "money": {
+        "title": "Siapa membayar",
+        "text": "Jawapan adalah percuma. FitCarry tiada iklan, tidak menyenaraikan pemasang dan tidak mengambil komisen."
+      }
+    },
+    "quotes": {
+      "title": "{count} sebut harga awam, disemak",
+      "lead": "Ditaip baris demi baris dari siaran orang ramai dan satu halaman pemasang. Jika siaran tidak menyebut bandar atau jam penggunaan, nilai lalai laman digunakan, jadi anggap setiap jawapan sebagai semakan awal.",
+      "system": "Inverter {inverter}, {batteries} × bateri, panel {panels} × {panelWatts} W",
+      "buyer": "{site}, disiarkan oleh pembeli, {when}",
+      "installer": "{site}, disiarkan oleh pemasang, {when}",
+      "ownPage": "Halaman pemasang sendiri, {when}"
+    },
+    "next": {
+      "title": "Apa yang masih kurang",
+      "photos": "Foto sebenar sebut harga daripada pemasang di Lagos dan Abuja. Setakat ini pembaca diuji pada sebut harga rekaan dan pada siaran awam di atas, ditampal sebagai teks.",
+      "languages": "Penutur asli untuk membaca teks Pidgin, Hausa, Yoruba dan Igbo. Keempat-empatnya kekal bertanda beta sehingga itu."
+    },
+    "contact": {
+      "title": "Jumpa nombor yang salah?",
+      "text": "Beritahu pembinanya melalui mana-mana laman ini.",
+      "method": "Lihat cara kiraannya"
+    }
   }
 }

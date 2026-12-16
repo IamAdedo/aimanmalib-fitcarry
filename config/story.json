@@ -1,0 +1,24 @@
+{
+  "_doc": "The two reading pages, /how-it-works and /about. Figures on them are worked out at render by the engine and from data/ files; this file only picks what is shown and in what order. Message keys are method.* and about.* in messages/<locale>.json.",
+  "version": 1,
+  "method": {
+    "_doc": "sample: the made-up quote worked out line by line. map.labels: cities named on the sky (ids from data/cities.json) and where the name sits: above, below, left, right or above-left; e2e/story.spec.ts fails when a name touches a sun or the edge. checks: order of the 'every check' list (card.* and how.* keys). prices: order of the shop price groups (data/harga). limits: landing.limits.* keys.",
+    "sample": "a",
+    "map": {
+      "labels": { "lagos": "below", "port-harcourt": "below", "calabar": "right", "abuja": "left", "kano": "above", "sokoto": "above", "maiduguri": "above-left" }
+    },
+    "checks": ["carry", "surge", "nightBattery", "panels", "voltage", "safety", "payback", "priceCheck"],
+    "prices": ["panel", "battery", "inverter"],
+    "limits": ["visit", "photo", "price", "sun", "watts"]
+  },
+  "about": {
+    "_doc": "ownPage: the source.site value (data/real-quotes) that stands for an installer's own page. facts and next: message keys under about.facts / about.next. links: where the builder can be found; label is the visible text.",
+    "ownPage": "Installer's website",
+    "facts": ["who", "where", "money"],
+    "next": ["photos", "languages"],
+    "links": [
+      { "id": "builder", "label": "aimanmalib.com", "href": "https://aimanmalib.com" },
+      { "id": "company", "label": "sasateguh.com", "href": "https://sasateguh.com" }
+    ]
+  }
+}

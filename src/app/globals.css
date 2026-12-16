@@ -304,3 +304,24 @@ a {
     transition: none;
   }
 }
+
+/* Links to the two reading pages, above the languages at the foot of every page. */
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--space) * 3);
+}
+
+.site-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-weight: 700;
+  text-decoration-color: var(--color-sun);
+  text-decoration-thickness: 2px;
+}
+
+.site-links a[aria-current] {
+  text-decoration: none;
+}

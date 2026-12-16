@@ -41,7 +41,10 @@
     "pcm": "Pidgin (beta)",
     "ha": "Hausa (beta)",
     "yo": "Yorùbá (beta)",
-    "ig": "Igbo (beta)"
+    "ig": "Igbo (beta)",
+    "site": "About this site",
+    "how": "How it works",
+    "about": "About"
   },
   "appliance": {
     "led_bulb": "LED bulb",
@@ -470,7 +473,8 @@
         "caption": "Step 1 on the live site, in English: a made-up quote sent to the reader as a picture drawn in the browser, then the inverter line FitCarry read from it, with the words from the quote above the boxes.",
         "photoAlt": "Picture of a made-up quote from Made-up Solar Ltd in Lagos: a 5 kVA inverter, two 200 Ah batteries, two 550 W panels and installation, total ₦1,800,000.",
         "linesAlt": "The inverter line FitCarry filled in from that picture: on the quote, 1 x 5KVA 48V Hybrid Inverter (4000W); quantity 1, 5 kVA, 4000 W, 48 V, ₦650,000, 1 year warranty."
-      }
+      },
+      "more": "See the sums and the sources"
     },
     "gets": {
       "title": "What you get",
@@ -639,5 +643,130 @@
     "otherLanguage": "Read in English.",
     "script": "{lead} The answer: {verdict}. What fails: {fails}. First question for your installer: {question}",
     "noFails": "nothing"
+  },
+  "method": {
+    "metaTitle": "How FitCarry works out an answer",
+    "metaDescription": "The sums, thresholds and dated sources behind a FitCarry verdict, worked through on a made-up quote.",
+    "title": "How FitCarry works out an answer",
+    "lead": "A language model reads the quote. Fixed rules do the sums, so the same quote always gets the same answer.",
+    "sky": {
+      "alt": "Map of the {cities} cities drawn as suns at their real places. The suns in the north are larger than the suns on the coast.",
+      "caption": "The {cities} cities in FitCarry, each with its own sun. The bigger the sun, the more light the city gets in its dullest month: {dull} {low} hours a day in {dullMonth}, {bright} {high} in {brightMonth}. One hour here means an hour of full-strength sun.",
+      "table": "Show all {cities} cities",
+      "city": "City",
+      "month": "Dullest month",
+      "hours": "Sun hours a day",
+      "note": "NASA's grid squares are one degree wide, so neighbouring cities can share a figure."
+    },
+    "roles": {
+      "title": "Who does what",
+      "read": {
+        "title": "The model reads",
+        "text": "It turns a photo, PDF or pasted message into quote lines, shows the words it read and marks the lines it is unsure of."
+      },
+      "confirm": {
+        "title": "You confirm",
+        "text": "Nothing is judged until you have confirmed, fixed or removed every unsure line."
+      },
+      "decide": {
+        "title": "The rules decide",
+        "text": "Up to {checks} checks run on your lines, your appliances and your city's sunshine. The model has no say in the verdict."
+      },
+      "ask": {
+        "title": "Ask runs it again",
+        "text": "“{chip}” changes your list and runs the same checks. If the reply holds a number the rules did not give, you get the rules' own words instead."
+      }
+    },
+    "worked": {
+      "title": "One quote, worked out",
+      "lead": "Made-up sample A: {total} for a family house in {city}. These three sums decide whether the lights stay on.",
+      "carry": {
+        "title": "Can the inverter carry the house?",
+        "sum": "{watts} W ÷ {peak} W = {ratio}",
+        "text": "The inverter gives {watts} W, and the most this house draws at once is {peak} W. {pass} or more is OK."
+      },
+      "nightBattery": {
+        "title": "Will the battery last the night?",
+        "sum": "{nominal} kWh × {share}% × {efficiency}% = {usable} kWh",
+        "text": "Only {share}% of this battery type can be used safely, and the inverter passes on {efficiency}% of that. The night needs {need} kWh, so the power runs out after about {hours} of {night} hours."
+      },
+      "panels": {
+        "title": "Can the panels refill it in the rains?",
+        "sum": "{kwp} kWp × {sun} hours × {factor} = {made} kWh",
+        "text": "That is a day in {month}, the dullest month in {city}; {factor} allows for heat, dust and wiring. The house needs {need} kWh a day, so the panels cover {percent}%."
+      },
+      "open": "Open sample A"
+    },
+    "checks": {
+      "title": "Every check, in words"
+    },
+    "sources": {
+      "title": "Where the numbers come from",
+      "open": "Open the source",
+      "nasa": "The data was obtained from National Aeronautics and Space Administration (NASA) Langley Research Center's Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth Science Division.",
+      "prices": {
+        "title": "Shop prices",
+        "text": "Prices on Nigerian shops' own product pages, read on {date}. The price check compares your quote with the range they give."
+      },
+      "item": "Product",
+      "price": "Price"
+    },
+    "privacy": {
+      "title": "What happens to your quote",
+      "typed": {
+        "title": "Typed in",
+        "text": "The check runs in your browser and the answers stay in that tab. If you use Ask, your question and the case are sent to be answered and are not kept."
+      },
+      "file": {
+        "title": "Photo, PDF or pasted text",
+        "text": "It is sent once to Anthropic's Claude to be read, and FitCarry does not keep the file. The lines it read are kept for up to {cacheDays} days with phone and account numbers hidden, so the same file is not read twice."
+      },
+      "share": {
+        "title": "Share link",
+        "text": "The answers you share are kept for {shareDays} days. After that the link stops working."
+      },
+      "address": {
+        "title": "Your internet address",
+        "text": "It is scrambled with a key that changes every day and used only to count the daily limits."
+      }
+    }
+  },
+  "about": {
+    "metaTitle": "About FitCarry",
+    "metaDescription": "Who builds FitCarry, who pays for it, and what it said about five solar quotes posted in public in Nigeria.",
+    "title": "Who is behind FitCarry",
+    "lead": "A solo build, made for {event}, and tried on quotes that people in Nigeria posted in public.",
+    "facts": {
+      "who": {
+        "title": "Who builds it",
+        "text": "Aiman Malib, working alone."
+      },
+      "where": {
+        "title": "Where it is built",
+        "text": "In Malaysia. The Nigerian figures come from sources you can open: NASA sunshine for {cities} cities, the National Bureau of Statistics petrol price, and prices from {shops} Nigerian shops."
+      },
+      "money": {
+        "title": "Who pays",
+        "text": "An answer is free. FitCarry has no adverts, lists no installers and takes no commission."
+      }
+    },
+    "quotes": {
+      "title": "{count} quotes from the public, checked",
+      "lead": "Typed in line by line from posts and one installer's page. Where a post left out the city or the hours of use, the site's defaults fill the gap, so read each answer as a first check.",
+      "system": "{inverter} inverter, {batteries} × battery, {panels} × {panelWatts} W panels",
+      "buyer": "{site}, posted by a buyer, {when}",
+      "installer": "{site}, posted by an installer, {when}",
+      "ownPage": "An installer's own page, {when}"
+    },
+    "next": {
+      "title": "What is still missing",
+      "photos": "Real photos of quotes from installers in Lagos and Abuja. So far the reader has been tested on made-up quotes and on the public posts above, pasted as text.",
+      "languages": "Native speakers to read the Pidgin, Hausa, Yoruba and Igbo text. All four stay marked beta until then."
+    },
+    "contact": {
+      "title": "Found a wrong number?",
+      "text": "Tell the builder through either of these sites.",
+      "method": "See how the sums work"
+    }
   }
 }

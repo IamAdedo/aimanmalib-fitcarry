@@ -1,6 +1,7 @@
 // The landing page's story below the hero, on the paper sheet: why it matters (the problem) first, then how it works,
 // what you get, the data, questions and honest limits. Copy comes from messages/<locale>.json (landing.*); lists and their order from
 // config/landing.json; figures from src/landing/facts.ts.
+import Link from "next/link";
 import { DeviceFrame } from "@/components/landing/DeviceFrame";
 import { Icon } from "@/components/Icon";
 import type { LandingFacts } from "@/landing/facts";
@@ -26,6 +27,7 @@ export function HowItWorks({ t }: { t: T }) {
         ))}
       </ol>
       <ReaderShot t={t} />
+      <Link className="chapter__more" href="/how-it-works">{t("landing.how.more")}</Link>
     </section>
   );
 }

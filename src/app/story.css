@@ -1,0 +1,426 @@
+/* The two reading pages, /how-it-works and /about: the title on the night sky, then the paper sheet of the check
+   (check.css) ruled like a quote. Colours come from config/brand.json (ADR 0012); tints are mixed from those tokens. */
+.story > main {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+
+.story__top {
+  --night-soft: var(--ink-soft);
+  display: grid;
+  gap: calc(var(--space) * 4);
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: calc(var(--space) * 3) clamp(calc(var(--space) * 2.5), 5vw, calc(var(--space) * 8)) calc(var(--space) * 5);
+  overflow: hidden;
+}
+
+.story__top > * {
+  min-width: 0;
+}
+
+.story__title {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 750;
+  font-size: clamp(2.4rem, 5.6vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.story__lead {
+  margin: calc(var(--space) * 2.5) 0 0;
+  max-width: var(--measure);
+  color: var(--night-soft);
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  text-wrap: pretty;
+}
+
+/* The half sun of the landing page's last call, standing on the edge of the sheet. */
+.story__sunrise {
+  align-self: end;
+  justify-self: end;
+  width: min(56vw, 26rem);
+  margin-bottom: calc(var(--space) * -5);
+  fill: var(--color-sun);
+}
+
+/* The sky: each city a sun at its own place. */
+.sky {
+  margin: 0;
+}
+
+.sky__map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sky__suns {
+  fill: var(--color-sun);
+  animation: sky-rise 900ms var(--ease-out) both;
+}
+
+@keyframes sky-rise {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.sky__name {
+  fill: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.sky__caption,
+.sky__note {
+  max-width: 40rem;
+  margin: calc(var(--space) * 2) 0 0;
+  color: var(--night-soft);
+  font-size: 0.9375rem;
+}
+
+.sky__more {
+  margin-top: var(--space);
+}
+
+.sky__more > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--color-sun);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* Figures in rows: cities and hours, shop pages and prices. Rules take the ink of the surface they sit on. */
+.figures {
+  width: 100%;
+  margin-top: var(--space);
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.figures th,
+.figures td {
+  padding: var(--space) calc(var(--space) * 1.5) var(--space) 0;
+  border-top: 1.5px solid color-mix(in srgb, currentColor 22%, transparent);
+  text-align: left;
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
+}
+
+.figures thead th {
+  border-top: 0;
+}
+
+.figures tbody th {
+  font-weight: 400;
+}
+
+.figures th:last-child,
+.figures td:last-child {
+  padding-right: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* The sheet. */
+.story__paper {
+  padding: 0 clamp(calc(var(--space) * 2.5), 5vw, calc(var(--space) * 8)) calc(var(--space) * 6);
+}
+
+.story__paper a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration-color: var(--color-sun);
+  text-decoration-thickness: 2px;
+}
+
+.part {
+  display: grid;
+  gap: calc(var(--space) * 3) calc(var(--space) * 6);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-block: calc(var(--space) * 6);
+}
+
+.part + .part {
+  border-top: 1.5px solid var(--sheet-line);
+}
+
+.part > * {
+  min-width: 0;
+}
+
+.part__title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 750;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.part__lead {
+  margin: calc(var(--space) * 1.5) 0 0;
+  max-width: 40rem;
+  color: var(--sheet-ink-soft);
+  font-size: 1.0625rem;
+}
+
+.part__body > :first-child {
+  margin-top: 0;
+}
+
+.part__note {
+  max-width: 42rem;
+  margin: calc(var(--space) * 3) 0 0;
+  color: var(--sheet-ink-soft);
+  font-size: 0.9375rem;
+}
+
+.part__list {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+  max-width: 42rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.part__list li::marker {
+  color: var(--color-sun);
+}
+
+.part__list + .btn,
+.story__links + .btn {
+  margin-top: calc(var(--space) * 4);
+}
+
+.terms {
+  margin: 0;
+}
+
+.terms__row {
+  display: grid;
+  gap: calc(var(--space) * 0.5) calc(var(--space) * 4);
+  padding-block: calc(var(--space) * 2);
+  border-top: 2px dashed var(--sheet-line);
+}
+
+.terms__row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.terms dt {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.terms dd {
+  margin: 0;
+  max-width: 42rem;
+}
+
+/* The worked example: the sum itself is the display type. */
+.sums {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sums__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space) calc(var(--space) * 2);
+  padding-block: calc(var(--space) * 3);
+  border-top: 2px dashed var(--sheet-line);
+}
+
+.sums__title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.sums__line {
+  grid-column: 1 / -1;
+  order: 1;
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 750;
+  font-size: clamp(1.5rem, 4.6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+}
+
+.sums__text {
+  grid-column: 1 / -1;
+  order: 2;
+  margin: 0;
+  max-width: 42rem;
+  color: var(--sheet-ink-soft);
+}
+
+.sums__year {
+  padding-block: calc(var(--space) * 3) calc(var(--space) * 4);
+  border-top: 2px dashed var(--sheet-line);
+}
+
+.sums__year > .chart {
+  max-width: 46rem;
+}
+
+.origins {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  max-width: 42rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.origins p {
+  margin: 0;
+}
+
+.origins .origins__note {
+  margin-top: calc(var(--space) * 0.5);
+  color: var(--sheet-ink-soft);
+  font-size: 0.9375rem;
+}
+
+.shops {
+  max-width: 42rem;
+  margin-top: calc(var(--space) * 4);
+}
+
+.shops > p {
+  margin: var(--space) 0 0;
+}
+
+.shops__shop {
+  display: block;
+  color: var(--sheet-ink-soft);
+}
+
+/* /about: the public quotes, what was asked on the left and what FitCarry said on the right. */
+.posts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.posts__item {
+  display: grid;
+  gap: calc(var(--space) * 1.5) calc(var(--space) * 6);
+  padding-block: calc(var(--space) * 3);
+  border-top: 2px dashed var(--sheet-line);
+}
+
+.posts p {
+  margin: 0;
+}
+
+.posts .posts__total {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 750;
+  font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.posts__from {
+  color: var(--sheet-ink-soft);
+  font-size: 0.9375rem;
+}
+
+.posts .posts__verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  margin-bottom: calc(var(--space) * 0.5);
+  color: var(--tone);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.posts__verdict--pass {
+  --tone: var(--color-pass);
+}
+
+.posts__verdict--warn {
+  --tone: var(--color-warn);
+}
+
+.posts__verdict--fail {
+  --tone: var(--color-fail);
+}
+
+.story__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--space) * 3);
+  margin: var(--space) 0 0;
+}
+
+@media (max-width: 47.99rem) {
+  /* The map is drawn at under half size on a phone, so its names are set larger to stay readable. */
+  .sky__name {
+    font-size: 32px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .terms__row {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  }
+
+  .posts__item {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .story__top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .part:not(.part--wide):has(> .part__head) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky__suns {
+    animation: none;
+  }
+}

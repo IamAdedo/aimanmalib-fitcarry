@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SheetBar } from "@/components/SheetBar";
-import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { SiteFooter } from "@/components/SiteFooter";
 import { CheckFlow } from "@/components/check/CheckFlow";
 import { readerAvailable } from "@/ai/available";
 import { loadCatalog, loadTryOurs } from "@/check/load-catalog";
@@ -30,9 +30,7 @@ export default async function CheckPage() {
           <CheckFlow catalog={catalog} locale={locale} readerOn={readerAvailable()} tryOurs={loadTryOurs()} />
         </Suspense>
       </main>
-      <footer className="sheet__foot">
-        <LanguageSwitch current={locale} path="/check" />
-      </footer>
+      <SiteFooter locale={locale} path="/check" className="sheet__foot" />
     </div>
   );
 }

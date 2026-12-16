@@ -349,6 +349,14 @@
   opacity: 1;
 }
 
+.chapter__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: calc(var(--space) * 2);
+  font-weight: 700;
+}
+
 /* How it works: a real three-step sequence, so the steps carry their numbers. */
 .how-steps {
   display: grid;

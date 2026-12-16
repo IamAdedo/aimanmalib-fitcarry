@@ -4,7 +4,7 @@ import brand from "../config/brand.json";
 // Dark scheme (ADR 0033): with the device set to dark, the paper sheets turn to config/brand.json "dark", every visible
 // text keeps WCAG AA against the colour painted behind it, and nothing scrolls sideways at 320 px.
 
-const pages = ["/", "/check?step=items", "/check?step=home", "/check?sample=a"];
+const pages = ["/", "/check?step=items", "/check?step=home", "/check?sample=a", "/how-it-works", "/about"];
 
 function rgb(hexValue: string): string {
   const n = Number.parseInt(hexValue.slice(1), 16);
