@@ -8,4 +8,4 @@ FitCarry
 
 ## Tagline
 
-Snap a solar quote, say what your house runs, and see if it will carry your home before you pay.
+Check a home solar quote against your house and your city's sunshine before you pay.
