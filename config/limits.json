@@ -2,12 +2,12 @@
   "_doc": "Usage, cost and upload limits. Reaching any limit keeps samples and manual entry working.",
   "aiEnabled": true,
   "perIpPerDay": {
-    "extract": 6,
+    "extract": 10,
     "ask": 12,
     "share": 30
   },
   "costUsd": {
-    "daily": 3,
+    "daily": 8,
     "total": 40,
     "build": 10,
     "totalUntil": "2027-01-31"

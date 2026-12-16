@@ -4,6 +4,10 @@ import { openDb } from "@/ai/db";
 import { checkAllowance, costUsd, countIp, hashIp, recordUsage } from "@/ai/limits";
 import limits from "@config/limits.json";
 import model from "@config/model.json";
+import en from "@messages/en.json";
+import ms from "@messages/ms.json";
+import { askProblemFor } from "@/check/ask-client";
+import { problemFor } from "@/check/reader-client";
 
 const now = new Date("2026-12-14T10:00:00Z");
 const prices = { m: { input: 4, cacheWrite: 5, cacheRead: 0.2, output: 20 }, unlisted: { input: 10, cacheWrite: 12.5, cacheRead: 1, output: 50 } };
@@ -99,5 +103,30 @@ describe("visitor IP hashing", () => {
     countIp(db, a, "extract", now);
     const dump = JSON.stringify(db.prepare("SELECT * FROM ip_count").all()) + JSON.stringify(db.prepare("SELECT * FROM day_salt").all());
     expect(dump).not.toContain("203.0.113.9");
+  });
+});
+
+// ADR 0041: judging week. The daily cap and the per-visitor reads go up; the total, and so the most we can spend, stays.
+describe("judging-week limits", () => {
+  it("allows $8 a day and 10 quote reads per visitor, with the $40 total unchanged", () => {
+    expect(limits.costUsd.daily).toBe(8);
+    expect(limits.perIpPerDay.extract).toBe(10);
+    expect(limits.costUsd.total).toBe(40);
+    expect(limits.costUsd.daily).toBeLessThan(limits.costUsd.total);
+  });
+
+  it("tells the visitor to come back tomorrow, not that something broke, when the day or their reads are used up", () => {
+    const db = openDb(":memory:");
+    spend(db, limits.costUsd.daily);
+    const day = checkAllowance(db, { task: "extract", ipHash: "ip9", now }, limits);
+    expect(day).toEqual({ ok: false, reason: "daily" });
+    for (const reason of ["daily", "ip"]) {
+      expect(problemFor(reason)).toBe("limit");
+      expect(askProblemFor(reason)).toBe("limit");
+    }
+    for (const m of [en, ms]) {
+      expect(m.check.reader.error.limit).not.toMatch(/error|wrong|ralat|gagal/i);
+      expect(m.ask.error.limit).not.toMatch(/error|wrong|ralat|gagal/i);
+    }
   });
 });
