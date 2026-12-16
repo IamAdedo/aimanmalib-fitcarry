@@ -1,18 +1,53 @@
 {
   "_note": "Content-Security-Policy sent on every page (ADR 0015). {nonce} is replaced per request; devOnly sources are added only under `next dev`.",
   "csp": {
-    "default-src": ["'self'"],
-    "script-src": ["'self'", "'nonce-{nonce}'", "'strict-dynamic'"],
-    "style-src": ["'self'", "'unsafe-inline'"],
-    "img-src": ["'self'", "data:", "blob:"],
-    "font-src": ["'self'"],
-    "connect-src": ["'self'"],
-    "object-src": ["'none'"],
-    "base-uri": ["'self'"],
-    "form-action": ["'self'"],
-    "frame-ancestors": ["'none'"]
+    "default-src": [
+      "'self'"
+    ],
+    "script-src": [
+      "'self'",
+      "'nonce-{nonce}'",
+      "'strict-dynamic'"
+    ],
+    "style-src": [
+      "'self'",
+      "'unsafe-inline'"
+    ],
+    "img-src": [
+      "'self'",
+      "data:",
+      "blob:"
+    ],
+    "font-src": [
+      "'self'"
+    ],
+    "connect-src": [
+      "'self'"
+    ],
+    "object-src": [
+      "'none'"
+    ],
+    "base-uri": [
+      "'self'"
+    ],
+    "form-action": [
+      "'self'"
+    ],
+    "frame-ancestors": [
+      "'none'"
+    ]
   },
   "devOnly": {
-    "script-src": ["'unsafe-eval'"]
+    "script-src": [
+      "'unsafe-eval'"
+    ]
+  },
+  "_headersNote": "Sent on every response, pages, API and files alike (ADR 0045). Strict-Transport-Security only matters over HTTPS, which is the only way the site is served.",
+  "headers": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Cross-Origin-Opener-Policy": "same-origin"
   }
 }
