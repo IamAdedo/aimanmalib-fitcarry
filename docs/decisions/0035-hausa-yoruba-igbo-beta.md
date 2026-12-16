@@ -22,6 +22,8 @@ cannot see; the product plan keeps them to short strings.
   sample, check my quote, next steps, the questions block); everything else falls back to English through
   `translate()`. The switch says "Hausa (beta)", "Yorùbá (beta)", "Igbo (beta)" in every language. Ask answers in
   English. Numbers and naira use `en-NG`.
+- The switch follows the order of `config/site.json locales`: English, then the four languages of Nigeria, then Bahasa
+  Melayu, because the site is for families in Nigeria (order changed on 2026-12-16; Bahasa Melayu stays complete).
 - Product words (inverter, kVA, kWh, surge, charge controller, grid) stay in English inside the translations, as
   Nigerian buyers and installers say them.
 - The landing pictures are taken only for the languages in `config/landing.json shots.locales` (en, ms, pcm); any
@@ -48,7 +50,9 @@ cannot see; the product plan keeps them to short strings.
   dropped findings, `--apply`, the report.
 - `e2e/languages.spec.ts` (WebKit iPhone 13 and Chromium 1440): for each language, switch from the footer, read the
   title, open sample A, read the verdict and the questions heading, English fallback present, no raw keys; at 320 px
-  the Hausa result and the six-language switch have no side scroll and 44 px targets.
+  the Hausa result and the six-language switch have no side scroll and 44 px targets. The footer order equals the
+  config order.
+- `tests/config.test.ts`: the default language is first and every language of Nigeria comes before the others.
 
 ## Way back
 

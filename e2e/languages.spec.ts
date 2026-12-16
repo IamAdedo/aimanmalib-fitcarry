@@ -3,6 +3,9 @@ import en from "../messages/en.json";
 import ha from "../messages/ha.json";
 import yo from "../messages/yo.json";
 import ig from "../messages/ig.json";
+import pcm from "../messages/pcm.json";
+import ms from "../messages/ms.json";
+import site from "../config/site.json";
 
 // Hausa, Yoruba and Igbo (beta, ADR 0035) carry the verdict banner, the installer questions and the main buttons only;
 // everything else is English. The landing pictures are the English ones (config/landing.json shots.locales).
@@ -27,6 +30,14 @@ for (const [locale, catalog] of Object.entries(catalogs)) {
     await expect(page.locator("body")).not.toContainText(/\{\w+\}|questions\.\w+\./);
   });
 }
+
+test("the footer lists the languages in the order of config/site.json", async ({ page }) => {
+  const names = Object.fromEntries(
+    Object.entries({ en, ms, pcm, ha, yo, ig }).map(([locale, catalog]) => [locale, (catalog.footer as Record<string, string>)[locale]]),
+  );
+  await page.goto("/");
+  await expect(page.locator(".lang li")).toHaveText(site.locales.map((locale) => names[locale] ?? ""));
+});
 
 test("Hausa result and the six-language switch have no side scroll at 320 px", async ({ browser }) => {
   test.slow();
