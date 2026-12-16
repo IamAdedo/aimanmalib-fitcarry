@@ -18,6 +18,8 @@ test("a result makes a share link that opens the same verdict, read only", async
   test.skip(!checkConfig.samples.includes(sample.id), "sample A is not offered");
   await page.goto(`/check?sample=${sample.id}`);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(verdictText[sample.verdict]!);
+  // The server sends the result (ADR 0046); its buttons answer once the page has taken over, which rewrites the address.
+  await expect(page).toHaveURL(/step=result$/);
 
   await page.getByRole("button", { name: en.share.make }).click();
   const field = page.getByLabel(en.share.linkLabel);

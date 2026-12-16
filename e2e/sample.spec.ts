@@ -128,3 +128,30 @@ for (const path of ["/", `/check?sample=${samples[0]!.id}`]) {
     expect(skips).toEqual([]);
   });
 }
+
+// Regression for the sample result's LCP (ADR 0046): the result used to be worked out only after the page's script ran,
+// so the server sent an empty step and the largest paint waited about a second for it. The server now sends the result
+// itself: with the app's script bundles blocked (only the page's own inline scripts run, which place the streamed part)
+// the verdict and the check cards are already there, and with them the browser takes the page over without a hydration error.
+for (const sample of samples) {
+  test(`sample ${sample.id}'s result arrives in the server's HTML and hydrates cleanly`, async ({ browser, page }) => {
+    const plain = await browser.newContext();
+    const still = await plain.newPage();
+    await still.route("**/_next/static/**/*.js", (route) => route.abort());
+    await still.goto(`/check?sample=${sample.id}`);
+    await expect(still.getByRole("heading", { level: 1 })).toContainText(verdictText[sample.verdict]!);
+    await expect(still.locator("article.card")).not.toHaveCount(0);
+    await plain.close();
+
+    const problems: string[] = [];
+    page.on("pageerror", (e) => problems.push(e.message));
+    page.on("console", (m) => {
+      if (m.type() === "error" && /hydrat/i.test(m.text())) problems.push(m.text());
+    });
+    await page.goto(`/check?sample=${sample.id}`);
+    await expect(page).toHaveURL(/\?step=result$/);
+    await expect(page.locator(".flow")).toHaveAttribute("data-ready", "yes");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(verdictText[sample.verdict]!);
+    expect(problems).toEqual([]);
+  });
+}

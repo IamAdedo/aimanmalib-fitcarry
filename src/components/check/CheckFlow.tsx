@@ -72,7 +72,12 @@ export function CheckFlow({
   const requested = requestedView(params.get("step"), sampleParam, sampleIds, compareParam === null ? null : toCompare.length > 0);
   // Null while there is one quote; with more, the form holds one of them and this holds the rest.
   const [set, setSet] = useState<CompareSet | null>(null);
-  const [draft, setDraft] = useState<Draft>(() => emptyDraft(catalog));
+  // A `?sample=<id>` address starts from that sample, so the server already sends its result (ADR 0046); the effect
+  // below still loads it again in the browser and rewrites the address. Any other address starts from an empty form.
+  const [draft, setDraft] = useState<Draft>(() => {
+    const sample = sampleParam === null ? undefined : catalog.samples.find((s) => s.id === sampleParam);
+    return sample ? sampleDraft(sample) : emptyDraft(catalog);
+  });
   const [loaded, setLoaded] = useState(false);
   const t = useCallback(
     (key: string, p?: Record<string, string | number>) => formatMessage(locale, key, p),

@@ -79,6 +79,8 @@ test("a second quote is typed in, compared for the same home, edited and dropped
 
 test("a quote added by mistake can be dropped before anything is typed", async ({ page }) => {
   await page.goto(`/check?sample=${a.id}`);
+  // The server sends the result (ADR 0046); its buttons answer once the page has taken over, which rewrites the address.
+  await expect(page).toHaveURL(/step=result$/);
   await page.getByRole("button", { name: en.compare.block.add }).click();
   await page.getByRole("button", { name: en.compare.drop }).click();
   await expect(page).toHaveURL(/step=result$/);
