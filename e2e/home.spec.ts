@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import en from "../messages/en.json";
 import ms from "../messages/ms.json";
@@ -93,10 +94,11 @@ test("landing tells the story: real result in a phone frame, both buttons, at le
   expect(await phone.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   expect(await page.locator("h2").count()).toBeGreaterThanOrEqual(6);
   for (const id of ["how", "samples", "what", "why", "data", "faq", "limits"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
-  // Problem before product: the first chapter heading is "Why it matters", then "How it works".
+  // Evidence and problem before product: the five real quotes first (ADR 0050), then "Why it matters", then "How it works".
   const titles = await page.locator(".paper h2").allInnerTexts();
-  expect(titles.indexOf(en.landing.why.title)).toBe(0);
-  expect(titles.indexOf(en.landing.how.title)).toBe(1);
+  expect(titles[0]).toMatch(/^We checked \d+ real quotes$/);
+  expect(titles.indexOf(en.landing.why.title)).toBe(1);
+  expect(titles.indexOf(en.landing.how.title)).toBe(2);
   await expect(page.locator(".hero__audience")).toContainText("families in Nigeria");
   // Every step of "How it works" shows its own screen, and they stand level when the steps sit side by side.
   const steps = page.locator(".how-steps__item");
@@ -114,6 +116,29 @@ test("landing tells the story: real result in a phone frame, both buttons, at le
     const tops = await page.locator(".how-steps .device--phone").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
     expect(new Set(tops).size).toBe(1);
   }
+});
+
+test("We checked five real quotes: one slip per public quote, each with its answer, total, reason, link and filled gaps", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("#quotes");
+  const files = readdirSync("data/real-quotes").filter((f) => f.endsWith(".json")).length;
+  const slips = section.locator(".realq__slip");
+  await expect(slips).toHaveCount(files);
+  const tally = await section.locator(".realq__n").allInnerTexts();
+  expect(tally.map((x) => Number(x.split(" ")[0])).reduce((a, b) => a + b, 0)).toBe(files);
+  for (const slip of await slips.all()) {
+    await expect(slip.locator(".realq__verdict")).toHaveText(new RegExp(Object.values(en.verdict).join("|")));
+    await expect(slip.locator(".realq__price")).toHaveText(/^₦[\d,]+$/);
+    await expect(slip.locator(".realq__reason")).toBeVisible();
+    await expect(slip.locator(".realq__from a")).toHaveAttribute("href", /^https:\/\//);
+    await slip.locator(".realq__gaps summary").click();
+    await expect(slip.locator(".realq__assumed li").first()).toBeVisible();
+  }
+  // Opened, the slips still fit a 320 px phone.
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  const wide = await slips.evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth).length);
+  expect(wide).toBe(0);
 });
 
 for (const [locale, width] of [["en", 0], ["en", 820], ["ms", 0], ["pcm", 0], ["pcm", 820]] as const)

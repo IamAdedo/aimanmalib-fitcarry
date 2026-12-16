@@ -1,5 +1,5 @@
 {
-  "_doc": "A home solar quote that someone posted in public in Nigeria, typed into FitCarry by hand line by line as the post gives it. Only the link is kept: no names, phone numbers or pictures from the post. 'quote' is what the post says; 'assumed' lists every input the post does not give and what we used instead (the site's own defaults). tests/real-quotes.test.ts runs the engine on each file and checks the answers written in README.md and docs/eval/.",
+  "_doc": "A home solar quote that someone posted in public in Nigeria, typed into FitCarry by hand line by line as the post gives it. Only the link is kept: no names, phone numbers or pictures from the post. 'quote' is what the post says; 'assumed' lists every input the post does not give and what we used instead (the site's own defaults); 'assumedIn' holds that list in other languages, line for line. tests/real-quotes.test.ts runs the engine on each file and checks the answers written in README.md and docs/eval/.",
   "version": 1,
   "id": "installer-page-5kw-lifepo4",
   "source": {
@@ -16,6 +16,14 @@
     "'Up to 10 bulbs, 2 to 3 laptops, up to 5 fans' entered at 10, 2 and 5.",
     "Grid: not given; 'some grid' used. Fuel spend: not given, left empty."
   ],
+  "assumedIn": {
+    "ms": [
+      "Bandar: tidak disebut; Lagos digunakan.",
+      "Peralatan: senarai 'apa yang boleh dikuasakan' halaman itu sendiri; AC dan peti sejuk beku pada waktu siang sahaja (9 hingga 5), seperti kata halaman itu; jam lain ikut nilai lalai jubin.",
+      "'Sehingga 10 mentol, 2 hingga 3 komputer riba, sehingga 5 kipas' dimasukkan sebagai 10, 2 dan 5.",
+      "Grid: tidak disebut; grid 'Kadang-kadang' digunakan. Belanja minyak: tidak disebut, dibiarkan kosong."
+    ]
+  },
   "cityId": "lagos",
   "nightHours": 12,
   "grid": "some",

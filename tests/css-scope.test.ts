@@ -15,8 +15,9 @@ function classes(file: string): Set<string> {
 }
 
 describe("route stylesheets", () => {
-  it("landing.css shares no class name with the check-page stylesheets", () => {
-    const landing = classes(join(app, "landing.css"));
+  it("landing.css and its parts (landing-*.css) share no class name with the check-page stylesheets", () => {
+    const landing = new Set(readdirSync(app).filter((n) => /^landing(-[\w-]+)?\.css$/.test(n)).flatMap((n) => [...classes(join(app, n))]));
+    expect(landing.has("realq__slip")).toBe(true);
     const checkDir = join(app, "check");
     const shared: string[] = [];
     for (const f of readdirSync(checkDir).filter((n) => n.endsWith(".css"))) {

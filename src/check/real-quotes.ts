@@ -11,6 +11,8 @@ export interface RealQuote {
   seen: string;
   quote: string;
   assumed: string[];
+  /** The same list in other languages, line for line (the landing cards show it in the visitor's language). */
+  assumedIn?: Partial<Record<string, string[]>>;
   cityId: string;
   nightHours: number;
   grid: Grid;

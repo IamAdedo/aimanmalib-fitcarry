@@ -1,0 +1,240 @@
+/* "We checked five real quotes", the first part of the landing sheet. Each public quote is a slip of paper with its
+   answer stamped across the head in the verdict's own colour (as the comparison slips do, ADR 0043); down the page the
+   heads stack into the tally itself. One border per slip, no shadow, nothing nested. Colours are the sheet's tints and
+   the verdict tones of config/brand.json, so the dark set (ADR 0033) reaches them. */
+
+/* --read (31em) is set for 17 px text; at 16 px the same 75 characters take 29em. */
+.realq {
+  --read-small: 29em;
+}
+
+.realq__head {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+.realq__head > * {
+  min-width: 0;
+}
+
+.realq__tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2) calc(var(--space) * 5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.realq__count {
+  --tone: var(--color-night);
+  display: grid;
+  gap: calc(var(--space) * 0.5);
+  max-width: 100%;
+}
+
+.realq__count--pass,
+.realq__slip--pass {
+  --tone: var(--color-pass);
+}
+
+.realq__count--warn,
+.realq__slip--warn {
+  --tone: var(--color-warn);
+}
+
+.realq__count--fail,
+.realq__slip--fail {
+  --tone: var(--color-fail);
+}
+
+.realq__n {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 7vw, 3.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.realq__answer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space);
+  color: var(--tone);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 750;
+  font-size: 1.125rem;
+}
+
+.realq__icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  stroke-width: 2.25;
+}
+
+/* The slips: one column on a phone, the head on top. */
+.realq__list {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: calc(var(--space) * 5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.realq__slip {
+  display: grid;
+  min-width: 0;
+  border: 1.5px solid var(--paper-line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--color-paper);
+}
+
+.realq__slip p {
+  margin: 0;
+}
+
+.realq__verdict {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.25);
+  padding: calc(var(--space) * 1.75) calc(var(--space) * 2.5);
+  background: var(--tone, var(--color-night));
+  color: var(--color-paper);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.375rem, 4.5vw, 1.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.realq__what,
+.realq__why {
+  display: grid;
+  align-content: start;
+  gap: var(--space);
+  min-width: 0;
+  padding: calc(var(--space) * 2.5);
+}
+
+.realq__why {
+  padding-top: 0;
+}
+
+.realq__price {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 750;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.realq__system,
+.realq__reason {
+  max-width: var(--read);
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.realq__also,
+.realq__from {
+  max-width: var(--read-small);
+  color: var(--paper-ink-soft);
+  font-size: 1rem;
+}
+
+.realq__from a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space);
+  min-height: 44px;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.realq__link-icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.realq__gaps {
+  border-top: 1.5px dashed var(--paper-line);
+  margin-top: var(--space);
+}
+
+.realq__gaps summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.realq__gaps summary::-webkit-details-marker {
+  display: none;
+}
+
+.realq__gaps-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 200ms var(--ease-out);
+}
+
+.realq__gaps[open] .realq__gaps-icon {
+  transform: rotate(45deg);
+}
+
+.paper .realq__assumed {
+  max-width: calc(var(--read-small) + 1.25rem);
+  gap: var(--space);
+  margin: 0 0 var(--space);
+  font-size: 1rem;
+  color: var(--paper-ink-soft);
+}
+
+.realq__note {
+  margin: calc(var(--space) * 4) 0 0;
+  max-width: var(--read-small);
+  color: var(--paper-ink-soft);
+  font-size: 1rem;
+}
+
+
+/* Desktop: each slip a ruled row, the stamped answer down its left edge as a column of its own, so the five heads line up
+   into the tally. The what and the why sit side by side. */
+@media (min-width: 60rem) {
+  /* The tally beside the title; the title keeps the larger share, so longer languages wrap the tally, not the title. */
+  .realq__head {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: end;
+  }
+
+  .realq__slip {
+    grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+
+  .realq__verdict {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: calc(var(--space) * 2.5);
+  }
+
+  .realq__why {
+    padding-top: calc(var(--space) * 2.5);
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .realq__gaps-icon {
+    transition: none;
+  }
+}

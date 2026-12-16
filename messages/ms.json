@@ -454,6 +454,16 @@
       "phoneAlt": "FitCarry pada telefon: keputusan untuk contoh rekaan A, dengan jalur keputusan dan semakan pertama.",
       "phoneCaption": "Contoh rekaan A, disemak di laman sebenar."
     },
+    "quotes": {
+      "title": "Kami menyemak {count} sebut harga sebenar",
+      "lead": "Orang di Nigeria menyiarkan sebut harga solar rumah ini secara terbuka. Kami menaip setiap satu, baris demi baris, dan menjalankan semakan yang sama seperti untuk sebut harga anda.",
+      "tally": "{count} daripada {total}",
+      "also": "Lihat juga: {cards}",
+      "gaps": "Nilai lalai mengisi ruang kosong ({count})",
+      "noTotal": "Siaran tiada jumlah",
+      "note": "Anggap setiap jawapan sebagai semakan awal: jika siaran tidak menyebut bandar atau jam penggunaan, nilai lalai laman mengisinya. Kami simpan pautan sahaja, tanpa nama, nombor atau gambar dari siaran.",
+      "more": "Cara kami menaipnya"
+    },
     "how": {
       "title": "Cara ia berfungsi",
       "lead": "Tiga langkah pada satu telefon. Tiada akaun, tiada apa perlu dipasang.",

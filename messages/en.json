@@ -454,6 +454,16 @@
       "phoneAlt": "FitCarry on a phone: the result for made-up sample A, with the verdict band and the first check.",
       "phoneCaption": "Made-up sample A, checked on the live site."
     },
+    "quotes": {
+      "title": "We checked {count} real quotes",
+      "lead": "People in Nigeria posted these home solar quotes in public. We typed each one in, line by line, and ran the same checks you get on your own quote.",
+      "tally": "{count} of {total}",
+      "also": "Also look at: {cards}",
+      "gaps": "Defaults filled the gaps ({count})",
+      "noTotal": "No total in the post",
+      "note": "Read each answer as a first check: where a post left out the city or the hours of use, the site's defaults fill the gap. We kept only the links, with no names, numbers or pictures from the posts.",
+      "more": "How we typed them in"
+    },
     "how": {
       "title": "How it works",
       "lead": "Three steps on one phone. No account, nothing to install.",

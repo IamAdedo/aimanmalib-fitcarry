@@ -1,5 +1,5 @@
 {
-  "_doc": "A home solar quote that someone posted in public in Nigeria, typed into FitCarry by hand line by line as the post gives it. Only the link is kept: no names, phone numbers or pictures from the post. 'quote' is what the post says; 'assumed' lists every input the post does not give and what we used instead (the site's own defaults). tests/real-quotes.test.ts runs the engine on each file and checks the answers written in README.md and docs/eval/.",
+  "_doc": "A home solar quote that someone posted in public in Nigeria, typed into FitCarry by hand line by line as the post gives it. Only the link is kept: no names, phone numbers or pictures from the post. 'quote' is what the post says; 'assumed' lists every input the post does not give and what we used instead (the site's own defaults); 'assumedIn' holds that list in other languages, line for line. tests/real-quotes.test.ts runs the engine on each file and checks the answers written in README.md and docs/eval/.",
   "version": 1,
   "id": "nairaland-5kva-24v-lekki",
   "source": {
@@ -16,6 +16,14 @@
     "Appliances: 'a 1 hp inverter AC and other gadgets'; the AC plus the site's 'small flat' list used, default hours.",
     "Grid: not given; 'some grid' used. Fuel spend: not given, left empty."
   ],
+  "assumedIn": {
+    "ms": [
+      "Harga: siaran hanya memberi jumlah.",
+      "Voltan bateri: tidak disebut; 12 V digunakan (empat bateri pada inverter 24 V).",
+      "Peralatan: 'satu AC inverter 1 hp dan alat lain'; AC itu bersama senarai 'flat kecil' laman, jam lalai.",
+      "Grid: tidak disebut; grid 'Kadang-kadang' digunakan. Belanja minyak: tidak disebut, dibiarkan kosong."
+    ]
+  },
   "cityId": "lagos",
   "nightHours": 12,
   "grid": "some",

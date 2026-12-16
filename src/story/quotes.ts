@@ -1,9 +1,9 @@
-// The five public quotes as /about lists them: what was quoted, when, and the engine's answer today.
+// The five public quotes as /about and the landing page list them: what was quoted, when, and the engine's answer today.
 import { runCheck, type Verdict } from "@/engine";
 import type { Locale } from "@/config/site";
 import type { Catalog } from "@/check/catalog";
 import { toEngineInput } from "@/check/draft";
-import { cardViews, leadCard } from "@/check/present";
+import { cardViews, leadCard, toneOf } from "@/check/present";
 import { realQuoteDraft, type RealQuote } from "@/check/real-quotes";
 
 export interface QuoteRow {
@@ -19,6 +19,8 @@ export interface QuoteRow {
   panelWatts: number;
   verdict: Verdict;
   reason: { card: string; text: string } | null;
+  /** The other cards that are not a pass, in page order: what else the buyer should look at. */
+  others: string[];
 }
 
 export function quoteRows(quotes: readonly RealQuote[], catalog: Catalog, locale: Locale): QuoteRow[] {
@@ -27,7 +29,8 @@ export function quoteRows(quotes: readonly RealQuote[], catalog: Catalog, locale
       const result = runCheck(toEngineInput(realQuoteDraft(q, q.items, q.quoteTotal), catalog));
       const of = (category: string) => q.items.filter((i) => i.category === category);
       const inverter = of("inverter")[0];
-      const lead = leadCard(cardViews(locale, result));
+      const cards = cardViews(locale, result);
+      const lead = leadCard(cards);
       return {
         id: q.id,
         site: q.source.site,
@@ -40,6 +43,7 @@ export function quoteRows(quotes: readonly RealQuote[], catalog: Catalog, locale
         panelWatts: of("panel")[0]?.watts ?? 0,
         verdict: result.verdict,
         reason: lead ? { card: lead.id, text: lead.text } : null,
+        others: cards.filter((c) => c !== lead && (toneOf(c.status) === "warn" || toneOf(c.status) === "fail")).map((c) => c.id),
       };
     })
     .sort((a, b) => b.posted.localeCompare(a.posted) || a.id.localeCompare(b.id));

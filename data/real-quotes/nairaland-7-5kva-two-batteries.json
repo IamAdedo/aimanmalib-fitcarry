@@ -1,5 +1,5 @@
 {
-  "_doc": "A home solar quote that someone posted in public in Nigeria, typed into FitCarry by hand line by line as the post gives it. Only the link is kept: no names, phone numbers or pictures from the post. 'quote' is what the post says; 'assumed' lists every input the post does not give and what we used instead (the site's own defaults). tests/real-quotes.test.ts runs the engine on each file and checks the answers written in README.md and docs/eval/.",
+  "_doc": "A home solar quote that someone posted in public in Nigeria, typed into FitCarry by hand line by line as the post gives it. Only the link is kept: no names, phone numbers or pictures from the post. 'quote' is what the post says; 'assumed' lists every input the post does not give and what we used instead (the site's own defaults); 'assumedIn' holds that list in other languages, line for line. tests/real-quotes.test.ts runs the engine on each file and checks the answers written in README.md and docs/eval/.",
   "version": 1,
   "id": "nairaland-7-5kva-two-batteries",
   "source": {
@@ -18,6 +18,16 @@
     "The 65-inch TV entered as the largest TV tile (55-inch); the Starlink dish as a router, which undercounts it.",
     "Grid: not given; 'some grid' used. Fuel spend: not given, left empty."
   ],
+  "assumedIn": {
+    "ms": [
+      "Bandar: tidak disebut; Lagos digunakan.",
+      "Harga: siaran hanya memberi jumlah, tiada harga setiap baris.",
+      "Voltan bateri: tidak disebut; 12 V digunakan (bateri tubular 220 Ah dijual sebagai 12 V).",
+      "Jam penggunaan: pembeli mahu bekalan 20 hingga 24 jam sehari; jam lalai setiap jubin digunakan.",
+      "TV 65 inci dimasukkan sebagai jubin TV terbesar (55 inci); piring Starlink sebagai penghala, yang mengira kurang.",
+      "Grid: tidak disebut; grid 'Kadang-kadang' digunakan. Belanja minyak: tidak disebut, dibiarkan kosong."
+    ]
+  },
   "cityId": "lagos",
   "nightHours": 12,
   "grid": "some",

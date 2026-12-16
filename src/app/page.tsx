@@ -13,8 +13,12 @@ import { landingFacts } from "@/landing/facts";
 import { landingConfig, shotProps } from "@/landing/view";
 import { pidginListen, pidginVerdict } from "@/landing/pidgin";
 import { PidginSection } from "@/components/landing/PidginSection";
+import { RealQuotes } from "@/components/landing/RealQuotes";
+import { loadRealQuotes } from "@/check/real-quotes";
+import { quoteTally, realQuoteCards, realQuotesConfig } from "@/landing/quotes";
 import "./landing.css";
 import "./landing-pidgin.css";
+import "./landing-quotes.css";
 
 export default async function HomePage() {
   const locale = await getLocale();
@@ -25,6 +29,7 @@ export default async function HomePage() {
     { cityId: landingConfig.facts.city, generatorKva: landingConfig.facts.generatorKva },
     readIrradianceSource(landingConfig.facts.city),
   );
+  const quoteCards = realQuoteCards(loadRealQuotes(), catalog, locale);
   const sampleHref = `/check?sample=${encodeURIComponent(landingConfig.heroSample)}`;
   const pidginClip = pidginListen(t);
   const ownListen = listenProps(t, locale, landingConfig.heroSample);
@@ -72,6 +77,7 @@ export default async function HomePage() {
           </figure>
         </section>
         <div className="paper">
+          <RealQuotes t={t} cards={quoteCards} tally={quoteTally(quoteCards)} more={realQuotesConfig.more} />
           <WhyItMatters t={t} facts={facts} locale={locale} />
           <HowItWorks t={t} locale={locale} />
           <div className="chapter" id="samples">

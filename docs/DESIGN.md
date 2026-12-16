@@ -18,7 +18,9 @@ engineer. The screen must answer one question in a glance: can I pay this quote?
   type and its main reason in one sentence. Nothing else on the results page competes with it.
 
 - **The landing page** (ADR 0019) starts on night with the sun setting behind a phone that holds a real screenshot of a
-  result, then lays the story on the paper sheet, problem first ("Why it matters", sourced figures), then the product
+  result, then lays the story on the paper sheet: first the five public quotes from Nigeria, each a slip with its
+  answer stamped across the head and a tally of the answers above them (ADR 0050), then the problem ("Why it matters",
+  sourced figures), then the product
   ("How it works": three steps, each on its own phone, with the made-up quote laid over the first one like paper held up
   to the screen, ADR 0047), then what comes out ("What you
   get": three large pieces of one result, each with numbered index tabs on its edge and a note per tab, ADR 0048), then
