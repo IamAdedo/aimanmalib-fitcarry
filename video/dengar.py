@@ -2,8 +2,10 @@
 the words a listener's machine hears, per line, with the sha256 of the take. tests/film-script.test.ts compares it with the
 captions (video/skrip.json) and the takes in video/JANA.json. Heavy (Whisper large-v3 on CPU): run it through `berat`, not on the host:
     berat --hanya hos --mem-gb 4 --cpu 3 -- 'python3 -P video/dengar.py large-v3'
-Optional extra arguments = more audio files to transcribe into the same report (e.g. video/demo.mp4)."""
-import hashlib, json, os, subprocess, sys
+Optional extra arguments = more audio files to transcribe into the same report (e.g. video/demo.mp4). When one of them is the
+film in video/JANA.json, video/whisper.json gets the counts a judge cares about for that exact file: how often "coat" is heard
+(the old mishearing of "quote") and how often a quote word is heard (quote, quotes, quotation, quotations)."""
+import hashlib, json, os, re, subprocess, sys
 
 import numpy as np
 from faster_whisper import WhisperModel
@@ -31,8 +33,28 @@ def main():
         print(lid, "::", heard, flush=True)
     out = {"_nota": "Written by video/dengar.py: what faster-whisper hears in each voice take of the film.",
            "model": "faster-whisper " + model_name, "lines": lines}
-    with open(os.path.join(V, "dengar.json"), "w") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+    write(os.path.join(V, "dengar.json"), out)
+    jana = json.load(open(os.path.join(V, "JANA.json")))
+    film = next((l for l in lines if l["sha256"] == jana["sha256_mp4"]), None)
+    if film:
+        write(os.path.join(V, "whisper.json"), whisper(film, "faster-whisper " + model_name, jana["mp4"]))
+
+
+QUOTE = re.compile(r"\bquot(?:e|es|ation|ations)\b", re.I)
+COAT = re.compile(r"\bcoats?\b", re.I)
+
+
+def whisper(film, model, mp4):
+    """What the model heard in the whole rendered film, reduced to the two counts the film is checked on."""
+    return {"_nota": "Written by video/dengar.py from one faster-whisper run over the rendered film; quote = quote, quotes, quotation, "
+                     "quotations heard (the voice says quotation in most lines); coat = the old mishearing of quote.",
+            "model": model, "fail": mp4, "sha256_mp4": film["sha256"],
+            "coat": len(COAT.findall(film["heard"])), "quote": len(QUOTE.findall(film["heard"])), "heard": film["heard"]}
+
+
+def write(path, data):
+    with open(path, "w") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
 
 
