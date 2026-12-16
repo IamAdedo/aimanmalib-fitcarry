@@ -1,0 +1,11 @@
+{
+  "_doc": "Times (UTC) when we used the live site ourselves: tests after a deploy, the reader and Ask evaluations, and walk-throughs. scripts/usage-count.ts leaves out everything inside these windows, so a visitor who came at the same minute is left out too. Add a window after every run of our own with a quote that is not one of the made-up samples, or with Ask.",
+  "version": 1,
+  "runs": [
+    { "from": "2026-12-13T02:05:00Z", "to": "2026-12-13T02:40:00Z", "what": "First live runs of the quote reader (docs/eval/reader-live-2026-12-13.md)" },
+    { "from": "2026-12-14T02:55:00Z", "to": "2026-12-14T03:30:00Z", "what": "Ask FitCarry on the live site (docs/eval/ask-live-2026-12-14.md)" },
+    { "from": "2026-12-14T03:55:00Z", "to": "2026-12-14T04:00:00Z", "what": "The reader on the five public quotes (docs/eval/reader-real-quotes-2026-12-14.md)" },
+    { "from": "2026-12-14T23:00:00Z", "to": "2026-12-14T23:30:00Z", "what": "Walk-through of the live site" },
+    { "from": "2026-12-15T23:20:00Z", "to": "2026-12-15T23:30:00Z", "what": "Walk-through of the live site with a new made-up quote photo and one Ask question" }
+  ]
+}
