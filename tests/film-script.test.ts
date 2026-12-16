@@ -113,7 +113,7 @@ describe("demo film v3: words the voice says, the What's next scene and the leng
     const heard = JSON.parse(readFileSync(join(root, "video/dengar.json"), "utf8")) as { model: string; lines: { id: string; sha256: string; heard: string }[] };
     const takes = JSON.parse(readFileSync(join(root, "video/JANA.json"), "utf8")).suara.baris as { id: string; sha256: string }[];
     expect(heard.model).toContain("large-v3");
-    const words = (t: string) => t.toLowerCase().match(/\b(quotes?|quotation|fitcarry|fit carry)\b/g)?.map((w) => w.replace(" ", "")) ?? [];
+    const words = (t: string) => t.toLowerCase().match(/\b(quotes?|quotations?|fitcarry|fit carry)\b/g)?.map((w) => w.replace(" ", "")) ?? [];
     for (const b of raw.baris) {
       const h = heard.lines.find((l) => l.id === b.id);
       expect(h, b.id).toBeDefined();
@@ -121,6 +121,11 @@ describe("demo film v3: words the voice says, the What's next scene and the leng
       expect(words(h!.heard), b.id).toEqual(words(b.sari));
       expect(h!.heard, b.id).not.toMatch(/\b(coat|code|quad)\b|feed carry/i);
     }
+  });
+
+  it("no voice line reads out quote or quotes: the voice says quotation, or the respelling where the caption keeps quote", () => {
+    const said = raw.baris.filter((b) => /\bquotes?\b/i.test(b.baca ?? b.sari)).map((b) => b.id);
+    expect(said).toEqual([]);
   });
 
   it("Whisper large-v3 run over the rendered film hears no coat and at least seven quote words, for this exact file", () => {

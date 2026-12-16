@@ -17,3 +17,4 @@ Short decision log. Architecture records with context and rollback live in `docs
 | D11 | 2026-12-12 | Quote reader input checks, cache and spend accounting (photo long edge 2576 px, cache hits free, fallback priced per attempt, build spend outside the daily cap): ADR 0018. |
 | D12 | 2026-12-13 | Steps of the check move on the client (History API, sample opens on its result from the address, no prefetch into /check): ADR 0030. |
 | D13 | 2026-12-16 | Compare quotes: one home, up to three quotes, kept in the browser tab; the checks decide which does best, never the price: ADR 0043. |
+| D14 | 2026-12-16 | Demo film: every voice line says quotation, plural too; two takes made again, film still 112.5 s: ADR 0044. |
