@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import en from "../messages/en.json";
 import ms from "../messages/ms.json";
+import site from "../config/site.json";
 
 test("health endpoint answers ok", async ({ request }) => {
   const response = await request.get("/api/health");
@@ -25,11 +26,21 @@ test("language switch moves to Malay and back", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
-test("search indexing is closed but previews are allowed", async ({ request }) => {
+test("search indexing follows the launch switch and previews are always allowed", async ({ request }) => {
+  // config/site.json seo.index is false during the build and switched to true on launch day (ADR 0014).
   const home = await request.get("/");
-  expect(home.headers()["x-robots-tag"]).toContain("noindex");
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).not.toMatch(/Disallow:\s*\/\s*$/m);
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.status()).toBe(200);
+  for (const path of site.seo.pages) expect(await sitemap.text()).toContain(`<loc>${new URL(path, site.url)}</loc>`);
+  if (site.seo.index) {
+    expect(home.headers()["x-robots-tag"] ?? "").not.toContain("noindex");
+    expect(robots).toContain(`Sitemap: ${site.url}/sitemap.xml`);
+  } else {
+    expect(home.headers()["x-robots-tag"]).toContain("noindex");
+    expect(robots).not.toContain("Sitemap:");
+  }
 });
 
 test("language switch never redirects off-site", async ({ request }) => {

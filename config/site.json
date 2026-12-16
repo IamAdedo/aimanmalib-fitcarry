@@ -29,6 +29,12 @@
   "timeZone": "Africa/Lagos",
   "event": "Zura Hack: Beta Edition",
   "seo": {
-    "index": false
+    "index": false,
+    "pages": [
+      "/",
+      "/check",
+      "/how-it-works",
+      "/about"
+    ]
   }
 }
