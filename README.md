@@ -2,7 +2,7 @@
 
 <h1 align="center">FitCarry</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/Zura%20Hack-Beta%20Edition-F6B51E" alt="Zura Hack: Beta Edition"> <img src="https://img.shields.io/badge/track-AI%20and%20agents-0E1A2B" alt="Track: AI and agents"> <img src="https://img.shields.io/badge/licence-all%20rights%20reserved-0E1A2B" alt="Licence: all rights reserved"></p>
+<p align="center"><img src="https://img.shields.io/badge/Zura%20Hack-Beta%20Edition-F6B51E" alt="Zura Hack: Beta Edition"> <img src="https://img.shields.io/badge/track-AI%20and%20agents-0E1A2B" alt="Track: AI and agents"> <img src="https://img.shields.io/badge/licence-all%20rights%20reserved-0E1A2B" alt="Licence: all rights reserved"> <a href="https://github.com/aimanmalib/fitcarry/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/fitcarry/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI: lint, types and unit tests"></a></p>
 
 <p align="center"><b>Check a home solar quote against your house before you pay.</b> · <i>Semak sebut harga solar rumah sebelum anda bayar.</i><br>
 <a href="https://fitcarry.sasateguh.com">Live site</a> · <a href="https://fitcarry.sasateguh.com/check?sample=a">Demo: a made-up quote</a> · <a href="README.ms.md">Bahasa Melayu</a><br>

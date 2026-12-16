@@ -2,7 +2,7 @@
 
 <h1 align="center">FitCarry</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/Zura%20Hack-Beta%20Edition-F6B51E" alt="Zura Hack: Beta Edition"> <img src="https://img.shields.io/badge/trek-AI%20and%20agents-0E1A2B" alt="Trek: AI and agents"> <img src="https://img.shields.io/badge/lesen-hak%20cipta%20terpelihara-0E1A2B" alt="Lesen: hak cipta terpelihara"></p>
+<p align="center"><img src="https://img.shields.io/badge/Zura%20Hack-Beta%20Edition-F6B51E" alt="Zura Hack: Beta Edition"> <img src="https://img.shields.io/badge/trek-AI%20and%20agents-0E1A2B" alt="Trek: AI and agents"> <img src="https://img.shields.io/badge/lesen-hak%20cipta%20terpelihara-0E1A2B" alt="Lesen: hak cipta terpelihara"> <a href="https://github.com/aimanmalib/fitcarry/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/fitcarry/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI: lint, jenis dan ujian unit"></a></p>
 
 <p align="center"><b>Semak sebut harga solar rumah sebelum anda bayar.</b> · <i>Check a home solar quote against your house before you pay.</i><br>
 <a href="https://fitcarry.sasateguh.com/lang/ms">Laman hidup</a> · <a href="https://fitcarry.sasateguh.com/check?sample=a">Demo: sebut harga rekaan</a> · <a href="README.md">English</a><br>

@@ -39,4 +39,14 @@ describe("public CI workflow", () => {
   it("only reads the repository", () => {
     expect(ci).toMatch(/permissions:\n\s+contents: read/);
   });
+
+  it("shows its status badge in the badge row of both READMEs", () => {
+    const url = "https://github.com/aimanmalib/fitcarry/actions/workflows/ci.yml";
+    for (const file of ["README.md", "README.ms.md"]) {
+      const head = read(file).split("\n").slice(0, 6);
+      const row = head.find((line) => line.includes("img.shields.io/badge/Zura"));
+      expect(row, file).toBeDefined();
+      expect(row, file).toContain(`<a href="${url}"><img src="${url}/badge.svg?branch=main"`);
+    }
+  });
 });
