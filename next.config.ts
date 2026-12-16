@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
+import security from "./config/security.json";
 import site from "./config/site.json";
 
 // Search indexing stays closed until launch day (ADR 0014). The switch lives in config/site.json.
 const robotsHeader = site.seo.index ? [] : [{ key: "X-Robots-Tag", value: "noindex" }];
+// Hardening headers on every response (ADR 0045); the values live in config/security.json.
+const hardening = Object.entries(security.headers).map(([key, value]) => ({ key, value }));
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -18,7 +21,7 @@ const nextConfig: NextConfig = {
     "/api/ask": ["./prompts/*.md", "./data/irradiance/*.json", "./data/samples/*.json"],
   },
   async headers() {
-    return robotsHeader.length ? [{ source: "/:path*", headers: robotsHeader }] : [];
+    return [{ source: "/:path*", headers: [...hardening, ...robotsHeader] }];
   },
 };
 

@@ -93,3 +93,22 @@ describe("content security policy", async () => {
     expect(buildCsp("n", true)).toContain("'unsafe-eval'");
   });
 });
+
+describe("hardening headers (ADR 0045)", async () => {
+  const { default: nextConfig } = await import("../next.config");
+  const security = (await import("@config/security.json")).default as { headers?: Record<string, string> };
+
+  it("sends every header in config/security.json on every path", async () => {
+    const rules = (await nextConfig.headers?.()) ?? [];
+    const everyPath = rules.find((r) => r.source === "/:path*");
+    const sent = Object.fromEntries((everyPath?.headers ?? []).map((h) => [h.key.toLowerCase(), h.value]));
+    expect(Object.keys(security.headers ?? {}).length).toBeGreaterThan(0);
+    for (const [key, value] of Object.entries(security.headers ?? {})) expect(sent[key.toLowerCase()]).toBe(value);
+  });
+
+  it("stops browsers guessing file types and keeps the site on HTTPS", () => {
+    const keys = Object.keys(security.headers ?? {}).map((k) => k.toLowerCase());
+    expect(keys).toEqual(expect.arrayContaining(["x-content-type-options", "strict-transport-security", "referrer-policy"]));
+    expect(security.headers?.["X-Content-Type-Options"]).toBe("nosniff");
+  });
+});
