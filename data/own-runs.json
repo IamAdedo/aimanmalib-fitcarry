@@ -8,6 +8,8 @@
     { "from": "2026-12-14T23:00:00Z", "to": "2026-12-14T23:30:00Z", "what": "Walk-through of the live site" },
     { "from": "2026-12-15T23:20:00Z", "to": "2026-12-15T23:30:00Z", "what": "Walk-through of the live site with a new made-up quote photo and one Ask question" },
     { "from": "2026-12-16T02:10:00Z", "to": "2026-12-16T02:25:00Z", "what": "Reader, Ask and browser tests on the live site after a deploy (docs/eval/live-check-2026-12-16.md)" },
+    { "from": "2026-12-16T12:45:00Z", "to": "2026-12-16T12:48:00Z", "what": "Red team against the live site: three quote-reader attacks and one injected Ask question (docs/eval/redteam-2026-12-16.md)" },
+    { "from": "2026-12-16T15:15:00Z", "to": "2026-12-16T15:20:00Z", "what": "README pictures taken by clicking through the live site, Ask's 1 HP AC chip included (scripts/readme-flow-shots.ts)" },
     { "from": "2026-12-16T16:40:00Z", "to": "2026-12-16T17:05:00Z", "what": "Landing pictures of each step, and one Ask question on the live site after a deploy" },
     { "from": "2026-12-16T17:15:00Z", "to": "2026-12-16T18:30:00Z", "what": "Reader and Ask checks on the live site after a deploy, and landing pictures of the result" }
   ]

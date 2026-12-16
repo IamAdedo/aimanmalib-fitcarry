@@ -135,4 +135,20 @@ describe("the reply asking people to try it", () => {
     expect(post).not.toContain("#zurahack");
     expect(post).toContain("fitcarry.sasateguh.com");
   });
+
+  it("asks a Pidgin speaker to read the Pidgin page", () => {
+    expect(post).toMatch(/Speak Pidgin\?/);
+  });
+});
+
+describe("the Zura Discord message", () => {
+  const text = readFileSync(join(__dirname, "../docs/launch/invite.md"), "utf8").split("## Zura Discord message")[1]!.match(/```text\n([\s\S]*?)\n```/)![1]!;
+
+  it("points at the live site, not the private repo, and asks for real quotes and native readers", () => {
+    expect(text).toContain("fitcarry.sasateguh.com");
+    expect(text).not.toMatch(/github\.com/i);
+    expect(text).toContain("Zura Hack");
+    expect(text).toMatch(/real quote/);
+    for (const lang of ["Pidgin", "Hausa", "Yoruba", "Igbo"]) expect(text).toContain(lang);
+  });
 });
