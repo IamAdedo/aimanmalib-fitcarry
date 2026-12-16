@@ -22,3 +22,15 @@ Hi all, I built FitCarry for Zura Hack. It checks a home solar quote against you
 
 If you live in Nigeria and have a real quote, I'd like to know if the answer matches what you were told. If you speak Pidgin, Hausa, Yoruba or Igbo, those pages are in beta and need a native reader: tell me what reads wrong.
 ```
+
+## Zura WhatsApp community message
+
+One message in the Zura Hack WhatsApp community, only from a number that is already a member. If no such group exists
+or the number is not in it, nothing is posted and nobody is asked to add us. Plain text, short enough to read on a lock
+screen, the live site only.
+
+```text
+Hi all, I built FitCarry for Zura Hack. Send it a photo of a home solar quote and it tells you if the battery will last the night in your city, before you pay. Free, no account: fitcarry.sasateguh.com
+
+Have a real quote? Tell me if the answer matches what your installer said.
+```

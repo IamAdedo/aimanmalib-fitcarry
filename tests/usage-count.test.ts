@@ -152,3 +152,15 @@ describe("the Zura Discord message", () => {
     for (const lang of ["Pidgin", "Hausa", "Yoruba", "Igbo"]) expect(text).toContain(lang);
   });
 });
+
+describe("the Zura WhatsApp community message", () => {
+  const text = readFileSync(join(__dirname, "../docs/launch/invite.md"), "utf8").split("## Zura WhatsApp community message")[1]!.match(/```text\n([\s\S]*?)\n```/)![1]!;
+
+  it("is short, points at the live site, not the private repo, and asks for a real quote", () => {
+    expect(text.length).toBeLessThanOrEqual(400);
+    expect(text).toContain("fitcarry.sasateguh.com");
+    expect(text).not.toMatch(/github\.com/i);
+    expect(text).toContain("Zura Hack");
+    expect(text).toMatch(/real quote/);
+  });
+});
