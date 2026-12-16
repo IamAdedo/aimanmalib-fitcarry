@@ -1,0 +1,221 @@
+{
+  "_doc": "Lighthouse mobile (default phone profile, simulated slow 4G and 4x CPU) against the live site, three runs per page on a Depot sandbox (2 vCPU), not the shared host: its load of 27-35 made host runs swing from 0.29 to 0.60 performance. Summary of the full reports; ADR 0045.",
+  "deploy": "9e587f6-202612161330",
+  "lighthouse": "13.8.0",
+  "date": "2026-12-16",
+  "pages": {
+    "check-sample-a": {
+      "runs": [
+        {
+          "run": 1,
+          "url": "https://fitcarry.sasateguh.com/check?sample=a",
+          "benchmarkIndex": 4593.5,
+          "scores": {
+            "performance": 0.93,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "lcpMs": 3037,
+          "fcpMs": 1537,
+          "tbtMs": 20,
+          "cls": 0,
+          "lcpElement": "div.result__grid > section.result__cards > article.card > p.card__text",
+          "failingNonMetric": [
+            "bf-cache",
+            "is-crawlable"
+          ]
+        },
+        {
+          "run": 2,
+          "url": "https://fitcarry.sasateguh.com/check?sample=a",
+          "benchmarkIndex": 4570,
+          "scores": {
+            "performance": 0.93,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "lcpMs": 3046,
+          "fcpMs": 1546,
+          "tbtMs": 13,
+          "cls": 0,
+          "lcpElement": "div.result__grid > section.result__cards > article.card > p.card__text",
+          "failingNonMetric": [
+            "bf-cache",
+            "is-crawlable"
+          ]
+        },
+        {
+          "run": 3,
+          "url": "https://fitcarry.sasateguh.com/check?sample=a",
+          "benchmarkIndex": 4399,
+          "scores": {
+            "performance": 0.94,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "lcpMs": 2966,
+          "fcpMs": 1466,
+          "tbtMs": 26,
+          "cls": 0,
+          "lcpElement": "div.result__grid > section.result__cards > article.card > p.card__text",
+          "failingNonMetric": [
+            "bf-cache",
+            "is-crawlable"
+          ]
+        }
+      ],
+      "median": {
+        "performance": 0.93,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.63,
+        "lcpMs": 3037
+      }
+    },
+    "home": {
+      "runs": [
+        {
+          "run": 1,
+          "url": "https://fitcarry.sasateguh.com/",
+          "benchmarkIndex": 4583.5,
+          "scores": {
+            "performance": 0.98,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.66
+          },
+          "lcpMs": 2097,
+          "fcpMs": 1647,
+          "tbtMs": 14,
+          "cls": 0,
+          "lcpElement": "figure.stage > div.device > picture.device__picture > img.device__screen",
+          "failingNonMetric": [
+            "bf-cache",
+            "is-crawlable"
+          ]
+        },
+        {
+          "run": 2,
+          "url": "https://fitcarry.sasateguh.com/",
+          "benchmarkIndex": 4598.5,
+          "scores": {
+            "performance": 0.98,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.66
+          },
+          "lcpMs": 2084,
+          "fcpMs": 1634,
+          "tbtMs": 18,
+          "cls": 0,
+          "lcpElement": "figure.stage > div.device > picture.device__picture > img.device__screen",
+          "failingNonMetric": [
+            "bf-cache",
+            "is-crawlable"
+          ]
+        },
+        {
+          "run": 3,
+          "url": "https://fitcarry.sasateguh.com/",
+          "benchmarkIndex": 4600,
+          "scores": {
+            "performance": 0.98,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.66
+          },
+          "lcpMs": 2114,
+          "fcpMs": 1664,
+          "tbtMs": 22,
+          "cls": 0,
+          "lcpElement": "figure.stage > div.device > picture.device__picture > img.device__screen",
+          "failingNonMetric": [
+            "bf-cache",
+            "is-crawlable"
+          ]
+        }
+      ],
+      "median": {
+        "performance": 0.98,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.66,
+        "lcpMs": 2097
+      }
+    },
+    "how-it-works": {
+      "runs": [
+        {
+          "run": 1,
+          "url": "https://fitcarry.sasateguh.com/how-it-works",
+          "benchmarkIndex": 4584,
+          "scores": {
+            "performance": 0.98,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "lcpMs": 1668,
+          "fcpMs": 1668,
+          "tbtMs": 12,
+          "cls": 0,
+          "lcpElement": "main > section.story__top > figure.sky > figcaption.sky__caption",
+          "failingNonMetric": [
+            "bf-cache",
+            "is-crawlable"
+          ]
+        },
+        {
+          "run": 2,
+          "url": "https://fitcarry.sasateguh.com/how-it-works",
+          "benchmarkIndex": 4583.5,
+          "scores": {
+            "performance": 0.99,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "lcpMs": 1624,
+          "fcpMs": 1624,
+          "tbtMs": 12,
+          "cls": 0,
+          "lcpElement": "main > section.story__top > figure.sky > figcaption.sky__caption",
+          "failingNonMetric": [
+            "bf-cache",
+            "is-crawlable"
+          ]
+        },
+        {
+          "run": 3,
+          "url": "https://fitcarry.sasateguh.com/how-it-works",
+          "benchmarkIndex": 4603.5,
+          "scores": {
+            "performance": 0.99,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "lcpMs": 1620,
+          "fcpMs": 1620,
+          "tbtMs": 14,
+          "cls": 0,
+          "lcpElement": "main > section.story__top > figure.sky > figcaption.sky__caption",
+          "failingNonMetric": [
+            "bf-cache",
+            "is-crawlable"
+          ]
+        }
+      ],
+      "median": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.63,
+        "lcpMs": 1624
+      }
+    }
+  }
+}
