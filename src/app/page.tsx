@@ -61,7 +61,7 @@ export default async function HomePage() {
             <svg className="stage__sun" viewBox="0 0 200 200" aria-hidden="true">
               <circle cx="100" cy="100" r="100" />
             </svg>
-            <DeviceFrame kind="phone" {...shotProps("phone", locale)} alt={t("landing.hero.phoneAlt")} priority />
+            <DeviceFrame {...shotProps("phone", locale)} alt={t("landing.hero.phoneAlt")} priority />
             <figcaption className="stage__caption">{t("landing.hero.phoneCaption")}</figcaption>
           </figure>
         </section>

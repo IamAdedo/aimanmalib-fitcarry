@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import landing from "@config/landing.json";
 import site from "@config/site.json";
 import watched from "@config/screenshots.json";
-import { shotKinds, shotLocale, shotSrc } from "@/landing/view";
+import { cropKinds, cropSrc, shotKinds, shotLocale, shotSrc } from "@/landing/view";
 import type { Locale } from "@/config/site";
 
 const root = process.cwd();
@@ -32,8 +32,8 @@ describe("screenshots match the current fonts and colours", () => {
 
   it("lists every landing picture, light and dark, for each language, and the README pictures", () => {
     const expected = [...new Set(site.locales.map((locale) => shotLocale(locale as Locale)))].flatMap((locale) =>
-      shotKinds.flatMap((kind) =>
-        (["light", "dark"] as const).map((scheme) => `public${shotSrc(kind, locale as Locale, scheme)}`),
+      (["light", "dark"] as const).flatMap((scheme) =>
+        [...shotKinds.map((kind) => shotSrc(kind, locale as Locale, scheme)), ...cropKinds.map((kind) => cropSrc(kind, locale as Locale, scheme))].map((src) => `public${src}`),
       ),
     );
     expected.push("docs/media/result-desktop.png", "docs/media/result-phone.png");

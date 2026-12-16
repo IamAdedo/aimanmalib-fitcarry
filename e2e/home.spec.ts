@@ -116,29 +116,49 @@ test("landing tells the story: real result in a phone frame, both buttons, at le
   }
 });
 
-test("landing text is at least 16 px and no line runs past 75 characters", async ({ page }) => {
-  await page.goto("/");
-  for (const d of await page.locator("details").all()) await d.evaluate((el) => ((el as HTMLDetailsElement).open = true));
-  const bad = await page.evaluate(() => {
-    const out: string[] = [];
-    for (const el of document.querySelectorAll(".landing main p, .landing main dd, .landing main .plain-list li, .landing main figcaption")) {
-      const size = Number.parseFloat(getComputedStyle(el).fontSize);
-      const perLine = new Map<number, number>();
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      for (let t = walker.nextNode(); t; t = walker.nextNode())
-        for (let i = 0; i < (t.textContent ?? "").length; i++) {
-          const range = document.createRange();
-          range.setStart(t, i);
-          range.setEnd(t, i + 1);
-          const box = range.getBoundingClientRect();
-          if (box.height > 0) perLine.set(Math.round(box.bottom / 8), (perLine.get(Math.round(box.bottom / 8)) ?? 0) + 1);
-        }
-      const longest = Math.max(0, ...perLine.values());
-      if (size < 16 || longest > 75) out.push(`${size}px ${longest} «${(el.textContent ?? "").slice(0, 30)}»`);
-    }
-    return out;
+for (const [locale, width] of [["en", 0], ["en", 820], ["ms", 0], ["pcm", 0], ["pcm", 820]] as const)
+  test(`landing text is at least 16 px and no line runs past 75 characters: ${locale} ${width || "default"}`, async ({ page }) => {
+    if (width) await page.setViewportSize({ width, height: 1180 });
+    await page.goto(`/lang/${locale}?next=/`);
+    for (const d of await page.locator("details").all()) await d.evaluate((el) => ((el as HTMLDetailsElement).open = true));
+    const bad = await page.evaluate(() => {
+      const out: string[] = [];
+      for (const el of document.querySelectorAll(".landing main p, .landing main dd, .landing main .plain-list li, .landing main figcaption")) {
+        const size = Number.parseFloat(getComputedStyle(el).fontSize);
+        const perLine = new Map<number, number>();
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let t = walker.nextNode(); t; t = walker.nextNode())
+          for (let i = 0; i < (t.textContent ?? "").length; i++) {
+            const range = document.createRange();
+            range.setStart(t, i);
+            range.setEnd(t, i + 1);
+            const box = range.getBoundingClientRect();
+            if (box.height > 0) perLine.set(Math.round(box.bottom / 8), (perLine.get(Math.round(box.bottom / 8)) ?? 0) + 1);
+          }
+        const longest = Math.max(0, ...perLine.values());
+        if (size < 16 || longest > 75) out.push(`${size}px ${longest} «${(el.textContent ?? "").slice(0, 30)}»`);
+      }
+      return out;
+    });
+    expect(bad).toEqual([]);
   });
-  expect(bad).toEqual([]);
+
+test("What you get shows three large pieces of a result, with a numbered note for every tab", async ({ page }) => {
+  await page.goto("/");
+  const parts = page.locator(".gets__part");
+  await expect(parts).toHaveCount(landing.gets.length);
+  for (const [i, id] of landing.gets.entries()) {
+    const part = parts.nth(i);
+    const img = part.locator("img");
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    // Cut at 390 px or less of page width, so shown this wide its 14 px text is still 12 px or more.
+    const shown = (await img.boundingBox())!.width;
+    expect(shown).toBeGreaterThanOrEqual(Math.min(page.viewportSize()!.width * 0.85, 336));
+    const marks = Object.keys(landing.crops[id as "verdict" | "checks" | "year"].marks).length;
+    await expect(part.locator(".gets__tab")).toHaveCount(marks);
+    await expect(part.locator(".gets__notes li")).toHaveCount(marks);
+  }
 });
 
 test("landing has no sideways scroll at 320 px and every control is a 44 px target", async ({ page }) => {

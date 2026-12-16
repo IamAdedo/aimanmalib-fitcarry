@@ -479,18 +479,33 @@
     "gets": {
       "title": "What you get",
       "lead": "One answer you can read at a glance, then the working behind it.",
-      "browserAlt": "FitCarry on a laptop: the result for made-up sample A, with the check cards beside the year chart.",
       "verdict": {
         "title": "A verdict in one line",
-        "text": "The band at the top says whether to pay, and the main reason in one sentence."
+        "text": "The band at the top of the result says whether to pay, and why, before anything else.",
+        "alt": "FitCarry's answer for made-up sample A, in a red band: Don't pay yet. Night battery: 2.2 kWh usable for 5 kWh of night use, about 5.1 of 12 hours.",
+        "notes": {
+          "answer": "The answer, in words. The colour only repeats it.",
+          "reason": "The check that decided it, with the numbers from this quote and this home."
+        }
       },
       "checks": {
         "title": "Up to 11 checks with their sums",
-        "text": "From the inverter's size to the battery's night hours. Open {how} on any card to see the formula, your numbers and the source."
+        "text": "From the inverter's size to the battery's night hours. Open {how} on any card to see the formula, your numbers and the source.",
+        "alt": "The night battery check, marked Falls short, with How we checked open: the formula, then where the appliance watts and the limits come from.",
+        "notes": {
+          "numbers": "What the battery gives, what the night takes, and how long it lasts.",
+          "formula": "The sum, so you or the installer can work it out again.",
+          "source": "Where the watts and the limits come from."
+        }
       },
       "year": {
         "title": "Your sun, month by month",
-        "text": "What the panels make each month against what your home uses, with the dullest month named. {table} turns the chart into a table."
+        "text": "What the panels make each month against what your home uses, with the dullest month named. {table} turns the chart into a table.",
+        "alt": "The year chart for sample A: twelve bars, all below the dashed line at 10.7 kWh a day, with July named as the dullest month.",
+        "notes": {
+          "need": "What this home uses in a day. In this quote every bar stops short of it.",
+          "dull": "The month with the least sun. The panels have to carry the home in that month too."
+        }
       },
       "fix": {
         "title": "What to change, what to ask",

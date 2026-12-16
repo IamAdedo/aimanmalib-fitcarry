@@ -20,7 +20,9 @@ engineer. The screen must answer one question in a glance: can I pay this quote?
 - **The landing page** (ADR 0019) starts on night with the sun setting behind a phone that holds a real screenshot of a
   result, then lays the story on the paper sheet, problem first ("Why it matters", sourced figures), then the product
   ("How it works": three steps, each on its own phone, with the made-up quote laid over the first one like paper held up
-  to the screen, ADR 0047), then closes on night with the sun on the horizon. Device frames only ever hold real
+  to the screen, ADR 0047), then what comes out ("What you
+  get": three large pieces of one result, each with numbered index tabs on its edge and a note per tab, ADR 0048), then
+  closes on night with the sun on the horizon. Device frames only ever hold real
   screenshots of the live site, and stay brand night in both schemes.
 
 - **The reading pages** (`/how-it-works`, `/about`, ADR 0042) put the title on night and the text on the sheet. On

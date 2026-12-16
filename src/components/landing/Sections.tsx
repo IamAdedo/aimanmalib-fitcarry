@@ -3,9 +3,10 @@
 // config/landing.json; figures from src/landing/facts.ts.
 import Link from "next/link";
 import { DeviceFrame } from "@/components/landing/DeviceFrame";
+import { ShotPicture } from "@/components/landing/ShotPicture";
 import { Icon } from "@/components/Icon";
 import type { LandingFacts } from "@/landing/facts";
-import { factParams, landingConfig, shotProps, stepKinds } from "@/landing/view";
+import { cropKinds, cropProps, factParams, landingConfig, shotProps, stepKinds } from "@/landing/view";
 import type { Locale } from "@/config/site";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
@@ -27,7 +28,7 @@ export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
               {t(`landing.how.${id}.text`, { a: t("verdict.looks_right"), b: t("verdict.check_before_you_pay"), c: t("verdict.dont_pay_yet") })}
             </p>
             <div className="how-steps__screen">
-              <DeviceFrame kind="phone" {...shotProps(id, locale)} alt={t(`landing.how.${id}.alt`)} />
+              <DeviceFrame {...shotProps(id, locale)} alt={t(`landing.how.${id}.alt`)} />
               {id === "quote" ? (
                 // eslint-disable-next-line @next/next/no-img-element -- static picture; no resizing service is needed
                 <img className="how-steps__slip" src={slip.file} width={slip.width} height={slip.height} alt={t("landing.how.slipAlt")} decoding="sync" />
@@ -42,21 +43,46 @@ export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
   );
 }
 
+/** Three parts of one real result, large enough to read on a phone. Numbered tabs stick out of each picture's edge like
+ *  index tabs on paper; the note with the same number says what that line is for. */
 export function WhatYouGet({ t, locale }: { t: T; locale: Locale }) {
+  const words = { how: t("how.title"), table: t("chart.table"), ask: t("ask.title"), chip: t("ask.chips.ac") };
   return (
     <section className="chapter" id="what" aria-labelledby="what-title">
       <h2 className="chapter__title" id="what-title">{t("landing.gets.title")}</h2>
       <p className="chapter__lead">{t("landing.gets.lead")}</p>
       <div className="gets">
-        <DeviceFrame kind="browser" {...shotProps("desktop", locale)} alt={t("landing.gets.browserAlt")} />
-        <dl className="gets__list">
-          {landingConfig.gets.map((id) => (
-            <div className="gets__item" key={id}>
-              <dt>{t(`landing.gets.${id}.title`)}</dt>
-              <dd>{t(`landing.gets.${id}.text`, { how: t("how.title"), table: t("chart.table"), ask: t("ask.title"), chip: t("ask.chips.ac") })}</dd>
+        {cropKinds.map((id) => {
+          const { picture, marks } = cropProps(id, locale);
+          return (
+            <div className={`gets__part gets__part--${id}`} key={id}>
+              <h3 className="gets__title">{t(`landing.gets.${id}.title`)}</h3>
+              <p className="gets__text">{t(`landing.gets.${id}.text`, words)}</p>
+              <div className="gets__shot">
+                <ShotPicture {...picture} alt={t(`landing.gets.${id}.alt`)} className="gets__picture" />
+                {marks.map((mark, i) => (
+                  <span className="tab gets__tab" style={{ top: `${mark.top}%` }} aria-hidden="true" key={mark.id}>{i + 1}</span>
+                ))}
+              </div>
+              <ol className="gets__notes">
+                {marks.map((mark, i) => (
+                  <li key={mark.id}>
+                    <span className="tab" aria-hidden="true">{i + 1}</span>
+                    <p>{t(`landing.gets.${id}.notes.${mark.id}`)}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          );
+        })}
+        <div className="gets__more">
+          {landingConfig.getsMore.map((id) => (
+            <div key={id}>
+              <h3 className="gets__title">{t(`landing.gets.${id}.title`)}</h3>
+              <p className="gets__text">{t(`landing.gets.${id}.text`, words)}</p>
             </div>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );

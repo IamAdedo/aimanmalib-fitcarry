@@ -157,7 +157,7 @@ describe("every language in config/site.json", () => {
 
   it("has landing pictures in public/: its own, or the default language's when config/landing.json lists none for it", () => {
     for (const locale of locales)
-      for (const kind of ["phone", "desktop"] as const) expect(existsSync(join("public", shotSrc(kind, locale))), `${kind} ${locale}`).toBe(true);
+      for (const kind of ["phone", "result"] as const) expect(existsSync(join("public", shotSrc(kind, locale))), `${kind} ${locale}`).toBe(true);
     expect(shotLocale("pcm")).toBe("pcm");
     expect(shotLocale("ha")).toBe("en");
   });

@@ -21,3 +21,4 @@ Short decision log. Architecture records with context and rollback live in `docs
 | D15 | 2026-12-16 | Red team as a script against the live site, hardening headers from config, gitleaks baseline instead of rewriting history, WebP copies of the landing pictures: ADR 0045. |
 | D16 | 2026-12-16 | A sample's result is rendered by the server from the address, steps stay client state: ADR 0046. |
 | D17 | 2026-12-16 | "How it works" shows a real screen for every step; landing text at least 16 px and 75 characters a line: ADR 0047. |
+| D18 | 2026-12-16 | "What you get" shows three large pieces of one result with numbered notes; month letters in the year chart readable on phones: ADR 0048. |

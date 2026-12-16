@@ -31,6 +31,46 @@
         "alt": "Di result for phone: No pay yet. Di night battery go last like 5.1 out of 12 hours; di check cards dey start for down."
       },
       "slipAlt": "One quote wey we make up from Sample Solar Ltd: inverter, battery, panel and installation, total ₦1,800,000."
+    },
+    "gets": {
+      "title": "Wetin you go get",
+      "lead": "One answer wey you fit read sharp sharp, then di calculation wey dey behind am.",
+      "verdict": {
+        "title": "One answer for one line",
+        "text": "Di band for up go tell you whether to pay, and di main reason for one sentence.",
+        "alt": "FitCarry answer for sample A wey we make up, inside red band: No pay yet. Night battery go last like 5.1 out of 12 hours.",
+        "notes": {
+          "answer": "Di answer, for plain word. Di colour just dey repeat am.",
+          "reason": "Di check wey decide am, with di numbers from dis quote and dis house."
+        }
+      },
+      "checks": {
+        "title": "Up to 11 checks with di calculation",
+        "text": "From di inverter size to how many hours di battery go last for night. Open {how} for any card to see di formula, your numbers and where dem come from.",
+        "alt": "Di night battery check, with How we checked open: di formula, then where di appliance watts and di limits come from.",
+        "notes": {
+          "numbers": "Wetin di battery dey give, wetin di night dey use, and how long e go last.",
+          "formula": "Di calculation, so you or di installer fit do am again.",
+          "source": "Where di watts and di limits come from."
+        }
+      },
+      "year": {
+        "title": "Your sun, month by month",
+        "text": "Wetin di panels dey make every month, and wetin your house dey use. {table} go turn di chart to table.",
+        "alt": "Di year chart for sample A: twelve bars, all of dem dey under di dashed line for 10.7 kWh a day.",
+        "notes": {
+          "need": "Wetin dis house dey use for one day. For dis quote, no bar reach di line.",
+          "dull": "Di month wey sun no plenty. Di panels must carry di house for dat month too."
+        }
+      },
+      "fix": {
+        "title": "Wetin to change, wetin to ask",
+        "text": "Di smallest change wey go make di quote carry your house, and di questions to ask di installer."
+      },
+      "ask": {
+        "title": "Ask wetin go change",
+        "text": "Type question like “{chip}” for {ask}. E go run di checks again with your change and answer from those numbers."
+      }
     }
   },
   "samples": {
