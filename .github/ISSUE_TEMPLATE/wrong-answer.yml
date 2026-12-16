@@ -1,0 +1,39 @@
+name: Wrong answer on a quote
+description: FitCarry gave an answer you think is wrong for a quote.
+labels: ["engine"]
+body:
+  - type: markdown
+    attributes:
+      value: Remove names, addresses and phone numbers from anything you paste here.
+  - type: input
+    id: share
+    attributes:
+      label: Share link
+      description: From "Make a share link" under the result, if you have one.
+      placeholder: https://fitcarry.sasateguh.com/s/...
+  - type: textarea
+    id: quote
+    attributes:
+      label: Quote lines
+      description: Each line as you entered it (part, rating, quantity, price).
+    validations:
+      required: true
+  - type: textarea
+    id: house
+    attributes:
+      label: The house
+      description: Appliances, city, night hours, grid hours.
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: Answer you got
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Answer you expected, and why
+    validations:
+      required: true

@@ -25,6 +25,12 @@ Dibina untuk **Zura Hack: Beta Edition**, trek AI and agents. Dibina seorang dir
 6. Ketik «Buat pautan kongsi» untuk pautan yang menyimpan keputusan selama 30 hari.
 7. Kembali ke halaman utama, ketik «Bandingkan dua sebut harga rekaan untuk satu rumah». Sebut harga ₦1,800,000 nampak ₦2,640,000 lebih murah daripada yang ₦4,440,000, tetapi selepas bateri dan panelnya sendiri dicukupkan untuk rumah ini, jumlahnya kira-kira ₦4,680,000.
 
+## Tangkapan skrin
+
+Empat langkah pada iPhone 13, diambil dari laman hidup dengan menekan setiap langkah seperti juri ([`scripts/readme-flow-shots.ts`](scripts/readme-flow-shots.ts)). Dari kiri: halaman utama; baris yang diisi pembaca sebut harga, dengan perkataan yang dibacanya pada sebut harga; jawapan untuk sampel rekaan A; Ask FitCarry tentang menambah penghawa dingin 1 HP.
+
+<p align="center"><img src="docs/media/flow-home.png" width="180" alt="Halaman utama FitCarry pada iPhone 13"> <img src="docs/media/flow-confirm.png" width="180" alt="Baris inverter yang diisi pembaca sebut harga dari sebut harga rekaan, dengan perkataan yang dibacanya"> <img src="docs/media/flow-result.png" width="180" alt="Keputusan sampel rekaan A di Lagos: Don't pay yet, bateri malam menampung kira-kira 5.1 daripada 12 jam"> <img src="docs/media/flow-ask.png" width="180" alt="Ask FitCarry menjawab soalan menambah penghawa dingin 1 HP dari semakan yang dijalankan semula"></p>
+
 ## Masalahnya
 
 Sebut harga solar di Nigeria ialah senarai komponen dan satu angka besar. Keluarga yang membayar tidak dapat tahu sama ada bateri tahan sepanjang malam atau sama ada panel mampu mengecasnya semula pada musim hujan. Mereka tahu selepas membayar, bila inverter berbunyi tengah malam dan genset dihidupkan semula. Purata harga petrol ₦1,532.93 seliter pada April 2026 ([NBS](https://microdata.nigerianstat.gov.ng/index.php/catalog/157/)), jadi sistem yang tidak cukup membuat keluarga membayar dua kali: sekali untuk solar dan sekali lagi untuk minyak.
@@ -42,15 +48,6 @@ Anda berikan sebut harga (foto, PDF, teks yang ditampal, atau ditaip baris demi 
 Status paling teruk menentukan jawapan: *Nampak betul*, *Semak sebelum bayar* atau *Jangan bayar dulu*. Sebut harga yang sama sentiasa mendapat jawapan yang sama, di pelayar dan di pelayan. Setiap ambang ada dalam [`config/rules.json`](config/rules.json), dan [`docs/ENGINE.md`](docs/ENGINE.md) menunjukkan setiap formula dengan contoh kiraan.
 
 Ada dua atau tiga sebut harga? Tambah di bawah keputusan pertama dan FitCarry membandingkannya untuk rumah yang sama: satu baris bagi setiap sebut harga pada setiap semakan, dan berapa kos setiap satu selepas dicukupkan pada harganya sendiri. Jawapan semakan yang menentukan mana paling sesuai, bukan harga semata-mata ([ADR 0043](docs/decisions/0043-compare-quotes.md)).
-
-## Had yang jujur
-
-- FitCarry tidak menggantikan lawatan tapak pemasang. Ia menyemak sebut harga yang anda ada; ia tidak mereka bentuk sistem.
-- Pembaca sebut harga (foto, PDF atau teks yang ditampal) ada had harian. Apabila ia berehat, anda menaip barisnya dan setiap semakan tetap berjalan. Ia membaca sebut harga; enjin peraturan yang memutuskan jawapannya, dan anda mengesahkan setiap baris yang dibacanya sebelum apa-apa dinilai.
-- Semakan harga muncul hanya bila ada cukup harga awam bertarikh untuk dibandingkan. Tanpanya ia disembunyikan, bukan diteka.
-- Cahaya matahari ialah purata bulanan jangka panjang pada grid satu darjah, jadi bumbung teduh atau tahun buruk boleh jadi lebih teruk.
-- Watt perkakas ialah angka biasa dari carta yang diterbitkan. Peti sejuk atau pam anda mungkin menarik lebih.
-- Laman ini dalam bahasa Inggeris dan Bahasa Melayu. Pidgin (beta) meliputi seluruh keputusan dan butang Ask; Ask masih menjawab dalam bahasa Inggeris. Hausa, Yoruba dan Igbo (beta) hanya meliputi keputusan, soalan untuk pemasang dan butang utama; selebihnya kekal dalam bahasa Inggeris. Belum ada penutur asli yang membacanya. Klip Listen dalam bahasa Inggeris dan Pidgin: model suara boleh membaca Hausa tetapi tidak Yoruba atau Igbo.
 
 ## Apa seterusnya
 
@@ -70,6 +67,15 @@ Tiga sampel itu rekaan, jadi kami juga menaip lima sebut harga solar rumah yang 
 | [Laman pemasang, 2025](https://www.thrillhouse.com.ng/thrill-active-mini-5kw-solar-inverter-package/) | 5 kW 48 V, 1 bateri litium, 6 × 605 W, ₦3,181,750 | Jangan bayar dulu | Panel Julai menjana 10.4 kWh sehari berbanding 15.6 kWh yang diperlukan | 18 baris, 18 daripada 18 harga betul | Tiada; 2 daripada 18 baris ditanda kurang pasti |
 
 Dalam kelima-limanya, panel menjana kurang pada satu hari Julai daripada yang rumah gunakan. Pembaca sebut harga di laman hidup kemudian membaca kelima-lima hantaran, ditampal sebagai teks: ia menemui setiap harga dan setiap jumlah yang diberi hantaran, dan baris bacaannya memberi lima jawapan yang sama. Lajur terakhir membandingkan bacaannya dengan sebut harga yang ditaip: baris kurang pasti ialah baris yang ia minta pembeli sahkan, dan bila hantaran tidak memberi voltan bateri, ia membiarkan kotak itu kosong dan tidak meneka 12 V seperti yang kami buat. Apa yang dibaca dan apa yang ia tidak pasti ada dalam [`docs/eval/reader-real-quotes-2026-12-14.md`](docs/eval/reader-real-quotes-2026-12-14.md) (bahasa Inggeris).
+
+## Had yang jujur
+
+- FitCarry tidak menggantikan lawatan tapak pemasang. Ia menyemak sebut harga yang anda ada; ia tidak mereka bentuk sistem.
+- Pembaca sebut harga (foto, PDF atau teks yang ditampal) ada had harian. Apabila ia berehat, anda menaip barisnya dan setiap semakan tetap berjalan. Ia membaca sebut harga; enjin peraturan yang memutuskan jawapannya, dan anda mengesahkan setiap baris yang dibacanya sebelum apa-apa dinilai.
+- Semakan harga muncul hanya bila ada cukup harga awam bertarikh untuk dibandingkan. Tanpanya ia disembunyikan, bukan diteka.
+- Cahaya matahari ialah purata bulanan jangka panjang pada grid satu darjah, jadi bumbung teduh atau tahun buruk boleh jadi lebih teruk.
+- Watt perkakas ialah angka biasa dari carta yang diterbitkan. Peti sejuk atau pam anda mungkin menarik lebih.
+- Laman ini dalam bahasa Inggeris dan Bahasa Melayu. Pidgin (beta) meliputi seluruh keputusan dan butang Ask; Ask masih menjawab dalam bahasa Inggeris. Hausa, Yoruba dan Igbo (beta) hanya meliputi keputusan, soalan untuk pemasang dan butang utama; selebihnya kekal dalam bahasa Inggeris. Belum ada penutur asli yang membacanya. Klip Listen dalam bahasa Inggeris dan Pidgin: model suara boleh membaca Hausa tetapi tidak Yoruba atau Igbo.
 
 ## Data dan sumber
 
@@ -99,7 +105,7 @@ npx playwright install webkit chromium
 npm run build && npm run test:e2e # ujian pelayar atas binaan produksi
 ```
 
-Keputusan reka bentuk dan cara mengundur setiap satu ada dalam [`docs/decisions/`](docs/decisions/).
+Keputusan reka bentuk dan cara mengundur setiap satu ada dalam [`docs/decisions/`](docs/decisions/). Cara melaporkan jawapan yang salah atau menghantar perubahan ada dalam [`CONTRIBUTING.md`](CONTRIBUTING.md); masalah keselamatan melalui [`SECURITY.md`](SECURITY.md).
 
 ## Kredit
 

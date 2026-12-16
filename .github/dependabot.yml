@@ -1,0 +1,20 @@
+# Dependency update pull requests. Major versions are ignored (they need a deliberate upgrade with the full browser
+# gate), and no Dependabot pull request is merged while the Zura Hack: Beta Edition entry is being judged.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2

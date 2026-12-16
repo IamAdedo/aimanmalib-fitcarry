@@ -6,6 +6,7 @@ All notable changes to FitCarry are listed here. The format follows [Keep a Chan
 
 ### Added
 
+- README screenshots of four steps on a phone, taken from the live site by `scripts/readme-flow-shots.ts`; contributing guide, code of conduct, security policy, issue and pull request templates, and Dependabot settings.
 - Compare quotes: two or three quotes for one home, with one line per quote on every check, what each costs once it is big enough at its own prices, and which does best. "Compare two made-up quotes for one house" opens an example.
 - `/how-it-works`: a made-up quote worked out sum by sum, every check in words, the sources and dated shop prices, and what is kept for how long, under a sky of 37 cities sized by their dullest month.
 - `/about`: who builds FitCarry, who pays, and its answers to five quotes posted in public in Nigeria.
@@ -14,7 +15,7 @@ All notable changes to FitCarry are listed here. The format follows [Keep a Chan
 
 - The AI spend cap per day is $8 and a visitor can have 10 quotes read per day; the $40 total is unchanged.
 
-## [0.1.0] - 2026-12-14
+## [0.1.0] - 2026-12-15
 
 First release, built for Zura Hack: Beta Edition.
 
