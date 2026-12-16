@@ -25,6 +25,12 @@ Built for **Zura Hack: Beta Edition**, track AI and agents. Built solo by Aiman 
 6. Tap "Make a share link" for a link that keeps the result for 30 days.
 7. Back on the home page, tap "Compare two made-up quotes for one house". The ₦1,800,000 quote looks ₦2,640,000 cheaper than the ₦4,440,000 one, but with enough of its own batteries and panels for this house it comes to about ₦4,680,000.
 
+## Screenshots
+
+Four steps on an iPhone 13, taken from the live site by clicking through it, the way a judge would ([`scripts/readme-flow-shots.ts`](scripts/readme-flow-shots.ts)). From left: the landing page; a line the quote reader filled in, with the words it read on the quote; the answer for made-up sample A; Ask FitCarry on adding a 1 HP AC.
+
+<p align="center"><img src="docs/media/flow-home.png" width="180" alt="FitCarry landing page on an iPhone 13: Will your solar quote carry your home? Check before you pay."> <img src="docs/media/flow-confirm.png" width="180" alt="The inverter line the quote reader filled in from the made-up quote, showing the words it read: 5kVA 48V hybrid inverter"> <img src="docs/media/flow-result.png" width="180" alt="Result for made-up sample A in Lagos: Don't pay yet, the night battery covers about 5.1 of 12 hours"> <img src="docs/media/flow-ask.png" width="180" alt="Ask FitCarry answering What if I add a 1 HP AC? from the rerun checks"></p>
+
 ## The problem
 
 A solar quote in Nigeria is a list of parts and one big number. The family paying for it can't tell whether the battery will last the night or whether the panels can refill it in the rainy season. They find out after paying, when the inverter beeps at midnight and the generator comes back on. Petrol averaged ₦1,532.93 a litre in April 2026 ([NBS](https://microdata.nigerianstat.gov.ng/index.php/catalog/157/)), so a system that falls short costs the family twice: once for the solar and again for the fuel.
@@ -42,15 +48,6 @@ You give FitCarry the quote (a photo, a PDF, pasted text, or typed line by line)
 The worst status sets the answer: *Looks right*, *Check before you pay* or *Don't pay yet*. The same quote always gets the same answer, in the browser and on the server. Every threshold sits in [`config/rules.json`](config/rules.json), and [`docs/ENGINE.md`](docs/ENGINE.md) shows each formula with a worked example.
 
 Got two or three quotes? Add them under the first result and FitCarry compares them for the same home: one line per quote on every check, and what each would cost once it is big enough, at its own prices. The answer decides which does best, never the price alone ([ADR 0043](docs/decisions/0043-compare-quotes.md)).
-
-## Honest limits
-
-- FitCarry does not replace an installer's site visit. It checks the quote you have; it does not design a system.
-- The quote reader (photo, PDF or pasted text) has a daily cap. When it is resting you type the lines in and every check still works. It reads the quote; the rules engine decides the answer, and you confirm every line it read before anything is judged.
-- The price check appears only where there are enough dated public prices to compare with. Without them it is hidden, not guessed.
-- Sunshine is a long-term monthly average on a one-degree grid, so a shaded roof or a bad year can do worse.
-- Appliance watts are typical figures from published charts. Your own fridge or pump may draw more.
-- The site is in English and Bahasa Melayu. Pidgin (beta) covers the whole result and the Ask buttons; Ask still answers in English. Hausa, Yoruba and Igbo (beta) cover only the verdict, the questions for the installer and the main buttons; the rest stays in English. No native speaker has read them yet. The Listen clip is in English and Pidgin: the voice model reads Hausa but not Yoruba or Igbo.
 
 ## What's next
 
@@ -70,6 +67,15 @@ The three samples are made up, so we also typed in five home solar quotes that p
 | [Installer's website, 2025](https://www.thrillhouse.com.ng/thrill-active-mini-5kw-solar-inverter-package/) | 5 kW 48 V, 1 lithium battery, 6 × 605 W, ₦3,181,750 | Don't pay yet | July panels make 10.4 kWh a day against 15.6 kWh needed | 18 lines, 18 of 18 prices right | Nothing; 2 of 18 lines marked unsure |
 
 In all five, the panels make less in a July day than the house uses. The quote reader on the live site then read all five posts, pasted in as text: it found every price and every total the posts give, and its lines give the same five answers. The last column compares its reading with the typed quote: unsure lines are the ones it asks the buyer to confirm, and where a post gives no battery voltage it leaves that box empty instead of guessing 12 V as we did. What it read and what it was unsure of is in [`docs/eval/reader-real-quotes-2026-12-14.md`](docs/eval/reader-real-quotes-2026-12-14.md).
+
+## Honest limits
+
+- FitCarry does not replace an installer's site visit. It checks the quote you have; it does not design a system.
+- The quote reader (photo, PDF or pasted text) has a daily cap. When it is resting you type the lines in and every check still works. It reads the quote; the rules engine decides the answer, and you confirm every line it read before anything is judged.
+- The price check appears only where there are enough dated public prices to compare with. Without them it is hidden, not guessed.
+- Sunshine is a long-term monthly average on a one-degree grid, so a shaded roof or a bad year can do worse.
+- Appliance watts are typical figures from published charts. Your own fridge or pump may draw more.
+- The site is in English and Bahasa Melayu. Pidgin (beta) covers the whole result and the Ask buttons; Ask still answers in English. Hausa, Yoruba and Igbo (beta) cover only the verdict, the questions for the installer and the main buttons; the rest stays in English. No native speaker has read them yet. The Listen clip is in English and Pidgin: the voice model reads Hausa but not Yoruba or Igbo.
 
 ## Data and sources
 
@@ -99,7 +105,7 @@ npx playwright install webkit chromium
 npm run build && npm run test:e2e # browser tests against a production build
 ```
 
-Design decisions and how to roll each one back are in [`docs/decisions/`](docs/decisions/).
+Design decisions and how to roll each one back are in [`docs/decisions/`](docs/decisions/). How to report a wrong answer or send a change is in [`CONTRIBUTING.md`](CONTRIBUTING.md); security problems go through [`SECURITY.md`](SECURITY.md).
 
 ## Credits
 
