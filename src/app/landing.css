@@ -715,14 +715,16 @@
 
   .hero {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    grid-template-rows: 1fr auto auto auto auto 1fr auto;
-    grid-template-areas: ". stage" "title stage" "subtitle stage" "audience stage" "actions stage" ". stage" "more .";
+    /* The title starts level with the top of the sun, so the first line sits close under the header (ADR 0064), and
+       the longer lead follows the buttons in the same column, beside the lower half of the phone. */
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas: "title stage" "subtitle stage" "audience stage" "actions stage" "more stage";
     column-gap: calc(var(--space) * 6);
     padding-block: calc(var(--space) * 4) calc(var(--space) * 10);
   }
 
-  /* The whole phone stays in the first screen of a laptop: it stands beside the title and buttons only (the longer
-     lead runs on below), and it narrows on short windows. The height left for it is the window less the header, the
+  /* The whole phone stays in the first screen of a laptop: it stands beside the title, the buttons and the lead,
+     and it narrows on short windows. The height left for it is the window less the header, the
      hero's top space and the sun above the phone (13rem), less the frame's own top and bottom; the picture's height is
      its width times --shot-tall (DeviceFrame). */
   .hero .device--phone {

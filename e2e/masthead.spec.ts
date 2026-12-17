@@ -89,6 +89,27 @@ test("on a laptop the hero phone stands whole in the first screen", async ({ pag
   }
 });
 
+test("on a laptop the title sits close under the header and the phone fills the right-hand column", async ({ page }) => {
+  test.skip(page.viewportSize()!.width < 768, "desktop windows only");
+  test.slow(); // four page loads: two widths in two colour schemes
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    for (const [width, height] of [[1440, 900], [1280, 800]] as const) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      const at = `${width}x${height} ${scheme}`;
+      const head = (await page.locator(".masthead").boundingBox())!;
+      const title = (await page.locator(".hero__title").boundingBox())!;
+      const stage = (await page.locator(".hero .stage").boundingBox())!;
+      const phone = (await page.locator(".hero .device--phone").boundingBox())!;
+      expect(title.y - (head.y + head.height), at).toBeLessThanOrEqual(landing.desktopHero.titleGap);
+      expect(stage.x, at).toBeGreaterThanOrEqual(width / 2);
+      expect(phone.width / stage.width, at).toBeGreaterThanOrEqual(landing.desktopHero.phoneShare);
+      await expect(page.locator(".hero .device--phone img"), at).toBeVisible();
+    }
+  }
+});
+
 test("on phones the anchor row fades the edge that hides more anchors, and fades nothing once all fit", async ({ page }) => {
   const width = page.viewportSize()!.width;
   const nav = page.locator(".masthead__nav");

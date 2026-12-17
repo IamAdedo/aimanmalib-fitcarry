@@ -56,6 +56,11 @@
     "samples": ["a", "b"],
     "more": "/how-it-works#checks"
   },
+  "desktopHero": {
+    "_doc": "On a laptop (1280 and 1440 px wide) the title starts at most titleGap CSS pixels under the header, and the phone in the right-hand column takes at least phoneShare of that column's width (ADR 0064). e2e/masthead.spec.ts measures both in light and dark.",
+    "titleGap": 96,
+    "phoneShare": 0.5
+  },
   "phoneHeight": {
     "_doc": "The longest the English home page may be on an iPhone 13 (WebKit), in CSS pixels, with every fold shut (ADR 0061). e2e/fold.spec.ts measures document.documentElement.scrollHeight against it.",
     "max": 11000
