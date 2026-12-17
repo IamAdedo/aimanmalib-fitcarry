@@ -103,3 +103,4 @@ One line per slice, newest last.
 - 2026-12-17: On phones the header's anchor row fades the edge that hides more anchors, so the last one no longer looks cut off (ADR 0057); `tests/anchor-row.test.ts` and `e2e/masthead.spec.ts` (iPhone 13, 320 px, 1440 px).
 - 2026-12-17: Ask FitCarry answers in Pidgin on the Pidgin page (ADR 0058): `messages/pcm.json meta.languageName`, one Pidgin line in `prompts/ask.md`; the number guard and the Pidgin templates are unchanged (`tests/ask.test.ts`).
 - 2026-12-17: Deployed `dc8b3a1` and asked the three Pidgin chips on sample A on the live site: all three answered in Pidgin, none replaced by the template, $0.1304 in total; frozen in `eval/ask/live-2026-12-17-pcm.json`, checked by `tests/ask-live-pcm.test.ts` (docs/eval/ask-live-pcm-2026-12-17.md).
+- 2026-12-17: `docs/launch/x-post-2.md` holds the wording of a second X post that goes with the newer demo video; the post from 15 December stays up and `x-post.md` is unchanged.
