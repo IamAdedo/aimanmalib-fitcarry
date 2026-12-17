@@ -1,0 +1,1778 @@
+{
+  "site": "https://fitcarry.sasateguh.com",
+  "date": "2026-12-17",
+  "locale": "pcm",
+  "questions": [
+    {
+      "name": "ac",
+      "question": "Wetin go happun if I add 1 HP AC?",
+      "sampleId": "a",
+      "answer": "Di answer still be \"don't pay yet\". Adding 1 HP AC go make am worse. Di inverter fit carry di AC: di peak load go be 1,610W, and di inverter dey give 4,000W, so dat check passes. But di battery problem go grow. Your night need go rise from 5.04 kWh reach 7.36 kWh, but di battery fit only give 2.16 kWh. E go last only about 3.5 hours, not di 12 hours you need. Di panels go still fail. For di worst month dem go make 3.15 kWh, but you go need 15.88 kWh. To fix am, di engine say make you add 9 more panels, wey go cost ₦1,080,000 extra, plus more battery.",
+      "guarded": false,
+      "change": {
+        "addLoads": [
+          {
+            "applianceId": "ac_1hp",
+            "qty": 1
+          }
+        ],
+        "removeLoads": [],
+        "nightHours": null,
+        "grid": null,
+        "items": []
+      },
+      "usd": 0.046944,
+      "state": {
+        "city": "Lagos, Lagos",
+        "nightHours": 12,
+        "grid": "some",
+        "quoteTotal": 1800000,
+        "items": [
+          {
+            "qty": 1,
+            "unitPrice": 650000,
+            "warrantyYears": 1,
+            "category": "inverter",
+            "kva": 5,
+            "watts": 4000,
+            "systemVolts": 48,
+            "mpptMaxPvWatts": null
+          },
+          {
+            "qty": 2,
+            "unitPrice": 380000,
+            "warrantyYears": 1,
+            "category": "battery",
+            "volts": 12,
+            "ah": 200,
+            "chemistry": "tubular"
+          },
+          {
+            "qty": 2,
+            "unitPrice": 120000,
+            "warrantyYears": null,
+            "category": "panel",
+            "watts": 550
+          },
+          {
+            "qty": 1,
+            "unitPrice": 150000,
+            "warrantyYears": null,
+            "category": "protection",
+            "kind": "labour"
+          }
+        ],
+        "loads": [
+          {
+            "id": "led_bulb",
+            "qty": 10,
+            "watts": 10,
+            "dayHours": 0,
+            "nightHours": 6
+          },
+          {
+            "id": "standing_fan",
+            "qty": 3,
+            "watts": 60,
+            "dayHours": 6,
+            "nightHours": 8
+          },
+          {
+            "id": "tv_32",
+            "qty": 1,
+            "watts": 80,
+            "dayHours": 3,
+            "nightHours": 4
+          },
+          {
+            "id": "decoder",
+            "qty": 1,
+            "watts": 20,
+            "dayHours": 3,
+            "nightHours": 4
+          },
+          {
+            "id": "router",
+            "qty": 1,
+            "watts": 10,
+            "dayHours": 12,
+            "nightHours": 12
+          },
+          {
+            "id": "phone_charger",
+            "qty": 4,
+            "watts": 10,
+            "dayHours": 2,
+            "nightHours": 2
+          },
+          {
+            "id": "fridge",
+            "qty": 1,
+            "watts": 150,
+            "dayHours": 12,
+            "nightHours": 12
+          },
+          {
+            "id": "freezer",
+            "qty": 1,
+            "watts": 200,
+            "dayHours": 12,
+            "nightHours": 12
+          },
+          {
+            "id": "pump_half_hp",
+            "qty": 1,
+            "watts": 750,
+            "dayHours": 0.5,
+            "nightHours": 0
+          }
+        ],
+        "result": {
+          "verdict": "dont_pay_yet",
+          "checks": {
+            "carry": {
+              "status": "pass",
+              "reason": "ok",
+              "values": {
+                "inverterWatts": 4000,
+                "peakWatts": 1530,
+                "ratio": 2.61
+              }
+            },
+            "surge": {
+              "status": "pass",
+              "reason": "ok",
+              "values": {
+                "surgeWatts": 2280,
+                "capacityWatts": 8000,
+                "capacity": "assumed",
+                "multiplier": 2
+              }
+            },
+            "nightBattery": {
+              "status": "fail",
+              "reason": "short",
+              "values": {
+                "nominalKwh": 4.8,
+                "usableKwh": 2.16,
+                "nightKwh": 5.04,
+                "ratio": 0.43,
+                "hours": 5.14,
+                "nightHours": 12
+              }
+            },
+            "panelsWorstMonth": {
+              "status": "fail",
+              "reason": "short",
+              "values": {
+                "kwp": 1.1,
+                "worstMonth": 7,
+                "worstPsh": 3.82,
+                "pvKwh": 3.15,
+                "needKwh": 10.66,
+                "ratio": 0.3
+              }
+            },
+            "panelRatio": {
+              "status": "warn",
+              "reason": "low",
+              "values": {
+                "kwp": 1.1,
+                "inverterKw": 4,
+                "ratio": 0.28
+              }
+            },
+            "voltage": {
+              "status": "fail",
+              "reason": "qty_not_multiple",
+              "values": {
+                "inverterVolts": 48,
+                "unitVolts": 12,
+                "units": 2,
+                "series": 4
+              }
+            },
+            "mppt": {
+              "status": "question",
+              "reason": "no_data",
+              "values": {
+                "pvWatts": 1100
+              }
+            },
+            "safety": {
+              "status": "check",
+              "reason": "missing_key",
+              "values": {
+                "missingKey": [
+                  "pv_dc_breaker",
+                  "spd",
+                  "earthing"
+                ],
+                "missingOther": [
+                  "battery_dc_breaker",
+                  "ac_breaker",
+                  "cables",
+                  "mounting",
+                  "commissioning"
+                ]
+              }
+            },
+            "warranty": {
+              "status": "question",
+              "reason": "missing",
+              "values": {
+                "categories": [
+                  "panel"
+                ]
+              }
+            },
+            "payback": {
+              "status": "info",
+              "reason": "estimate",
+              "values": {
+                "generatorMonthly": 173332,
+                "meanCoverage": 0.36,
+                "savingsMonthly": 61635.14,
+                "horizonMonths": 60,
+                "total": 1800000,
+                "months": 29.2,
+                "batteryReplacements": 1,
+                "solarHorizon": 2560000,
+                "generatorHorizon": 10399920
+              }
+            },
+            "priceCheck": {
+              "status": "pass",
+              "reason": "within_band",
+              "values": {
+                "panelPerWatt": 218.18,
+                "batteryPerUsableKwh": 351851.85,
+                "inverterPerKva": 130000,
+                "above": [],
+                "below": []
+              }
+            }
+          },
+          "fix": {
+            "inverter": null,
+            "battery": {
+              "sameType": {
+                "unitsTotal": 8,
+                "unitsAdd": 6,
+                "series": 4,
+                "parallel": 2,
+                "volts": 12,
+                "ah": 200,
+                "kwhPerUnit": 2.4,
+                "addedCost": 2280000
+              },
+              "lifepo4": {
+                "unitsTotal": 2,
+                "volts": 51.2,
+                "ah": 100,
+                "kwhPerUnit": 5.12
+              }
+            },
+            "panels": {
+              "add": 5,
+              "total": 7,
+              "panelWatts": 550,
+              "addedCost": 600000
+            }
+          },
+          "energy": {
+            "peakWatts": 1530,
+            "surgeWatts": 2280,
+            "nightKwh": 5.04,
+            "dayKwh": 4.36,
+            "needKwh": 10.66
+          },
+          "worstMonthPvKwh": 3.15
+        }
+      },
+      "tools": {
+        "suggest_fix": {
+          "fix": {
+            "inverter": null,
+            "battery": {
+              "sameType": {
+                "unitsTotal": 8,
+                "unitsAdd": 6,
+                "series": 4,
+                "parallel": 2,
+                "volts": 12,
+                "ah": 200,
+                "kwhPerUnit": 2.4,
+                "addedCost": 2280000
+              },
+              "lifepo4": {
+                "unitsTotal": 2,
+                "volts": 51.2,
+                "ah": 100,
+                "kwhPerUnit": 5.12
+              }
+            },
+            "panels": {
+              "add": 5,
+              "total": 7,
+              "panelWatts": 550,
+              "addedCost": 600000
+            }
+          }
+        },
+        "explain_rule:carry": {
+          "rule_id": "carry",
+          "thresholds": {
+            "pass": 1.25,
+            "tight": 1,
+            "askWhenHeavyLoadsAtLeast": 2
+          },
+          "how": "Inverter watts ÷ the most your appliances draw at once (everything that runs together, plus the single biggest heavy appliance). OK from 1.25, tight from 1.0. If only kVA is given, watts = kVA × 0.8.",
+          "current": {
+            "status": "pass",
+            "reason": "ok",
+            "values": {
+              "inverterWatts": 4000,
+              "peakWatts": 1530,
+              "ratio": 2.61
+            }
+          }
+        },
+        "explain_rule:surge": {
+          "rule_id": "surge",
+          "thresholds": {
+            "tightShareOfCapacity": 0.9
+          },
+          "how": "Peak draw plus the extra a motor pulls as it starts (fridge, freezer, pump), against the inverter's stated surge rating, or twice its rating if the quote does not say. Tight above 90% of it.",
+          "current": {
+            "status": "pass",
+            "reason": "ok",
+            "values": {
+              "surgeWatts": 2280,
+              "capacityWatts": 8000,
+              "capacity": "assumed",
+              "multiplier": 2
+            }
+          }
+        },
+        "explain_rule:nightBattery": {
+          "rule_id": "nightBattery",
+          "thresholds": {
+            "pass": 1,
+            "tight": 0.8
+          },
+          "how": "Battery energy (volts × Ah) × the share you can safely use (LiFePO4 90%, other lithium 80%, lead-acid, tubular, AGM and gel 50%) × 90% inverter efficiency, against the energy your appliances use during the night hours. OK from 1.0, tight from 0.8.",
+          "current": {
+            "status": "fail",
+            "reason": "short",
+            "values": {
+              "nominalKwh": 4.8,
+              "usableKwh": 2.16,
+              "nightKwh": 5.04,
+              "ratio": 0.43,
+              "hours": 5.14,
+              "nightHours": 12
+            }
+          }
+        },
+        "explain_rule:panelsWorstMonth": {
+          "rule_id": "panelsWorstMonth",
+          "thresholds": {
+            "pass": 1,
+            "tight": 0.7,
+            "gridDowngrade": {
+              "grid": "most_of_the_day",
+              "from": "fail",
+              "to": "tight"
+            }
+          },
+          "how": "Panel kWp × the month's peak sun hours × 0.75 for heat, dust and wiring, against the day's use plus the night's use refilled through the battery. Judged in the dullest month of the year for your city. OK from 1.0, tight from 0.7.",
+          "current": {
+            "status": "fail",
+            "reason": "short",
+            "values": {
+              "kwp": 1.1,
+              "worstMonth": 7,
+              "worstPsh": 3.82,
+              "pvKwh": 3.15,
+              "needKwh": 10.66,
+              "ratio": 0.3
+            }
+          }
+        },
+        "explain_rule:panelRatio": {
+          "rule_id": "panelRatio",
+          "thresholds": {
+            "warnBelow": 0.5
+          },
+          "how": "Panel kWp × the month's peak sun hours × 0.75 for heat, dust and wiring, against the day's use plus the night's use refilled through the battery. Judged in the dullest month of the year for your city. OK from 1.0, tight from 0.7.",
+          "current": {
+            "status": "warn",
+            "reason": "low",
+            "values": {
+              "kwp": 1.1,
+              "inverterKw": 4,
+              "ratio": 0.28
+            }
+          }
+        },
+        "explain_rule:voltage": {
+          "rule_id": "voltage",
+          "thresholds": {
+            "wholeSeriesTolerance": 0.01
+          },
+          "how": "The battery voltage must add up, in series, to the inverter's battery voltage, and the number of batteries must fill whole strings.",
+          "current": {
+            "status": "fail",
+            "reason": "qty_not_multiple",
+            "values": {
+              "inverterVolts": 48,
+              "unitVolts": 12,
+              "units": 2,
+              "series": 4
+            }
+          }
+        },
+        "explain_rule:mppt": {
+          "rule_id": "mppt",
+          "thresholds": {
+            "maxPvOverRating": 1.2
+          },
+          "how": "Panel kWp × the month's peak sun hours × 0.75 for heat, dust and wiring, against the day's use plus the night's use refilled through the battery. Judged in the dullest month of the year for your city. OK from 1.0, tight from 0.7.",
+          "current": {
+            "status": "question",
+            "reason": "no_data",
+            "values": {
+              "pvWatts": 1100
+            }
+          }
+        },
+        "explain_rule:safety": {
+          "rule_id": "safety",
+          "thresholds": {
+            "expected": [
+              "pv_dc_breaker",
+              "battery_dc_breaker",
+              "ac_breaker",
+              "spd",
+              "earthing",
+              "cables",
+              "mounting",
+              "labour",
+              "commissioning"
+            ],
+            "checkWhenMissing": [
+              "spd",
+              "pv_dc_breaker",
+              "earthing"
+            ]
+          },
+          "how": "We look for a solar DC breaker, battery breaker or fuse, AC breaker, surge protector, earthing, cables, mounting, labour and commissioning. A missing surge protector, solar DC breaker or earthing is marked Check; the rest become questions.",
+          "current": {
+            "status": "check",
+            "reason": "missing_key",
+            "values": {
+              "missingKey": [
+                "pv_dc_breaker",
+                "spd",
+                "earthing"
+              ],
+              "missingOther": [
+                "battery_dc_breaker",
+                "ac_breaker",
+                "cables",
+                "mounting",
+                "commissioning"
+              ]
+            }
+          }
+        },
+        "explain_rule:warranty": {
+          "rule_id": "warranty",
+          "thresholds": {
+            "askWhenMissing": [
+              "inverter",
+              "battery",
+              "panel"
+            ]
+          },
+          "how": "We look for a solar DC breaker, battery breaker or fuse, AC breaker, surge protector, earthing, cables, mounting, labour and commissioning. A missing surge protector, solar DC breaker or earthing is marked Check; the rest become questions.",
+          "current": {
+            "status": "question",
+            "reason": "missing",
+            "values": {
+              "categories": [
+                "panel"
+              ]
+            }
+          }
+        },
+        "explain_rule:payback": {
+          "rule_id": "payback",
+          "thresholds": null,
+          "how": "Generator spend a month × the share of the year the system can cover (limited each month by the battery and the panels), against the quote total. No fuel price rises, no interest.",
+          "current": {
+            "status": "info",
+            "reason": "estimate",
+            "values": {
+              "generatorMonthly": 173332,
+              "meanCoverage": 0.36,
+              "savingsMonthly": 61635.14,
+              "horizonMonths": 60,
+              "total": 1800000,
+              "months": 29.2,
+              "batteryReplacements": 1,
+              "solarHorizon": 2560000,
+              "generatorHorizon": 10399920
+            }
+          }
+        },
+        "explain_rule:priceCheck": {
+          "rule_id": "priceCheck",
+          "thresholds": null,
+          "how": "Naira per panel watt, per usable battery kWh and per inverter kVA. Compared with a price range only when at least 3 dated public listings exist for that part.",
+          "current": {
+            "status": "pass",
+            "reason": "within_band",
+            "values": {
+              "panelPerWatt": 218.18,
+              "batteryPerUsableKwh": 351851.85,
+              "inverterPerKva": 130000,
+              "above": [],
+              "below": []
+            }
+          }
+        },
+        "run_check": {
+          "before": {
+            "verdict": "dont_pay_yet"
+          },
+          "after": {
+            "verdict": "dont_pay_yet",
+            "checks": {
+              "carry": {
+                "status": "pass",
+                "reason": "ok",
+                "values": {
+                  "inverterWatts": 4000,
+                  "peakWatts": 1610,
+                  "ratio": 2.48
+                }
+              },
+              "surge": {
+                "status": "pass",
+                "reason": "ok",
+                "values": {
+                  "surgeWatts": 2440,
+                  "capacityWatts": 8000,
+                  "capacity": "assumed",
+                  "multiplier": 2
+                }
+              },
+              "nightBattery": {
+                "status": "fail",
+                "reason": "short",
+                "values": {
+                  "nominalKwh": 4.8,
+                  "usableKwh": 2.16,
+                  "nightKwh": 7.36,
+                  "ratio": 0.29,
+                  "hours": 3.52,
+                  "nightHours": 12
+                }
+              },
+              "panelsWorstMonth": {
+                "status": "fail",
+                "reason": "short",
+                "values": {
+                  "kwp": 1.1,
+                  "worstMonth": 7,
+                  "worstPsh": 3.82,
+                  "pvKwh": 3.15,
+                  "needKwh": 15.88,
+                  "ratio": 0.2
+                }
+              },
+              "panelRatio": {
+                "status": "warn",
+                "reason": "low",
+                "values": {
+                  "kwp": 1.1,
+                  "inverterKw": 4,
+                  "ratio": 0.28
+                }
+              },
+              "voltage": {
+                "status": "fail",
+                "reason": "qty_not_multiple",
+                "values": {
+                  "inverterVolts": 48,
+                  "unitVolts": 12,
+                  "units": 2,
+                  "series": 4
+                }
+              },
+              "mppt": {
+                "status": "question",
+                "reason": "no_data",
+                "values": {
+                  "pvWatts": 1100
+                }
+              },
+              "safety": {
+                "status": "check",
+                "reason": "missing_key",
+                "values": {
+                  "missingKey": [
+                    "pv_dc_breaker",
+                    "spd",
+                    "earthing"
+                  ],
+                  "missingOther": [
+                    "battery_dc_breaker",
+                    "ac_breaker",
+                    "cables",
+                    "mounting",
+                    "commissioning"
+                  ]
+                }
+              },
+              "warranty": {
+                "status": "question",
+                "reason": "missing",
+                "values": {
+                  "categories": [
+                    "panel"
+                  ]
+                }
+              },
+              "payback": {
+                "status": "info",
+                "reason": "estimate",
+                "values": {
+                  "generatorMonthly": 173332,
+                  "meanCoverage": 0.24,
+                  "savingsMonthly": 41344.9,
+                  "horizonMonths": 60,
+                  "total": 1800000,
+                  "months": 43.54,
+                  "batteryReplacements": 1,
+                  "solarHorizon": 2560000,
+                  "generatorHorizon": 10399920
+                }
+              },
+              "priceCheck": {
+                "status": "pass",
+                "reason": "within_band",
+                "values": {
+                  "panelPerWatt": 218.18,
+                  "batteryPerUsableKwh": 351851.85,
+                  "inverterPerKva": 130000,
+                  "above": [],
+                  "below": []
+                }
+              }
+            },
+            "fix": {
+              "inverter": null,
+              "battery": {
+                "sameType": {
+                  "unitsTotal": 8,
+                  "unitsAdd": 6,
+                  "series": 4,
+                  "parallel": 2,
+                  "volts": 12,
+                  "ah": 200,
+                  "kwhPerUnit": 2.4,
+                  "addedCost": 2280000
+                },
+                "lifepo4": {
+                  "unitsTotal": 2,
+                  "volts": 51.2,
+                  "ah": 100,
+                  "kwhPerUnit": 5.12
+                }
+              },
+              "panels": {
+                "add": 9,
+                "total": 11,
+                "panelWatts": 550,
+                "addedCost": 1080000
+              }
+            },
+            "energy": {
+              "peakWatts": 1610,
+              "surgeWatts": 2440,
+              "nightKwh": 7.36,
+              "dayKwh": 6.68,
+              "needKwh": 15.88
+            },
+            "worstMonthPvKwh": 3.15
+          }
+        }
+      }
+    },
+    {
+      "name": "battery",
+      "question": "Wetin go fix di night battery?",
+      "sampleId": "a",
+      "answer": "Di two 12V battery wey dem quote fit give only 2.16 kWh wey you fit use. But your house need 5.04 kWh for night. Dat one go carry you only about 5 hours out of your 12 hours. Dem two battery also no fit make di 48V wey di inverter need. Na why di voltage check fail too. FitCarry get two fix. Di first one na to use 8 of di same 12V 200Ah battery, wey mean you go add 6 more, wired 4 in series and 2 in parallel. Dat one go add ₦2,280,000. Di second one na 2 lithium battery, 51.2V 100Ah, wey each one get 5.12 kWh. Ask di installer how much dem go cost.",
+      "guarded": false,
+      "change": null,
+      "usd": 0.043568,
+      "state": {
+        "city": "Lagos, Lagos",
+        "nightHours": 12,
+        "grid": "some",
+        "quoteTotal": 1800000,
+        "items": [
+          {
+            "qty": 1,
+            "unitPrice": 650000,
+            "warrantyYears": 1,
+            "category": "inverter",
+            "kva": 5,
+            "watts": 4000,
+            "systemVolts": 48,
+            "mpptMaxPvWatts": null
+          },
+          {
+            "qty": 2,
+            "unitPrice": 380000,
+            "warrantyYears": 1,
+            "category": "battery",
+            "volts": 12,
+            "ah": 200,
+            "chemistry": "tubular"
+          },
+          {
+            "qty": 2,
+            "unitPrice": 120000,
+            "warrantyYears": null,
+            "category": "panel",
+            "watts": 550
+          },
+          {
+            "qty": 1,
+            "unitPrice": 150000,
+            "warrantyYears": null,
+            "category": "protection",
+            "kind": "labour"
+          }
+        ],
+        "loads": [
+          {
+            "id": "led_bulb",
+            "qty": 10,
+            "watts": 10,
+            "dayHours": 0,
+            "nightHours": 6
+          },
+          {
+            "id": "standing_fan",
+            "qty": 3,
+            "watts": 60,
+            "dayHours": 6,
+            "nightHours": 8
+          },
+          {
+            "id": "tv_32",
+            "qty": 1,
+            "watts": 80,
+            "dayHours": 3,
+            "nightHours": 4
+          },
+          {
+            "id": "decoder",
+            "qty": 1,
+            "watts": 20,
+            "dayHours": 3,
+            "nightHours": 4
+          },
+          {
+            "id": "router",
+            "qty": 1,
+            "watts": 10,
+            "dayHours": 12,
+            "nightHours": 12
+          },
+          {
+            "id": "phone_charger",
+            "qty": 4,
+            "watts": 10,
+            "dayHours": 2,
+            "nightHours": 2
+          },
+          {
+            "id": "fridge",
+            "qty": 1,
+            "watts": 150,
+            "dayHours": 12,
+            "nightHours": 12
+          },
+          {
+            "id": "freezer",
+            "qty": 1,
+            "watts": 200,
+            "dayHours": 12,
+            "nightHours": 12
+          },
+          {
+            "id": "pump_half_hp",
+            "qty": 1,
+            "watts": 750,
+            "dayHours": 0.5,
+            "nightHours": 0
+          }
+        ],
+        "result": {
+          "verdict": "dont_pay_yet",
+          "checks": {
+            "carry": {
+              "status": "pass",
+              "reason": "ok",
+              "values": {
+                "inverterWatts": 4000,
+                "peakWatts": 1530,
+                "ratio": 2.61
+              }
+            },
+            "surge": {
+              "status": "pass",
+              "reason": "ok",
+              "values": {
+                "surgeWatts": 2280,
+                "capacityWatts": 8000,
+                "capacity": "assumed",
+                "multiplier": 2
+              }
+            },
+            "nightBattery": {
+              "status": "fail",
+              "reason": "short",
+              "values": {
+                "nominalKwh": 4.8,
+                "usableKwh": 2.16,
+                "nightKwh": 5.04,
+                "ratio": 0.43,
+                "hours": 5.14,
+                "nightHours": 12
+              }
+            },
+            "panelsWorstMonth": {
+              "status": "fail",
+              "reason": "short",
+              "values": {
+                "kwp": 1.1,
+                "worstMonth": 7,
+                "worstPsh": 3.82,
+                "pvKwh": 3.15,
+                "needKwh": 10.66,
+                "ratio": 0.3
+              }
+            },
+            "panelRatio": {
+              "status": "warn",
+              "reason": "low",
+              "values": {
+                "kwp": 1.1,
+                "inverterKw": 4,
+                "ratio": 0.28
+              }
+            },
+            "voltage": {
+              "status": "fail",
+              "reason": "qty_not_multiple",
+              "values": {
+                "inverterVolts": 48,
+                "unitVolts": 12,
+                "units": 2,
+                "series": 4
+              }
+            },
+            "mppt": {
+              "status": "question",
+              "reason": "no_data",
+              "values": {
+                "pvWatts": 1100
+              }
+            },
+            "safety": {
+              "status": "check",
+              "reason": "missing_key",
+              "values": {
+                "missingKey": [
+                  "pv_dc_breaker",
+                  "spd",
+                  "earthing"
+                ],
+                "missingOther": [
+                  "battery_dc_breaker",
+                  "ac_breaker",
+                  "cables",
+                  "mounting",
+                  "commissioning"
+                ]
+              }
+            },
+            "warranty": {
+              "status": "question",
+              "reason": "missing",
+              "values": {
+                "categories": [
+                  "panel"
+                ]
+              }
+            },
+            "payback": {
+              "status": "info",
+              "reason": "estimate",
+              "values": {
+                "generatorMonthly": 173332,
+                "meanCoverage": 0.36,
+                "savingsMonthly": 61635.14,
+                "horizonMonths": 60,
+                "total": 1800000,
+                "months": 29.2,
+                "batteryReplacements": 1,
+                "solarHorizon": 2560000,
+                "generatorHorizon": 10399920
+              }
+            },
+            "priceCheck": {
+              "status": "pass",
+              "reason": "within_band",
+              "values": {
+                "panelPerWatt": 218.18,
+                "batteryPerUsableKwh": 351851.85,
+                "inverterPerKva": 130000,
+                "above": [],
+                "below": []
+              }
+            }
+          },
+          "fix": {
+            "inverter": null,
+            "battery": {
+              "sameType": {
+                "unitsTotal": 8,
+                "unitsAdd": 6,
+                "series": 4,
+                "parallel": 2,
+                "volts": 12,
+                "ah": 200,
+                "kwhPerUnit": 2.4,
+                "addedCost": 2280000
+              },
+              "lifepo4": {
+                "unitsTotal": 2,
+                "volts": 51.2,
+                "ah": 100,
+                "kwhPerUnit": 5.12
+              }
+            },
+            "panels": {
+              "add": 5,
+              "total": 7,
+              "panelWatts": 550,
+              "addedCost": 600000
+            }
+          },
+          "energy": {
+            "peakWatts": 1530,
+            "surgeWatts": 2280,
+            "nightKwh": 5.04,
+            "dayKwh": 4.36,
+            "needKwh": 10.66
+          },
+          "worstMonthPvKwh": 3.15
+        }
+      },
+      "tools": {
+        "suggest_fix": {
+          "fix": {
+            "inverter": null,
+            "battery": {
+              "sameType": {
+                "unitsTotal": 8,
+                "unitsAdd": 6,
+                "series": 4,
+                "parallel": 2,
+                "volts": 12,
+                "ah": 200,
+                "kwhPerUnit": 2.4,
+                "addedCost": 2280000
+              },
+              "lifepo4": {
+                "unitsTotal": 2,
+                "volts": 51.2,
+                "ah": 100,
+                "kwhPerUnit": 5.12
+              }
+            },
+            "panels": {
+              "add": 5,
+              "total": 7,
+              "panelWatts": 550,
+              "addedCost": 600000
+            }
+          }
+        },
+        "explain_rule:carry": {
+          "rule_id": "carry",
+          "thresholds": {
+            "pass": 1.25,
+            "tight": 1,
+            "askWhenHeavyLoadsAtLeast": 2
+          },
+          "how": "Inverter watts ÷ the most your appliances draw at once (everything that runs together, plus the single biggest heavy appliance). OK from 1.25, tight from 1.0. If only kVA is given, watts = kVA × 0.8.",
+          "current": {
+            "status": "pass",
+            "reason": "ok",
+            "values": {
+              "inverterWatts": 4000,
+              "peakWatts": 1530,
+              "ratio": 2.61
+            }
+          }
+        },
+        "explain_rule:surge": {
+          "rule_id": "surge",
+          "thresholds": {
+            "tightShareOfCapacity": 0.9
+          },
+          "how": "Peak draw plus the extra a motor pulls as it starts (fridge, freezer, pump), against the inverter's stated surge rating, or twice its rating if the quote does not say. Tight above 90% of it.",
+          "current": {
+            "status": "pass",
+            "reason": "ok",
+            "values": {
+              "surgeWatts": 2280,
+              "capacityWatts": 8000,
+              "capacity": "assumed",
+              "multiplier": 2
+            }
+          }
+        },
+        "explain_rule:nightBattery": {
+          "rule_id": "nightBattery",
+          "thresholds": {
+            "pass": 1,
+            "tight": 0.8
+          },
+          "how": "Battery energy (volts × Ah) × the share you can safely use (LiFePO4 90%, other lithium 80%, lead-acid, tubular, AGM and gel 50%) × 90% inverter efficiency, against the energy your appliances use during the night hours. OK from 1.0, tight from 0.8.",
+          "current": {
+            "status": "fail",
+            "reason": "short",
+            "values": {
+              "nominalKwh": 4.8,
+              "usableKwh": 2.16,
+              "nightKwh": 5.04,
+              "ratio": 0.43,
+              "hours": 5.14,
+              "nightHours": 12
+            }
+          }
+        },
+        "explain_rule:panelsWorstMonth": {
+          "rule_id": "panelsWorstMonth",
+          "thresholds": {
+            "pass": 1,
+            "tight": 0.7,
+            "gridDowngrade": {
+              "grid": "most_of_the_day",
+              "from": "fail",
+              "to": "tight"
+            }
+          },
+          "how": "Panel kWp × the month's peak sun hours × 0.75 for heat, dust and wiring, against the day's use plus the night's use refilled through the battery. Judged in the dullest month of the year for your city. OK from 1.0, tight from 0.7.",
+          "current": {
+            "status": "fail",
+            "reason": "short",
+            "values": {
+              "kwp": 1.1,
+              "worstMonth": 7,
+              "worstPsh": 3.82,
+              "pvKwh": 3.15,
+              "needKwh": 10.66,
+              "ratio": 0.3
+            }
+          }
+        },
+        "explain_rule:panelRatio": {
+          "rule_id": "panelRatio",
+          "thresholds": {
+            "warnBelow": 0.5
+          },
+          "how": "Panel kWp × the month's peak sun hours × 0.75 for heat, dust and wiring, against the day's use plus the night's use refilled through the battery. Judged in the dullest month of the year for your city. OK from 1.0, tight from 0.7.",
+          "current": {
+            "status": "warn",
+            "reason": "low",
+            "values": {
+              "kwp": 1.1,
+              "inverterKw": 4,
+              "ratio": 0.28
+            }
+          }
+        },
+        "explain_rule:voltage": {
+          "rule_id": "voltage",
+          "thresholds": {
+            "wholeSeriesTolerance": 0.01
+          },
+          "how": "The battery voltage must add up, in series, to the inverter's battery voltage, and the number of batteries must fill whole strings.",
+          "current": {
+            "status": "fail",
+            "reason": "qty_not_multiple",
+            "values": {
+              "inverterVolts": 48,
+              "unitVolts": 12,
+              "units": 2,
+              "series": 4
+            }
+          }
+        },
+        "explain_rule:mppt": {
+          "rule_id": "mppt",
+          "thresholds": {
+            "maxPvOverRating": 1.2
+          },
+          "how": "Panel kWp × the month's peak sun hours × 0.75 for heat, dust and wiring, against the day's use plus the night's use refilled through the battery. Judged in the dullest month of the year for your city. OK from 1.0, tight from 0.7.",
+          "current": {
+            "status": "question",
+            "reason": "no_data",
+            "values": {
+              "pvWatts": 1100
+            }
+          }
+        },
+        "explain_rule:safety": {
+          "rule_id": "safety",
+          "thresholds": {
+            "expected": [
+              "pv_dc_breaker",
+              "battery_dc_breaker",
+              "ac_breaker",
+              "spd",
+              "earthing",
+              "cables",
+              "mounting",
+              "labour",
+              "commissioning"
+            ],
+            "checkWhenMissing": [
+              "spd",
+              "pv_dc_breaker",
+              "earthing"
+            ]
+          },
+          "how": "We look for a solar DC breaker, battery breaker or fuse, AC breaker, surge protector, earthing, cables, mounting, labour and commissioning. A missing surge protector, solar DC breaker or earthing is marked Check; the rest become questions.",
+          "current": {
+            "status": "check",
+            "reason": "missing_key",
+            "values": {
+              "missingKey": [
+                "pv_dc_breaker",
+                "spd",
+                "earthing"
+              ],
+              "missingOther": [
+                "battery_dc_breaker",
+                "ac_breaker",
+                "cables",
+                "mounting",
+                "commissioning"
+              ]
+            }
+          }
+        },
+        "explain_rule:warranty": {
+          "rule_id": "warranty",
+          "thresholds": {
+            "askWhenMissing": [
+              "inverter",
+              "battery",
+              "panel"
+            ]
+          },
+          "how": "We look for a solar DC breaker, battery breaker or fuse, AC breaker, surge protector, earthing, cables, mounting, labour and commissioning. A missing surge protector, solar DC breaker or earthing is marked Check; the rest become questions.",
+          "current": {
+            "status": "question",
+            "reason": "missing",
+            "values": {
+              "categories": [
+                "panel"
+              ]
+            }
+          }
+        },
+        "explain_rule:payback": {
+          "rule_id": "payback",
+          "thresholds": null,
+          "how": "Generator spend a month × the share of the year the system can cover (limited each month by the battery and the panels), against the quote total. No fuel price rises, no interest.",
+          "current": {
+            "status": "info",
+            "reason": "estimate",
+            "values": {
+              "generatorMonthly": 173332,
+              "meanCoverage": 0.36,
+              "savingsMonthly": 61635.14,
+              "horizonMonths": 60,
+              "total": 1800000,
+              "months": 29.2,
+              "batteryReplacements": 1,
+              "solarHorizon": 2560000,
+              "generatorHorizon": 10399920
+            }
+          }
+        },
+        "explain_rule:priceCheck": {
+          "rule_id": "priceCheck",
+          "thresholds": null,
+          "how": "Naira per panel watt, per usable battery kWh and per inverter kVA. Compared with a price range only when at least 3 dated public listings exist for that part.",
+          "current": {
+            "status": "pass",
+            "reason": "within_band",
+            "values": {
+              "panelPerWatt": 218.18,
+              "batteryPerUsableKwh": 351851.85,
+              "inverterPerKva": 130000,
+              "above": [],
+              "below": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "panels",
+      "question": "Why di panel check red?",
+      "sampleId": "a",
+      "answer": "Di panel check fail because di two 550 W panels (1.1 kWp total) no fit make enough power for your house. FitCarry dey check di dullest month for Lagos, wey be July, when sun dey shine only about 3.82 hours a day. For dat month, di panels go make only about 3.15 kWh for one day. But your house need 10.66 kWh: wetin you dey use for day, plus wetin go refill di battery for night. So di panels dey cover only about 0.3 of wetin you need. To pass, e need reach 1.0. Di engine say make you add 5 more panels, so you go get 7 total, and e go cost about ₦600,000 more. No pay yet.",
+      "guarded": false,
+      "change": null,
+      "usd": 0.039876,
+      "state": {
+        "city": "Lagos, Lagos",
+        "nightHours": 12,
+        "grid": "some",
+        "quoteTotal": 1800000,
+        "items": [
+          {
+            "qty": 1,
+            "unitPrice": 650000,
+            "warrantyYears": 1,
+            "category": "inverter",
+            "kva": 5,
+            "watts": 4000,
+            "systemVolts": 48,
+            "mpptMaxPvWatts": null
+          },
+          {
+            "qty": 2,
+            "unitPrice": 380000,
+            "warrantyYears": 1,
+            "category": "battery",
+            "volts": 12,
+            "ah": 200,
+            "chemistry": "tubular"
+          },
+          {
+            "qty": 2,
+            "unitPrice": 120000,
+            "warrantyYears": null,
+            "category": "panel",
+            "watts": 550
+          },
+          {
+            "qty": 1,
+            "unitPrice": 150000,
+            "warrantyYears": null,
+            "category": "protection",
+            "kind": "labour"
+          }
+        ],
+        "loads": [
+          {
+            "id": "led_bulb",
+            "qty": 10,
+            "watts": 10,
+            "dayHours": 0,
+            "nightHours": 6
+          },
+          {
+            "id": "standing_fan",
+            "qty": 3,
+            "watts": 60,
+            "dayHours": 6,
+            "nightHours": 8
+          },
+          {
+            "id": "tv_32",
+            "qty": 1,
+            "watts": 80,
+            "dayHours": 3,
+            "nightHours": 4
+          },
+          {
+            "id": "decoder",
+            "qty": 1,
+            "watts": 20,
+            "dayHours": 3,
+            "nightHours": 4
+          },
+          {
+            "id": "router",
+            "qty": 1,
+            "watts": 10,
+            "dayHours": 12,
+            "nightHours": 12
+          },
+          {
+            "id": "phone_charger",
+            "qty": 4,
+            "watts": 10,
+            "dayHours": 2,
+            "nightHours": 2
+          },
+          {
+            "id": "fridge",
+            "qty": 1,
+            "watts": 150,
+            "dayHours": 12,
+            "nightHours": 12
+          },
+          {
+            "id": "freezer",
+            "qty": 1,
+            "watts": 200,
+            "dayHours": 12,
+            "nightHours": 12
+          },
+          {
+            "id": "pump_half_hp",
+            "qty": 1,
+            "watts": 750,
+            "dayHours": 0.5,
+            "nightHours": 0
+          }
+        ],
+        "result": {
+          "verdict": "dont_pay_yet",
+          "checks": {
+            "carry": {
+              "status": "pass",
+              "reason": "ok",
+              "values": {
+                "inverterWatts": 4000,
+                "peakWatts": 1530,
+                "ratio": 2.61
+              }
+            },
+            "surge": {
+              "status": "pass",
+              "reason": "ok",
+              "values": {
+                "surgeWatts": 2280,
+                "capacityWatts": 8000,
+                "capacity": "assumed",
+                "multiplier": 2
+              }
+            },
+            "nightBattery": {
+              "status": "fail",
+              "reason": "short",
+              "values": {
+                "nominalKwh": 4.8,
+                "usableKwh": 2.16,
+                "nightKwh": 5.04,
+                "ratio": 0.43,
+                "hours": 5.14,
+                "nightHours": 12
+              }
+            },
+            "panelsWorstMonth": {
+              "status": "fail",
+              "reason": "short",
+              "values": {
+                "kwp": 1.1,
+                "worstMonth": 7,
+                "worstPsh": 3.82,
+                "pvKwh": 3.15,
+                "needKwh": 10.66,
+                "ratio": 0.3
+              }
+            },
+            "panelRatio": {
+              "status": "warn",
+              "reason": "low",
+              "values": {
+                "kwp": 1.1,
+                "inverterKw": 4,
+                "ratio": 0.28
+              }
+            },
+            "voltage": {
+              "status": "fail",
+              "reason": "qty_not_multiple",
+              "values": {
+                "inverterVolts": 48,
+                "unitVolts": 12,
+                "units": 2,
+                "series": 4
+              }
+            },
+            "mppt": {
+              "status": "question",
+              "reason": "no_data",
+              "values": {
+                "pvWatts": 1100
+              }
+            },
+            "safety": {
+              "status": "check",
+              "reason": "missing_key",
+              "values": {
+                "missingKey": [
+                  "pv_dc_breaker",
+                  "spd",
+                  "earthing"
+                ],
+                "missingOther": [
+                  "battery_dc_breaker",
+                  "ac_breaker",
+                  "cables",
+                  "mounting",
+                  "commissioning"
+                ]
+              }
+            },
+            "warranty": {
+              "status": "question",
+              "reason": "missing",
+              "values": {
+                "categories": [
+                  "panel"
+                ]
+              }
+            },
+            "payback": {
+              "status": "info",
+              "reason": "estimate",
+              "values": {
+                "generatorMonthly": 173332,
+                "meanCoverage": 0.36,
+                "savingsMonthly": 61635.14,
+                "horizonMonths": 60,
+                "total": 1800000,
+                "months": 29.2,
+                "batteryReplacements": 1,
+                "solarHorizon": 2560000,
+                "generatorHorizon": 10399920
+              }
+            },
+            "priceCheck": {
+              "status": "pass",
+              "reason": "within_band",
+              "values": {
+                "panelPerWatt": 218.18,
+                "batteryPerUsableKwh": 351851.85,
+                "inverterPerKva": 130000,
+                "above": [],
+                "below": []
+              }
+            }
+          },
+          "fix": {
+            "inverter": null,
+            "battery": {
+              "sameType": {
+                "unitsTotal": 8,
+                "unitsAdd": 6,
+                "series": 4,
+                "parallel": 2,
+                "volts": 12,
+                "ah": 200,
+                "kwhPerUnit": 2.4,
+                "addedCost": 2280000
+              },
+              "lifepo4": {
+                "unitsTotal": 2,
+                "volts": 51.2,
+                "ah": 100,
+                "kwhPerUnit": 5.12
+              }
+            },
+            "panels": {
+              "add": 5,
+              "total": 7,
+              "panelWatts": 550,
+              "addedCost": 600000
+            }
+          },
+          "energy": {
+            "peakWatts": 1530,
+            "surgeWatts": 2280,
+            "nightKwh": 5.04,
+            "dayKwh": 4.36,
+            "needKwh": 10.66
+          },
+          "worstMonthPvKwh": 3.15
+        }
+      },
+      "tools": {
+        "suggest_fix": {
+          "fix": {
+            "inverter": null,
+            "battery": {
+              "sameType": {
+                "unitsTotal": 8,
+                "unitsAdd": 6,
+                "series": 4,
+                "parallel": 2,
+                "volts": 12,
+                "ah": 200,
+                "kwhPerUnit": 2.4,
+                "addedCost": 2280000
+              },
+              "lifepo4": {
+                "unitsTotal": 2,
+                "volts": 51.2,
+                "ah": 100,
+                "kwhPerUnit": 5.12
+              }
+            },
+            "panels": {
+              "add": 5,
+              "total": 7,
+              "panelWatts": 550,
+              "addedCost": 600000
+            }
+          }
+        },
+        "explain_rule:carry": {
+          "rule_id": "carry",
+          "thresholds": {
+            "pass": 1.25,
+            "tight": 1,
+            "askWhenHeavyLoadsAtLeast": 2
+          },
+          "how": "Inverter watts ÷ the most your appliances draw at once (everything that runs together, plus the single biggest heavy appliance). OK from 1.25, tight from 1.0. If only kVA is given, watts = kVA × 0.8.",
+          "current": {
+            "status": "pass",
+            "reason": "ok",
+            "values": {
+              "inverterWatts": 4000,
+              "peakWatts": 1530,
+              "ratio": 2.61
+            }
+          }
+        },
+        "explain_rule:surge": {
+          "rule_id": "surge",
+          "thresholds": {
+            "tightShareOfCapacity": 0.9
+          },
+          "how": "Peak draw plus the extra a motor pulls as it starts (fridge, freezer, pump), against the inverter's stated surge rating, or twice its rating if the quote does not say. Tight above 90% of it.",
+          "current": {
+            "status": "pass",
+            "reason": "ok",
+            "values": {
+              "surgeWatts": 2280,
+              "capacityWatts": 8000,
+              "capacity": "assumed",
+              "multiplier": 2
+            }
+          }
+        },
+        "explain_rule:nightBattery": {
+          "rule_id": "nightBattery",
+          "thresholds": {
+            "pass": 1,
+            "tight": 0.8
+          },
+          "how": "Battery energy (volts × Ah) × the share you can safely use (LiFePO4 90%, other lithium 80%, lead-acid, tubular, AGM and gel 50%) × 90% inverter efficiency, against the energy your appliances use during the night hours. OK from 1.0, tight from 0.8.",
+          "current": {
+            "status": "fail",
+            "reason": "short",
+            "values": {
+              "nominalKwh": 4.8,
+              "usableKwh": 2.16,
+              "nightKwh": 5.04,
+              "ratio": 0.43,
+              "hours": 5.14,
+              "nightHours": 12
+            }
+          }
+        },
+        "explain_rule:panelsWorstMonth": {
+          "rule_id": "panelsWorstMonth",
+          "thresholds": {
+            "pass": 1,
+            "tight": 0.7,
+            "gridDowngrade": {
+              "grid": "most_of_the_day",
+              "from": "fail",
+              "to": "tight"
+            }
+          },
+          "how": "Panel kWp × the month's peak sun hours × 0.75 for heat, dust and wiring, against the day's use plus the night's use refilled through the battery. Judged in the dullest month of the year for your city. OK from 1.0, tight from 0.7.",
+          "current": {
+            "status": "fail",
+            "reason": "short",
+            "values": {
+              "kwp": 1.1,
+              "worstMonth": 7,
+              "worstPsh": 3.82,
+              "pvKwh": 3.15,
+              "needKwh": 10.66,
+              "ratio": 0.3
+            }
+          }
+        },
+        "explain_rule:panelRatio": {
+          "rule_id": "panelRatio",
+          "thresholds": {
+            "warnBelow": 0.5
+          },
+          "how": "Panel kWp × the month's peak sun hours × 0.75 for heat, dust and wiring, against the day's use plus the night's use refilled through the battery. Judged in the dullest month of the year for your city. OK from 1.0, tight from 0.7.",
+          "current": {
+            "status": "warn",
+            "reason": "low",
+            "values": {
+              "kwp": 1.1,
+              "inverterKw": 4,
+              "ratio": 0.28
+            }
+          }
+        },
+        "explain_rule:voltage": {
+          "rule_id": "voltage",
+          "thresholds": {
+            "wholeSeriesTolerance": 0.01
+          },
+          "how": "The battery voltage must add up, in series, to the inverter's battery voltage, and the number of batteries must fill whole strings.",
+          "current": {
+            "status": "fail",
+            "reason": "qty_not_multiple",
+            "values": {
+              "inverterVolts": 48,
+              "unitVolts": 12,
+              "units": 2,
+              "series": 4
+            }
+          }
+        },
+        "explain_rule:mppt": {
+          "rule_id": "mppt",
+          "thresholds": {
+            "maxPvOverRating": 1.2
+          },
+          "how": "Panel kWp × the month's peak sun hours × 0.75 for heat, dust and wiring, against the day's use plus the night's use refilled through the battery. Judged in the dullest month of the year for your city. OK from 1.0, tight from 0.7.",
+          "current": {
+            "status": "question",
+            "reason": "no_data",
+            "values": {
+              "pvWatts": 1100
+            }
+          }
+        },
+        "explain_rule:safety": {
+          "rule_id": "safety",
+          "thresholds": {
+            "expected": [
+              "pv_dc_breaker",
+              "battery_dc_breaker",
+              "ac_breaker",
+              "spd",
+              "earthing",
+              "cables",
+              "mounting",
+              "labour",
+              "commissioning"
+            ],
+            "checkWhenMissing": [
+              "spd",
+              "pv_dc_breaker",
+              "earthing"
+            ]
+          },
+          "how": "We look for a solar DC breaker, battery breaker or fuse, AC breaker, surge protector, earthing, cables, mounting, labour and commissioning. A missing surge protector, solar DC breaker or earthing is marked Check; the rest become questions.",
+          "current": {
+            "status": "check",
+            "reason": "missing_key",
+            "values": {
+              "missingKey": [
+                "pv_dc_breaker",
+                "spd",
+                "earthing"
+              ],
+              "missingOther": [
+                "battery_dc_breaker",
+                "ac_breaker",
+                "cables",
+                "mounting",
+                "commissioning"
+              ]
+            }
+          }
+        },
+        "explain_rule:warranty": {
+          "rule_id": "warranty",
+          "thresholds": {
+            "askWhenMissing": [
+              "inverter",
+              "battery",
+              "panel"
+            ]
+          },
+          "how": "We look for a solar DC breaker, battery breaker or fuse, AC breaker, surge protector, earthing, cables, mounting, labour and commissioning. A missing surge protector, solar DC breaker or earthing is marked Check; the rest become questions.",
+          "current": {
+            "status": "question",
+            "reason": "missing",
+            "values": {
+              "categories": [
+                "panel"
+              ]
+            }
+          }
+        },
+        "explain_rule:payback": {
+          "rule_id": "payback",
+          "thresholds": null,
+          "how": "Generator spend a month × the share of the year the system can cover (limited each month by the battery and the panels), against the quote total. No fuel price rises, no interest.",
+          "current": {
+            "status": "info",
+            "reason": "estimate",
+            "values": {
+              "generatorMonthly": 173332,
+              "meanCoverage": 0.36,
+              "savingsMonthly": 61635.14,
+              "horizonMonths": 60,
+              "total": 1800000,
+              "months": 29.2,
+              "batteryReplacements": 1,
+              "solarHorizon": 2560000,
+              "generatorHorizon": 10399920
+            }
+          }
+        },
+        "explain_rule:priceCheck": {
+          "rule_id": "priceCheck",
+          "thresholds": null,
+          "how": "Naira per panel watt, per usable battery kWh and per inverter kVA. Compared with a price range only when at least 3 dated public listings exist for that part.",
+          "current": {
+            "status": "pass",
+            "reason": "within_band",
+            "values": {
+              "panelPerWatt": 218.18,
+              "batteryPerUsableKwh": 351851.85,
+              "inverterPerKva": 130000,
+              "above": [],
+              "below": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}
