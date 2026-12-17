@@ -444,6 +444,7 @@
   "landing": {
     "nav": {
       "label": "On this page",
+      "quotes": "Real quotes",
       "how": "How it works",
       "samples": "Samples",
       "faq": "Questions"

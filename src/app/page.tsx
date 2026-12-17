@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { BrandMark } from "@/components/BrandMark";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ListenClip } from "@/components/ListenClip";
 import { SampleChoices } from "@/components/SampleChoices";
 import { DeviceFrame } from "@/components/landing/DeviceFrame";
+import { Masthead } from "@/components/landing/Masthead";
 import { DataWeUse, HonestLimits, HowItWorks, Questions, WhatYouGet, WhyItMatters } from "@/components/landing/Sections";
 import { listenProps } from "@/audio/script";
 import { loadCatalog, readIrradianceSource } from "@/check/load-catalog";
@@ -17,6 +17,7 @@ import { RealQuotes } from "@/components/landing/RealQuotes";
 import { loadRealQuotes } from "@/check/real-quotes";
 import { quoteTally, quotesTitle, realQuoteCards, realQuotesConfig } from "@/landing/quotes";
 import "./landing.css";
+import "./landing-masthead.css";
 import "./landing-pidgin.css";
 import "./landing-quotes.css";
 
@@ -31,6 +32,7 @@ export default async function HomePage() {
   );
   const quoteCards = realQuoteCards(loadRealQuotes(), catalog, locale);
   const sampleHref = `/check?sample=${encodeURIComponent(landingConfig.heroSample)}`;
+  const checkHref = "/check?step=items";
   const pidginClip = pidginListen(t);
   const ownListen = listenProps(t, locale, landingConfig.heroSample);
   // On a Pidgin page the sample's own clip is the one "E fit carry?" plays, so it is not shown twice.
@@ -40,24 +42,14 @@ export default async function HomePage() {
       <Link className="button button--primary" href={sampleHref} prefetch={false}>
         {t("landing.hero.trySample")}
       </Link>
-      <Link className="button button--secondary" href="/check?step=items" prefetch={false}>
+      <Link className="button button--secondary" href={checkHref} prefetch={false}>
         {t("landing.hero.check")}
       </Link>
     </div>
   );
   return (
     <div className="landing">
-      <header className="masthead">
-        <Link className="wordmark" href="/" aria-label={t("brand.home")}>
-          <BrandMark className="wordmark__mark" />
-          <span>{t("brand.name")}</span>
-        </Link>
-        <nav className="masthead__nav" aria-label={t("landing.nav.label")}>
-          <a href="#how">{t("landing.nav.how")}</a>
-          <a href="#samples-title">{t("landing.nav.samples")}</a>
-          <a href="#faq">{t("landing.nav.faq")}</a>
-        </nav>
-      </header>
+      <Masthead t={t} checkHref={checkHref} />
       <main>
         <section className="hero">
           <h1 className="hero__title">{t("home.title")}</h1>

@@ -26,36 +26,6 @@
   padding-inline: var(--gutter);
 }
 
-/* Header: the mark on the left, three anchors on the right from tablet width up. No glass, nothing sticky. */
-.masthead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: calc(var(--space) * 2);
-  padding-block: calc(var(--space) * 2.5);
-}
-
-.masthead__nav {
-  display: none;
-  gap: calc(var(--space) * 3);
-}
-
-.masthead__nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--ink-soft);
-  text-decoration: none;
-  font-weight: 700;
-}
-
-.masthead__nav a:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--color-sun);
-  text-decoration-thickness: 2px;
-}
-
 /* Hero: words on the left, the phone on the sun on the right. On a phone the order is title, buttons, the phone, then
    the longer lead, so the first screen already shows a real verdict. */
 .hero {
@@ -241,6 +211,8 @@
 }
 
 .device--phone {
+  /* The frame's height outside the picture: top and bottom padding plus both borders. */
+  --frame-y: 43px;
   width: min(70vw, 19rem);
   padding: 30px 9px 9px;
   border-radius: 2.75rem;
@@ -652,10 +624,6 @@
 }
 
 @media (min-width: 48rem) {
-  .masthead__nav {
-    display: flex;
-  }
-
   .how-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: repeat(4, auto);
@@ -739,10 +707,18 @@
 
   .hero {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    grid-template-rows: 1fr auto auto auto auto 1fr;
-    grid-template-areas: ". stage" "title stage" "subtitle stage" "audience stage" "actions stage" "more stage" ". stage";
+    grid-template-rows: 1fr auto auto auto auto 1fr auto;
+    grid-template-areas: ". stage" "title stage" "subtitle stage" "audience stage" "actions stage" ". stage" "more .";
     column-gap: calc(var(--space) * 6);
-    padding-block: calc(var(--space) * 6) calc(var(--space) * 10);
+    padding-block: calc(var(--space) * 4) calc(var(--space) * 10);
+  }
+
+  /* The whole phone stays in the first screen of a laptop: it stands beside the title and buttons only (the longer
+     lead runs on below), and it narrows on short windows. The height left for it is the window less the header, the
+     hero's top space and the sun above the phone (13rem), less the frame's own top and bottom; the picture's height is
+     its width times --shot-tall (DeviceFrame). */
+  .hero .device--phone {
+    width: clamp(14rem, calc((100svh - 13rem - var(--frame-y)) / var(--shot-tall, 1.7) + 22px), 19rem);
   }
 
   .hero__actions .actions {

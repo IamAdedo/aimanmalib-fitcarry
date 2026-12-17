@@ -1,0 +1,104 @@
+/* Header: the mark, the page's anchors and one compact "Check my quote". On a phone the button sits beside the mark and
+   the anchors run in a row underneath that scrolls sideways inside itself (ADR 0053). No glass, nothing sticky. Loaded with the landing page only. */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "mark cta" "nav nav";
+  align-items: center;
+  column-gap: calc(var(--space) * 2);
+  padding-block: calc(var(--space) * 1.5) 0;
+}
+
+.masthead .wordmark {
+  grid-area: mark;
+  justify-self: start;
+  min-width: 44px;
+}
+
+.button.masthead__cta {
+  grid-area: cta;
+  min-height: 44px;
+  padding-inline: calc(var(--space) * 2);
+  font-size: 0.9375rem;
+}
+
+.masthead__nav {
+  grid-area: nav;
+  display: flex;
+  gap: calc(var(--space) * 0.5);
+  margin: var(--space) calc(var(--gutter) * -1) 0;
+  padding-inline: calc(var(--gutter) - var(--space) * 1.5);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-block: 1px solid color-mix(in srgb, var(--color-paper) 16%, var(--color-night));
+}
+
+.masthead__nav::-webkit-scrollbar {
+  display: none;
+}
+
+.masthead__nav a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: calc(var(--space) * 1.5);
+  white-space: nowrap;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.masthead__nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-sun);
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 48rem) {
+  .masthead {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "mark nav cta";
+    padding-block: calc(var(--space) * 2.5);
+  }
+
+  .masthead__nav {
+    justify-content: flex-end;
+    gap: calc(var(--space) * 1.5);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+/* Narrow phones: the mark and the button share one line, so both step down; on the narrowest (320 px) the name hides
+   and the mark carries the brand (the link keeps its label). */
+@media (max-width: 24.49rem) {
+  .masthead .wordmark {
+    gap: var(--space);
+    font-size: 1.125rem;
+  }
+
+  .masthead .wordmark__mark {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .button.masthead__cta {
+    padding-inline: calc(var(--space) * 1.5);
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 22.49rem) {
+  .masthead .wordmark__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
