@@ -21,7 +21,8 @@
     "eval:samples": "tsx eval/extract/read-samples.ts",
     "usage:count": "tsx scripts/usage-count.ts",
     "shots": "tsx scripts/readme-shots.ts",
-    "shots:webp": "tsx scripts/landing-webp.ts"
+    "shots:webp": "tsx scripts/landing-webp.ts",
+    "icons": "tsx scripts/app-icons.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

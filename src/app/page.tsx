@@ -16,6 +16,7 @@ import { landingConfig, shotProps } from "@/landing/view";
 import { otherVoices, pidginListen, pidginVerdict } from "@/landing/pidgin";
 import { PidginSection } from "@/components/landing/PidginSection";
 import { SunPath } from "@/components/landing/SunPath";
+import { FoldOpener } from "@/components/landing/FoldOpener";
 import { RealQuotes } from "@/components/landing/RealQuotes";
 import { loadRealQuotes } from "@/check/real-quotes";
 import { quoteTally, quotesTitle, realQuoteCards, realQuotesConfig } from "@/landing/quotes";
@@ -25,6 +26,7 @@ import "./landing-pidgin.css";
 import "./landing-quotes.css";
 import "./landing-night.css";
 import "./landing-sheet.css";
+import "./landing-fold.css";
 
 export default async function HomePage() {
   const locale = await getLocale();
@@ -57,6 +59,7 @@ export default async function HomePage() {
   return (
     <div className="landing">
       <Masthead t={t} checkHref={checkHref} />
+      <FoldOpener />
       <main>
         <section className="hero">
           <h1 className="hero__title">{t("home.title")}</h1>
@@ -82,7 +85,7 @@ export default async function HomePage() {
           <div className="chapter" id="samples">
             <SunPath id="samples" />
             <SampleChoices samples={catalog.samples} pairs={catalog.realPairs} locale={locale} t={t} />
-            {listen ? <ListenClip {...listen} /> : null}
+            {listen ? <ListenClip {...listen} fold={t("listen.words")} /> : null}
           </div>
           <PidginSection t={t} verdict={pidginVerdict(catalog)} listen={pidginClip} others={otherVoices(t, catalog)} />
           <WhatYouGet t={t} locale={locale} />

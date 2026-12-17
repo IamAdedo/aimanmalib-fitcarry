@@ -86,6 +86,9 @@ are. Text on a sun fill is always the brand night (`--on-sun`).
   down the page. `sun` fills, `fail` when the check fails, and the status badge repeats it in words.
 - **Folded row** (ADR 0056): a native `details` between hairlines, the title in the display face with what is inside
   named under it, and a 44 px round chevron outlined in ink that turns when open. Printing opens it.
+- **Home page folds and rails** (ADR 0061): the three reference parts at the foot of the home page fold behind their own
+  heading with a plus that turns into a cross; on phones the long parts slide sideways in scroll-snap rails with the next
+  one showing at the edge. The five real quotes never fold.
 - **Year chart:** hand-drawn SVG (ADR 0013): twelve bars, a dashed need line, the dullest month outlined and named in the
   legend, with the same numbers in a table.
 - **Icons:** one drawn set in `src/components/Icon.tsx`, 24 px grid, 1.75 stroke. No emoji as icons.

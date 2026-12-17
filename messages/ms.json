@@ -710,6 +710,7 @@
   },
   "listen": {
     "title": "Dengar keputusan ini",
+    "words": "Baca kata-katanya",
     "play": "Dengar",
     "pause": "Jeda",
     "seconds": "{seconds} saat",

@@ -28,6 +28,12 @@
   "localeCookieMaxAgeDays": 365,
   "timeZone": "Africa/Lagos",
   "event": "Zura Hack: Beta Edition",
+  "app": {
+    "_doc": "The installed-app view (src/app/manifest.ts, ADR 0061): how it opens and the icon sizes in pixels that scripts/app-icons.ts draws from src/app/icon.svg (npm run icons). Name and description come from messages/en.json, colours from config/brand.json.",
+    "startUrl": "/",
+    "display": "standalone",
+    "icons": { "apple": 180, "favicon": [16, 32, 48], "manifest": [192, 512] }
+  },
   "seo": {
     "index": false,
     "pages": [

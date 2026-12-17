@@ -1,5 +1,5 @@
 // The landing page's story below the hero, on the paper sheet: why it matters (the problem) first, then how it works,
-// what you get, the data, questions and honest limits. Copy comes from messages/<locale>.json (landing.*); lists and their order from
+// what you get, then the data, questions and honest limits, folded (ADR 0061). Copy comes from messages/<locale>.json (landing.*); lists and their order from
 // config/landing.json; figures from src/landing/facts.ts.
 import Link from "next/link";
 import { DeviceFrame } from "@/components/landing/DeviceFrame";
@@ -15,6 +15,7 @@ import { cropKinds, cropProps, factParams, landingConfig, nightParams, shotProps
 import { localeTag, type Locale } from "@/config/site";
 import { monthNamesFor } from "@/check/result-context";
 import { SunPath } from "./SunPath";
+import { Fold } from "./Fold";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -27,7 +28,7 @@ export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
       <SunPath id="how" />
       <h2 className="chapter__title" id="how-title">{t("landing.how.title")}</h2>
       <p className="chapter__lead">{t("landing.how.lead")}</p>
-      <ol className="how-steps">
+      <ol className="how-steps rail" tabIndex={0} aria-labelledby="how-title">
         {stepKinds.map((id, i) => (
           <li className="how-steps__item" key={id}>
             <span className="how-steps__count" aria-hidden="true">{i + 1}</span>
@@ -60,7 +61,7 @@ export function WhatYouGet({ t, locale }: { t: T; locale: Locale }) {
       <SunPath id="what" />
       <h2 className="chapter__title" id="what-title">{t("landing.gets.title")}</h2>
       <p className="chapter__lead">{t("landing.gets.lead")}</p>
-      <div className="gets">
+      <div className="gets rail" tabIndex={0} role="group" aria-labelledby="what-title">
         {cropKinds.map((id) => {
           const { picture, marks } = cropProps(id, locale);
           return (
@@ -100,51 +101,58 @@ export function WhatYouGet({ t, locale }: { t: T; locale: Locale }) {
 export function WhyItMatters({ t, facts, night, locale }: { t: T; facts: LandingFacts; night: NightFacts; locale: Locale }) {
   const p = factParams(facts, locale);
   const n = nightParams(night, facts, locale);
-  const rows = [
-    { id: "access", params: p.access, href: facts.access.source },
-    { id: "study", params: p.study, href: facts.study.source },
-    { id: "petrol", params: p.petrol, href: facts.petrol.source },
-    { id: "generator", params: p.generator, href: facts.generator.source },
-    { id: "night", params: n.row, href: landingConfig.night.more },
-    { id: "season", params: p.season, href: facts.season.source },
-  ] as const;
+  const rows = {
+    access: { params: p.access, href: facts.access.source },
+    study: { params: p.study, href: facts.study.source },
+    petrol: { params: p.petrol, href: facts.petrol.source },
+    generator: { params: p.generator, href: facts.generator.source },
+    night: { params: n.row, href: landingConfig.night.more },
+    season: { params: p.season, href: facts.season.source },
+  };
+  const leaves = landingConfig.whyLeaves.leaves.map((leaf) =>
+    leaf.filter((id): id is keyof typeof rows => id in rows).map((id) => ({ id, ...rows[id] })),
+  );
   return (
     <section className="chapter" id="why" aria-labelledby="why-title">
       <SunPath id="why" />
       <h2 className="chapter__title" id="why-title">{t("landing.why.title")}</h2>
       <p className="chapter__lead">{t("landing.why.lead")}</p>
-      <ul className="ledger">
-        {rows.map((row) => (
-          <li className="ledger__row" key={row.id}>
-            <p className="ledger__value">{t(`landing.why.${row.id}.value`, row.params)}</p>
-            <p className="ledger__text">{t(`landing.why.${row.id}.text`, row.params)}</p>
-            {row.id === "season" ? (
-              <SunYear
-                monthly={facts.season.monthly}
-                dull={facts.season.dullMonth}
-                bright={facts.season.brightMonth}
-                city={facts.season.city}
-                monthNames={monthNamesFor(locale)}
-                format={(v) => new Intl.NumberFormat(localeTag(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v)}
-                t={t}
-              />
-            ) : null}
-            {row.id === "night" ? (
-              <NightBars
-                night={night}
-                t={t}
-                hours={n.hours}
-                naira={n.naira}
-                lineName={(line) => (line.id === "generator" ? t("landing.why.night.generatorName") : t("landing.why.night.sampleName", { title: t(`samples.${line.id}.title`) }))}
-                note={t("landing.why.night.note", n.row)}
-              />
-            ) : null}
-            <a className="ledger__source" href={row.href} {...(row.href.startsWith("/") ? {} : { rel: "noopener noreferrer", target: "_blank" })}>
-              {t(`landing.why.${row.id}.source`, row.params)}
-            </a>
-          </li>
+      <div className="ledger rail" tabIndex={0} role="group" aria-labelledby="why-title">
+        {leaves.map((leaf) => (
+          <ul className="ledger__leaf" key={leaf.map((row) => row.id).join("-")}>
+            {leaf.map((row) => (
+              <li className="ledger__row" key={row.id}>
+                <p className="ledger__value">{t(`landing.why.${row.id}.value`, row.params)}</p>
+                <p className="ledger__text">{t(`landing.why.${row.id}.text`, row.params)}</p>
+                {row.id === "season" ? (
+                  <SunYear
+                    monthly={facts.season.monthly}
+                    dull={facts.season.dullMonth}
+                    bright={facts.season.brightMonth}
+                    city={facts.season.city}
+                    monthNames={monthNamesFor(locale)}
+                    format={(v) => new Intl.NumberFormat(localeTag(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v)}
+                    t={t}
+                  />
+                ) : null}
+                {row.id === "night" ? (
+                  <NightBars
+                    night={night}
+                    t={t}
+                    hours={n.hours}
+                    naira={n.naira}
+                    lineName={(line) => (line.id === "generator" ? t("landing.why.night.generatorName") : t("landing.why.night.sampleName", { title: t(`samples.${line.id}.title`) }))}
+                    note={t("landing.why.night.note", n.row)}
+                  />
+                ) : null}
+                <a className="ledger__source" href={row.href} {...(row.href.startsWith("/") ? {} : { rel: "noopener noreferrer", target: "_blank" })}>
+                  {t(`landing.why.${row.id}.source`, row.params)}
+                </a>
+              </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }
@@ -153,54 +161,55 @@ export function DataWeUse({ t, facts, strip, locale }: { t: T; facts: LandingFac
   const params = factParams(facts, locale).data;
   const one = new Intl.NumberFormat(localeTag(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return (
-    <section className="chapter chapter--split" id="data" aria-labelledby="data-title">
+    <section className="chapter chapter--fold" id="data" aria-labelledby="data-title">
       <SunPath id="data" />
-      <div>
-        <h2 className="chapter__title" id="data-title">{t("landing.data.title")}</h2>
+      <Fold titleId="data-title" title={t("landing.data.title")}>
         <p className="chapter__lead">{t("landing.data.lead")}</p>
-      </div>
-      <div className="data__body">
-        <SunStrip strip={strip} t={t} format={(v) => one.format(v)} />
-        <ul className="plain-list">
-          {landingConfig.data.map((id) => (
-            <li key={id}>{t(`landing.data.${id}`, params)}</li>
-          ))}
-        </ul>
-      </div>
+        <div className="data__body">
+          <SunStrip strip={strip} t={t} format={(v) => one.format(v)} />
+          <ul className="plain-list">
+            {landingConfig.data.map((id) => (
+              <li key={id}>{t(`landing.data.${id}`, params)}</li>
+            ))}
+          </ul>
+        </div>
+      </Fold>
     </section>
   );
 }
 
 export function Questions({ t }: { t: T }) {
   return (
-    <section className="chapter chapter--split" id="faq" aria-labelledby="faq-title">
+    <section className="chapter chapter--fold" id="faq" aria-labelledby="faq-title">
       <SunPath id="faq" />
-      <h2 className="chapter__title" id="faq-title">{t("landing.faq.title")}</h2>
-      <div className="faq">
-        {landingConfig.faq.map((id) => (
-          <details className="faq__item" key={id}>
-            <summary className="faq__q">
-              <span>{t(`landing.faq.${id}.q`)}</span>
-              <Icon name="plus" className="faq__icon" />
-            </summary>
-            <p className="faq__a">{t(`landing.faq.${id}.a`)}</p>
-          </details>
-        ))}
-      </div>
+      <Fold titleId="faq-title" title={t("landing.faq.title")}>
+        <div className="faq">
+          {landingConfig.faq.map((id) => (
+            <details className="faq__item" key={id}>
+              <summary className="faq__q">
+                <span>{t(`landing.faq.${id}.q`)}</span>
+                <Icon name="plus" className="faq__icon" />
+              </summary>
+              <p className="faq__a">{t(`landing.faq.${id}.a`)}</p>
+            </details>
+          ))}
+        </div>
+      </Fold>
     </section>
   );
 }
 
 export function HonestLimits({ t }: { t: T }) {
   return (
-    <section className="chapter chapter--split" id="limits" aria-labelledby="limits-title">
+    <section className="chapter chapter--fold" id="limits" aria-labelledby="limits-title">
       <SunPath id="limits" />
-      <h2 className="chapter__title" id="limits-title">{t("landing.limits.title")}</h2>
-      <ul className="plain-list">
-        {landingConfig.limits.map((id) => (
-          <li key={id}>{t(`landing.limits.${id}`)}</li>
-        ))}
-      </ul>
+      <Fold titleId="limits-title" title={t("landing.limits.title")}>
+        <ul className="plain-list">
+          {landingConfig.limits.map((id) => (
+            <li key={id}>{t(`landing.limits.${id}`)}</li>
+          ))}
+        </ul>
+      </Fold>
     </section>
   );
 }

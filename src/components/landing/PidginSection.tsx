@@ -25,39 +25,44 @@ export function PidginSection({ t, verdict, listen, others }: Props) {
         {t("landing.pidgin.title")}
       </h2>
       <p className="chapter__lead">{t("landing.pidgin.text")}</p>
-      <div className="pidgin__body">
-        <div className={`pidgin__band pidgin__band--${verdict.tone}`} lang={verdict.lang}>
-          <p className="pidgin__lead">{verdict.lead}</p>
-          <p className="pidgin__verdict">
-            <Icon name={verdict.tone} className="pidgin__icon" />
-            {verdict.verdict}
-          </p>
-          {verdict.why ? (
-            <p className="pidgin__why">
-              <strong>{verdict.why.card}:</strong> {verdict.why.text}
-            </p>
-          ) : null}
-        </div>
-        {listen ? <ListenClip {...listen} /> : null}
-      </div>
-      <p className="pidgin__note">{t("landing.pidgin.note")}</p>
-      {others.length ? (
-        <div className="voices">
-          <h3 className="voices__title">{t("landing.pidgin.others")}</h3>
-          <ul className="voices__list">
-            {others.map((v) => (
-              <li key={v.lang} className={`voice voice--${v.tone}`}>
-                <p className="voice__verdict" lang={v.lang}>
-                  <Icon name={v.tone} className="voice__icon" />
-                  {v.verdict}
+      {/* On a phone the Pidgin answer and the other languages are two leaves on one rail (ADR 0061). */}
+      <div className="pidgin__leaves rail" tabIndex={0} role="group" aria-labelledby="pidgin-title">
+        <div className="pidgin__leaf">
+          <div className="pidgin__body">
+            <div className={`pidgin__band pidgin__band--${verdict.tone}`} lang={verdict.lang}>
+              <p className="pidgin__lead">{verdict.lead}</p>
+              <p className="pidgin__verdict">
+                <Icon name={verdict.tone} className="pidgin__icon" />
+                {verdict.verdict}
+              </p>
+              {verdict.why ? (
+                <p className="pidgin__why">
+                  <strong>{verdict.why.card}:</strong> {verdict.why.text}
                 </p>
-                <ListenClip {...v.listen} />
-              </li>
-            ))}
-          </ul>
-          <p className="voices__note">{t("landing.pidgin.othersNote")}</p>
+              ) : null}
+            </div>
+            {listen ? <ListenClip {...listen} fold={t("listen.words")} /> : null}
+          </div>
+          <p className="pidgin__note">{t("landing.pidgin.note")}</p>
         </div>
-      ) : null}
+        {others.length ? (
+          <div className="voices">
+            <h3 className="voices__title">{t("landing.pidgin.others")}</h3>
+            <ul className="voices__list">
+              {others.map((v) => (
+                <li key={v.lang} className={`voice voice--${v.tone}`}>
+                  <p className="voice__verdict" lang={v.lang}>
+                    <Icon name={v.tone} className="voice__icon" />
+                    {v.verdict}
+                  </p>
+                  <ListenClip {...v.listen} fold={t("listen.words")} />
+                </li>
+              ))}
+            </ul>
+            <p className="voices__note">{t("landing.pidgin.othersNote")}</p>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }

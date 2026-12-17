@@ -710,6 +710,7 @@
   },
   "listen": {
     "title": "Hear this result",
+    "words": "Read the words",
     "play": "Listen",
     "pause": "Pause",
     "seconds": "{seconds} seconds",

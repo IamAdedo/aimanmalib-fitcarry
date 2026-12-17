@@ -1,13 +1,13 @@
 "use client";
 
 // "Listen": a made-up sample's result read aloud (config/audio.json, public/audio), with the words written out below so
-// nobody has to play it to know what it says. Nothing loads until the button is pressed: WebKit fetches a source even with
+// nobody has to play it to know what it says (on the landing page behind a "Read the words" disclosure, ADR 0061). Nothing loads until the button is pressed: WebKit fetches a source even with
 // preload="none" (measured in e2e/listen.spec.ts), so the element gets its src in the press itself.
 import { useRef, useState } from "react";
 import type { ListenProps } from "@/audio/script";
 import { Icon } from "@/components/Icon";
 
-export function ListenClip({ file, text, lang, labels }: ListenProps) {
+export function ListenClip({ file, text, lang, labels, fold }: ListenProps & { fold?: string }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [done, setDone] = useState(0);
@@ -36,9 +36,21 @@ export function ListenClip({ file, text, lang, labels }: ListenProps) {
       <div className="listen__track" aria-hidden="true">
         <span style={{ transform: `scaleX(${done})` }} />
       </div>
-      <p className="listen__text" lang={lang}>
-        {text}
-      </p>
+      {fold ? (
+        <details className="listen__words">
+          <summary className="listen__fold">
+            <Icon name="plus" className="listen__fold-icon" />
+            {fold}
+          </summary>
+          <p className="listen__text" lang={lang}>
+            {text}
+          </p>
+        </details>
+      ) : (
+        <p className="listen__text" lang={lang}>
+          {text}
+        </p>
+      )}
       <audio
         ref={audio}
         preload="none"

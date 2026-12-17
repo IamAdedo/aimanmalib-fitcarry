@@ -56,6 +56,14 @@
     "samples": ["a", "b"],
     "more": "/how-it-works#checks"
   },
+  "phoneHeight": {
+    "_doc": "The longest the English home page may be on an iPhone 13 (WebKit), in CSS pixels, with every fold shut (ADR 0061). e2e/fold.spec.ts measures document.documentElement.scrollHeight against it.",
+    "max": 11000
+  },
+  "whyLeaves": {
+    "_doc": "Why it matters, in leaves: each inner list is one leaf of figures under landing.why.*, in reading order. On a wide screen the leaves stack into one ledger; on a phone they sit side by side and slide sideways (ADR 0061), so a leaf of short figures stands as tall as the night drawing.",
+    "leaves": [["access", "study", "petrol", "generator"], ["night"], ["season"]]
+  },
   "sunpath": {
     "_doc": "The sun's path over the sheet (ADR 0055): each part of the page named here opens on a perforated tear line with the day's arc above it, and the sun stands on that arc a little further along in each part, rising over the first and setting over the last. key = the id of the part. A part left out opens on a plain rule instead; reorder the list to move the sun.",
     "chapters": ["quotes", "why", "how", "samples", "pidgin", "what", "data", "faq", "limits"]
