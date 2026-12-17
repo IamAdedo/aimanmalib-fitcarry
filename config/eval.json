@@ -45,5 +45,22 @@
     },
     "reportDir": "docs/eval",
     "reportPrefix": "languages"
+  },
+  "nigerianVoice": {
+    "_doc": "Listen clips in Hausa, Yoruba and Igbo (ADR 0051): eval/voice/prepare.ts writes a job folder (the words from the engine and messages/<locale>.json, these settings, the scripts); the job runs off this machine and reads each candidate back with two speech recognisers. A language passes when one clip's back-transcription is within maxCer of the words read and the verdict phrase is heard within maxVerdictError. attempts = one clip per listed voice. Report: docs/eval/<reportPrefix>-<date>.md.",
+    "reportDir": "docs/eval",
+    "reportPrefix": "voice-nigerian",
+    "sample": "a",
+    "maxCer": 0.35,
+    "maxVerdictError": 0.2,
+    "model": "saheedniyi/YarnGPT2",
+    "generate": { "temperature": 0.1, "repetitionPenalty": 1.1, "maxLength": 4000 },
+    "whisperModel": "large-v3",
+    "omniModel": "omniASR_CTC_1B",
+    "locales": {
+      "ha": { "language": "hausa", "voices": ["hausa_female2", "hausa_male2"], "whisper": "ha", "omni": "hau_Latn" },
+      "yo": { "language": "yoruba", "voices": ["yoruba_female2", "yoruba_male2"], "whisper": "yo", "omni": "yor_Latn" },
+      "ig": { "language": "igbo", "voices": ["igbo_female2", "igbo_male2"], "whisper": null, "omni": "ibo_Latn" }
+    }
   }
 }

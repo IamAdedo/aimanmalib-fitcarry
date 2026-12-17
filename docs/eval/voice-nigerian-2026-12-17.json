@@ -1,0 +1,192 @@
+{
+ "date": "2026-12-17",
+ "texts": {
+  "ha": {
+   "text": "Kada ka biya tukuna. Tambayoyi ga mai saka maka solar: Batiran suna riƙe kusan 2.2 kWh da za ka iya amfani da shi, kuma darenka na buƙatar 5 kWh. Awa nawa za su ɗore bayan duhu?",
+   "spoken": "Kada ka biya tukuna. Tambayoyi ga mai saka maka solar: Batiran suna riƙe kusan 2.2 kilowatt hours da za ka iya amfani da shi, kuma darenka na buƙatar 5 kilowatt hours. Awa nawa za su ɗore bayan duhu?",
+   "verdict": "Kada ka biya tukuna"
+  },
+  "yo": {
+   "text": "Má ṣe sanwó síbẹ̀. Ìbéèrè fún ẹni tí yóò ṣe iṣẹ́ sólà rẹ: Àwọn bátírì náà ní nǹkan bí 2.2 kWh tí o lè lò, alẹ́ rẹ sì nílò 5 kWh. Wákàtí mélòó ni wọ́n máa pẹ́ lẹ́yìn tí ilẹ̀ bá ṣú?",
+   "spoken": "Má ṣe sanwó síbẹ̀. Ìbéèrè fún ẹni tí yóò ṣe iṣẹ́ sólà rẹ: Àwọn bátírì náà ní nǹkan bí 2.2 kilowatt hours tí o lè lò, alẹ́ rẹ sì nílò 5 kilowatt hours. Wákàtí mélòó ni wọ́n máa pẹ́ lẹ́yìn tí ilẹ̀ bá ṣú?",
+   "verdict": "Má ṣe sanwó síbẹ̀"
+  },
+  "ig": {
+   "text": "Akwụla ụgwọ ugbu a. Ajụjụ ị ga-ajụ onye na-etinye gị solar: Batrị ndị ahụ na-ejide ihe dị ka 2.2 kWh ị nwere ike iji, abalị gị chọkwara 5 kWh. Awa ole ka ha ga-adịgide mgbe chi jiri?",
+   "spoken": "Akwụla ụgwọ ugbu a. Ajụjụ ị ga-ajụ onye na-etinye gị solar: Batrị ndị ahụ na-ejide ihe dị ka 2.2 kilowatt hours ị nwere ike iji, abalị gị chọkwara 5 kilowatt hours. Awa ole ka ha ga-adịgide mgbe chi jiri?",
+   "verdict": "Akwụla ụgwọ ugbu a"
+  }
+ },
+ "rows": [
+  {
+   "asr": "whisper",
+   "clip": "ha-1-hausa_female2",
+   "locale": "ha",
+   "cer": 0.237,
+   "verdict_err": 0.316,
+   "verdict_err_nospace": 0.25,
+   "pass": false,
+   "heard": "Tukuladakadia tukulatambo yu i domesaka mokasula obatirin sunarike kosan 2.2 kilowatt hours, e zaka i amfani di shi kumadaran kana bukater 5 kilowatt hours awa na zasuguri bayandu."
+  },
+  {
+   "asr": "whisper",
+   "clip": "ha-2-hausa_male2",
+   "locale": "ha",
+   "cer": 0.203,
+   "verdict_err": 0.263,
+   "verdict_err_nospace": 0.062,
+   "pass": false,
+   "heard": "Hadaka biyatu ku natomba yoyi gama isaka mwaka sula batira suna ariki ukosantu pon 2 kilowatt hours. Dazaka iya amfani deshi kuma deranka nabu katar 5 kilowatt hours awa no zasubore bayendu."
+  },
+  {
+   "asr": "whisper",
+   "clip": "yo-1-yoruba_female2",
+   "locale": "yo",
+   "cer": 0.708,
+   "verdict_err": 0.438,
+   "verdict_err_nospace": 0.308,
+   "pass": false,
+   "heard": "Așe, s-o osi bebeni, fănițile, și iși așa la rea. O bati mi-o muncă, anpi ciupăi, ciupi roați. Tăi!"
+  },
+  {
+   "asr": "whisper",
+   "clip": "yo-2-yoruba_male2",
+   "locale": "yo",
+   "cer": 0.302,
+   "verdict_err": 0.375,
+   "verdict_err_nospace": 0.462,
+   "pass": false,
+   "heard": "Fwen shi so wo sibe iberi, fwen iti yo shi ishe sholare a, wabati li no, nin kombi 2.2 kilowatt hours, ti yu li lua lere, si nyi lua 5 kilowatt hours, waka timelon woma apele iti ile bashi."
+  },
+  {
+   "asr": "omni",
+   "clip": "ha-1-hausa_female2",
+   "locale": "ha",
+   "cer": 0.14,
+   "verdict_err": 0.211,
+   "verdict_err_nospace": 0.188,
+   "pass": false,
+   "heard": "adaka biya tukulla tambayoyi gamai saka maka sola baturan suna rike kusan tw kilowart hours da zaka iya amfani da shi kuma daranka na bukatar ie kilowart hours awnawa za su ɗori bayan du"
+  },
+  {
+   "asr": "omni",
+   "clip": "ha-2-hausa_male2",
+   "locale": "ha",
+   "cer": 0.174,
+   "verdict_err": 0.105,
+   "verdict_err_nospace": 0.062,
+   "pass": true,
+   "heard": "hadaka biya tukuna tambayoyi gamai saka maka so labarutara suna rike kusan twpntw kiloworkhours da zaka iya amfani da shi kuma daranka na buka tarfi kilowork hours awano wa za su dora bayan duwo"
+  },
+  {
+   "asr": "omni",
+   "clip": "ig-1-igbo_female2",
+   "locale": "ig",
+   "cer": 0.396,
+   "verdict_err": 0.333,
+   "verdict_err_nospace": 0.333,
+   "pass": false,
+   "heard": "okwuro ugbo gbuajiti ga doyenetie disola batry ndi amun ejidehe di ka tn kiro ata wasikiji abalede chokpaara fie kiro wata wasa wole kaha ga digige mbe chijiji"
+  },
+  {
+   "asr": "omni",
+   "clip": "ig-2-igbo_male2",
+   "locale": "ig",
+   "cer": 0.311,
+   "verdict_err": 0.333,
+   "verdict_err_nospace": 0.333,
+   "pass": false,
+   "heard": "akpụlo gwuugbo ajutu ga aju onyeneti eji solabater ndi ahu ma ejidi ihe di ka tp kilowat awas ewere ke iji abalidi chopara ie kilowat awas awuole ka ha gadidi de n gbe chiji"
+  },
+  {
+   "asr": "omni",
+   "clip": "yo-1-yoruba_female2",
+   "locale": "yo",
+   "cer": 0.748,
+   "verdict_err": 0.438,
+   "verdict_err_nospace": 0.308,
+   "pass": false,
+   "heard": "ashe sa wọsi gbeberi feni tileseshẹshalare awọ batinni katutukeatt"
+  },
+  {
+   "asr": "omni",
+   "clip": "yo-2-yoruba_male2",
+   "locale": "yo",
+   "cer": 0.282,
+   "verdict_err": 0.25,
+   "verdict_err_nospace": 0.308,
+   "pass": false,
+   "heard": "wo ṣe sọwó síbẹ̀ ìgbéèrè fún ẹni tí yó ṣe iṣẹ ṣọlá rẹ̀ àwọn báterì náà ní nǹkan bí kl  tí ú lè lu alẹ̀ rẹ̀ sí yín lu kl wákàtí mélò ni wọn máa pé lẹ́yìn tí ilẹbá ṣ"
+  }
+ ],
+ "passed": [
+  "ha"
+ ],
+ "chosen": {
+  "ha": "ha-2-hausa_male2"
+ },
+ "clips": [
+  {
+   "locale": "ha",
+   "attempt": 1,
+   "voice": "hausa_female2",
+   "file": "ha-1-hausa_female2",
+   "gen_s": 35.5,
+   "audio_s": 12.21,
+   "bytes": 98264
+  },
+  {
+   "locale": "ha",
+   "attempt": 2,
+   "voice": "hausa_male2",
+   "file": "ha-2-hausa_male2",
+   "gen_s": 31.9,
+   "audio_s": 11.71,
+   "bytes": 94293
+  },
+  {
+   "locale": "yo",
+   "attempt": 1,
+   "voice": "yoruba_female2",
+   "file": "yo-1-yoruba_female2",
+   "gen_s": 24.0,
+   "audio_s": 7.39,
+   "bytes": 59603
+  },
+  {
+   "locale": "yo",
+   "attempt": 2,
+   "voice": "yoruba_male2",
+   "file": "yo-2-yoruba_male2",
+   "gen_s": 39.0,
+   "audio_s": 11.85,
+   "bytes": 95338
+  },
+  {
+   "locale": "ig",
+   "attempt": 1,
+   "voice": "igbo_female2",
+   "file": "ig-1-igbo_female2",
+   "gen_s": 36.2,
+   "audio_s": 11.41,
+   "bytes": 91786
+  },
+  {
+   "locale": "ig",
+   "attempt": 2,
+   "voice": "igbo_male2",
+   "file": "ig-2-igbo_male2",
+   "gen_s": 35.6,
+   "audio_s": 11.61,
+   "bytes": 93457
+  }
+ ],
+ "versions": [
+  "yarngpt 8bb0eb27d307f4b5903149e24ecc1bd3caa4af2d",
+  "wavtokenizer 7450020c154f6aba033cb8651466cb79cb1b1cdd10ea64eaba68e7871cabcc5a",
+  "fairseq2 0.6",
+  "omnilingual-asr 0.1.0",
+  "torch 2.8.0",
+  "torchaudio 2.8.0"
+ ]
+}
