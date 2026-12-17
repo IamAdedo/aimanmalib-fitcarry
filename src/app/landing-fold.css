@@ -149,13 +149,10 @@
     margin-top: 0;
   }
 
-  /* The index tabs stand half out of each picture; the piece keeps room for them inside the rail. */
+  /* The pieces stay nearly the page's width so their 14 px text still reads at 12 px or more (e2e/home.spec.ts); the index
+     tabs standing half out of each picture use the gap before the next piece. */
   .gets.rail {
-    grid-auto-columns: 88%;
-  }
-
-  .gets.rail > * {
-    padding-right: 16px;
+    grid-auto-columns: calc(100% - var(--space) * 2);
   }
 }
 
