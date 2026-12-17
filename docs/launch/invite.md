@@ -14,13 +14,17 @@ In Nigeria? Reply if it gets something wrong. Speak Pidgin? Tell me where my Pid
 
 ## Zura Discord message
 
-One message in the Zura Hack Discord, in the channel the organisers set aside for sharing projects, from the account that
-is already joined. If there is no such channel, nothing is posted. No link to the repo before it is public.
+One message in #project-showcase, the Zura Hack Discord channel the organisers set aside for projects, in their format:
+"Post one message per project: Project name: / What it does: (one or two lines) / Link: (demo, repo or screenshot)". It is
+posted from the account that is already joined; if there is no such channel, nothing is posted. No link to the repo before
+it is public.
 
 ```text
-Hi all, I built FitCarry for Zura Hack. It checks a home solar quote against your house and your city's sunshine before you pay. Free, no account: fitcarry.sasateguh.com
+Project name: FitCarry
+What it does: Snap a home solar quote, say what your house runs and pick your state, and FitCarry runs 11 checks to tell you if it will carry your home before you pay. Free, no account.
+Link: https://fitcarry.sasateguh.com
 
-If you live in Nigeria and have a real quote, I'd like to know if the answer matches what you were told. If you speak Pidgin, Hausa, Yoruba or Igbo, those pages are in beta and need a native reader: tell me what reads wrong.
+Speak Pidgin, Hausa, Yoruba or Igbo? Those pages are in beta: tell me what reads wrong.
 ```
 
 ## Zura WhatsApp community message

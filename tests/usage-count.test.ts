@@ -143,13 +143,26 @@ describe("the reply asking people to try it", () => {
 
 describe("the Zura Discord message", () => {
   const text = readFileSync(join(__dirname, "../docs/launch/invite.md"), "utf8").split("## Zura Discord message")[1]!.match(/```text\n([\s\S]*?)\n```/)![1]!;
+  const lines = text.split("\n");
 
-  it("points at the live site, not the private repo, and asks for real quotes and native readers", () => {
-    expect(text).toContain("fitcarry.sasateguh.com");
-    expect(text).not.toMatch(/github\.com/i);
-    expect(text).toContain("Zura Hack");
-    expect(text).toMatch(/real quote/);
-    for (const lang of ["Pidgin", "Hausa", "Yoruba", "Igbo"]) expect(text).toContain(lang);
+  it("follows the organisers' #project-showcase format: Project name, What it does, Link", () => {
+    expect(lines[0]).toBe("Project name: FitCarry");
+    expect(lines[1]).toMatch(/^What it does: .{20,}/);
+    expect(lines[2]).toBe("Link: https://fitcarry.sasateguh.com");
+    expect(lines[3]).toBe("");
+  });
+
+  it("asks speakers of all four beta languages in at most two short lines after the link", () => {
+    const extra = lines.slice(4).filter((l) => l.trim());
+    expect(extra.length).toBeGreaterThan(0);
+    expect(extra.length).toBeLessThanOrEqual(2);
+    for (const lang of ["Pidgin", "Hausa", "Yoruba", "Igbo"]) expect(extra.join(" ")).toContain(lang);
+  });
+
+  it("is short and points at the live site only: no repo link, hashtag or mention", () => {
+    expect(text.length).toBeLessThanOrEqual(600);
+    expect(text).not.toMatch(/github|gitlab|discord\.gg|#|@/i);
+    expect(text.match(/\b(?:[a-z0-9-]+\.)+(?:com|org|net|io|app|dev|my|ng)\b/gi)).toEqual(["fitcarry.sasateguh.com"]);
   });
 });
 
