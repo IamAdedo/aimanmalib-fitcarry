@@ -136,3 +136,79 @@
     align-items: start;
   }
 }
+
+/* The same answer in each other beta language with a clip (ADR 0051): a ruled slip per language, its verdict stamped in
+   the verdict tone, its recording under it. One flat level: a full border, no shadow, no card inside. */
+.voices {
+  margin: calc(var(--space) * 6) 0 0;
+}
+
+.voices__title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.375rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.voices__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: calc(var(--space) * 3);
+  margin: calc(var(--space) * 2.5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.voice {
+  --tone: var(--color-night);
+  min-width: 0;
+  padding: calc(var(--space) * 2.5) calc(var(--space) * 2.5) calc(var(--space) * 3);
+  border: 1.5px solid var(--paper-line);
+  border-radius: 16px;
+}
+
+.voice--pass {
+  --tone: var(--color-pass);
+}
+
+.voice--warn {
+  --tone: var(--color-warn);
+}
+
+.voice--fail {
+  --tone: var(--color-fail);
+}
+
+.voice__verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space);
+  margin: 0;
+  padding: calc(var(--space) * 0.75) calc(var(--space) * 1.75);
+  border-radius: 999px;
+  background: var(--tone);
+  color: var(--color-paper);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.voice__icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  stroke-width: 2.25;
+}
+
+.voice .listen {
+  margin: calc(var(--space) * 2.5) 0 0;
+}
+
+.voices__note {
+  margin: calc(var(--space) * 2) 0 0;
+  max-width: var(--read);
+  color: var(--paper-ink-soft);
+  font-size: 1rem;
+}

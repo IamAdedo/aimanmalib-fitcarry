@@ -567,7 +567,9 @@
       "title": "E fit carry?",
       "text": "That is Nigerian Pidgin for “can it carry the load?”, the question every check answers. Here is the answer for made-up sample A in Pidgin, worked out by the same rules, and a recording of it read aloud.",
       "listen": "Hear it in Pidgin",
-      "note": "Pidgin is in beta: a native speaker has not read it yet."
+      "note": "Pidgin is in beta: a native speaker has not read it yet.",
+      "others": "The same answer, read in other languages",
+      "othersNote": "A speech recogniser heard the answer in each clip before it went up."
     },
     "data": {
       "title": "Data we use",
@@ -686,7 +688,8 @@
     "seconds": "{seconds} seconds",
     "otherLanguage": "Read in English.",
     "script": "{lead} The answer: {verdict}. What fails: {fails}. First question for your installer: {question}",
-    "noFails": "nothing"
+    "noFails": "nothing",
+    "beta": "Beta: no native speaker has checked it yet."
   },
   "method": {
     "metaTitle": "How FitCarry works out an answer",

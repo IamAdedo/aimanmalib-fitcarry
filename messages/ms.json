@@ -567,7 +567,9 @@
       "title": "E fit carry?",
       "text": "Itu bahasa Pidgin Nigeria untuk «boleh tampung bebannya?», soalan yang dijawab setiap semakan. Ini jawapan untuk sampel rekaan A dalam Pidgin, dikira dengan peraturan yang sama, serta rakaman yang membacanya.",
       "listen": "Dengar dalam Pidgin",
-      "note": "Pidgin masih beta: belum dibaca oleh penutur asli."
+      "note": "Pidgin masih beta: belum dibaca oleh penutur asli.",
+      "others": "Jawapan yang sama, dibaca dalam bahasa lain",
+      "othersNote": "Pengecam pertuturan mendengar jawapan dalam setiap klip sebelum ia dipasang."
     },
     "data": {
       "title": "Data yang kami guna",
@@ -686,7 +688,8 @@
     "seconds": "{seconds} saat",
     "otherLanguage": "Dibaca dalam bahasa Inggeris.",
     "script": "{lead} Jawapannya: {verdict}. Yang gagal: {fails}. Soalan pertama untuk pemasang anda: {question}",
-    "noFails": "tiada"
+    "noFails": "tiada",
+    "beta": "Beta: belum disemak oleh penutur asli."
   },
   "method": {
     "metaTitle": "Cara FitCarry mengira jawapan",

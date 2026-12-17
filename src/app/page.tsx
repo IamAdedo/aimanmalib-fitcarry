@@ -11,7 +11,7 @@ import { formatMessage } from "@/i18n/format";
 import { getLocale } from "@/i18n/locale";
 import { landingFacts } from "@/landing/facts";
 import { landingConfig, shotProps } from "@/landing/view";
-import { pidginListen, pidginVerdict } from "@/landing/pidgin";
+import { otherVoices, pidginListen, pidginVerdict } from "@/landing/pidgin";
 import { PidginSection } from "@/components/landing/PidginSection";
 import { RealQuotes } from "@/components/landing/RealQuotes";
 import { loadRealQuotes } from "@/check/real-quotes";
@@ -84,7 +84,7 @@ export default async function HomePage() {
             <SampleChoices samples={catalog.samples} locale={locale} t={t} />
             {listen ? <ListenClip {...listen} /> : null}
           </div>
-          <PidginSection t={t} verdict={pidginVerdict(catalog)} listen={pidginClip} />
+          <PidginSection t={t} verdict={pidginVerdict(catalog)} listen={pidginClip} others={otherVoices(t, catalog)} />
           <WhatYouGet t={t} locale={locale} />
           <DataWeUse t={t} facts={facts} locale={locale} />
           <Questions t={t} />

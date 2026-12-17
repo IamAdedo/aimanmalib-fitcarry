@@ -9,35 +9,14 @@ import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import evalConfig from "../../config/eval.json";
-import { spokenText } from "@/audio/script";
-import type { Catalog } from "@/check/catalog";
-import { toEngineInput } from "@/check/draft";
+import { shortText } from "@/audio/script";
 import { loadCatalog } from "@/check/load-catalog";
-import { questionTexts } from "@/check/present";
-import { sampleDraft } from "@/check/samples";
 import type { Locale } from "@/config/site";
-import { runCheck } from "@/engine";
-import { formatMessage } from "@/i18n/format";
 
 export const voiceConfig = evalConfig.nigerianVoice;
 
-export interface VoiceText {
-  text: string;
-  spoken: string;
-  verdict: string;
-}
-
-/** What a clip says in one language: the sample's verdict, then the first question for the installer. */
-export function voiceText(catalog: Catalog, locale: Locale, sampleId: string): VoiceText | null {
-  const sample = catalog.samples.find((s) => s.id === sampleId);
-  if (!sample) return null;
-  const result = runCheck(toEngineInput(sampleDraft(sample), catalog));
-  const t = (key: string) => formatMessage(locale, key);
-  const verdict = t(`verdict.${result.verdict}`);
-  const question = questionTexts(locale, result)[0] ?? t("questionsBlock.none");
-  const text = `${verdict}. ${t("questionsBlock.title")}: ${question}`;
-  return { text, spoken: spokenText(text), verdict };
-}
+/** What a clip says in one language: the short script (src/audio/script.ts), the same words the shipped clip keeps. */
+export const voiceText = shortText;
 
 function main(job: string) {
   const here = dirname(fileURLToPath(import.meta.url));

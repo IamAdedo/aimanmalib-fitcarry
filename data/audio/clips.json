@@ -23,6 +23,17 @@
       "seconds": 22.3,
       "bytes": 178511,
       "sha256": "4dc3e13a0e376e358eba06a123c213e84dc549a54054266e3295b4dbf043c44e"
+    },
+    {
+      "id": "sample-a-ha",
+      "sample": "a",
+      "locale": "ha",
+      "file": "/audio/sample-a-ha.mp3",
+      "text": "Kada ka biya tukuna. Tambayoyi ga mai saka maka solar: Batiran suna riƙe kusan 2.2 kWh da za ka iya amfani da shi, kuma darenka na buƙatar 5 kWh. Awa nawa za su ɗore bayan duhu?",
+      "spoken": "Kada ka biya tukuna. Tambayoyi ga mai saka maka solar: Batiran suna riƙe kusan 2.2 kilowatt hours da za ka iya amfani da shi, kuma darenka na buƙatar 5 kilowatt hours. Awa nawa za su ɗore bayan duhu?",
+      "seconds": 11.8,
+      "bytes": 94293,
+      "sha256": "a5a153178e65fd61eef569a8cb4b4461e068fa983e275440ff290bbd3eaf4dbf"
     }
   ]
 }

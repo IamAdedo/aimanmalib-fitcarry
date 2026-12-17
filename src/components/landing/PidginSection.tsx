@@ -1,13 +1,21 @@
 // "E fit carry?": the product's name is a Pidgin question, so the landing page answers it in Pidgin, in every language:
-// a made-up sample's verdict band worked out by the engine (src/landing/pidgin.ts) and its recording, read aloud.
+// a made-up sample's verdict band worked out by the engine (src/landing/pidgin.ts) and its recording, read aloud, then
+// the same answer in each other beta language that passed the voice check (ADR 0051).
 import { Icon } from "@/components/Icon";
 import { ListenClip } from "@/components/ListenClip";
 import type { ListenProps } from "@/audio/script";
-import type { PidginVerdict } from "@/landing/pidgin";
+import type { OtherVoice, PidginVerdict } from "@/landing/pidgin";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
-export function PidginSection({ t, verdict, listen }: { t: T; verdict: PidginVerdict | null; listen: ListenProps | null }) {
+interface Props {
+  t: T;
+  verdict: PidginVerdict | null;
+  listen: ListenProps | null;
+  others: OtherVoice[];
+}
+
+export function PidginSection({ t, verdict, listen, others }: Props) {
   if (!verdict) return null;
   return (
     <section className="chapter pidgin" id="pidgin" aria-labelledby="pidgin-title">
@@ -31,6 +39,23 @@ export function PidginSection({ t, verdict, listen }: { t: T; verdict: PidginVer
         {listen ? <ListenClip {...listen} /> : null}
       </div>
       <p className="pidgin__note">{t("landing.pidgin.note")}</p>
+      {others.length ? (
+        <div className="voices">
+          <h3 className="voices__title">{t("landing.pidgin.others")}</h3>
+          <ul className="voices__list">
+            {others.map((v) => (
+              <li key={v.lang} className={`voice voice--${v.tone}`}>
+                <p className="voice__verdict" lang={v.lang}>
+                  <Icon name={v.tone} className="voice__icon" />
+                  {v.verdict}
+                </p>
+                <ListenClip {...v.listen} />
+              </li>
+            ))}
+          </ul>
+          <p className="voices__note">{t("landing.pidgin.othersNote")}</p>
+        </div>
+      ) : null}
     </section>
   );
 }

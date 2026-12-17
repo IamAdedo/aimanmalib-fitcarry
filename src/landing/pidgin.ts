@@ -8,7 +8,7 @@ import { toEngineInput } from "@/check/draft";
 import { cardViews, leadCard, toneOf, verdictTone } from "@/check/present";
 import { cityOf, resultLead } from "@/check/result-context";
 import { sampleDraft } from "@/check/samples";
-import { clipFor, type ListenProps } from "@/audio/script";
+import { betaClips, clipFor, shortText, type ListenProps } from "@/audio/script";
 import { runCheck } from "@/engine";
 import { formatMessage } from "@/i18n/format";
 
@@ -65,4 +65,42 @@ export function pidginListen(t: T): ListenProps | null {
       other: "",
     },
   };
+}
+
+export interface OtherVoice {
+  lang: string;
+  tone: "pass" | "warn" | "fail";
+  verdict: string;
+  listen: ListenProps;
+}
+
+/** One card for every other beta language with its own clip of the same sample (ADR 0051): the verdict in that language
+ *  and its recording, labelled beta in the visitor's language. Empty when there are none. */
+export function otherVoices(t: T, catalog: Catalog): OtherVoice[] {
+  const sample = catalog.samples.find((s) => s.id === pidginConfig.sample);
+  if (!sample) return [];
+  const tone = verdictTone[runCheck(toEngineInput(sampleDraft(sample), catalog)).verdict];
+  return betaClips(pidginConfig.sample, [pidginLocale()]).flatMap((clip) => {
+    const said = shortText(catalog, clip.locale as Locale, clip.sample);
+    if (!said) return [];
+    return [
+      {
+        lang: clip.locale,
+        tone,
+        verdict: said.verdict,
+        listen: {
+          file: clip.file,
+          text: clip.text,
+          lang: clip.locale,
+          labels: {
+            title: t(`footer.${clip.locale}`),
+            play: t("listen.play"),
+            pause: t("listen.pause"),
+            length: t("listen.seconds", { seconds: Math.round(clip.seconds) }),
+            other: t("listen.beta"),
+          },
+        },
+      },
+    ];
+  });
 }

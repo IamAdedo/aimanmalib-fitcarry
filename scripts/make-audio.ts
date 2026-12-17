@@ -10,8 +10,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadCatalog } from "@/check/load-catalog";
-import { audioConfig, clipText, spokenText, type MadeClip } from "@/audio/script";
-import type { Locale } from "@/config/site";
+import { audioConfig, configuredText, spokenText, type MadeClip } from "@/audio/script";
 
 const root = join(__dirname, "..");
 const recordPath = join(root, "data", "audio", "clips.json");
@@ -42,13 +41,14 @@ async function main() {
   const made: MadeClip[] = [];
   for (const clip of audioConfig.clips) {
     const kept = record.clips.find((c) => c.id === clip.id);
-    if (only.length && !only.includes(clip.id)) {
+    // A clip with its own engine (YarnGPT2 for Hausa) is made and measured by eval/voice (ADR 0051); its entry is kept.
+    if ((only.length && !only.includes(clip.id)) || ("engine" in clip && clip.engine)) {
       if (kept) made.push(kept);
       continue;
     }
-    const text = clipText(catalog, clip.locale as Locale, clip.sample);
+    const text = configuredText(catalog, clip);
     const spoken = spokenText(text);
-    const mp3 = await speak(spoken, clip.languageCode);
+    const mp3 = await speak(spoken, "languageCode" in clip && clip.languageCode ? clip.languageCode : clip.locale);
     if (mp3.length > audioConfig.maxBytes) throw new Error(`${clip.id}: ${mp3.length} bytes is over ${audioConfig.maxBytes}`);
     const file = `/audio/${clip.id}.mp3`;
     const path = join(root, "public", file);

@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import audio from "@config/audio.json";
 import made from "@data/audio/clips.json";
 import site from "@config/site.json";
-import { clipFor, clipText, listenProps, spokenText } from "@/audio/script";
+import { betaClips, clipFor, clipText, configuredText, isBeta, listenProps, shortText, spokenText } from "@/audio/script";
 import { loadCatalog } from "@/check/load-catalog";
 import { toEngineInput } from "@/check/draft";
 import { cardViews, questionTexts } from "@/check/present";
@@ -28,7 +28,7 @@ describe("listen clips", () => {
 
   it.each(audio.clips)("$id says what the result says today", (clip) => {
     const record = clips.find((c) => c.id === clip.id)!;
-    const text = clipText(catalog, clip.locale as Locale, clip.sample);
+    const text = configuredText(catalog, clip);
     expect(text.length).toBeGreaterThan(40);
     expect(record.text).toBe(text);
     expect(record.spoken).toBe(spokenText(text));
@@ -68,10 +68,46 @@ describe("listen clips", () => {
       const own = audio.clips.some((c) => c.locale === locale && c.sample === "a");
       expect(clip!.inOtherLanguage).toBe(!own);
       const props = listenProps((k, p) => formatMessage(locale, k, p), locale, "a")!;
-      expect(props.labels.other).toBe(own ? "" : formatMessage(locale, "listen.otherLanguage"));
+      const note = own ? (isBeta(locale) ? formatMessage(locale, "listen.beta") : "") : formatMessage(locale, "listen.otherLanguage");
+      expect(props.labels.other).toBe(note);
       expect(props.lang).toBe(own ? locale : audio.fallbackLocale);
     }
     expect(clipFor("en", "no-such-sample")).toBeNull();
+  });
+});
+
+// A clip from another engine (ADR 0051) is made off this machine and measured before it ships: it reads the short script,
+// names its voice, and its words are the ones the voice report measured, so a changed message cannot keep an old clip.
+describe("clips made by the voice eval", () => {
+  const report = JSON.parse(readFileSync(join(__dirname, "..", "docs/eval/voice-nigerian-2026-12-17.json"), "utf8")) as {
+    texts: Record<string, { text: string; spoken: string }>;
+    passed: string[];
+  };
+  const others = audio.clips.filter((c) => "engine" in c && c.engine);
+
+  it("are short-script clips with a named voice, in a beta language the report passed", () => {
+    expect(others.length).toBeGreaterThan(0);
+    for (const clip of others) {
+      expect(clip).toMatchObject({ script: "short", engine: "yarngpt2" });
+      expect("voice" in clip && clip.voice).toBeTruthy();
+      expect(isBeta(clip.locale)).toBe(true);
+      expect(report.passed).toContain(clip.locale);
+    }
+  });
+
+  it.each(others)("$id keeps the words the report measured", (clip) => {
+    const record = clips.find((c) => c.id === clip.id)!;
+    const said = shortText(catalog, clip.locale as Locale, clip.sample)!;
+    expect(record.text).toBe(report.texts[clip.locale]!.text);
+    expect(record.text).toBe(said.text);
+    expect(record.spoken).toBe(said.spoken);
+  });
+
+  it("each gets its own card on the landing page, apart from the ones it already plays", () => {
+    const listed = betaClips("a", ["pcm"]).map((c) => c.locale);
+    for (const clip of others) expect(listed).toContain(clip.locale);
+    expect(listed).not.toContain("pcm");
+    expect(listed).not.toContain(audio.fallbackLocale);
   });
 });
 

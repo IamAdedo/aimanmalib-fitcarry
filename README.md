@@ -70,12 +70,12 @@ In all five, the panels make less in a July day than the house uses. The quote r
 - The price check appears only where there are enough dated public prices to compare with. Without them it is hidden, not guessed.
 - Sunshine is a long-term monthly average on a one-degree grid, so a shaded roof or a bad year can do worse.
 - Appliance watts are typical figures from published charts. Your own fridge or pump may draw more.
-- The site is in English and Bahasa Melayu. Pidgin (beta) covers the whole result and the Ask buttons; Ask still answers in English. Hausa, Yoruba and Igbo (beta) cover only the verdict, the questions for the installer and the main buttons; the rest stays in English. No native speaker has read them yet. The Listen clip is in English and Pidgin: the voice model reads Hausa but not Yoruba or Igbo.
+- The site is in English and Bahasa Melayu. Pidgin (beta) covers the whole result and the Ask buttons; Ask still answers in English. Hausa, Yoruba and Igbo (beta) cover only the verdict, the questions for the installer and the main buttons; the rest stays in English. No native speaker has read them yet. The Listen clip is in English, Pidgin and Hausa: the Hausa clip reads only the verdict and the first installer question, and a speech recogniser heard the verdict in it. No native speaker has checked it. The Yoruba and Igbo clips failed that check, so those pages play the English clip.
 
 ## What's next
 
 - Read real quote photos from installers in Lagos and Abuja.
-- Then have native speakers read the Pidgin, Hausa, Yoruba and Igbo text, and give Hausa its own Listen clip.
+- Then have native speakers read the Pidgin, Hausa, Yoruba and Igbo text and Listen clips.
 
 ## Data and sources
 
@@ -109,7 +109,7 @@ Design decisions and how to roll each one back are in [`docs/decisions/`](docs/d
 
 ## Credits
 
-Credits: Next.js, React, NASA POWER API, NBS petrol price data, Anthropic Claude API (the quote reader and Ask FitCarry), Claude Code (coding help).
+Credits: Next.js, React, NASA POWER API, NBS petrol price data, Anthropic Claude API (the quote reader and Ask FitCarry), YarnGPT2 and uroman (the Hausa Listen voice), Claude Code (coding help).
 
 ## License
 

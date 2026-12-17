@@ -42,7 +42,12 @@ export function ListenClip({ file, text, lang, labels }: ListenProps) {
       <audio
         ref={audio}
         preload="none"
-        onPlay={() => setPlaying(true)}
+        onPlay={(e) => {
+          // One clip at a time: starting this one pauses any other Listen clip on the page.
+          const self = e.currentTarget;
+          for (const other of document.querySelectorAll("audio")) if (other !== self && !other.paused) other.pause();
+          setPlaying(true);
+        }}
         onPause={() => setPlaying(false)}
         onEnded={() => {
           setPlaying(false);

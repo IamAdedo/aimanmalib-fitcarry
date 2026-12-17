@@ -1,5 +1,5 @@
 // Both READMEs say what comes next and that this is a solo build. The plans have to stay plans: the languages named are
-// the ones the site still marks as beta, and a Hausa Listen clip is promised only while there is none.
+// the ones the site still marks as beta, and every beta language with a Listen clip is named for a native speaker to check.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -38,7 +38,14 @@ describe.each(readmes)("$file", ({ file, next, credits, solo }) => {
 });
 
 describe("what's next is still ahead", () => {
-  it("promises a Hausa Listen clip only while there is none", () => {
-    expect(read("data/audio/clips.json")).not.toMatch(/-ha\.mp3|"ha"/);
+  it("asks native speakers to check every beta language that has a Listen clip", () => {
+    const clips = JSON.parse(read("config/audio.json")).clips as { locale: string }[];
+    const beta = [...new Set(clips.map((c) => c.locale))].filter((l) => site.partialLocales.includes(l));
+    expect(beta.length).toBeGreaterThan(0);
+    for (const { file, next } of readmes) {
+      const plan = bullets(section(read(file), next))[1] ?? "";
+      expect(plan, file).toMatch(/Listen clips?|klip Listen/);
+      for (const locale of beta) expect(plan, file).toContain(names[locale]);
+    }
   });
 });
