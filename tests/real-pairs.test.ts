@@ -12,6 +12,7 @@ import { applyChange, noChange } from "@/check/change";
 import { draftSchema } from "@/check/draft-schema";
 import { loadCatalog, readRealPairs } from "@/check/load-catalog";
 import { pairQuoteOf } from "@/check/pairs";
+import { CARDS, toneOf, worst, type CardId } from "@/check/present";
 import { asRealPair } from "@/check/real-pairs";
 import { loadRealQuotes } from "@/check/real-quotes";
 
@@ -117,14 +118,44 @@ describe("thrillhouse-5kw: two packages from one installer", () => {
     }
   });
 
-  it("the write-up says what the engine answers for the bigger package, after the five quotes", () => {
+  // What the results page shows: one status per card, the worst of its checks (src/check/present.ts CARDS).
+  const card = (s: typeof small, id: CardId) => worst(CARDS[id].map((c) => s.result.checks[c].status));
+
+  it("the cards for the bigger package: night battery passes, Panels and Safety ask (controller solar input, earthing)", () => {
+    expect(card(big, "nightBattery")).toBe("pass");
+    expect(big.result.checks.panelsWorstMonth.status).toBe("pass");
+    expect(card(big, "panels")).toBe("question");
+    expect(big.result.checks.mppt.status).toBe("question");
+    expect(toneOf(card(big, "safety"))).toBe("warn");
+  });
+
+  it("the write-up says what the bigger package's cards show, after the five quotes", () => {
     const text = read("docs/launch/description.md");
-    const passes = [big.result.checks.nightBattery.status, big.result.checks.panelsWorstMonth.status].every((s) => s === "pass");
-    expect(passes).toBe(true);
-    const line = `For the same house, the installer's bigger package is ${en.verdict[big.result.verdict]}: battery and panels pass.`;
+    // Each clause follows a card: it is only written when the card shows that status.
+    const night = card(big, "nightBattery") === "pass" ? "the battery lasts the night" : null;
+    const panels =
+      card(big, "panels") === "question" && big.result.checks.panelsWorstMonth.status === "pass" && big.result.checks.mppt.status === "question"
+        ? "July panels just cover the day; its page doesn't give the controller's solar input"
+        : null;
+    const earth = (big.result.checks.safety.values.missingKey as string[]).includes("earthing") ? "or earthing" : null;
+    expect([night, panels, earth]).not.toContain(null);
+    const line = `The same installer's bigger package is ${en.verdict[big.result.verdict]}: ${night} and ${panels} ${earth}.`;
     const at = text.indexOf(line);
     expect(at).toBeGreaterThan(text.indexOf("The fifth was"));
     expect(at).toBeLessThan(text.indexOf("\nThe problem\n"));
+    expect(text).not.toMatch(/panels pass/);
+  });
+
+  it("README.md and README.ms.md name both questions the Panels and Safety cards leave open", () => {
+    for (const [path, bits] of [
+      ["README.md", ["charge controller's maximum solar input", "earthing line", "lasts the night"]],
+      ["README.ms.md", ["input solar maksimum pengawal cas", "pembumian", "cukup untuk malam"]],
+    ] as const) {
+      const text = read(path);
+      const para = text.split("\n").find((l) => l.includes("check?compare=thrillhouse-5kw"))!;
+      for (const bit of bits) expect(para, `${path}: ${bit}`).toContain(bit);
+      expect(para).not.toMatch(/panels pass|panel lulus/);
+    }
   });
 
   it("names every package and source in English and Malay", () => {

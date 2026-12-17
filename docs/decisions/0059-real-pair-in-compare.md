@@ -20,7 +20,7 @@ with a 10.24 kWh battery and 9 × 605 W panels, stated total ₦5,284,550. The p
   from one installer" sits above the made-up pair's link. Each real quote's card links to its page.
 - In the form a pair quote carries `realId` ("<pair id>:<position>"), dropped on the first edit like `sampleId`.
 - The engine decides as for any quote: the smaller package is Don't pay yet (July panels 10.40 kWh against 15.55 kWh),
-  the bigger one Check before you pay (battery and panels pass, 15.60 against 15.55 kWh; no earthing line).
+  the bigger one Check before you pay (battery passes; July panels 15.60 against 15.55 kWh pass, but the Panels card asks for the unstated controller solar input; no earthing line).
   `tests/real-pairs.test.ts` checks these answers, the page figures, the five-quote count, the absence of phone numbers
   and the README paragraphs.
 
