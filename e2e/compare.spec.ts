@@ -4,6 +4,8 @@ import checkConfig from "../config/check.json";
 import a from "../data/samples/a.json";
 import b from "../data/samples/b.json";
 import c from "../data/samples/c.json";
+import realPair from "../data/real-pairs/thrillhouse-5kw.json";
+import smallerQuote from "../data/real-quotes/installer-page-5kw-lifepo4.json";
 
 // Compare quotes (ADR 0043): two or three quotes for one home. Expected words come from the catalog and the sample files.
 const all = [a, b, c];
@@ -106,4 +108,32 @@ test("three quotes fit a 320 px phone and every control is at least 44 px", asyn
     els.map((e) => e.getBoundingClientRect()).filter((r) => r.width < 44 || r.height < 44).length,
   );
   expect(small).toBe(0);
+});
+
+// The real pair (ADR 0059): two packages from one installer's pages, checked for the same home. The answers are the ones
+// tests/real-pairs.test.ts gets from the engine for this frozen file; here they must reach the page, each card linking to its page.
+test("two real packages from one installer open from the landing page, each with its answer and its source page", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  await page.goto("/");
+  const open = page.getByRole("link", { name: en.compare.realLink });
+  // The flow swaps ?compare= for ?step=compare once it has loaded the pair, so the link, not the address bar, names the pair.
+  await expect(open).toHaveAttribute("href", new RegExp(`compare=${realPair.id}$`));
+  await open.click();
+  await expect(page).toHaveURL(/\/check\?/);
+  const cards = page.locator(".vs-quote");
+  await expect(cards).toHaveCount(realPair.quotes.length);
+  await expect(cards.nth(0)).toContainText(verdicts.dont_pay_yet!);
+  await expect(cards.nth(1)).toContainText(verdicts.check_before_you_pay!);
+  const sources = [smallerQuote.source.url, realPair.quotes[1]!.source!.url];
+  for (const [i, url] of sources.entries()) {
+    await expect(cards.nth(i).locator(".vs-quote__from a")).toHaveAttribute("href", url);
+  }
+  await noSideScroll(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await noSideScroll(page);
+  expect(errors).toEqual([]);
 });

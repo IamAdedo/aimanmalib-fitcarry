@@ -1,6 +1,6 @@
 // Real pairs (ADR 0059): two packages from one installer's public pages, checked for one home in Compare. These tests run
 // the engine on the pair in data/real-pairs/, hold the typed-in package to the figures on its page, keep the pair apart
-// from the five real quotes, and fail when README.md or README.ms.md no longer says what the engine answers.
+// from the five real quotes, and fail when README.md, README.ms.md or the write-up no longer says what the engine answers.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -115,6 +115,16 @@ describe("thrillhouse-5kw: two packages from one installer", () => {
         expect(para, `${path}: ${bit}`).toContain(bit);
       }
     }
+  });
+
+  it("the write-up says what the engine answers for the bigger package, after the five quotes", () => {
+    const text = read("docs/launch/description.md");
+    const passes = [big.result.checks.nightBattery.status, big.result.checks.panelsWorstMonth.status].every((s) => s === "pass");
+    expect(passes).toBe(true);
+    const line = `For the same house, the installer's bigger package is ${en.verdict[big.result.verdict]}: battery and panels pass.`;
+    const at = text.indexOf(line);
+    expect(at).toBeGreaterThan(text.indexOf("The fifth was"));
+    expect(at).toBeLessThan(text.indexOf("\nThe problem\n"));
   });
 
   it("names every package and source in English and Malay", () => {
