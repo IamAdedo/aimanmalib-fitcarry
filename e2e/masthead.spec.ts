@@ -3,6 +3,7 @@
 import { expect, test } from "@playwright/test";
 import en from "../messages/en.json";
 import landing from "../config/landing.json";
+import site from "../config/site.json";
 
 test("the header holds a compact Check my quote and every anchor, each at least 44 px, with no sideways scroll at 320 px", async ({ page }) => {
   const width = page.viewportSize()!.width;
@@ -27,6 +28,36 @@ test("the header holds a compact Check my quote and every anchor, each at least 
     }
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
+  }
+});
+
+test("at tablet and small laptop widths the first anchor starts clear of the mark and no anchor is cut, in every language", async ({ page }) => {
+  test.skip(page.viewportSize()!.width < 768, "tablet and wider windows only");
+  test.setTimeout(180_000);
+  for (const locale of site.locales) {
+    await page.goto(`/lang/${locale}?next=/`);
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    for (const w of [768, 820, 834, 959, 960, 1024]) {
+      const where = `${locale} ${w}`;
+      await page.setViewportSize({ width: w, height: 1000 });
+      const nav = (await page.locator(".masthead__nav").boundingBox())!;
+      const mark = (await page.locator(".masthead .wordmark").boundingBox())!;
+      const first = (await page.locator(".masthead__nav a").first().boundingBox())!;
+      const last = (await page.locator(".masthead__nav a").last().boundingBox())!;
+      expect(first.x, where).toBeGreaterThanOrEqual(nav.x);
+      expect(last.x + last.width, where).toBeLessThanOrEqual(nav.x + nav.width + 0.5);
+      // Beside the mark on one line, or on the row below it.
+      const below = first.y >= mark.y + mark.height;
+      expect(below || first.x >= mark.x + mark.width, where).toBe(true);
+      const cta = (await page.locator(".masthead__cta").boundingBox())!;
+      expect(cta.x + cta.width, where).toBeLessThanOrEqual(w);
+      // What a finger at the anchor's middle touches is the anchor itself.
+      const hit = await page.locator(".masthead__nav a").first().evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      });
+      expect(hit, where).toBe(true);
+    }
   }
 });
 
