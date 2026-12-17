@@ -3,6 +3,7 @@ import landing from "@config/landing.json";
 import crops from "@data/landing-crops.json";
 import { defaultLocale, localeTag, type Locale } from "@/config/site";
 import type { LandingFacts } from "./facts";
+import type { NightFacts } from "./night";
 
 export const landingConfig = landing;
 
@@ -114,6 +115,29 @@ export function factParams(facts: LandingFacts, locale: Locale) {
       models: facts.generator.models,
       publisher: facts.petrol.publisher,
       period: facts.petrol.period,
+    },
+  };
+}
+
+/** "One night": the row's figures and the formatters its bars use. Naira are rounded to the nearest hundred (the bill for
+ *  a whole night is an estimate, not a receipt); hours to one decimal. */
+export function nightParams(night: NightFacts, facts: LandingFacts, locale: Locale) {
+  const tag = localeTag(locale);
+  const one = new Intl.NumberFormat(tag, { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+  const whole = new Intl.NumberFormat(tag, { maximumFractionDigits: 0 });
+  const hours = (h: number) => one.format(Math.round(h * 10) / 10);
+  const naira = (amount: number) => whole.format(Math.round(amount / 100) * 100);
+  const generatorOnly = night.lines.find((l) => l.id === "generator");
+  return {
+    hours,
+    naira,
+    row: {
+      full: naira(generatorOnly?.naira ?? 0),
+      hours: hours(night.scaleHours),
+      kva: whole.format(night.kva),
+      cost: whole.format(Math.round(night.nairaPerHour / 10) * 10),
+      period: facts.petrol.period,
+      samples: night.lines.length - 1,
     },
   };
 }

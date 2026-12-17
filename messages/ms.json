@@ -562,6 +562,21 @@
         "text": "Petrol untuk janakuasa {kva} kVA pada separuh beban: kira-kira {litres} liter sejam pada harga {period}.",
         "source": "Penggunaan bahan api dari {models} helaian spesifikasi pengilang"
       },
+      "night": {
+        "value": "₦{full} semalam",
+        "text": "Petrol untuk malam {hours} jam dengan janakuasa sahaja. Bateri hanya menjimatkannya bagi jam yang ditampungnya. Di bawah, sebut harga rekaan dari halaman ini, seperti yang dikira oleh semakan.",
+        "source": "Cara semakan mengira jam bateri",
+        "generatorName": "Janakuasa sahaja",
+        "sampleName": "Sebut harga rekaan: {title}",
+        "allGenerator": "Janakuasa berjalan sepanjang {hours} jam",
+        "split": "Bateri menampung {battery} jam, kemudian janakuasa berjalan {generator} jam lagi",
+        "allBattery": "Bateri menampung kesemua {hours} jam",
+        "cost": "₦{naira} petrol",
+        "noCost": "Tiada petrol",
+        "dusk": "Senja",
+        "dawn": "Fajar",
+        "note": "Setiap jam janakuasa dikira seperti baris di atas: janakuasa {kva} kVA pada separuh beban, ₦{cost} sejam pada harga petrol {period}. Malam ialah {hours} jam, nilai lalai semakan. Jam bateri dikira oleh semakan sendiri, daripada tenaga boleh guna bateri dan perkakas dalam setiap sebut harga rekaan. Panel, kehausan bateri dan harga sistem tidak dikira."
+      },
       "season": {
         "value": "{drop}% kurang matahari",
         "text": "Di {city} pada bulan {dull} berbanding {bright}. Sistem yang disaiz ikut purata setahun tidak cukup pada bulan hujan.",
@@ -583,7 +598,12 @@
       "sun": "Cahaya matahari untuk {cities} bandar, 36 ibu negeri dan Abuja, dari NASA POWER: purata bulanan bagi {years}.",
       "petrol": "Harga petrol dari {publisher}, {period}.",
       "generators": "Penggunaan bahan api janakuasa dibaca dari {models} helaian spesifikasi pengilang.",
-      "appliances": "Watt biasa untuk {appliances} peralatan rumah, dari carta watt yang diterbitkan."
+      "appliances": "Watt biasa untuk {appliances} peralatan rumah, dari carta watt yang diterbitkan.",
+      "strip": "Purata cahaya matahari setahun di setiap {cities} bandar, kWj setiap meter persegi sehari.",
+      "stripEnds": "Dari {low} di {lowCity} hingga {high} di {highCity}.",
+      "stripLow": "{lowCity} {low}",
+      "stripHigh": "{highCity} {high}",
+      "stripMarked": "Matahari bergaris ialah {marked}, {markedValue}."
     },
     "faq": {
       "title": "Soalan",

@@ -562,6 +562,21 @@
         "text": "Petrol for a {kva} kVA generator at half load: about {litres} litres an hour at the {period} price.",
         "source": "Fuel use from {models} manufacturer specification sheets"
       },
+      "night": {
+        "value": "₦{full} a night",
+        "text": "Petrol for a {hours}-hour night on the generator alone. Batteries save it only for the hours they carry. Below, made-up quotes from this page, as the check works them out.",
+        "source": "How the check works out battery hours",
+        "generatorName": "Generator only",
+        "sampleName": "Made-up quote: {title}",
+        "allGenerator": "The generator runs all {hours} hours",
+        "split": "Batteries carry {battery} hours, then the generator runs the other {generator}",
+        "allBattery": "Batteries carry all {hours} hours",
+        "cost": "₦{naira} of petrol",
+        "noCost": "No petrol",
+        "dusk": "Dusk",
+        "dawn": "Dawn",
+        "note": "Each generator hour is priced like the line above: a {kva} kVA generator at half load, ₦{cost} an hour at the {period} petrol price. The night is {hours} hours, the check's default. Battery hours are the check's own, from the batteries' usable energy and the appliances on each made-up quote. Panels, battery wear and the price of the system are left out."
+      },
       "season": {
         "value": "{drop}% less sun",
         "text": "In {city} in {dull} than in {bright}. A system sized on the yearly average comes up short in the rainy months.",
@@ -583,7 +598,12 @@
       "sun": "Sunshine for {cities} cities, the 36 state capitals and Abuja, from NASA POWER: a monthly average over {years}.",
       "petrol": "Petrol price from the {publisher}, {period}.",
       "generators": "Generator fuel use read from {models} manufacturer specification sheets.",
-      "appliances": "Typical watts for {appliances} household appliances, from published wattage charts."
+      "appliances": "Typical watts for {appliances} household appliances, from published wattage charts.",
+      "strip": "Yearly average sunshine in each of the {cities} cities, kWh per square metre a day.",
+      "stripEnds": "From {low} in {lowCity} to {high} in {highCity}.",
+      "stripLow": "{lowCity} {low}",
+      "stripHigh": "{highCity} {high}",
+      "stripMarked": "The outlined sun is {marked}, {markedValue}."
     },
     "faq": {
       "title": "Questions",

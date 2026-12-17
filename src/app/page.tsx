@@ -10,6 +10,8 @@ import { loadCatalog, readIrradianceSource } from "@/check/load-catalog";
 import { formatMessage } from "@/i18n/format";
 import { getLocale } from "@/i18n/locale";
 import { landingFacts } from "@/landing/facts";
+import { nightFacts } from "@/landing/night";
+import { sunStrip } from "@/landing/sunshine";
 import { landingConfig, shotProps } from "@/landing/view";
 import { otherVoices, pidginListen, pidginVerdict } from "@/landing/pidgin";
 import { PidginSection } from "@/components/landing/PidginSection";
@@ -20,6 +22,7 @@ import "./landing.css";
 import "./landing-masthead.css";
 import "./landing-pidgin.css";
 import "./landing-quotes.css";
+import "./landing-night.css";
 
 export default async function HomePage() {
   const locale = await getLocale();
@@ -30,6 +33,8 @@ export default async function HomePage() {
     { cityId: landingConfig.facts.city, generatorKva: landingConfig.facts.generatorKva },
     readIrradianceSource(landingConfig.facts.city),
   );
+  const night = nightFacts(catalog, facts.generator);
+  const strip = sunStrip(catalog, landingConfig.facts.city);
   const quoteCards = realQuoteCards(loadRealQuotes(), catalog, locale);
   const sampleHref = `/check?sample=${encodeURIComponent(landingConfig.heroSample)}`;
   const checkHref = "/check?step=items";
@@ -70,7 +75,7 @@ export default async function HomePage() {
         </section>
         <div className="paper">
           <RealQuotes t={t} title={quotesTitle(locale, quoteCards.length)} cards={quoteCards} tally={quoteTally(quoteCards)} more={realQuotesConfig.more} />
-          <WhyItMatters t={t} facts={facts} locale={locale} />
+          <WhyItMatters t={t} facts={facts} night={night} locale={locale} />
           <HowItWorks t={t} locale={locale} />
           <div className="chapter" id="samples">
             <SampleChoices samples={catalog.samples} locale={locale} t={t} />
@@ -78,7 +83,7 @@ export default async function HomePage() {
           </div>
           <PidginSection t={t} verdict={pidginVerdict(catalog)} listen={pidginClip} others={otherVoices(t, catalog)} />
           <WhatYouGet t={t} locale={locale} />
-          <DataWeUse t={t} facts={facts} locale={locale} />
+          <DataWeUse t={t} facts={facts} strip={strip} locale={locale} />
           <Questions t={t} />
           <HonestLimits t={t} />
         </div>

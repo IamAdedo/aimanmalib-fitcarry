@@ -6,8 +6,12 @@ import { DeviceFrame } from "@/components/landing/DeviceFrame";
 import { ShotPicture } from "@/components/landing/ShotPicture";
 import { Icon } from "@/components/Icon";
 import { SunYear } from "@/components/landing/SunYear";
+import { NightBars } from "@/components/landing/NightBars";
+import { SunStrip } from "@/components/landing/SunStrip";
 import type { LandingFacts } from "@/landing/facts";
-import { cropKinds, cropProps, factParams, landingConfig, shotProps, stepKinds } from "@/landing/view";
+import type { NightFacts } from "@/landing/night";
+import type { SunStripFacts } from "@/landing/sunshine";
+import { cropKinds, cropProps, factParams, landingConfig, nightParams, shotProps, stepKinds } from "@/landing/view";
 import { localeTag, type Locale } from "@/config/site";
 import { monthNamesFor } from "@/check/result-context";
 
@@ -90,13 +94,15 @@ export function WhatYouGet({ t, locale }: { t: T; locale: Locale }) {
   );
 }
 
-export function WhyItMatters({ t, facts, locale }: { t: T; facts: LandingFacts; locale: Locale }) {
+export function WhyItMatters({ t, facts, night, locale }: { t: T; facts: LandingFacts; night: NightFacts; locale: Locale }) {
   const p = factParams(facts, locale);
+  const n = nightParams(night, facts, locale);
   const rows = [
     { id: "access", params: p.access, href: facts.access.source },
     { id: "study", params: p.study, href: facts.study.source },
     { id: "petrol", params: p.petrol, href: facts.petrol.source },
     { id: "generator", params: p.generator, href: facts.generator.source },
+    { id: "night", params: n.row, href: landingConfig.night.more },
     { id: "season", params: p.season, href: facts.season.source },
   ] as const;
   return (
@@ -115,11 +121,21 @@ export function WhyItMatters({ t, facts, locale }: { t: T; facts: LandingFacts; 
                 bright={facts.season.brightMonth}
                 city={facts.season.city}
                 monthNames={monthNamesFor(locale)}
-                format={(n) => new Intl.NumberFormat(localeTag(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n)}
+                format={(v) => new Intl.NumberFormat(localeTag(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v)}
                 t={t}
               />
             ) : null}
-            <a className="ledger__source" href={row.href} rel="noopener noreferrer" target="_blank">
+            {row.id === "night" ? (
+              <NightBars
+                night={night}
+                t={t}
+                hours={n.hours}
+                naira={n.naira}
+                lineName={(line) => (line.id === "generator" ? t("landing.why.night.generatorName") : t("landing.why.night.sampleName", { title: t(`samples.${line.id}.title`) }))}
+                note={t("landing.why.night.note", n.row)}
+              />
+            ) : null}
+            <a className="ledger__source" href={row.href} {...(row.href.startsWith("/") ? {} : { rel: "noopener noreferrer", target: "_blank" })}>
               {t(`landing.why.${row.id}.source`, row.params)}
             </a>
           </li>
@@ -129,19 +145,23 @@ export function WhyItMatters({ t, facts, locale }: { t: T; facts: LandingFacts; 
   );
 }
 
-export function DataWeUse({ t, facts, locale }: { t: T; facts: LandingFacts; locale: Locale }) {
+export function DataWeUse({ t, facts, strip, locale }: { t: T; facts: LandingFacts; strip: SunStripFacts; locale: Locale }) {
   const params = factParams(facts, locale).data;
+  const one = new Intl.NumberFormat(localeTag(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return (
     <section className="chapter chapter--split" id="data" aria-labelledby="data-title">
       <div>
         <h2 className="chapter__title" id="data-title">{t("landing.data.title")}</h2>
         <p className="chapter__lead">{t("landing.data.lead")}</p>
       </div>
-      <ul className="plain-list">
-        {landingConfig.data.map((id) => (
-          <li key={id}>{t(`landing.data.${id}`, params)}</li>
-        ))}
-      </ul>
+      <div className="data__body">
+        <SunStrip strip={strip} t={t} format={(v) => one.format(v)} />
+        <ul className="plain-list">
+          {landingConfig.data.map((id) => (
+            <li key={id}>{t(`landing.data.${id}`, params)}</li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

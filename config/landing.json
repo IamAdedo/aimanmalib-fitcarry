@@ -51,6 +51,11 @@
     "city": "lagos",
     "generatorKva": 5
   },
+  "night": {
+    "_doc": "'One night' in 'Why it matters' (ADR 0054): a line for the generator alone through a whole night of the check's default length (config/rules.json inputs.nightHoursDefault), then one line per sample named here, with the hours its batteries carry as the engine's night-battery check works them out and the petrol for the hours left. Every generator hour is priced at the ledger's generator line (facts.generatorKva at half load, the dated petrol price). Remove a sample id to drop its line. more = where the row's source line leads.",
+    "samples": ["a", "b"],
+    "more": "/how-it-works#checks"
+  },
   "steps": ["quote", "home", "result"],
   "gets": ["verdict", "checks", "year"],
   "getsMore": ["fix", "ask"],
