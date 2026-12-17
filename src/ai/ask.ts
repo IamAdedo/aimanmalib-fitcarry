@@ -12,6 +12,7 @@ import { askTools, runTool, summary } from "./ask-tools";
 import type { Db } from "./db";
 import type { ReaderClient } from "./extract";
 import { usesOf } from "./extract";
+import { polishAnswer } from "./answer-polish";
 import { collectNumbers, numbersAreGrounded } from "./guard";
 import { checkAllowance, countIp, recordUsage, type Blocked } from "./limits";
 import { limitsConfig, loadPrompt, modelConfig } from "./settings";
@@ -167,7 +168,7 @@ export async function askQuestion(question: string, draft: Draft, ctx: AskContex
   const grounded = Boolean(answer) && !stopped && numbersAreGrounded(answer, sources);
   return {
     ok: true,
-    answer: grounded ? answer : template(ctx.locale, last),
+    answer: polishAnswer(grounded ? answer : template(ctx.locale, last), ctx.locale),
     guarded: !grounded,
     change,
     toolCalls: calls,

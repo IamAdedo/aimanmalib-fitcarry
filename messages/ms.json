@@ -903,6 +903,8 @@
       "nightBattery": "{have} jam, perlu {need}",
       "panels": "{have} kWh sehari, perlu {need} kWh"
     },
-    "months": "Kira-kira {months} bulan"
+    "months": "Kira-kira {months} bulan",
+    "needWhy": "Kenapa keperluan berbeza: penggunaan waktu malam masuk ke bateri dahulu, dan berapa banyak yang keluar semula bergantung pada jenis bateri ({list}).",
+    "giveBack": "sebut harga {n} memulangkan kira-kira {pct}%"
   }
 }

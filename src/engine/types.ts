@@ -153,6 +153,8 @@ export interface EngineResult {
   checks: Record<CheckId, CheckResult>;
   fix: Fix;
   questions: Question[];
-  energy: { peakWatts: number; surgeWatts: number; nightKwh: number; dayKwh: number; needKwh: number | null };
+  /** roundTrip: the share of what goes into the battery that comes back out (config/rules.json battery.roundTripEfficiency, by
+   * chemistry); the night's use is divided by it in needKwh, so a lead-acid quote needs more from its panels than a lithium one. */
+  energy: { peakWatts: number; surgeWatts: number; nightKwh: number; dayKwh: number; needKwh: number | null; roundTrip: number };
   monthly: { pvKwh: number[]; coverage: number[] };
 }

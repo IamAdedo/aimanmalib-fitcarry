@@ -903,6 +903,8 @@
       "nightBattery": "{have} hours, needs {need}",
       "panels": "{have} kWh a day, needs {need} kWh"
     },
-    "months": "About {months} months"
+    "months": "About {months} months",
+    "needWhy": "Why the need differs: the night's use goes into the battery first, and how much comes back out depends on the battery type ({list}).",
+    "giveBack": "quote {n} gives back about {pct}%"
   }
 }

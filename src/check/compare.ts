@@ -220,3 +220,24 @@ export function measureOf(cardId: string, result: EngineResult, barFull = compar
   if (typeof have !== "number" || typeof need !== "number" || need <= 0) return null;
   return { ...m, fill: Math.max(0, Math.min(1, have / need / barFull)) };
 }
+
+/** One quote's share of stored energy that comes back, as a whole percentage, for the line under the panels check. */
+export interface GiveBack {
+  n: number;
+  pct: number;
+}
+
+/**
+ * Why the panels' need is not the same for every quote: the night's use goes through the battery, and the share that comes
+ * back depends on its type (ADR 0062). Null unless the needs differ as shown (one decimal) and the batteries' shares differ.
+ */
+export function needWhy(sides: readonly Side[]): GiveBack[] | null {
+  const shown = (s: Side) => {
+    const need = s.result.checks.panelsWorstMonth.values.needKwh;
+    return typeof need === "number" ? Math.round(need * 10) : null;
+  };
+  const needs = new Set(sides.map(shown));
+  const backs = sides.map((s) => ({ n: s.n, pct: Math.round(s.result.energy.roundTrip * 100) }));
+  if (needs.has(null) || needs.size < 2 || new Set(backs.map((b) => b.pct)).size < 2) return null;
+  return backs;
+}

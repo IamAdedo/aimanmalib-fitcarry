@@ -25,9 +25,41 @@
     ]
   },
   "ask": {
-    "_doc": "Ask FitCarry (PRD 5.5): question length and answer length. Tool calls per question are in config/model.json.",
+    "_doc": "Ask FitCarry (PRD 5.5): question length and answer length. Tool calls per question are in config/model.json. polish (src/ai/answer-polish.ts) runs on the answer the buyer sees, after the number guard: whole numbers of groupFrom or more get thousands separators in the page's language (keepYears: a bare four-digit number in that range is read as a year and left alone), and each entry in names[language] swaps the model's word for the calculator ('the engine') for the product's name, case-insensitive, first match first. Remove an entry to stop swapping it.",
     "maxQuestionChars": 300,
-    "maxAnswerWords": 120
+    "maxAnswerWords": 120,
+    "polish": {
+      "groupFrom": 1000,
+      "keepYears": [
+        1900,
+        2099
+      ],
+      "names": {
+        "en": {
+          "the FitCarry engine": "FitCarry",
+          "the engine": "FitCarry"
+        },
+        "ms": {
+          "enjin FitCarry": "FitCarry",
+          "enjin itu": "FitCarry",
+          "enjin": "FitCarry"
+        },
+        "pcm": {
+          "di FitCarry engine": "FitCarry",
+          "di engine": "FitCarry",
+          "the engine": "FitCarry"
+        },
+        "ha": {
+          "the engine": "FitCarry"
+        },
+        "yo": {
+          "the engine": "FitCarry"
+        },
+        "ig": {
+          "the engine": "FitCarry"
+        }
+      }
+    }
   },
   "share": {
     "_doc": "Share links (PRD 5.6): id length and the largest form the browser may send. How long a link lives is retentionDays.share.",

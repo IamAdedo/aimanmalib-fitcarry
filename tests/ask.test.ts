@@ -112,7 +112,8 @@ describe("tool loop", () => {
     ]);
     const res = await askQuestion("What if I add a 1 HP AC?", draft, ctx(client));
     expect(res.ok && res.guarded).toBe(false);
-    expect(res.ok && res.answer).toContain(String(peak));
+    // ADR 0062: the model wrote the engine's raw figure; the buyer reads it grouped ("1,090 W").
+    expect(res.ok && res.answer).toContain(`${new Intl.NumberFormat("en-NG").format(peak)} W`);
     expect(res.ok && res.change?.addLoads).toEqual([{ applianceId: "ac_1hp", qty: 1 }]);
     expect(res.ok && res.toolCalls).toBe(1);
     // Second request: assistant turn sent back unchanged, then one user turn with the tool result.
@@ -195,7 +196,8 @@ describe("tool loop", () => {
     const res = await askQuestion("Wetin go happun if I add 1 HP AC?", draft, { ...ctx(good.client), locale: "pcm" });
     expect(good.calls[0]!.messages[0]!.content as string).toContain("<answer_language>Nigerian Pidgin</answer_language>");
     expect(res.ok && res.guarded).toBe(false);
-    expect(res.ok && res.answer).toBe(answer);
+    // ADR 0062: the buyer reads "FitCarry", never the model's "di engine".
+    expect(res.ok && res.answer).toBe(answer.replace("Di engine", "FitCarry"));
 
     const bad = script([message([toolUse("run_check", addAc)]), message([text("You go need about 7,777 W inverter.")])]);
     const guarded = await askQuestion("Wetin go happun if I add 1 HP AC?", draft, { ...ctx(bad.client), locale: "pcm" });

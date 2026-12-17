@@ -1,6 +1,6 @@
 "use client";
 
-import { compareConfig, measureOf, standing, type Side } from "@/check/compare";
+import { compareConfig, measureOf, needWhy, standing, type Side } from "@/check/compare";
 import { CARD_ORDER, cardViews, displayParams, fixLines, toneOf, verdictTone, type CardView } from "@/check/present";
 import { localeTag, type Locale } from "@/config/site";
 import { formatNaira } from "@/i18n/display";
@@ -90,6 +90,9 @@ export function CompareView({
   const top = headline(sides, cards, locale, t);
   const ids = CARD_ORDER.filter((id) => cards.some((c) => c.some((x) => x.id === id)));
   const fixes = sides.map((s) => fixLines(s.result, t, (n) => nf.format(n)));
+  const backs = needWhy(sides);
+  const list = new Intl.ListFormat(localeTag(locale), { type: "conjunction" });
+  const why = backs ? t("compare.needWhy", { list: list.format(backs.map((b) => t("compare.giveBack", { n: b.n, pct: b.pct }))) }) : null;
   return (
     <div className="vs">
       <h1 className="step__title">{top.title}</h1>
@@ -153,6 +156,7 @@ export function CompareView({
                 <CheckLine key={s.n} side={s} card={cards[i]?.find((c) => c.id === id)} cardId={id} locale={locale} t={t} />
               ))}
             </ul>
+            {id === "panels" && why ? <p className="vs__fine" data-need-why>{why}</p> : null}
           </div>
         ))}
         {fixes.some((f) => f.length > 0) ? (

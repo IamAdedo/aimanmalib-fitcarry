@@ -65,7 +65,7 @@ export function runCheck(input: EngineInput, rules: Rules = defaultRules): Engin
     checks,
     fix: suggestFix(ctx, checks),
     questions: installerQuestions(checks, ctx.heavy, rules),
-    energy: { peakWatts: ctx.peak, surgeWatts: ctx.surge, nightKwh: ctx.nightKwh, dayKwh: ctx.dayKwh, needKwh: ctx.needKwh },
+    energy: { peakWatts: ctx.peak, surgeWatts: ctx.surge, nightKwh: ctx.nightKwh, dayKwh: ctx.dayKwh, needKwh: ctx.needKwh, roundTrip: ctx.battery.roundTrip },
     monthly: { pvKwh: pv, coverage: cover },
   };
 }
