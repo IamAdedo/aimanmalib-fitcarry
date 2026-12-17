@@ -1,0 +1,87 @@
+/* One system for the sheet (ADR 0055): the paper is a page torn from a quote pad, and the sun crosses it.
+   - Each part listed in config/landing.json sunpath opens on a perforated tear line with the day's arc drawn above it,
+     and the sun stands on that arc a little further along in each part (src/landing/sunpath.ts works out where).
+   - The foot of the page ends on the name, set large and cut at the page's edge like the sun at the horizon.
+   Colours are the sheet's tints, the brand night and the sun from config/brand.json (ADR 0012, dark set ADR 0033).
+   Nothing moves. */
+
+/* A part with a sun path opens on the tear line instead of the plain rule. */
+.chapter:has(> .sunpath) {
+  border-top: 0;
+  padding-top: calc(var(--space) * 3);
+}
+
+.sunpath {
+  --arc: calc(var(--space) * 6);
+  --sun: calc(var(--space) * 3.5);
+  position: relative;
+  /* The arc stands 2px above the tear line; the sun at its top needs half its size above that. */
+  height: calc(var(--arc) + var(--sun) / 2 + 2px);
+  margin-bottom: calc(var(--space) * 5);
+  /* The tear line is the horizon: the sun is cut by it at the ends of the day. */
+  overflow: hidden;
+}
+
+/* The tear line: small round perforations in the sheet's ink. */
+.sunpath::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--paper-ink) 42%, var(--color-paper)) 1.6px, transparent 2px)
+    left center / calc(var(--space) * 1.25) 100% repeat-x;
+}
+
+.sunpath__arc {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: var(--arc);
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--paper-ink) 32%, var(--color-paper));
+  stroke-width: 1.5px;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+
+.sunpath__arc path {
+  vector-effect: non-scaling-stroke;
+}
+
+.sunpath__sun {
+  position: absolute;
+  left: calc(var(--across) * 100%);
+  bottom: calc(2px + var(--up) * var(--arc));
+  width: var(--sun);
+  height: var(--sun);
+  margin: 0 0 calc(var(--sun) / -2) calc(var(--sun) / -2);
+  border-radius: 50%;
+  background: var(--color-sun);
+}
+
+/* Parts laid out as two columns on wide screens: the path runs over both. */
+.chapter--split > .sunpath {
+  grid-column: 1 / -1;
+}
+
+/* The name at the foot of the page, as wide as the page, standing on the bottom edge like the sun on the horizon:
+   the edge cuts the letters just under their baseline. Decorative; the header already names the site. */
+.signoff {
+  margin: calc(var(--space) * 5) 0 calc(var(--space) * -3);
+  height: 0.8em;
+  overflow: hidden;
+  /* "FitCarry" takes about 3.72em of the display face (measured); the type fills the page's width up to 80rem. With
+     this line height the baseline sits 0.79em down, so a 0.8em box cuts the letters just under it. */
+  font-size: min(calc((100vw - var(--gutter) * 2) / 3.75), calc((80rem - var(--gutter) * 2) / 3.75));
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 750;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+  user-select: none;
+}

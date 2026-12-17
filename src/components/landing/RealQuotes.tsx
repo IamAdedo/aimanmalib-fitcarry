@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import type { QuoteCard, QuoteTally } from "@/landing/quotes";
+import { SunPath } from "./SunPath";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -11,6 +12,7 @@ export function RealQuotes({ t, title, cards, tally, more }: { t: T; title: stri
   if (cards.length === 0) return null;
   return (
     <section className="chapter realq" id="quotes" aria-labelledby="quotes-title">
+      <SunPath id="quotes" />
       <div className="realq__head">
         <div>
           <h2 className="chapter__title" id="quotes-title">{title}</h2>

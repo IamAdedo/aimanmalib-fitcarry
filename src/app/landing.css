@@ -155,6 +155,13 @@
   margin: 0;
   padding-top: calc(var(--space) * 4);
   isolation: isolate;
+  /* The sun's width, read by the sun and the night under the horizon: never more than 1.25 stage widths. */
+  container-type: inline-size;
+}
+
+.stage > *,
+.stage::before {
+  --sun-w: min(88vw, 30rem, 125cqw);
 }
 
 .stage__sun {
@@ -162,18 +169,19 @@
   z-index: -2;
   top: 0;
   left: 50%;
-  width: min(88vw, 30rem);
-  margin-left: calc(min(88vw, 30rem) / -2);
+  width: var(--sun-w);
+  margin-left: calc(var(--sun-w) / -2);
   fill: var(--color-sun);
   animation: settle 1.8s var(--ease-out) both;
 }
 
-/* Everything below the horizon is night again, so the sun reads as setting behind the line. */
+/* Everything below the horizon is night again, so the sun reads as setting behind the line. The night is as wide as
+   the sun or the stage, whichever is wider: in a narrow two-column hero the sun is wider than its column (ADR 0055). */
 .stage::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: calc(min(88vw, 30rem) * 0.58) 0 0;
+  inset: calc(var(--sun-w) * 0.58) min(0px, (100cqw - var(--sun-w)) / 2) 0;
   background: var(--color-night);
   border-top: 2px solid color-mix(in srgb, var(--color-paper) 35%, var(--color-night));
 }

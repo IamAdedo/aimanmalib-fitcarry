@@ -14,6 +14,7 @@ import type { SunStripFacts } from "@/landing/sunshine";
 import { cropKinds, cropProps, factParams, landingConfig, nightParams, shotProps, stepKinds } from "@/landing/view";
 import { localeTag, type Locale } from "@/config/site";
 import { monthNamesFor } from "@/check/result-context";
+import { SunPath } from "./SunPath";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -23,6 +24,7 @@ export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
   const { slip } = landingConfig;
   return (
     <section className="chapter" id="how" aria-labelledby="how-title">
+      <SunPath id="how" />
       <h2 className="chapter__title" id="how-title">{t("landing.how.title")}</h2>
       <p className="chapter__lead">{t("landing.how.lead")}</p>
       <ol className="how-steps">
@@ -55,6 +57,7 @@ export function WhatYouGet({ t, locale }: { t: T; locale: Locale }) {
   const words = { how: t("how.title"), table: t("chart.table"), ask: t("ask.title"), chip: t("ask.chips.ac") };
   return (
     <section className="chapter" id="what" aria-labelledby="what-title">
+      <SunPath id="what" />
       <h2 className="chapter__title" id="what-title">{t("landing.gets.title")}</h2>
       <p className="chapter__lead">{t("landing.gets.lead")}</p>
       <div className="gets">
@@ -107,6 +110,7 @@ export function WhyItMatters({ t, facts, night, locale }: { t: T; facts: Landing
   ] as const;
   return (
     <section className="chapter" id="why" aria-labelledby="why-title">
+      <SunPath id="why" />
       <h2 className="chapter__title" id="why-title">{t("landing.why.title")}</h2>
       <p className="chapter__lead">{t("landing.why.lead")}</p>
       <ul className="ledger">
@@ -150,6 +154,7 @@ export function DataWeUse({ t, facts, strip, locale }: { t: T; facts: LandingFac
   const one = new Intl.NumberFormat(localeTag(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return (
     <section className="chapter chapter--split" id="data" aria-labelledby="data-title">
+      <SunPath id="data" />
       <div>
         <h2 className="chapter__title" id="data-title">{t("landing.data.title")}</h2>
         <p className="chapter__lead">{t("landing.data.lead")}</p>
@@ -169,6 +174,7 @@ export function DataWeUse({ t, facts, strip, locale }: { t: T; facts: LandingFac
 export function Questions({ t }: { t: T }) {
   return (
     <section className="chapter chapter--split" id="faq" aria-labelledby="faq-title">
+      <SunPath id="faq" />
       <h2 className="chapter__title" id="faq-title">{t("landing.faq.title")}</h2>
       <div className="faq">
         {landingConfig.faq.map((id) => (
@@ -188,6 +194,7 @@ export function Questions({ t }: { t: T }) {
 export function HonestLimits({ t }: { t: T }) {
   return (
     <section className="chapter chapter--split" id="limits" aria-labelledby="limits-title">
+      <SunPath id="limits" />
       <h2 className="chapter__title" id="limits-title">{t("landing.limits.title")}</h2>
       <ul className="plain-list">
         {landingConfig.limits.map((id) => (

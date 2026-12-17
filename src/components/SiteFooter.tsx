@@ -1,10 +1,12 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Locale } from "@/config/site";
 import { translate } from "@/i18n/translate";
 import { LanguageSwitch } from "./LanguageSwitch";
 
-/** The foot of every page: the two reading pages, then the languages. `path` is where a language change returns to. */
-export function SiteFooter({ locale, path, className }: { locale: Locale; path: string; className: string }) {
+/** The foot of every page: the two reading pages, then the languages, then anything the page adds (the landing page's
+ *  name, ADR 0055). `path` is where a language change returns to. */
+export function SiteFooter({ locale, path, className, children }: { locale: Locale; path: string; className: string; children?: ReactNode }) {
   const pages = [
     { href: "/how-it-works", label: translate(locale, "footer.how") },
     { href: "/about", label: translate(locale, "footer.about") },
@@ -19,6 +21,7 @@ export function SiteFooter({ locale, path, className }: { locale: Locale; path: 
         ))}
       </nav>
       <LanguageSwitch current={locale} path={path} />
+      {children}
     </footer>
   );
 }

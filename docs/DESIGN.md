@@ -24,7 +24,9 @@ engineer. The screen must answer one question in a glance: can I pay this quote?
   ("How it works": three steps, each on its own phone, with the made-up quote laid over the first one like paper held up
   to the screen, ADR 0047), then what comes out ("What you
   get": three large pieces of one result, each with numbered index tabs on its edge and a note per tab, ADR 0048), then
-  closes on night with the sun on the horizon. Device frames only ever hold real
+  closes on night with the sun on the horizon and the name set as wide as the page, cut by the page's edge (ADR 0055).
+  Each part of the sheet opens on a perforated tear line with the day's arc above it, the sun a little further along in
+  each part (`config/landing.json` `sunpath`). Device frames only ever hold real
   screenshots of the live site, and stay brand night in both schemes.
 
 - **The reading pages** (`/how-it-works`, `/about`, ADR 0042) put the title on night and the text on the sheet. On

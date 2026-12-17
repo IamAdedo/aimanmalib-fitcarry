@@ -5,6 +5,7 @@ import { Icon } from "@/components/Icon";
 import { ListenClip } from "@/components/ListenClip";
 import type { ListenProps } from "@/audio/script";
 import type { OtherVoice, PidginVerdict } from "@/landing/pidgin";
+import { SunPath } from "./SunPath";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -19,6 +20,7 @@ export function PidginSection({ t, verdict, listen, others }: Props) {
   if (!verdict) return null;
   return (
     <section className="chapter pidgin" id="pidgin" aria-labelledby="pidgin-title">
+      <SunPath id="pidgin" />
       <h2 className="chapter__title" id="pidgin-title" lang={verdict.lang}>
         {t("landing.pidgin.title")}
       </h2>

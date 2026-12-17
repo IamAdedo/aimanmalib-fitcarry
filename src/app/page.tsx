@@ -15,6 +15,7 @@ import { sunStrip } from "@/landing/sunshine";
 import { landingConfig, shotProps } from "@/landing/view";
 import { otherVoices, pidginListen, pidginVerdict } from "@/landing/pidgin";
 import { PidginSection } from "@/components/landing/PidginSection";
+import { SunPath } from "@/components/landing/SunPath";
 import { RealQuotes } from "@/components/landing/RealQuotes";
 import { loadRealQuotes } from "@/check/real-quotes";
 import { quoteTally, quotesTitle, realQuoteCards, realQuotesConfig } from "@/landing/quotes";
@@ -23,6 +24,7 @@ import "./landing-masthead.css";
 import "./landing-pidgin.css";
 import "./landing-quotes.css";
 import "./landing-night.css";
+import "./landing-sheet.css";
 
 export default async function HomePage() {
   const locale = await getLocale();
@@ -78,6 +80,7 @@ export default async function HomePage() {
           <WhyItMatters t={t} facts={facts} night={night} locale={locale} />
           <HowItWorks t={t} locale={locale} />
           <div className="chapter" id="samples">
+            <SunPath id="samples" />
             <SampleChoices samples={catalog.samples} locale={locale} t={t} />
             {listen ? <ListenClip {...listen} /> : null}
           </div>
@@ -96,7 +99,11 @@ export default async function HomePage() {
           </svg>
         </section>
       </main>
-      <SiteFooter locale={locale} path="/" className="footer" />
+      <SiteFooter locale={locale} path="/" className="footer">
+        <p className="signoff" aria-hidden="true">
+          {t("brand.name")}
+        </p>
+      </SiteFooter>
     </div>
   );
 }

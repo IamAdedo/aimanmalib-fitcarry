@@ -56,6 +56,10 @@
     "samples": ["a", "b"],
     "more": "/how-it-works#checks"
   },
+  "sunpath": {
+    "_doc": "The sun's path over the sheet (ADR 0055): each part of the page named here opens on a perforated tear line with the day's arc above it, and the sun stands on that arc a little further along in each part, rising over the first and setting over the last. key = the id of the part. A part left out opens on a plain rule instead; reorder the list to move the sun.",
+    "chapters": ["quotes", "why", "how", "samples", "pidgin", "what", "data", "faq", "limits"]
+  },
   "steps": ["quote", "home", "result"],
   "gets": ["verdict", "checks", "year"],
   "getsMore": ["fix", "ask"],
