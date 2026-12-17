@@ -86,6 +86,7 @@ export function CompareView({
 }) {
   const cards = sides.map((s) => cardViews(locale, s.result));
   const nf = new Intl.NumberFormat(localeTag(locale), { maximumFractionDigits: 1 });
+  const month = new Intl.DateTimeFormat(localeTag(locale), { month: "long", year: "numeric", timeZone: "UTC" });
   const top = headline(sides, cards, locale, t);
   const ids = CARD_ORDER.filter((id) => cards.some((c) => c.some((x) => x.id === id)));
   const fixes = sides.map((s) => fixLines(s.result, t, (n) => nf.format(n)));
@@ -101,12 +102,19 @@ export function CompareView({
           return (
             <li className={`vs-quote vs-quote--${tone}`} key={s.n} data-quote={s.n}>
               <div className="vs-quote__head">
-                <h2 className="vs-quote__name">{t(s.madeUp ? "compare.quoteMadeUp" : "compare.quote", { n: s.n })}</h2>
+                <h2 className="vs-quote__name">{t(s.real ? "compare.quoteReal" : s.madeUp ? "compare.quoteMadeUp" : "compare.quote", { n: s.n })}</h2>
                 <p className="vs-quote__verdict">
                   <Icon name={tone} />
                   {t(`verdict.${s.result.verdict}`)}
                 </p>
               </div>
+              {s.real ? (
+                <p className="vs-quote__from">
+                  <a href={s.real.source.url} target="_blank" rel="noopener noreferrer">
+                    {t(`compare.from.${s.real.source.by}`, { package: t(`compare.real.${s.real.label}`), when: month.format(new Date(`${s.real.source.posted}-15T12:00:00Z`)) })}
+                  </a>
+                </p>
+              ) : null}
               <dl className="vs-quote__sums">
                 <div>
                   <dt>{t("compare.total")}</dt>

@@ -11,11 +11,10 @@ import {
   addQuote,
   atSampleHome,
   compareConfig,
-  compareSamples,
   compareSides,
+  compareStart,
   dropQuote,
   openQuote,
-  samplesToCompare,
   type CompareSet,
   type Working,
 } from "@/check/compare";
@@ -68,8 +67,8 @@ export function CheckFlow({
   const sampleParam = params.get("sample");
   const sampleIds = useMemo(() => catalog.samples.map((s) => s.id), [catalog.samples]);
   const compareParam = params.get("compare");
-  const toCompare = useMemo(() => samplesToCompare(compareParam, catalog.samples), [compareParam, catalog.samples]);
-  const requested = requestedView(params.get("step"), sampleParam, sampleIds, compareParam === null ? null : toCompare.length > 0);
+  const toCompare = useMemo(() => compareStart(compareParam, catalog), [compareParam, catalog]);
+  const requested = requestedView(params.get("step"), sampleParam, sampleIds, compareParam === null ? null : toCompare !== null);
   // Null while there is one quote; with more, the form holds one of them and this holds the rest.
   const [set, setSet] = useState<CompareSet | null>(null);
   // A `?sample=<id>` address starts from that sample, so the server already sends its result (ADR 0046); the effect
@@ -113,10 +112,10 @@ export function CheckFlow({
     return moveSoon(stepHref(pathname, sample ? "result" : "items"));
   }, [sampleParam, catalog.samples, pathname, work]);
 
-  // "Compare two made-up quotes" links to /check?compare=<id>,<id>.
+  // "Compare two made-up quotes" links to /check?compare=<id>,<id>; a real pair to /check?compare=<pair id> (ADR 0059).
   useEffect(() => {
     if (compareParam === null) return;
-    const next = compareSamples(toCompare);
+    const next = toCompare;
     // As above: the URL asked for these quotes.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (next) work(next);
@@ -127,8 +126,9 @@ export function CheckFlow({
   // Any edit makes the quote the buyer's own, so the made-up note goes away.
   const update = useCallback((fn: (d: Draft) => Draft) => {
     setDraft((d) => {
-      const { sampleId: _dropped, ...next } = fn(d);
+      const { sampleId: _dropped, realId: _real, ...next } = fn(d);
       void _dropped;
+      void _real;
       writeDraft(next);
       return next;
     });

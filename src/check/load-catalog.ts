@@ -1,4 +1,4 @@
-// Server only: reads data/irradiance and data/samples from disk (traced into the standalone build by next.config.ts).
+// Server only: reads data/irradiance, data/samples and data/real-pairs (with the real quote each pair starts from) from disk (traced into the standalone build by next.config.ts).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import checkConfig from "@config/check.json";
@@ -6,6 +6,9 @@ import { buildCatalog, type Catalog } from "./catalog";
 import { asSample, type Sample } from "./samples";
 import type { Reading } from "@/ai/reading";
 import type { TryOurs } from "./try-ours";
+import type { RealPair } from "./pairs";
+import { asRealPair } from "./real-pairs";
+import type { RealQuote } from "./real-quotes";
 
 let cached: Catalog | null = null;
 
@@ -28,9 +31,15 @@ export function readSamples(ids: readonly string[] = checkConfig.samples): Sampl
   return ids.map((id) => asSample(readJson("samples", id), id)).filter((s): s is Sample => s !== null);
 }
 
+/** The real pairs config/check.json lists under compare.realPairs (ADR 0059); a missing or malformed file is skipped. */
+export function readRealPairs(ids: readonly string[] = checkConfig.compare.realPairs): RealPair[] {
+  const quote = (id: string) => readJson("real-quotes", id) as RealQuote | null;
+  return ids.map((id) => asRealPair(readJson("real-pairs", id), id, quote)).filter((p): p is RealPair => p !== null);
+}
+
 /** Server-side catalog: the data files are read once per process (they change only with a data refresh). */
 export function loadCatalog(): Catalog {
-  cached ??= buildCatalog(readPsh, checkConfig.defaultCity, readSamples());
+  cached ??= buildCatalog(readPsh, checkConfig.defaultCity, readSamples(), readRealPairs());
   return cached;
 }
 

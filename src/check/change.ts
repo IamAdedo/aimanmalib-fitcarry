@@ -32,8 +32,9 @@ function changeItem(rows: ItemRow[], change: AskChange["items"][number]): ItemRo
 
 /** Applies a change to a copy of the answers. Unknown appliances and impossible values are ignored, never guessed. */
 export function applyChange(draft: Draft, change: AskChange, catalog: Catalog): Draft {
-  const { sampleId: _sample, ...rest } = draft;
+  const { sampleId: _sample, realId: _real, ...rest } = draft;
   void _sample;
+  void _real;
   const removed = new Set(change.removeLoads);
   let loads = rest.loads.filter((l) => !removed.has(l.id));
   for (const add of change.addLoads) {

@@ -4,13 +4,14 @@
 import checkConfig from "@config/check.json";
 import { quoteTotal, runCheck, type CheckId, type EngineResult, type Verdict } from "@/engine";
 import type { Catalog } from "./catalog";
-import { isBlankItem, toEngineInput, type Draft } from "./draft";
+import { isBlankItem, newKey, toEngineInput, type Draft } from "./draft";
+import { pairQuoteOf, realIdOf, type PairQuote, type RealPair } from "./pairs";
 import { sampleDraft, type Sample } from "./samples";
 
 export const compareConfig = checkConfig.compare;
 
 /** What belongs to one quote; everything else in the form belongs to the home. */
-export type QuoteLines = Pick<Draft, "items" | "quoteTotal" | "sampleId">;
+export type QuoteLines = Pick<Draft, "items" | "quoteTotal" | "sampleId" | "realId">;
 
 export interface CompareSet {
   version: 1;
@@ -25,11 +26,17 @@ export interface Working {
   set: CompareSet | null;
 }
 
-const linesOf = ({ items, quoteTotal: total, sampleId }: QuoteLines): QuoteLines => ({ items, quoteTotal: total, ...(sampleId ? { sampleId } : {}) });
+const linesOf = ({ items, quoteTotal: total, sampleId, realId }: QuoteLines): QuoteLines => ({
+  items,
+  quoteTotal: total,
+  ...(sampleId ? { sampleId } : {}),
+  ...(realId ? { realId } : {}),
+});
 
 function withLines(draft: Draft, lines: QuoteLines): Draft {
-  const { sampleId: _old, ...home } = draft;
+  const { sampleId: _old, realId: _oldReal, ...home } = draft;
   void _old;
+  void _oldReal;
   return { ...home, ...linesOf(lines) };
 }
 
@@ -73,6 +80,26 @@ export function compareSamples(samples: readonly Sample[]): Working | null {
   if (!first || rest.length === 0) return null;
   const start: Working = { draft: sampleDraft(first), set: null };
   return openQuote(rest.reduce((now, s) => addQuote(now, sampleDraft(s)), start), 0);
+}
+
+/** A real pair side by side (ADR 0059): every quote on the first quote's home, each marked with where it came from. */
+export function comparePair(pair: RealPair): Working | null {
+  const lines = pair.quotes.map((q, i): QuoteLines => ({
+    items: q.items.map((item) => ({ ...item, key: newKey(item.category) })),
+    quoteTotal: q.quoteTotal,
+    realId: realIdOf(pair, i),
+  }));
+  const [first, ...rest] = lines;
+  if (!first || rest.length === 0) return null;
+  const draft: Draft = { version: 1, ...first, ...pair.home, loads: pair.home.loads.map((l) => ({ ...l })), fuel: { ...pair.home.fuel } };
+  return openQuote(rest.reduce((now, l) => addQuote(now, l), { draft, set: null } as Working), 0);
+}
+
+/** What `?compare=` opens: a real pair named by its id, else made-up samples by theirs; null when it names nothing comparable. */
+export function compareStart(param: string | null, catalog: Pick<Catalog, "samples" | "realPairs">): Working | null {
+  if (param === null) return null;
+  const pair = catalog.realPairs.find((p) => p.id === param);
+  return pair ? comparePair(pair) : compareSamples(samplesToCompare(param, catalog.samples));
 }
 
 /** True while the form's home is still the one the sample was written for (its spoken result names that home's numbers). */
@@ -124,6 +151,8 @@ export interface Side {
   /** Position, counted from 1 as the page names it. */
   n: number;
   madeUp: boolean;
+  /** The public page a real quote came from (ADR 0059); null for the buyer's own quotes and made-up ones. */
+  real: PairQuote | null;
   result: EngineResult;
   total: number | null;
   afterFix: AfterFix;
@@ -137,7 +166,8 @@ export function compareSides(now: Working, catalog: Catalog): Side[] | null {
     const input = toEngineInput(withLines(now.draft, lines), catalog);
     const result = runCheck(input);
     const total = quoteTotal(input.items, input.quoteTotal);
-    return { n: i + 1, madeUp: lines.sampleId !== undefined, result, total, afterFix: afterFix(result, total) };
+    const real = pairQuoteOf(lines.realId, catalog.realPairs);
+    return { n: i + 1, madeUp: lines.sampleId !== undefined, real, result, total, afterFix: afterFix(result, total) };
   });
 }
 

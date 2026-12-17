@@ -151,8 +151,11 @@ a {
   list-style: none;
 }
 
+/* One line each: a real pair (ADR 0059) above the made-up one. */
 .samples__compare {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
   align-items: center;
   min-height: 44px;
   margin-top: var(--space);

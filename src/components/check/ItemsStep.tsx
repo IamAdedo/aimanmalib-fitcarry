@@ -164,7 +164,7 @@ export function ItemsStep({
       ) : null}
       {samples.length > 0 ? (
         <div className="group">
-          <SampleChoices samples={samples} locale={locale} t={t} inPlace />
+          <SampleChoices samples={samples} pairs={catalog.realPairs} locale={locale} t={t} inPlace />
         </div>
       ) : null}
 

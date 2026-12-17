@@ -1,0 +1,178 @@
+{
+  "_doc": "Two packages from one installer's public pages, checked for the same home (Compare, ADR 0059). The first quote is a file in data/real-quotes/ ('from'), whose home (appliances, city, nights, grid, fuel) both quotes use; the second is typed in here by hand line by line as its page gives it. Only the link is kept: no names, phone numbers or pictures. 'assumed' lists every input the page does not give and what we used instead; 'assumedIn' holds that list in other languages, line for line. Not one of the five real quotes: the count on the landing page and in README stays five. tests/real-pairs.test.ts runs the engine on both and checks the answers written in README.md and README.ms.md.",
+  "version": 1,
+  "id": "thrillhouse-5kw",
+  "quotes": [
+    {
+      "label": "smaller",
+      "from": "installer-page-5kw-lifepo4"
+    },
+    {
+      "label": "bigger",
+      "source": {
+        "url": "https://www.thrillhouse.com.ng/thrill-active5kw-solar-inverter-package/",
+        "site": "Installer's website",
+        "posted": "2025-05",
+        "by": "installer"
+      },
+      "seen": "2026-12-17",
+      "quote": "5 kW 48 V hybrid inverter, 1 × 51.2 V 200 Ah lithium battery (10.24 kWh), 9 × 605 W panels, itemised breakers, surge protection, cables and installation (option A)",
+      "assumed": [
+        "Home: the same as the smaller package (that page's 'what it can power' list), so both are checked against one home.",
+        "Battery: the page says 'lithium', 51.2 V 200 Ah; a 51.2 V pack is LiFePO4, so LiFePO4 used.",
+        "Total: the page states ₦5,284,550; its own two subtotals add up to ₦5,284,250. The stated total is kept."
+      ],
+      "assumedIn": {
+        "ms": [
+          "Rumah: sama seperti pakej yang lebih kecil (senarai 'apa yang boleh dikuasakan' halaman itu), supaya kedua-duanya disemak untuk satu rumah.",
+          "Bateri: halaman itu menyebut 'lithium', 51.2 V 200 Ah; pek 51.2 V ialah LiFePO4, jadi LiFePO4 digunakan.",
+          "Jumlah: halaman itu menyatakan ₦5,284,550; dua subjumlahnya sendiri berjumlah ₦5,284,250. Jumlah yang dinyatakan dikekalkan."
+        ]
+      },
+      "quoteTotal": 5284550,
+      "items": [
+        {
+          "category": "inverter",
+          "qty": 1,
+          "unitPrice": 550000,
+          "warrantyYears": 2,
+          "kva": 5,
+          "watts": 5000,
+          "systemVolts": 48
+        },
+        {
+          "category": "battery",
+          "qty": 1,
+          "unitPrice": 3100000,
+          "warrantyYears": 10,
+          "volts": 51.2,
+          "ah": 200,
+          "chemistry": "lifepo4"
+        },
+        {
+          "category": "other",
+          "qty": 1,
+          "unitPrice": 9500,
+          "warrantyYears": null,
+          "label": "10-way distribution box"
+        },
+        {
+          "category": "other",
+          "qty": 1,
+          "unitPrice": 8000,
+          "warrantyYears": null,
+          "label": "Changeover breaker 63 A"
+        },
+        {
+          "category": "other",
+          "qty": 1,
+          "unitPrice": 13000,
+          "warrantyYears": null,
+          "label": "AC voltage regulator"
+        },
+        {
+          "category": "protection",
+          "qty": 1,
+          "unitPrice": 11000,
+          "warrantyYears": null,
+          "kind": "spd",
+          "label": "AC surge protector"
+        },
+        {
+          "category": "protection",
+          "qty": 1,
+          "unitPrice": 5000,
+          "warrantyYears": null,
+          "kind": "ac_breaker",
+          "label": "AC input breaker 32 A"
+        },
+        {
+          "category": "protection",
+          "qty": 1,
+          "unitPrice": 2500,
+          "warrantyYears": null,
+          "kind": "ac_breaker",
+          "label": "AC output breaker 25 A"
+        },
+        {
+          "category": "protection",
+          "qty": 1,
+          "unitPrice": 25000,
+          "warrantyYears": null,
+          "kind": "battery_dc_breaker",
+          "label": "125 A moulded case breaker"
+        },
+        {
+          "category": "protection",
+          "qty": 1,
+          "unitPrice": 44750,
+          "warrantyYears": null,
+          "kind": "cables",
+          "label": "Cables"
+        },
+        {
+          "category": "protection",
+          "qty": 1,
+          "unitPrice": 60000,
+          "warrantyYears": null,
+          "kind": "labour",
+          "label": "Installation, inverter side"
+        },
+        {
+          "category": "panel",
+          "qty": 9,
+          "unitPrice": 136500,
+          "warrantyYears": 12,
+          "watts": 605
+        },
+        {
+          "category": "protection",
+          "qty": 4,
+          "unitPrice": 12000,
+          "warrantyYears": null,
+          "kind": "mounting",
+          "label": "Solar racks"
+        },
+        {
+          "category": "protection",
+          "qty": 1,
+          "unitPrice": 45000,
+          "warrantyYears": null,
+          "kind": "cables",
+          "label": "4 mm PV cable"
+        },
+        {
+          "category": "other",
+          "qty": 1,
+          "unitPrice": 5000,
+          "warrantyYears": null,
+          "label": "4-way distribution box"
+        },
+        {
+          "category": "protection",
+          "qty": 1,
+          "unitPrice": 8000,
+          "warrantyYears": null,
+          "kind": "pv_dc_breaker",
+          "label": "DC breaker 20 A"
+        },
+        {
+          "category": "protection",
+          "qty": 1,
+          "unitPrice": 13000,
+          "warrantyYears": null,
+          "kind": "spd",
+          "label": "DC surge protector"
+        },
+        {
+          "category": "protection",
+          "qty": 1,
+          "unitPrice": 108000,
+          "warrantyYears": null,
+          "kind": "labour",
+          "label": "Installation, solar side"
+        }
+      ]
+    }
+  ]
+}

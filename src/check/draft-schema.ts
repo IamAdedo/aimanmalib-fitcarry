@@ -33,6 +33,7 @@ const loadSchema = z.object({
 export const draftSchema = z.object({
   version: z.literal(1),
   sampleId: z.string().max(20).optional(),
+  realId: z.string().max(60).optional(),
   items: z.array(itemSchema).max(40),
   quoteTotal: z.number().finite().min(0).max(1e11).nullable(),
   loads: z.array(loadSchema).max(60),

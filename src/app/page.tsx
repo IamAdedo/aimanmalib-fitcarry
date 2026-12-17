@@ -81,7 +81,7 @@ export default async function HomePage() {
           <HowItWorks t={t} locale={locale} />
           <div className="chapter" id="samples">
             <SunPath id="samples" />
-            <SampleChoices samples={catalog.samples} locale={locale} t={t} />
+            <SampleChoices samples={catalog.samples} pairs={catalog.realPairs} locale={locale} t={t} />
             {listen ? <ListenClip {...listen} /> : null}
           </div>
           <PidginSection t={t} verdict={pidginVerdict(catalog)} listen={pidginClip} others={otherVoices(t, catalog)} />

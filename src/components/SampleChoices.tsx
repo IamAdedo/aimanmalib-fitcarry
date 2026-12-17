@@ -2,6 +2,7 @@ import type { MouseEvent } from "react";
 import Link from "next/link";
 import type { Locale } from "@/config/site";
 import { compareConfig, samplesToCompare } from "@/check/compare";
+import type { RealPair } from "@/check/pairs";
 import type { Sample } from "@/check/samples";
 import { Icon } from "@/components/Icon";
 import { formatNaira } from "@/i18n/display";
@@ -13,16 +14,19 @@ type T = (key: string, params?: Record<string, string | number>) => string;
 /**
  * "Try a made-up quote": one link per sample in data/samples. Each opens /check straight on its result. Already on /check,
  * `inPlace` changes the address with the History API instead, so the sample opens without a server round trip. Clicks
- * with a modifier key (new tab, new window) are left to the browser.
+ * with a modifier key (new tab, new window) are left to the browser. Under the list, each real pair (ADR 0059) and the
+ * made-up pair open Compare.
  */
 export function SampleChoices({
   samples,
+  pairs = [],
   locale,
   t,
   headingLevel = 2,
   inPlace = false,
 }: {
   samples: Sample[];
+  pairs?: RealPair[];
   locale: Locale;
   t: T;
   headingLevel?: 2 | 3;
@@ -72,6 +76,11 @@ export function SampleChoices({
           </li>
         ))}
       </ul>
+      {pairs.map((p) => (
+        <Link key={p.id} className="samples__compare" href={`/check?compare=${encodeURIComponent(p.id)}`} prefetch={false} onClick={onClick}>
+          {t("compare.realLink")}
+        </Link>
+      ))}
       {pair.length > 0 ? (
         <Link className="samples__compare" href={`/check?compare=${pair.join(",")}`} prefetch={false} onClick={onClick}>
           {t("compare.samplesLink")}

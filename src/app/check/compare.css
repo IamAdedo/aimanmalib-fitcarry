@@ -69,6 +69,22 @@
   line-height: 1.15;
 }
 
+/* Where a real quote came from (ADR 0059): the link is the proof, so it sits first under the answer. */
+.vs-quote__from {
+  margin: 0;
+  padding: var(--space) calc(var(--space) * 2) 0;
+}
+
+.vs-quote__from a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration-color: var(--color-sun);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
 .vs-quote__sums {
   display: grid;
   gap: calc(var(--space) * 1.5);

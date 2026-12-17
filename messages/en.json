@@ -851,6 +851,7 @@
       "madeUp": "Or compare it with a made-up quote:"
     },
     "samplesLink": "Compare two made-up quotes for one house",
+    "realLink": "Two real packages from one installer",
     "strip": "Quote {n} of {count}. Your home and appliances stay the same for each quote.",
     "drop": "Drop this quote",
     "dropNamed": "Drop quote {n}",
@@ -859,6 +860,15 @@
     "open": "See quote {n} in full",
     "quote": "Quote {n}",
     "quoteMadeUp": "Quote {n} (made up)",
+    "quoteReal": "Quote {n} (real)",
+    "real": {
+      "smaller": "The smaller package",
+      "bigger": "The bigger package"
+    },
+    "from": {
+      "installer": "{package}, on the installer's own page, {when}",
+      "buyer": "{package}, posted by a buyer, {when}"
+    },
     "quotes": "The quotes",
     "lead": "{count} quotes for the same home: {loads} appliances in {city}, {nightHours} hours of night.",
     "total": "Total",

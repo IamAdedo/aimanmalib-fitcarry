@@ -5,9 +5,10 @@
   "startingItems": ["inverter", "battery", "panel"],
   "samples": ["a", "b", "c"],
   "compare": {
-    "_doc": "Compare quotes for one home: at most max quotes side by side (below 2 switches it off). samples: the made-up quotes the 'compare two made-up quotes' link opens; the first one's home is used for all. barFull: how many times the home's need a full bar stands for, so the need line sits at 1/barFull of every bar.",
+    "_doc": "Compare quotes for one home: at most max quotes side by side (below 2 switches it off). samples: the made-up quotes the 'compare two made-up quotes' link opens; the first one's home is used for all. realPairs: real quotes from one seller in data/real-pairs/, each opened by its own link (/check?compare=<id>); an empty list hides them (ADR 0059). barFull: how many times the home's need a full bar stands for, so the need line sits at 1/barFull of every bar.",
     "max": 3,
     "samples": ["a", "b"],
+    "realPairs": ["thrillhouse-5kw"],
     "barFull": 2
   },
   "tryOurs": {

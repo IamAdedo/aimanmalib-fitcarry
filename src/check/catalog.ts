@@ -12,6 +12,7 @@ import rules from "@config/rules.json";
 import type { Chemistry, Load, PriceBand, PricedCategory, ProtectionKind } from "@/engine";
 import { buildPriceBands, type PriceListingFile, type PriceSources } from "./price-bands";
 import type { Sample } from "./samples";
+import type { RealPair } from "./pairs";
 
 /** The dated shop listings behind the price check, one file per category. */
 export const priceFiles = [panelPrices, batteryPrices, inverterPrices] as PriceListingFile[];
@@ -59,6 +60,8 @@ export interface Catalog {
   priceSources: PriceSources | null;
   /** Made-up quotes for the "Try a made-up quote" buttons, in the order config/check.json lists them. */
   samples: Sample[];
+  /** Real quotes from one seller, checked side by side for one home (config/check.json compare.realPairs, ADR 0059). */
+  realPairs: RealPair[];
 }
 
 export const appliances: Appliance[] = appliancesData.appliances.map((a) => ({
@@ -77,6 +80,7 @@ export function buildCatalog(
   pshFor: (cityId: string) => number[] | null,
   defaultCityId: string,
   samples: Sample[] = [],
+  realPairs: RealPair[] = [],
 ): Catalog {
   const prices = buildPriceBands(priceFiles, rules);
   const cities = citiesData.cities
@@ -103,5 +107,6 @@ export function buildCatalog(
     priceBands: prices.bands,
     priceSources: prices.sources,
     samples: samples.filter((x) => cities.some((c) => c.id === x.cityId)),
+    realPairs: realPairs.filter((p) => cities.some((c) => c.id === p.home.cityId)),
   };
 }

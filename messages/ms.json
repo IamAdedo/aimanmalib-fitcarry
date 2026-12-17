@@ -851,6 +851,7 @@
       "madeUp": "Atau bandingkan dengan sebut harga rekaan:"
     },
     "samplesLink": "Bandingkan dua sebut harga rekaan untuk satu rumah",
+    "realLink": "Dua pakej sebenar daripada seorang pemasang",
     "strip": "Sebut harga {n} daripada {count}. Rumah dan peralatan anda kekal sama untuk setiap sebut harga.",
     "drop": "Buang sebut harga ini",
     "dropNamed": "Buang sebut harga {n}",
@@ -859,6 +860,15 @@
     "open": "Lihat sebut harga {n} sepenuhnya",
     "quote": "Sebut harga {n}",
     "quoteMadeUp": "Sebut harga {n} (rekaan)",
+    "quoteReal": "Sebut harga {n} (sebenar)",
+    "real": {
+      "smaller": "Pakej yang lebih kecil",
+      "bigger": "Pakej yang lebih besar"
+    },
+    "from": {
+      "installer": "{package}, di halaman pemasang sendiri, {when}",
+      "buyer": "{package}, disiarkan oleh pembeli, {when}"
+    },
     "quotes": "Sebut harga",
     "lead": "{count} sebut harga untuk rumah yang sama: {loads} peralatan di {city}, {nightHours} jam malam.",
     "total": "Jumlah",
