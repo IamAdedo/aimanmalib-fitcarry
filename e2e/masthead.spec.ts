@@ -88,3 +88,38 @@ test("on a laptop the hero phone stands whole in the first screen", async ({ pag
     expect(frame.x + frame.width, `${width}x${height}`).toBeLessThanOrEqual(width);
   }
 });
+
+test("on phones the anchor row fades the edge that hides more anchors, and fades nothing once all fit", async ({ page }) => {
+  const width = page.viewportSize()!.width;
+  const nav = page.locator(".masthead__nav");
+  const mask = () => nav.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return s.maskImage || s.webkitMaskImage || "none";
+  });
+  if (width >= 960) {
+    await page.goto("/");
+    await expect(nav).toHaveAttribute("data-cue", "none");
+    expect(await mask()).toBe("none");
+    return;
+  }
+  for (const w of [width, 320]) {
+    await page.setViewportSize({ width: w, height: page.viewportSize()!.height });
+    await page.goto("/");
+    // The last anchor starts out past the row's right edge: the cue is real, not decoration.
+    const row = (await nav.boundingBox())!;
+    const last = (await nav.locator("a").last().boundingBox())!;
+    expect(last.x + last.width, `${w}`).toBeGreaterThan(row.x + row.width);
+    await expect(nav).toHaveAttribute("data-cue", "after");
+    expect(await mask(), `${w}`).toContain("gradient");
+    await nav.evaluate((el) => el.scrollTo({ left: 60 }));
+    await expect(nav).toHaveAttribute("data-cue", "both");
+    await nav.evaluate((el) => el.scrollTo({ left: el.scrollWidth }));
+    await expect(nav).toHaveAttribute("data-cue", "before");
+    expect(await mask(), `${w}`).toContain("gradient");
+    // The last anchor is whole and still the thing a finger touches.
+    const end = (await nav.locator("a").last().boundingBox())!;
+    expect(end.x + end.width, `${w}`).toBeLessThanOrEqual(w + 0.5);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `${w}`).toBeLessThanOrEqual(0);
+  }
+});

@@ -38,6 +38,34 @@
   display: none;
 }
 
+/* The scroll cue (ADR 0057): the edge that hides more anchors fades out, so a half-shown word reads as "there is more this
+   way", not as a cut. data-cue comes from AnchorRow; before it is measured the row is at its start, so "after" is the default.
+   A still mask only: it never animates and nothing blurs. */
+.masthead__nav {
+  --cue-fade: calc(var(--space) * 6);
+  --cue-before: linear-gradient(to right, transparent, #000 var(--cue-fade));
+  --cue-after: linear-gradient(to left, transparent, #000 var(--cue-fade));
+  -webkit-mask-image: var(--cue-after);
+  mask-image: var(--cue-after);
+}
+
+.masthead__nav[data-cue="before"] {
+  -webkit-mask-image: var(--cue-before);
+  mask-image: var(--cue-before);
+}
+
+.masthead__nav[data-cue="both"] {
+  -webkit-mask-image: var(--cue-before), var(--cue-after);
+  mask-image: var(--cue-before), var(--cue-after);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.masthead__nav[data-cue="none"] {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
 .masthead__nav a {
   display: inline-flex;
   flex: none;
@@ -78,6 +106,11 @@
     margin: 0;
     padding: 0;
     border: 0;
+  }
+
+  .masthead__nav[data-cue] {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .masthead__nav a:first-child {
