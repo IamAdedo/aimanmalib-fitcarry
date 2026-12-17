@@ -27,6 +27,7 @@ const PATHS: Record<string, string> = {
   remove: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
   back: "M15 5l-7 7 7 7",
   next: "M9 5l7 7-7 7",
+  down: "M5 9l7 7 7-7",
   copy: "M8 8h12v12H8zM4 16V4h12",
   chat: "M4 20l1.4-4A8 8 0 1 1 8 18.6Z M9 10h6M9 13h4",
   sun: "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",

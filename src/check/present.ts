@@ -141,6 +141,16 @@ export function leadCard(cards: CardView[]): CardView | undefined {
   return cards.find((c) => c.status === top);
 }
 
+/**
+ * The result answers first (ADR 0056): the cards that need a look stay open, worst first (page order among equals, so
+ * the verdict's own reason leads); the cards that passed or only inform are folded away.
+ */
+export function splitCards(cards: CardView[]): { look: CardView[]; fine: CardView[] } {
+  const needsLook = (c: CardView) => c.tone === "fail" || c.tone === "warn";
+  const look = cards.filter(needsLook).sort((a, b) => SEVERITY[b.status] - SEVERITY[a.status]);
+  return { look, fine: cards.filter((c) => !needsLook(c)) };
+}
+
 export function questionTexts(locale: Locale, result: EngineResult): string[] {
   return result.questions.map((q) => formatMessage(locale, q.key, displayParams(locale, q.params)));
 }

@@ -242,7 +242,8 @@
     "result": {
       "title": "Result",
       "lead": "Checked against {loads} appliances in {city}, {nightHours} hours of night.",
-      "cards": "The checks",
+      "look": "What needs a look",
+      "fine": "Checks with nothing to fix",
       "edit": "Change the quote",
       "editHome": "Change the appliances",
       "start": "Start a new check"

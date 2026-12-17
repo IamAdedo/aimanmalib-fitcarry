@@ -30,7 +30,7 @@
       "marks": { "answer": ".verdict__title", "reason": ".verdict__why" } },
     "checks": { "file": "/landing/crop-checks-{locale}.png", "dark": "/landing/crop-checks-{locale}-dark.png", "of": "article.card[aria-labelledby=card-nightBattery]",
       "open": ".card__how summary", "marks": { "numbers": ".card__text", "formula": ".card__how p", "source": ".card__source" } },
-    "year": { "file": "/landing/crop-year-{locale}.png", "dark": "/landing/crop-year-{locale}-dark.png", "of": "section[aria-labelledby=chart-title]", "pad": 16,
+    "year": { "file": "/landing/crop-year-{locale}.png", "dark": "/landing/crop-year-{locale}-dark.png", "of": "section[aria-labelledby=chart-title]", "open": ".fold__summary", "pad": 16,
       "marks": { "need": ".chart__need", "dull": ".chart__key--worst" } },
     "webp": { "widths": [480, 800, 1170], "sizes": "(min-width: 1280px) 548px, (min-width: 768px) 43vw, 90vw", "quality": 80 }
   },

@@ -63,8 +63,9 @@ are. Text on a sun fill is always the brand night (`--on-sun`).
 ## Layout
 
 - Spacing unit 8 px. Phone first at 375 px and down to 320 px with no sideways scroll.
-- Form steps are one column, at most 46 rem wide. Results use two columns from 60 rem: the eight check cards on the left;
-  chart, fix and installer questions on the right.
+- Form steps are one column, at most 46 rem wide. Results answer first (ADR 0056): the verdict and its reason, then from
+  60 rem two columns, fix and installer questions on the left, the checks that need a look (worst first) on the right;
+  on phones the same order in one column. The checks with nothing to fix and the year chart are folded rows below.
 - Cards are flat: one border, no shadow, never a card inside a card.
 - Touch targets at least 44 px; inputs 48 px. Locked by `e2e/touch.spec.ts` (every control on `/`, `/check` steps 1–2 and the result, with every details panel open).
 - On phones (below 40rem) the forward button of steps 1 and 2 sticks to the bottom of the screen on a paper strip with a hairline above it (`StepActions`); a focused field is scrolled clear of it in script, because WebKit ignores `scroll-margin`.
@@ -83,6 +84,8 @@ are. Text on a sun fill is always the brand night (`--on-sun`).
 - **Comparison** (ADR 0043): each quote is a slip with its verdict as a coloured head; the checks below are hairline rows
   with one line per quote. Bars are drawn in units of the home's need, so the need line stands at one place on every bar
   down the page. `sun` fills, `fail` when the check fails, and the status badge repeats it in words.
+- **Folded row** (ADR 0056): a native `details` between hairlines, the title in the display face with what is inside
+  named under it, and a 44 px round chevron outlined in ink that turns when open. Printing opens it.
 - **Year chart:** hand-drawn SVG (ADR 0013): twelve bars, a dashed need line, the dullest month outlined and named in the
   legend, with the same numbers in a table.
 - **Icons:** one drawn set in `src/components/Icon.tsx`, 24 px grid, 1.75 stroke. No emoji as icons.

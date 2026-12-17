@@ -1,94 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 import type { EngineResult } from "@/engine";
 import { localeTag, type Locale } from "@/config/site";
-import { cardViews, fixLines, leadCard, questionTexts, toneOf, verdictTone, type CardView } from "@/check/present";
+import { cardViews, leadCard, questionTexts, splitCards, toneOf, verdictTone } from "@/check/present";
 import { Icon } from "@/components/Icon";
 import { MonthChart } from "./MonthChart";
+import { Card, FixBlock, Fold, Questions, type T } from "./ResultParts";
 
-type T = (key: string, params?: Record<string, string | number>) => string;
-
-function Card({ card, t, sources }: { card: CardView; t: T; sources: string[] }) {
-  return (
-    <article className={`card card--${card.tone}`} aria-labelledby={`card-${card.id}`}>
-      <header className="card__head">
-        <h3 id={`card-${card.id}`} className="card__title">{t(`card.${card.id}`)}</h3>
-        <span className={`badge badge--${card.tone}`}>
-          <Icon name={card.tone} />
-          {t(`status.${card.status}`)}
-        </span>
-      </header>
-      <p className="card__text">{card.text}</p>
-      {card.notes.map((n) => (
-        <p className="card__note" key={n.check}>{n.text}</p>
-      ))}
-      <details className="card__how">
-        <summary>{t("how.title")}</summary>
-        <p>{t(`how.${card.id}`)}</p>
-        {sources.map((s) => (
-          <p className="card__source" key={s}>{s}</p>
-        ))}
-      </details>
-    </article>
-  );
+/** Printing a result prints all of it: the folded rows open for the print and close again afterwards. */
+function useOpenFoldsForPrint() {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const opened: HTMLDetailsElement[] = [];
+    const before = () => {
+      root.current?.querySelectorAll<HTMLDetailsElement>("details.fold__box:not([open])").forEach((d) => {
+        d.open = true;
+        opened.push(d);
+      });
+    };
+    const after = () => opened.splice(0).forEach((d) => (d.open = false));
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    return () => {
+      window.removeEventListener("beforeprint", before);
+      window.removeEventListener("afterprint", after);
+    };
+  }, []);
+  return root;
 }
 
-function FixBlock({ result, t, format }: { result: EngineResult; t: T; format: (n: number) => string }) {
-  const lines = fixLines(result, t, format);
-  return (
-    <section className="block" aria-labelledby="fix-title">
-      <h2 id="fix-title" className="block__title">{t("fix.title")}</h2>
-      {lines.length ? (
-        <ul className="fix">
-          {lines.map((l) => (
-            <li key={l}>{l}</li>
-          ))}
-        </ul>
-      ) : (
-        <p>{t("fix.none")}</p>
-      )}
-    </section>
-  );
-}
-
-function Questions({ questions, t }: { questions: string[]; t: T }) {
-  const [copied, setCopied] = useState(false);
-  const text = [t("questionsBlock.intro"), ...questions.map((q, i) => `${i + 1}. ${q}`)].join("\n");
-  return (
-    <section className="block" aria-labelledby="questions-title">
-      <h2 id="questions-title" className="block__title">{t("questionsBlock.title")}</h2>
-      {questions.length ? (
-        <>
-          <ol className="questions">
-            {questions.map((q) => (
-              <li key={q}>{q}</li>
-            ))}
-          </ol>
-          <div className="block__actions">
-            <button
-              type="button"
-              className="btn btn--ghost"
-              onClick={() => {
-                void navigator.clipboard?.writeText(text).then(() => setCopied(true), () => setCopied(false));
-              }}
-            >
-              <Icon name="copy" />
-              {copied ? t("questionsBlock.copied") : t("questionsBlock.copy")}
-            </button>
-            <a className="btn btn--ghost" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">
-              <Icon name="chat" />
-              {t("questionsBlock.whatsapp")}
-            </a>
-          </div>
-        </>
-      ) : (
-        <p>{t("questionsBlock.none")}</p>
-      )}
-    </section>
-  );
-}
-
+/**
+ * The result answers first (ADR 0056): the verdict and its main reason, then what to change and what to ask the
+ * installer, then the checks that need a look. The checks with nothing to fix and the year chart are folded rows.
+ */
 export function ResultView({
   locale,
   result,
@@ -104,12 +49,16 @@ export function ResultView({
   sources: { sun: string; appliances: string; petrol: string; prices: string; rules: string };
   monthNames: string[];
 }) {
+  const root = useOpenFoldsForPrint();
   const cards = cardViews(locale, result);
   const top = leadCard(cards);
+  const { look, fine } = splitCards(cards);
   const tone = verdictTone[result.verdict];
   const nf = new Intl.NumberFormat(localeTag(locale), { maximumFractionDigits: 1 });
   const format = (n: number) => nf.format(n);
+  const names = new Intl.ListFormat(localeTag(locale), { type: "conjunction" });
   const worstMonth = result.checks.panelsWorstMonth.values.worstMonth;
+  const dullest = typeof worstMonth === "number" ? monthNames[worstMonth - 1] : undefined;
   const cardSources: Record<string, string[]> = {
     carry: [sources.appliances, sources.rules],
     surge: [sources.appliances, sources.rules],
@@ -121,7 +70,7 @@ export function ResultView({
     priceCheck: [sources.prices, sources.rules].filter(Boolean),
   };
   return (
-    <div className="result">
+    <div className="result" ref={root}>
       <section className={`verdict verdict--${tone}`} aria-labelledby="verdict-title">
         <p className="verdict__lead">{lead}</p>
         <h1 id="verdict-title" className="verdict__title">
@@ -136,28 +85,40 @@ export function ResultView({
       </section>
 
       <div className="result__grid">
-        <section className="result__cards" aria-labelledby="cards-title">
-          {/* Named for screen readers so the card titles (h3) sit under an h2, not straight under the verdict's h1. */}
-          <h2 id="cards-title" className="sr-only">{t("check.result.cards")}</h2>
-          {cards.map((c) => (
-            <Card key={c.id} card={c} t={t} sources={cardSources[c.id] ?? []} />
-          ))}
-        </section>
-        <div className="result__side">
-          <section className="block" aria-labelledby="chart-title">
-            <h2 id="chart-title" className="block__title">{t("chart.title")}</h2>
-            <MonthChart
-              pv={result.monthly.pvKwh}
-              need={result.energy.needKwh ?? 0}
-              worstMonth={typeof worstMonth === "number" ? worstMonth : null}
-              monthNames={monthNames}
-              t={t}
-              format={format}
-            />
-          </section>
+        <div className="result__answer">
           <FixBlock result={result} t={t} format={format} />
           <Questions questions={questionTexts(locale, result)} t={t} />
         </div>
+        {look.length ? (
+          <section className="result__cards" aria-labelledby="cards-title">
+            <h2 id="cards-title" className="block__title">{t("check.result.look")}</h2>
+            {look.map((c) => (
+              <Card key={c.id} card={c} t={t} sources={cardSources[c.id] ?? []} />
+            ))}
+          </section>
+        ) : null}
+      </div>
+
+      <div className="result__folds">
+        {fine.length ? (
+          <Fold id="fine-title" title={t("check.result.fine")} note={names.format(fine.map((c) => t(`card.${c.id}`)))}>
+            <div className="fold__cards">
+              {fine.map((c) => (
+                <Card key={c.id} card={c} t={t} sources={cardSources[c.id] ?? []} />
+              ))}
+            </div>
+          </Fold>
+        ) : null}
+        <Fold id="chart-title" title={t("chart.title")} note={dullest ? `${t("chart.worst")}: ${dullest}` : undefined}>
+          <MonthChart
+            pv={result.monthly.pvKwh}
+            need={result.energy.needKwh ?? 0}
+            worstMonth={typeof worstMonth === "number" ? worstMonth : null}
+            monthNames={monthNames}
+            t={t}
+            format={format}
+          />
+        </Fold>
       </div>
       <p className="disclaimer">{t("disclaimer")}</p>
     </div>

@@ -242,7 +242,8 @@
     "result": {
       "title": "Keputusan",
       "lead": "Disemak terhadap {loads} peralatan di {city}, {nightHours} jam malam.",
-      "cards": "Semakan",
+      "look": "Perlu diteliti",
+      "fine": "Semakan tanpa apa perlu dibaiki",
       "edit": "Ubah sebut harga",
       "editHome": "Ubah peralatan",
       "start": "Mula semakan baharu"

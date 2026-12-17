@@ -159,6 +159,8 @@ for (const sample of samples) {
 test("the year chart's month letters stay readable on phones", async ({ page }) => {
   await page.goto("/");
   await page.locator('a[data-sample="a"]').first().click();
+  // The year chart is a folded row (ADR 0056): open it first.
+  await page.locator("section[aria-labelledby=chart-title] .fold__summary").click();
   await page.locator(".chart__svg").waitFor();
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });

@@ -1,4 +1,4 @@
-/* Results: the verdict band, the eight checks, the year chart, the fix and the installer questions. */
+/* Results: the verdict band, the fix and the installer questions, the checks, and the folded rows (ADR 0056). */
 .verdict {
   --tone: var(--color-night);
   margin: 0 calc(var(--space) * -2);
@@ -62,10 +62,19 @@
   }
 }
 
+/* Answer first (ADR 0056): what to change and what to ask, then the checks that need a look; on wide screens they
+   stand side by side. The checks with nothing to fix and the year chart are folded rows under them. */
 .result__grid {
   display: grid;
   gap: calc(var(--space) * 5);
   margin-top: calc(var(--space) * 4);
+}
+
+.result__answer {
+  display: grid;
+  gap: calc(var(--space) * 5);
+  align-content: start;
+  min-width: 0;
 }
 
 .result__cards {
@@ -75,11 +84,8 @@
   min-width: 0;
 }
 
-.result__side {
-  display: grid;
-  gap: calc(var(--space) * 5);
-  align-content: start;
-  min-width: 0;
+.result__cards > .block__title {
+  margin-bottom: calc(var(--space) * 0.5);
 }
 
 @media (min-width: 60rem) {
@@ -89,8 +95,98 @@
   }
 
   .result__grid {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: calc(var(--space) * 5);
+  }
+}
+
+.result__folds {
+  margin-top: calc(var(--space) * 6);
+  border-bottom: 1.5px solid var(--sheet-line);
+}
+
+.fold {
+  min-width: 0;
+  border-top: 1.5px solid var(--sheet-line);
+}
+
+.fold__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 2);
+  min-height: 56px;
+  padding: calc(var(--space) * 2) 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fold__summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold__summary:focus-visible {
+  outline-offset: 2px;
+}
+
+.fold__head {
+  display: grid;
+  gap: calc(var(--space) * 0.5);
+  min-width: 0;
+}
+
+.fold__title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.015em;
+  font-weight: 750;
+  font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+  line-height: 1.15;
+}
+
+.fold__note {
+  color: var(--sheet-ink-soft);
+  font-size: 0.9375rem;
+}
+
+.fold__icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1.5px solid var(--sheet-ink);
+  border-radius: 999px;
+  transition: transform 220ms var(--ease-out);
+}
+
+.fold__box[open] .fold__icon {
+  transform: rotate(180deg);
+}
+
+.fold__body {
+  padding-bottom: calc(var(--space) * 4);
+}
+
+.fold__body .chart {
+  max-width: 46rem;
+}
+
+/* The folded rows already end on a rule, so the disclaimer under them does not draw a second one. */
+.result__folds + .disclaimer {
+  margin-top: calc(var(--space) * 3);
+  padding-top: 0;
+  border-top: 0;
+}
+
+.fold__cards {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+}
+
+@media (min-width: 60rem) {
+  .fold__cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    align-items: start;
   }
 }
 
@@ -352,7 +448,8 @@
   }
 
   .btn,
-  .tile {
+  .tile,
+  .fold__icon {
     transition: none;
   }
 }
@@ -366,7 +463,8 @@
   .sheet__foot,
   .steps,
   .step__actions,
-  .block__actions {
+  .block__actions,
+  .fold__icon {
     display: none;
   }
 }
