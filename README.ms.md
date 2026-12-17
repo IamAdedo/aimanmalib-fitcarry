@@ -33,7 +33,7 @@ Empat langkah pada iPhone 13, diambil dari laman hidup dengan menekan setiap lan
 
 ## Masalahnya
 
-Sebut harga solar di Nigeria ialah senarai komponen dan satu angka besar. Keluarga yang membayar tidak dapat tahu sama ada bateri tahan sepanjang malam atau sama ada panel mampu mengecasnya semula pada musim hujan. Mereka tahu selepas membayar, bila inverter berbunyi tengah malam dan genset dihidupkan semula. Purata harga petrol ₦1,532.93 seliter pada April 2026 ([NBS](https://microdata.nigerianstat.gov.ng/index.php/catalog/157/)), jadi sistem yang tidak cukup membuat keluarga membayar dua kali: sekali untuk solar dan sekali lagi untuk minyak.
+Sebut harga solar di Nigeria ialah senarai komponen dan satu angka besar. Keluarga yang membayar tidak dapat tahu sama ada bateri tahan sepanjang malam atau sama ada panel mampu mengecasnya semula pada musim hujan. Mereka tahu selepas membayar, bila inverter berbunyi tengah malam dan genset dihidupkan semula. Dalam tinjauan 2023 terhadap 109 isi rumah yang memakai solar di Maiduguri, yang dicari melalui rujukan pemasang pada Jun–Julai 2022, 53.7% mengadu bahawa kapasiti yang sudah dipasang tidak cekap dan kira-kira 85% pernah menghadapi masalah dengan sistem mereka ([Maina dan Inuwa, 2023](https://doi.org/10.56160/jaeess2023/vol9iss1/003)); angka ini mewakili rumah-rumah tersebut, bukan seluruh Nigeria. Purata harga petrol ₦1,532.93 seliter pada April 2026 ([NBS](https://microdata.nigerianstat.gov.ng/index.php/catalog/157/)), jadi sistem yang tidak cukup membuat keluarga membayar dua kali: sekali untuk solar dan sekali lagi untuk minyak.
 
 ## Cara ia berfungsi
 
@@ -84,6 +84,7 @@ Setiap angka yang enjin pakai ada dalam fail data bersama halaman asalnya dan ta
 - **Cahaya matahari:** sinaran bulanan NASA POWER (langit semua keadaan) untuk 36 ibu negeri dan Abuja, satu fail setiap bandar dalam [`data/irradiance/`](data/irradiance/). Data diperoleh dari projek Prediction Of Worldwide Energy Resources (POWER) NASA Langley Research Center, dibiayai NASA Earth Science Division, Climatology API v2.10.2, dibaca pada 2026-12-12. Aplikasi tidak memanggil NASA semasa berjalan.
 - **Bandar:** koordinat dari Wikidata.
 - **Harga petrol:** National Bureau of Statistics, Premium Motor Spirit Price Watch.
+- **Tinjauan isi rumah:** Maina dan Inuwa (2023), 109 rumah bersolar di Maiduguri, angka dari abstraknya sahaja, dalam [`data/household-study.json`](data/household-study.json).
 - **Perkakas dan genset:** watt berjalan dan watt mula dari carta pengeluar, dan liter sejam dari halaman spesifikasi genset.
 
 ## Ujian

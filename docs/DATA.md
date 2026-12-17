@@ -57,3 +57,14 @@ hand once on 2026-12-13 with robots.txt respected (ADR 0026): three 550 W panels
 these give (cheapest to dearest, widened by `config/rules.json` → `priceCheck.bandMargin` each way) only when a category
 has at least `priceCheck.minSourcesPerCategory` distinct pages. Listings found: panels 3, batteries 3, inverters 3
 (retrieved 2026-12-13).
+
+## Household survey
+
+`data/household-study.json` holds one published survey quoted under "Why it matters" and in the README's problem section
+(ADR 0052): Maina and Inuwa, *Factors Affecting Solar Energy Satisfaction among Households in Maiduguri, Borno State,
+Nigeria*, Journal of Agricultural Economics, Environment and Social Sciences 9(1): 41–51, April 2023
+(https://doi.org/10.56160/jaeess2023/vol9iss1/003). Only figures stated in the abstract are kept: 109 households, about
+85% had met some problem, 53.7% complained that the capacity already installed was inefficient. The methods say the data
+were collected in June and July 2022 and the homes were found through solar installers' referrals (snowball sampling), so
+the figures speak for those homes in one city, not for Nigeria, and the page says so. Read on 2026-12-17; that day the
+journal's own site showed a hosting suspension page, so the abstract was read from the DOI record's indexed copy.

@@ -1,9 +1,10 @@
 // "Why it matters" and "Data we use" on the landing page. Every figure is worked out here from the data files the check
-// itself uses (data/access.json for electricity at home, data/fuel.json, data/generators.json, data/irradiance, data/appliances.json); config/landing.json only
+// itself uses (data/access.json for electricity at home, data/household-study.json for one survey of solar homes, data/fuel.json, data/generators.json, data/irradiance, data/appliances.json); config/landing.json only
 // picks the city and generator size; the caller passes that city's NASA POWER source line (read from disk on the server). Nothing is typed into the page by hand, so a data refresh moves the page with it.
 import fuelData from "@data/fuel.json";
 import generatorsData from "@data/generators.json";
 import accessData from "@data/access.json";
+import studyData from "@data/household-study.json";
 import type { Catalog } from "@/check/catalog";
 
 export interface LandingFacts {
@@ -11,6 +12,17 @@ export interface LandingFacts {
   petrol: { nairaPerLitre: number; period: string; publisher: string; source: string };
   generator: { kva: number; litresPerHour: number; nairaPerHour: number; models: number; source: string };
   season: { city: string; monthly: number[]; dullMonth: number; brightMonth: number; dropPercent: number; source: string; years: string };
+  study: {
+    sample: number;
+    place: string;
+    fieldwork: { from: string; to: string };
+    capacityPercent: number;
+    anyProblemPercent: number;
+    authors: string[];
+    journal: string;
+    year: number;
+    source: string;
+  };
   counts: { cities: number; appliances: number };
 }
 
@@ -67,6 +79,17 @@ export function landingFacts(catalog: Catalog, inputs: FactInputs, irradianceSou
       dropPercent: Math.round((1 - (city.psh[low] ?? 0) / (city.psh[high] || 1)) * 100),
       source: irradianceSource.source,
       years: yearsOf(irradianceSource.period),
+    },
+    study: {
+      sample: studyData.sample,
+      place: studyData.place,
+      fieldwork: { ...studyData.fieldwork },
+      capacityPercent: studyData.capacityComplaintPercent,
+      anyProblemPercent: studyData.anyProblemPercent,
+      authors: [...studyData.authors],
+      journal: studyData.journal,
+      year: Number(studyData.published.slice(0, 4)),
+      source: studyData.source,
     },
     counts: { cities: catalog.cities.length, appliances: catalog.appliances.length },
   };

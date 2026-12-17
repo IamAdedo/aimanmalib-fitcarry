@@ -1,0 +1,20 @@
+{
+  "_doc": "One published survey of households that use solar in Nigeria, quoted under \"Why it matters\" and in the README's \"The problem\". Only figures stated in the abstract are kept here, with the sample, place, fieldwork months and how the homes were found, so the page never says more than the study did. The homes came through solar installers' referrals (snowball sampling) in one city: the figures speak for those homes, not for Nigeria. Replace the whole file to quote a different study; the page and README test read every field from here.",
+  "version": 1,
+  "title": "Factors Affecting Solar Energy Satisfaction among Households in Maiduguri, Borno State, Nigeria",
+  "authors": ["Maina", "Inuwa"],
+  "journal": "Journal of Agricultural Economics, Environment and Social Sciences",
+  "citation": "9(1): 41–51",
+  "published": "2023-04",
+  "place": "Maiduguri",
+  "fieldwork": { "from": "2022-06", "to": "2022-07" },
+  "sample": 109,
+  "sampling": "snowball: a few solar installers referred their customers; 110 questionnaires given out, 109 returned",
+  "anyProblemPercent": 85,
+  "anyProblemIsApproximate": true,
+  "capacityComplaintPercent": 53.7,
+  "source": "https://doi.org/10.56160/jaeess2023/vol9iss1/003",
+  "retrieved": "2026-12-17",
+  "readAs": "Abstract: \"The study utilized mainly 109 primary data obtained through snowball sampling technique ... Results showed that about 85% of those using solar energy had encountered one problem or the other. ... while 53.7% complained of the inefficiency of the already installed energy capacity.\" Methods: data collected June and July 2022; installers referred their consumers.",
+  "readVia": "On 2026-12-17 the journal's own site answered with a hosting suspension page; the abstract and methods were read from the DOI record's indexed copy of the article."
+}

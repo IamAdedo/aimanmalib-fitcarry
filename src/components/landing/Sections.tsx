@@ -94,6 +94,7 @@ export function WhyItMatters({ t, facts, locale }: { t: T; facts: LandingFacts; 
   const p = factParams(facts, locale);
   const rows = [
     { id: "access", params: p.access, href: facts.access.source },
+    { id: "study", params: p.study, href: facts.study.source },
     { id: "petrol", params: p.petrol, href: facts.petrol.source },
     { id: "generator", params: p.generator, href: facts.generator.source },
     { id: "season", params: p.season, href: facts.season.source },

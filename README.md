@@ -33,7 +33,7 @@ Four steps on an iPhone 13, taken from the live site by clicking through it, the
 
 ## The problem
 
-A solar quote in Nigeria is a list of parts and one big number. The family paying for it can't tell whether the battery will last the night or whether the panels can refill it in the rainy season. They find out after paying, when the inverter beeps at midnight and the generator comes back on. Petrol averaged ₦1,532.93 a litre in April 2026 ([NBS](https://microdata.nigerianstat.gov.ng/index.php/catalog/157/)), so a system that falls short costs the family twice: once for the solar and again for the fuel.
+A solar quote in Nigeria is a list of parts and one big number. The family paying for it can't tell whether the battery will last the night or whether the panels can refill it in the rainy season. They find out after paying, when the inverter beeps at midnight and the generator comes back on. In a 2023 survey of 109 households using solar in Maiduguri, found through installers' referrals in June–July 2022, 53.7% complained that the capacity already installed was inefficient and about 85% had met some problem with their system ([Maina and Inuwa, 2023](https://doi.org/10.56160/jaeess2023/vol9iss1/003)); it speaks for those homes, not for all of Nigeria. Petrol averaged ₦1,532.93 a litre in April 2026 ([NBS](https://microdata.nigerianstat.gov.ng/index.php/catalog/157/)), so a system that falls short costs the family twice: once for the solar and again for the fuel.
 
 ## How it works
 
@@ -84,6 +84,7 @@ Every number the engine uses lives in a data file with the page it came from and
 - **Sunshine:** NASA POWER monthly all-sky irradiance for the 36 state capitals and Abuja, one file per city in [`data/irradiance/`](data/irradiance/). The data was obtained from NASA Langley Research Center's Prediction Of Worldwide Energy Resources (POWER) project, funded through the NASA Earth Science Division, Climatology API v2.10.2, read on 2026-12-12. The app never calls NASA at runtime.
 - **Cities:** coordinates from Wikidata.
 - **Petrol price:** National Bureau of Statistics, Premium Motor Spirit Price Watch.
+- **Household survey:** Maina and Inuwa (2023), 109 solar homes in Maiduguri, figures from its abstract only, in [`data/household-study.json`](data/household-study.json).
 - **Appliances and generators:** running and starting watts from makers' wattage charts, and litres per hour from generator spec pages.
 
 ## Tests

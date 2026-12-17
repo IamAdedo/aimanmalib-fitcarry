@@ -65,6 +65,16 @@ export function cropProps(kind: CropKind, locale: Locale) {
   };
 }
 
+/** "June–July 2022" from two "YYYY-MM" months, in the page's language; the year is written once when both share it. */
+export function monthSpan(from: string, to: string, tag: string): string {
+  const at = (ym: string) => new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)) - 1, 15));
+  const month = new Intl.DateTimeFormat(tag, { month: "long", timeZone: "UTC" });
+  const full = new Intl.DateTimeFormat(tag, { month: "long", year: "numeric", timeZone: "UTC" });
+  if (from === to) return full.format(at(from));
+  if (from.slice(0, 4) === to.slice(0, 4)) return `${month.format(at(from))}–${full.format(at(to))}`;
+  return `${full.format(at(from))}–${full.format(at(to))}`;
+}
+
 export function factParams(facts: LandingFacts, locale: Locale) {
   const tag = localeTag(locale);
   const n = (value: number, digits: number) =>
@@ -86,6 +96,16 @@ export function factParams(facts: LandingFacts, locale: Locale) {
       dull: month(facts.season.dullMonth),
       bright: month(facts.season.brightMonth),
       years: facts.season.years,
+    },
+    study: {
+      capacity: n(facts.study.capacityPercent, 1),
+      sample: facts.study.sample,
+      anyProblem: n(facts.study.anyProblemPercent, 0),
+      place: facts.study.place,
+      fieldwork: monthSpan(facts.study.fieldwork.from, facts.study.fieldwork.to, tag),
+      authors: new Intl.ListFormat(tag, { style: "long", type: "conjunction" }).format(facts.study.authors),
+      journal: facts.study.journal,
+      year: String(facts.study.year),
     },
     data: {
       cities: facts.counts.cities,

@@ -546,6 +546,11 @@
         "text": "People in Nigeria with no electricity at home in {year}: {share}% of the population.",
         "source": "{publisher}, {year}"
       },
+      "study": {
+        "value": "{capacity}%",
+        "text": "Of {sample} households with solar in {place}, surveyed in {fieldwork}, the share who complained that the capacity already installed was inefficient. About {anyProblem}% had met some problem with their system. The homes came through installers’ referrals, so the figures speak for those homes, not for all of Nigeria.",
+        "source": "{authors}, {journal}, {year}"
+      },
       "petrol": {
         "value": "₦{price} a litre",
         "text": "Average petrol price in {period}.",

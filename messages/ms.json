@@ -546,6 +546,11 @@
         "text": "Orang di Nigeria tanpa elektrik di rumah pada {year}: {share}% penduduk.",
         "source": "{publisher}, {year}"
       },
+      "study": {
+        "value": "{capacity}%",
+        "text": "Daripada {sample} isi rumah bersolar di {place} yang ditinjau pada {fieldwork}, bahagian yang mengadu bahawa kapasiti yang sudah dipasang tidak cekap. Kira-kira {anyProblem}% pernah menghadapi masalah dengan sistem mereka. Rumah-rumah itu dicari melalui rujukan pemasang, jadi angka ini mewakili rumah tersebut, bukan seluruh Nigeria.",
+        "source": "{authors}, {journal}, {year}"
+      },
       "petrol": {
         "value": "₦{price} seliter",
         "text": "Purata harga petrol pada {period}.",

@@ -59,7 +59,7 @@ describe("landing facts", () => {
   });
 
   it("links every figure to an https source", () => {
-    for (const href of [facts.access.source, facts.petrol.source, facts.generator.source, facts.season.source]) expect(href).toMatch(/^https:\/\//);
+    for (const href of [facts.access.source, facts.study.source, facts.petrol.source, facts.generator.source, facts.season.source]) expect(href).toMatch(/^https:\/\//);
   });
 });
 
@@ -85,7 +85,7 @@ describe("landing copy", () => {
     for (const locale of ["en", "ms"] as const) {
       const p = factParams(facts, locale);
       const lines = [
-        ...(["access", "petrol", "generator", "season"] as const).flatMap((id) =>
+        ...(["access", "study", "petrol", "generator", "season"] as const).flatMap((id) =>
           ["value", "text", "source"].map((part) => formatMessage(locale, `landing.why.${id}.${part}`, p[id])),
         ),
         ...landing.data.map((id) => formatMessage(locale, `landing.data.${id}`, p.data)),
