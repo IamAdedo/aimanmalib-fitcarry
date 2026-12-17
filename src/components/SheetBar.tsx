@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
 import type { Locale } from "@/config/site";
-import { HeaderLanguage } from "./HeaderLanguage";
+import { LanguageSwitch } from "./LanguageSwitch";
 
 /** The night bar above the paper sheet on /check and shared pages: the brand mark, linking home, and the language picker. */
 export function SheetBar({ name, homeLabel, locale, path }: { name: string; homeLabel: string; locale: Locale; path: string }) {
@@ -11,7 +11,7 @@ export function SheetBar({ name, homeLabel, locale, path }: { name: string; home
         <BrandMark className="wordmark__mark" />
         <span>{name}</span>
       </Link>
-      <HeaderLanguage current={locale} path={path} />
+      <LanguageSwitch place="header" current={locale} path={path} />
     </header>
   );
 }

@@ -14,8 +14,8 @@ strings were in Pidgin.
 
 ## Decision
 
-- **Picker in the header of every page** (`src/components/HeaderLanguage.tsx` looks the words up on the server,
-  `LanguagePick.tsx` draws it): a native `details` disclosure, so it opens and its links work without JavaScript. The
+- **Picker in the header of every page** (`src/components/LanguageSwitch.tsx` with `place="header"`, the same
+  component the footer uses, looks the words up on the server; `LanguagePick.tsx` draws it): a native `details` disclosure, so it opens and its links work without JavaScript. The
   toggle is a 44 px pill with a drawn globe and the language's short name from `config/site.json` `localeShort`, and a
   sun-coloured "beta" tag while a partial language is chosen. The list names each language in itself, in the order of
   `config/site.json` `locales`, the current one marked, each row 44 px. With JavaScript the links return to the page as
@@ -46,6 +46,6 @@ strings were in Pidgin.
 
 ## Way back
 
-Remove `HeaderLanguage` from `Masthead.tsx` and `SheetBar.tsx`, delete `LanguagePick.tsx`, `HeaderLanguage.tsx`, the
+Remove `<LanguageSwitch place="header">` from `Masthead.tsx` and `SheetBar.tsx` and its header branch, delete `LanguagePick.tsx`, the
 `.langpick` rules, `localeShort` and `footer.beta`, and put the one-line header back at 60 rem. The Pidgin strings can
 stay or be removed key by key; missing keys fall back to English.

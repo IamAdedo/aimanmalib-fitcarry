@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
 import type { Locale } from "@/config/site";
 import { landingConfig } from "@/landing/view";
-import { HeaderLanguage } from "../HeaderLanguage";
+import { LanguageSwitch } from "../LanguageSwitch";
 import { AnchorRow } from "./AnchorRow";
 
 type T = (key: string, params?: Record<string, string | number>) => string;
@@ -20,7 +20,7 @@ export function Masthead({ t, checkHref, locale }: { t: T; checkHref: string; lo
         label={t("landing.nav.label")}
         links={landingConfig.nav.links.map((link) => ({ href: `#${link.target}`, text: t(`landing.nav.${link.key}`) }))}
       />
-      <HeaderLanguage current={locale} path="/" />
+      <LanguageSwitch place="header" current={locale} path="/" />
       <Link className="button button--secondary masthead__cta" href={checkHref} prefetch={false}>
         {t("landing.hero.check")}
       </Link>
