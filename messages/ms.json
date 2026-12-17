@@ -36,6 +36,7 @@
   },
   "footer": {
     "language": "Bahasa",
+    "beta": "beta",
     "en": "English",
     "ms": "Bahasa Melayu",
     "pcm": "Pidgin (beta)",

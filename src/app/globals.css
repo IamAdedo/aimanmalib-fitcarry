@@ -124,6 +124,130 @@ a {
   color: var(--ink);
 }
 
+/* The header's language picker (ADR 0063): a native disclosure on the night bar. The toggle is a 44 px pill with the globe
+   and the short name; the list drops below it, solid night with one hairline, no blur and no shadow, and closes on a tap
+   outside. Printing hides it with the rest of the bar. */
+.langpick {
+  position: relative;
+  justify-self: end;
+}
+
+.langpick__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 0.75);
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: calc(var(--space) * 1.25);
+  border: 1px solid color-mix(in srgb, var(--color-paper) 28%, var(--color-night));
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.langpick__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.langpick__toggle:hover,
+.langpick[open] .langpick__toggle {
+  border-color: var(--color-sun);
+}
+
+.langpick__icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.langpick__chevron {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.langpick[open] .langpick__chevron {
+  transform: rotate(180deg);
+}
+
+.langpick__beta {
+  padding: 0 calc(var(--space) * 0.5);
+  border-radius: 4px;
+  background: var(--color-sun);
+  color: var(--on-sun);
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.langpick__list {
+  position: absolute;
+  z-index: 30;
+  inset-block-start: calc(100% + var(--space) * 0.75);
+  inset-inline-end: 0;
+  min-width: 12.5rem;
+  max-width: calc(100vw - var(--space) * 4);
+  margin: 0;
+  padding: calc(var(--space) * 0.75);
+  list-style: none;
+  background: var(--color-night);
+  border: 1px solid color-mix(in srgb, var(--color-paper) 22%, var(--color-night));
+  border-radius: 14px;
+}
+
+.langpick__list a,
+.langpick__list span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  min-height: 44px;
+  padding-inline: calc(var(--space) * 1.5);
+  border-radius: 8px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.langpick__list a:hover {
+  background: color-mix(in srgb, var(--color-paper) 10%, var(--color-night));
+  color: var(--ink);
+}
+
+.langpick__list span {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.langpick__tick {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--color-sun);
+}
+
+/* Narrow phones: the chevron goes (the pill still reads as a control by its outline and globe) so the bar keeps room for
+   the mark and, on the landing page, the button. */
+@media (max-width: 24.49rem) {
+  .langpick__toggle {
+    gap: calc(var(--space) * 0.5);
+    padding-inline: var(--space);
+  }
+
+  .langpick__chevron {
+    display: none;
+  }
+}
+
+@media print {
+  .langpick {
+    display: none;
+  }
+}
+
 /* "Try a made-up quote": three slips, used on the night landing and on the paper check sheet. They take their ink from
    the surface (currentColor) so one set of rules serves both; the verdict chip carries its tone from config/brand.json. */
 .samples {

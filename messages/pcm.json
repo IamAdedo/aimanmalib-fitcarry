@@ -1,91 +1,26 @@
 {
   "meta": {
+    "title": "FitCarry: check your solar quote before you pay",
+    "description": "Your solar quote fit carry your house? FitCarry dey check installer quote against your appliances and di sun for your city.",
     "languageName": "Nigerian Pidgin"
+  },
+  "brand": {
+    "home": "FitCarry home"
   },
   "home": {
     "title": "Your solar quote fit carry your house?",
     "subtitle": "Check am before you pay.",
-    "audience": "Na for families for Nigeria wey wan comot from gen go solar."
-  },
-  "footer": {
-    "language": "Language",
-    "pcm": "Pidgin (beta)"
-  },
-  "landing": {
-    "nav": {
-      "label": "For dis page",
-      "quotes": "Real quotes",
-      "how": "How e dey work",
-      "samples": "Samples",
-      "faq": "Questions"
-    },
-    "hero": {
-      "trySample": "Try one sample",
-      "check": "Check my quote",
-      "phoneCaption": "Sample A wey we make up, we check am for di live site."
-    },
-    "how": {
-      "quote": {
-        "alt": "Di quote reader for phone: di inverter line, with di word wey dey for di quote (5 kVA hybrid inverter) on top di box wey don full."
-      },
-      "home": {
-        "alt": "Your house for phone: dem don pick Family house and count di appliance, with button to add or remove."
-      },
-      "result": {
-        "alt": "Di result for phone: No pay yet. Di night battery go last like 5.1 out of 12 hours; di check cards dey start for down."
-      },
-      "slipAlt": "One quote wey we make up from Sample Solar Ltd: inverter, battery, panel and installation, total ₦1,800,000."
-    },
-    "gets": {
-      "title": "Wetin you go get",
-      "lead": "One answer wey you fit read sharp sharp, then di calculation wey dey behind am.",
-      "verdict": {
-        "title": "One answer for one line",
-        "text": "Di band for up go tell you whether to pay, and di main reason for one sentence.",
-        "alt": "FitCarry answer for sample A wey we make up, inside red band: No pay yet. Night battery go last like 5.1 out of 12 hours.",
-        "notes": {
-          "answer": "Di answer, for plain word. Di colour just dey repeat am.",
-          "reason": "Di check wey decide am, with di numbers from dis quote and dis house."
-        }
-      },
-      "checks": {
-        "title": "Up to 11 checks with di calculation",
-        "text": "From di inverter size to how many hours di battery go last for night. Open {how} for any card to see di formula, your numbers and where dem come from.",
-        "alt": "Di night battery check, with How we checked open: di formula, then where di appliance watts and di limits come from.",
-        "notes": {
-          "numbers": "Wetin di battery dey give, wetin di night dey use, and how long e go last.",
-          "formula": "Di calculation, so you or di installer fit do am again.",
-          "source": "Where di watts and di limits come from."
-        }
-      },
-      "year": {
-        "title": "Your sun, month by month",
-        "text": "Wetin di panels dey make every month, and wetin your house dey use. {table} go turn di chart to table.",
-        "alt": "Di year chart for sample A: twelve bars, all of dem dey under di dashed line for 10.7 kWh a day.",
-        "notes": {
-          "need": "Wetin dis house dey use for one day. For dis quote, no bar reach di line.",
-          "dull": "Di month wey sun no plenty. Di panels must carry di house for dat month too."
-        }
-      },
-      "fix": {
-        "title": "Wetin to change, wetin to ask",
-        "text": "Di smallest change wey go make di quote carry your house, and di questions to ask di installer."
-      },
-      "ask": {
-        "title": "Ask wetin go change",
-        "text": "Type question like “{chip}” for {ask}. E go run di checks again with your change and answer from those numbers."
-      }
-    },
-    "pidgin": {
-      "title": "E fit carry?",
-      "text": "Na di question wey every check dey answer. See di answer for sample A wey we make up, from di same rules, and hear am.",
-      "listen": "Hear am for Pidgin",
-      "note": "Pidgin still dey beta: native speaker never read am yet."
-    }
+    "audience": "Na for families for Nigeria wey wan comot from gen go solar.",
+    "card": "Check am before you pay.",
+    "lead": "FitCarry dey read installer quote, check am against your appliances and di sun for your city, and tell you if di system go keep your light on till morning.",
+    "status": "Put di items wey dey your quote and di appliances wey dey your house. Di check dey run inside your browser."
   },
   "samples": {
     "heading": "You no get quote for hand?",
+    "lead": "Try one quote wey we make up. E go open for di result, and you fit change any line after.",
     "madeUp": "Quote wey we make up",
+    "notice": "Dis na quote wey we make up, no be real installer own. Change any line make you see di result move, or start your own.",
+    "resultLead": "Quote wey we make up. {lead}",
     "startOwn": "Put my own quote",
     "total": "Total {total}",
     "a": {
@@ -96,86 +31,50 @@
     },
     "c": {
       "title": "3.5 kVA for small flat for Ibadan"
-    },
-    "resultLead": "Quote wey we make up. {lead}"
-  },
-  "check": {
-    "title": "Check one quote",
-    "back": "Go back",
-    "steps": {
-      "label": "Steps",
-      "items": "Your quote",
-      "home": "Your house",
-      "result": "Result"
-    },
-    "items": {
-      "title": "Wetin dey inside di quote?",
-      "next": "Go to your house"
-    },
-    "home": {
-      "title": "Wetin e go carry?",
-      "next": "Check dis quote"
-    },
-    "result": {
-      "title": "Result",
-      "edit": "Change di quote",
-      "editHome": "Change di appliances",
-      "start": "Start new check",
-      "lead": "We check am against {loads} appliances for {city}, {nightHours} hours for night."
     }
   },
-  "verdict": {
-    "looks_right": "E look correct",
-    "check_before_you_pay": "Check am before you pay",
-    "dont_pay_yet": "No pay yet"
+  "footer": {
+    "language": "Language",
+    "beta": "beta",
+    "en": "English",
+    "ms": "Bahasa Melayu",
+    "pcm": "Pidgin (beta)",
+    "ha": "Hausa (beta)",
+    "yo": "Yorùbá (beta)",
+    "ig": "Igbo (beta)",
+    "site": "About dis site",
+    "how": "How e dey work",
+    "about": "About us"
   },
-  "status": {
-    "pass": "OK",
-    "tight": "E tight",
-    "warn": "Check am",
-    "check": "Check am",
-    "question": "Ask",
-    "fail": "E no reach",
-    "info": "Estimate",
-    "na": "We no check"
-  },
-  "card": {
-    "carry": "E fit carry?",
-    "surge": "Surge for motor start",
-    "nightBattery": "Battery for night",
-    "panels": "Panels for di worst month",
-    "voltage": "Voltage match",
-    "safety": "Safety tins",
-    "payback": "When e go pay back",
-    "priceCheck": "Price check"
-  },
-  "fix": {
-    "title": "Wetin go make dis quote work",
-    "none": "Notin to add: di inverter, batteries and panels don cover your list.",
-    "inverter": "Use {kva} kVA inverter ({watts} W) or one wey big pass am.",
-    "batterySame": "Use {unitsTotal} of di same batteries ({series} for series × {parallel} strings), {unitsAdd} more pass di quote.",
-    "batteryLifepo4": "Or use {unitsTotal} × {volts} V {ah} Ah lithium (LiFePO4) batteries.",
-    "panels": "Use {total} panels of {panelWatts} W, {add} more pass di quote.",
-    "addedCost": "About ₦{cost} more, with di quote own prices."
-  },
-  "chart": {
-    "title": "Solar power through di year",
-    "table": "Show di numbers",
-    "lead": "Bars: wetin di panels dey make every day for each month. Line: wetin your house need every day.",
-    "need": "Need {kwh} kWh a day",
-    "worst": "Month wey sun no plenty",
-    "month": "Month",
-    "made": "Panels make (kWh/day)",
-    "needCol": "House need (kWh/day)",
-    "none": "No panel power to show: di quote no get panels wey we fit read."
-  },
-  "questionsBlock": {
-    "title": "Questions to ask your installer",
-    "none": "No question remain. Still ask for di warranty for writing.",
-    "copy": "Copy di questions",
-    "copied": "Copied",
-    "whatsapp": "Send am for WhatsApp",
-    "intro": "Questions about my solar quote:"
+  "appliance": {
+    "led_bulb": "LED bulb",
+    "standing_fan": "Standing fan",
+    "ceiling_fan": "Ceiling fan",
+    "tv_32": "TV, 32 inch",
+    "tv_43": "TV, 43 inch",
+    "tv_55": "TV, 55 inch",
+    "decoder": "Decoder",
+    "router": "Wi-Fi router",
+    "phone_charger": "Phone charging",
+    "laptop": "Laptop",
+    "desktop_pc": "Desktop computer",
+    "fridge": "Fridge",
+    "freezer": "Deep freezer",
+    "water_dispenser": "Water dispenser",
+    "microwave": "Microwave",
+    "kettle": "Electric kettle",
+    "iron": "Pressing iron",
+    "blender": "Blender",
+    "washing_machine": "Washing machine",
+    "pump_half_hp": "Water pump, 0.5 HP",
+    "pump_1hp": "Water pump, 1 HP",
+    "ac_1hp": "AC, 1 HP",
+    "ac_1_5hp": "AC, 1.5 HP",
+    "ac_1hp_inverter": "Inverter AC, 1 HP",
+    "ac_1_5hp_inverter": "Inverter AC, 1.5 HP",
+    "sound_system": "Sound system",
+    "cctv": "CCTV camera",
+    "hair_dryer": "Hair dryer"
   },
   "questions": {
     "carry": {
@@ -230,24 +129,170 @@
       "below_band": "Di {below} price dey under di range for public listings. Which brand and model e be?"
     }
   },
-  "share": {
-    "title": "Share with family",
-    "make": "Make share link",
-    "whatsapp": "Send di link for WhatsApp",
-    "copy": "Copy link",
-    "whatsappText": "I check one solar quote with FitCarry: {verdict}. See di checks: {url}"
+  "check": {
+    "title": "Check one quote",
+    "back": "Go back",
+    "steps": {
+      "label": "Steps",
+      "items": "Your quote",
+      "home": "Your house",
+      "result": "Result"
+    },
+    "items": {
+      "title": "Wetin dey inside di quote?",
+      "lead": "Type wetin di installer write. Leave di box empty if di quote no talk am; FitCarry go ask about am.",
+      "leadReader": "Read di quote below, or type wetin di installer write. Leave di box empty if di quote no talk am; FitCarry go ask about am.",
+      "add": "Add",
+      "remove": "Remove dis line",
+      "qty": "How many",
+      "unitPrice": "Price for one (₦)",
+      "warrantyYears": "Warranty (years)",
+      "kva": "Rating (kVA)",
+      "watts": "Rating (W)",
+      "systemVolts": "Battery voltage (V)",
+      "mpptMaxPvWatts": "Max solar input (W)",
+      "volts": "Voltage (V)",
+      "ah": "Capacity (Ah)",
+      "chemistry": "Type",
+      "panelWatts": "Panel size (W)",
+      "kind": "Item",
+      "label": "Wetin e be",
+      "unknown": "E no talk",
+      "quoteTotal": "Quote total (₦), if e dey there",
+      "next": "Go to your house",
+      "empty": "Add at least one line from di quote before you continue."
+    },
+    "reader": {
+      "title": "Read my quote",
+      "lead": "Snap di quote, upload am, or paste di text. FitCarry go fill di lines below; you go check dem before anything dey judged.",
+      "photo": "Snap am",
+      "upload": "Upload PDF or picture",
+      "paste": "Paste text",
+      "fine": "Up to {maxMb} MB or {maxPages} PDF pages. We dey read your file once and we no dey keep am.",
+      "pasteLabel": "Quote text",
+      "pasteSend": "Read dis text",
+      "busy": "We dey read your quote. E fit take up to one minute.",
+      "done": "We read {count} lines from your quote. Check each one against di paper; fix or remove anything wey no correct.",
+      "doneLow": "Lines wey get Check this hard to read.",
+      "notes": "Parts wey we no fit read:",
+      "manual": "Put di items yourself",
+      "ours": "No quote for hand? Try our own",
+      "oursAlt": "Picture of di quote wey we make up and FitCarry read: four lines and total of ₦1,800,000",
+      "oursCaption": "Di made-up quote wey we read",
+      "oursDone": "We read {count} lines from our made-up quote. Each line show di words wey e come from, so you fit hold am up to di picture.",
+      "oursSaved": "Di quote reader dey rest, so dis lines na di reading wey e save for di same made-up quote from {date}.",
+      "onQuote": "For di quote: “{text}”",
+      "checkThis": "Check this",
+      "confirm": "Dis line correct",
+      "needConfirm": "Lines wey get Check this still dey wait. Fix dem, remove dem, or tap Dis line correct for each one.",
+      "error": {
+        "empty": "Dat file or text empty. Try again, or put di items yourself.",
+        "type": "Dat file no be picture or PDF. Use JPG, PNG, WebP or PDF.",
+        "size": "Dat quote too big to read: up to {maxMb} MB, {maxPages} PDF pages or {maxChars} characters of text.",
+        "unreadable": "We no fit find quote lines inside am. Try clearer picture for good light, or put di items yourself.",
+        "limit": "You don use today quote reads finish. Put di items yourself, or come back tomorrow.",
+        "resting": "Di quote reader off now. Put di items yourself; every check still dey work.",
+        "api": "Di quote reader no answer. Try again after one minute, or put di items yourself.",
+        "network": "We no fit reach FitCarry. Check your connection and try again."
+      }
+    },
+    "home": {
+      "title": "Wetin e go carry?",
+      "lead": "Start from house wey be like your own, then change di numbers. Di hours na for normal day.",
+      "presets": "Start from",
+      "appliances": "Appliances",
+      "add": "Add one {name}",
+      "less": "Remove one {name}",
+      "count": "{name}: {count}",
+      "selected": "Your list",
+      "selectedEmpty": "Pick one house for up or tap appliances to add dem.",
+      "dayHours": "Hours for day",
+      "nightHours": "Hours for night",
+      "remove": "Remove {name}",
+      "other": "Another thing",
+      "otherName": "Appliance name",
+      "otherWatts": "Watts",
+      "otherAdd": "Add appliance",
+      "where": "Where and when",
+      "city": "City",
+      "cityHint": "Di sun for each month come from NASA satellite records for dis city.",
+      "nightHoursAll": "Hours wey di batteries must carry for night",
+      "grid": "How often light dey come from grid?",
+      "fuel": "How much you dey spend on generator fuel now?",
+      "fuelSpend": "I know wetin I dey spend every week",
+      "fuelWeekly": "Fuel every week (₦)",
+      "fuelGenerator": "Calculate am from my generator",
+      "generatorKva": "Generator size (kVA)",
+      "generatorHours": "Hours e dey run every day",
+      "fuelPrice": "Petrol na ₦{price}/L, {publisher}, {period}.",
+      "pick": "Choose",
+      "next": "Check dis quote",
+      "empty": "Add at least one appliance make we check di quote."
+    },
+    "result": {
+      "title": "Result",
+      "lead": "We check am against {loads} appliances for {city}, {nightHours} hours for night.",
+      "look": "Wetin need look",
+      "fine": "Checks wey no need fix",
+      "edit": "Change di quote",
+      "editHome": "Change di appliances",
+      "start": "Start new check"
+    }
   },
-  "listen": {
-    "title": "Hear dis result",
-    "script": "{lead} Wetin we find: {verdict}. Wetin no pass: {fails}. First question for your installer: {question}",
-    "noFails": "nothing"
+  "verdict": {
+    "looks_right": "E look correct",
+    "check_before_you_pay": "Check am before you pay",
+    "dont_pay_yet": "No pay yet"
+  },
+  "status": {
+    "pass": "OK",
+    "tight": "E tight",
+    "warn": "Check am",
+    "check": "Check am",
+    "question": "Ask",
+    "fail": "E no reach",
+    "info": "Estimate",
+    "na": "We no check"
+  },
+  "card": {
+    "carry": "E fit carry?",
+    "surge": "Surge for motor start",
+    "nightBattery": "Battery for night",
+    "panels": "Panels for di worst month",
+    "voltage": "Voltage match",
+    "safety": "Safety tins",
+    "payback": "When e go pay back",
+    "priceCheck": "Price check"
+  },
+  "chart": {
+    "title": "Solar power through di year",
+    "lead": "Bars: wetin di panels dey make every day for each month. Line: wetin your house need every day.",
+    "need": "Need {kwh} kWh a day",
+    "worst": "Month wey sun no plenty",
+    "table": "Show di numbers",
+    "month": "Month",
+    "made": "Panels make (kWh/day)",
+    "needCol": "House need (kWh/day)",
+    "none": "No panel power to show: di quote no get panels wey we fit read."
+  },
+  "fix": {
+    "title": "Wetin go make dis quote work",
+    "none": "Notin to add: di inverter, batteries and panels don cover your list.",
+    "inverter": "Use {kva} kVA inverter ({watts} W) or one wey big pass am.",
+    "batterySame": "Use {unitsTotal} of di same batteries ({series} for series × {parallel} strings), {unitsAdd} more pass di quote.",
+    "batteryLifepo4": "Or use {unitsTotal} × {volts} V {ah} Ah lithium (LiFePO4) batteries.",
+    "panels": "Use {total} panels of {panelWatts} W, {add} more pass di quote.",
+    "addedCost": "About ₦{cost} more, with di quote own prices."
+  },
+  "questionsBlock": {
+    "title": "Questions to ask your installer",
+    "none": "No question remain. Still ask for di warranty for writing.",
+    "copy": "Copy di questions",
+    "copied": "Copied",
+    "whatsapp": "Send am for WhatsApp",
+    "intro": "Questions about my solar quote:"
   },
   "disclaimer": "FitCarry dey check di numbers for quote. E no be electrical inspection. Always use installer wey sabi di work.",
-  "priceParts": {
-    "panel": "panels ₦{panelPerWatt}/W",
-    "battery": "batteries ₦{batteryPerUsableKwh} for each kWh wey you fit use",
-    "inverter": "inverter ₦{inverterPerKva}/kVA"
-  },
   "result": {
     "reason": {
       "fallback": "We no fit read enough of di quote for dis check.",
@@ -323,6 +368,202 @@
       }
     }
   },
+  "priceParts": {
+    "panel": "panels ₦{panelPerWatt}/W",
+    "battery": "batteries ₦{batteryPerUsableKwh} for each kWh wey you fit use",
+    "inverter": "inverter ₦{inverterPerKva}/kVA"
+  },
+  "landing": {
+    "nav": {
+      "label": "For dis page",
+      "quotes": "Real quotes",
+      "how": "How e dey work",
+      "samples": "Samples",
+      "faq": "Questions"
+    },
+    "hero": {
+      "trySample": "Try one sample",
+      "check": "Check my quote",
+      "phoneAlt": "FitCarry for phone: di result for made-up sample A, with di verdict band and di first check.",
+      "phoneCaption": "Sample A wey we make up, we check am for di live site."
+    },
+    "quotes": {
+      "lead": "People for Nigeria post dis home solar quotes for public. We type each one, line by line, and run di same checks wey you go get for your own quote.",
+      "tally": "{count} out of {total}",
+      "also": "Look dis one too: {cards}",
+      "gaps": "Defaults fill di gaps ({count})",
+      "noTotal": "Di post no get total",
+      "note": "Read each answer as first check: where di post no talk di city or di hours of use, di site defaults fill di gap. We keep only di links, no names, numbers or pictures from di posts.",
+      "more": "How we type dem"
+    },
+    "how": {
+      "title": "How e dey work",
+      "lead": "Three steps for one phone. No account, notin to install.",
+      "quote": {
+        "title": "Snap or type your quote",
+        "text": "Snap di quote or paste di text. FitCarry go fill di inverter, batteries, panels and price line by line, and you check each line before anything dey judged.",
+        "alt": "Di quote reader for phone: di inverter line, with di word wey dey for di quote (5 kVA hybrid inverter) on top di box wey don full."
+      },
+      "home": {
+        "title": "Tell am about your house",
+        "text": "Pick your city and di appliances wey you dey use, with di hours dem dey run for night.",
+        "alt": "Your house for phone: dem don pick Family house and count di appliance, with button to add or remove."
+      },
+      "result": {
+        "title": "Read di verdict",
+        "text": "{a}, {b} or {c}, with di calculation wey dey behind am.",
+        "alt": "Di result for phone: No pay yet. Di night battery go last like 5.1 out of 12 hours; di check cards dey start for down."
+      },
+      "slipAlt": "One quote wey we make up from Sample Solar Ltd: inverter, battery, panel and installation, total ₦1,800,000.",
+      "caption": "Real screens from di live site. Di quote na one wey we make up; di first phone show one line wey FitCarry read from am.",
+      "more": "See di calculation and di sources"
+    },
+    "gets": {
+      "title": "Wetin you go get",
+      "lead": "One answer wey you fit read sharp sharp, then di calculation wey dey behind am.",
+      "verdict": {
+        "title": "One answer for one line",
+        "text": "Di band for up go tell you whether to pay, and di main reason for one sentence.",
+        "alt": "FitCarry answer for sample A wey we make up, inside red band: No pay yet. Night battery go last like 5.1 out of 12 hours.",
+        "notes": {
+          "answer": "Di answer, for plain word. Di colour just dey repeat am.",
+          "reason": "Di check wey decide am, with di numbers from dis quote and dis house."
+        }
+      },
+      "checks": {
+        "title": "Up to 11 checks with di calculation",
+        "text": "From di inverter size to how many hours di battery go last for night. Open {how} for any card to see di formula, your numbers and where dem come from.",
+        "alt": "Di night battery check, with How we checked open: di formula, then where di appliance watts and di limits come from.",
+        "notes": {
+          "numbers": "Wetin di battery dey give, wetin di night dey use, and how long e go last.",
+          "formula": "Di calculation, so you or di installer fit do am again.",
+          "source": "Where di watts and di limits come from."
+        }
+      },
+      "year": {
+        "title": "Your sun, month by month",
+        "text": "Wetin di panels dey make every month, and wetin your house dey use. {table} go turn di chart to table.",
+        "alt": "Di year chart for sample A: twelve bars, all of dem dey under di dashed line for 10.7 kWh a day.",
+        "notes": {
+          "need": "Wetin dis house dey use for one day. For dis quote, no bar reach di line.",
+          "dull": "Di month wey sun no plenty. Di panels must carry di house for dat month too."
+        }
+      },
+      "fix": {
+        "title": "Wetin to change, wetin to ask",
+        "text": "Di smallest change wey go make di quote carry your house, and di questions to ask di installer."
+      },
+      "ask": {
+        "title": "Ask wetin go change",
+        "text": "Type question like “{chip}” for {ask}. E go run di checks again with your change and answer from those numbers."
+      }
+    },
+    "why": {
+      "title": "Why e matter",
+      "lead": "System wey battery die before morning go send di family back to generator.",
+      "access": {
+        "value": "{people} million",
+        "text": "People for Nigeria wey no get light for house for {year}: {share}% of di population.",
+        "source": "{publisher}, {year}"
+      },
+      "study": {
+        "value": "{capacity}%",
+        "text": "Out of {sample} houses wey get solar for {place}, wey dem ask for {fieldwork}, dis na di share wey complain say di capacity wey dem install no dey work well. About {anyProblem}% don see one problem or another with dia system. Na installers refer dis houses, so di numbers na for dis houses, no be for all Nigeria.",
+        "source": "{authors}, {journal}, {year}"
+      },
+      "petrol": {
+        "value": "₦{price} for one litre",
+        "text": "Average petrol price for {period}.",
+        "source": "{publisher}"
+      },
+      "generator": {
+        "value": "₦{cost} every hour",
+        "text": "Petrol for {kva} kVA generator for half load: about {litres} litres every hour for di {period} price.",
+        "source": "Fuel use from {models} manufacturer specification sheets"
+      },
+      "night": {
+        "value": "₦{full} every night",
+        "text": "Petrol for {hours}-hour night with only generator. Batteries dey save am only for di hours wey dem carry. Below, made-up quotes from dis page, as di check calculate am.",
+        "source": "How di check dey calculate battery hours",
+        "generatorName": "Only generator",
+        "sampleName": "Made-up quote: {title}",
+        "allGenerator": "Generator dey run all {hours} hours",
+        "split": "Batteries carry {battery} hours, then generator run di remaining {generator}",
+        "allBattery": "Batteries carry all {hours} hours",
+        "cost": "₦{naira} of petrol",
+        "noCost": "No petrol",
+        "dusk": "Evening",
+        "dawn": "Morning",
+        "note": "Each generator hour get di price for di line above: {kva} kVA generator for half load, ₦{cost} every hour for di {period} petrol price. Di night na {hours} hours, wey be di check default. Battery hours na di check own, from di energy wey di batteries fit give and di appliances for each made-up quote. Panels, battery wear and di price of di system no dey inside."
+      },
+      "season": {
+        "value": "{drop}% less sun",
+        "text": "For {city} for {dull} than for {bright}. System wey dem size on di yearly average go fall short for di rainy months.",
+        "source": "NASA POWER, monthly averages {years}",
+        "chart": "Sun for {city} every month, kWh for one square metre every day"
+      }
+    },
+    "pidgin": {
+      "title": "E fit carry?",
+      "text": "Na di question wey every check dey answer. See di answer for sample A wey we make up, from di same rules, and hear am.",
+      "listen": "Hear am for Pidgin",
+      "note": "Pidgin still dey beta: native speaker never read am yet.",
+      "others": "Di same answer, for other languages",
+      "othersNote": "Speech recogniser hear di answer for each clip before e go up."
+    },
+    "data": {
+      "title": "Data wey we dey use",
+      "lead": "Every number for one check come from public source wey get date.",
+      "sun": "Sun for {cities} cities, di 36 state capitals and Abuja, from NASA POWER: monthly average over {years}.",
+      "petrol": "Petrol price from di {publisher}, {period}.",
+      "generators": "Generator fuel use wey we read from {models} manufacturer specification sheets.",
+      "appliances": "Normal watts for {appliances} house appliances, from wattage charts wey dem publish.",
+      "strip": "Yearly average sun for each of di {cities} cities, kWh for one square metre every day.",
+      "stripEnds": "From {low} for {lowCity} reach {high} for {highCity}.",
+      "stripLow": "{lowCity} {low}",
+      "stripHigh": "{highCity} {high}",
+      "stripMarked": "Di sun wey get outline na {marked}, {markedValue}."
+    },
+    "faq": {
+      "title": "Questions",
+      "cost": {
+        "q": "E dey cost money?",
+        "a": "No. No account and no payment."
+      },
+      "stored": {
+        "q": "Una dey keep my quote?",
+        "a": "No. When you type quote, di check dey run for your phone and di answers stay for dat browser tab. Close di tab and dem go."
+      },
+      "installer": {
+        "q": "Red result mean say na di installer fault?",
+        "a": "No be so all di time. FitCarry dey check numbers against your house. Short quote fit be honest guess wey dem make without your list of appliances, so di result go give you questions to ask."
+      },
+      "accuracy": {
+        "q": "How correct e be?",
+        "a": "E dey use long-term monthly sun and normal appliance watts. Take am as careful first check before you pay deposit, no be site survey."
+      },
+      "photo": {
+        "q": "I fit upload picture of my quote?",
+        "a": "Yes. Snap am, upload PDF or paste di WhatsApp message. FitCarry go fill di lines and show di words wey e read, and you confirm dem before anything dey judged. We no dey keep di file."
+      },
+      "grid": {
+        "q": "E dey check grid-tied systems?",
+        "a": "No. E dey check backup systems wey carry house through di night: inverter, batteries and panels."
+      }
+    },
+    "limits": {
+      "title": "Wetin e no fit do",
+      "visit": "FitCarry no fit replace di site visit wey installer go do. E dey check di quote wey you get; e no dey design system.",
+      "photo": "Di quote reader get daily limit. When e dey rest, you go type di lines and every check still dey work. E dey read di quote; na di rules engine dey decide di answer.",
+      "price": "Di price check dey show only where public prices wey get date plenty reach to compare. If dem no dey, we hide am, we no dey guess.",
+      "sun": "Di sun na long-term monthly average, so roof wey get shade or bad year fit do worse.",
+      "watts": "Appliance watts na normal numbers. Your own fridge or pump fit use more."
+    },
+    "end": {
+      "title": "You get quote for hand?",
+      "text": "Check am before you pay deposit."
+    }
+  },
   "ask": {
     "title": "Ask FitCarry",
     "lead": "Ask wetin go change. FitCarry go run di checks again with your change and answer from those numbers.",
@@ -353,5 +594,17 @@
       "api": "Ask FitCarry no answer. Try again after one minute.",
       "network": "We no fit reach FitCarry. Check your connection and try again."
     }
+  },
+  "share": {
+    "title": "Share with family",
+    "make": "Make share link",
+    "whatsapp": "Send di link for WhatsApp",
+    "copy": "Copy link",
+    "whatsappText": "I check one solar quote with FitCarry: {verdict}. See di checks: {url}"
+  },
+  "listen": {
+    "title": "Hear dis result",
+    "script": "{lead} Wetin we find: {verdict}. Wetin no pass: {fails}. First question for your installer: {question}",
+    "noFails": "nothing"
   }
 }

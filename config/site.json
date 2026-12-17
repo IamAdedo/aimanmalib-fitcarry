@@ -17,6 +17,14 @@
     "yo": "en-NG",
     "ig": "en-NG"
   },
+  "localeShort": {
+    "en": "EN",
+    "pcm": "PCM",
+    "ha": "HA",
+    "yo": "YO",
+    "ig": "IG",
+    "ms": "MS"
+  },
   "partialLocales": [
     "pcm",
     "ha",

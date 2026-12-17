@@ -38,6 +38,7 @@ const PATHS: Record<string, string> = {
   play: "M7 4.5v15l12.5-7.5Z",
   pause: "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z",
   moon: "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z",
+  globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3.5 9h17M3.5 15h17M12 3c-2.4 2.5-3.5 5.5-3.5 9s1.1 6.5 3.5 9c2.4-2.5 3.5-5.5 3.5-9S14.4 5.5 12 3Z",
 };
 
 export type IconName = keyof typeof PATHS;

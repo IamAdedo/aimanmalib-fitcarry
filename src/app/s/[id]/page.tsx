@@ -40,7 +40,7 @@ export default async function SharedPage({ params }: Props) {
   const t = (key: string, p?: Record<string, string | number>) => formatMessage(locale, key, p);
   return (
     <div className="sheet">
-      <SheetBar name={t("brand.name")} homeLabel={t("brand.home")} />
+      <SheetBar name={t("brand.name")} homeLabel={t("brand.home")} locale={locale} path={`/s/${id}`} />
       <main className="sheet__paper">
         <div className="flow shared" data-step="result">
           <p className="shared__note" role="note">

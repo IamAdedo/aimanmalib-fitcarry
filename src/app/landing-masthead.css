@@ -2,8 +2,8 @@
    mark and the anchors run in a row underneath that scrolls sideways inside itself (ADR 0053). No glass, nothing sticky. Loaded with the landing page only. */
 .masthead {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "mark cta" "nav nav";
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "mark lang cta" "nav nav nav";
   align-items: center;
   column-gap: calc(var(--space) * 2);
   padding-block: calc(var(--space) * 1.5) 0;
@@ -13,6 +13,16 @@
   grid-area: mark;
   justify-self: start;
   min-width: 44px;
+}
+
+.masthead .langpick {
+  grid-area: lang;
+}
+
+/* Between the mark and the button the picker opens its list from its own left edge, so on a phone the list stays on screen. */
+.masthead .langpick__list {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
 }
 
 .button.masthead__cta {
@@ -85,19 +95,20 @@
   text-decoration-thickness: 2px;
 }
 
-/* Tablets keep the two rows; the larger title needs more air under the anchors than on a phone. */
-@media (min-width: 48rem) and (max-width: 59.99rem) {
+/* Tablets and small laptops keep the two rows; the larger title needs more air under the anchors than on a phone. */
+@media (min-width: 48rem) and (max-width: 74.99rem) {
   .masthead__nav {
     margin-bottom: calc(var(--space) * 3);
   }
 }
 
-/* One line only where the mark, every anchor and the button fit in the longest language (Malay). The auto margin, unlike
-   justify-content: flex-end, never pushes an overflowing first anchor out of scroll reach. */
-@media (min-width: 60rem) {
+/* One line only where the mark, every anchor, the language picker and the button fit in the longest language (Malay):
+   from 75rem since the picker joined the header (ADR 0063). The auto margin, unlike justify-content: flex-end, never
+   pushes an overflowing first anchor out of scroll reach. */
+@media (min-width: 75rem) {
   .masthead {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "mark nav cta";
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "mark nav lang cta";
     padding-block: calc(var(--space) * 2.5);
   }
 

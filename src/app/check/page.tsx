@@ -25,7 +25,7 @@ export default async function CheckPage() {
   const catalog = loadCatalog();
   return (
     <div className="sheet">
-      <SheetBar name={t("brand.name")} homeLabel={t("brand.home")} />
+      <SheetBar name={t("brand.name")} homeLabel={t("brand.home")} locale={locale} path="/check" />
       <main className="sheet__paper">
         <Suspense>
           <CheckFlow catalog={catalog} locale={locale} readerOn={readerAvailable()} tryOurs={loadTryOurs()} />

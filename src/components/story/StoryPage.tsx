@@ -16,7 +16,7 @@ export function StoryPage({ locale, t, path, title, lead, art, children }: {
 }) {
   return (
     <div className="sheet story">
-      <SheetBar name={t("brand.name")} homeLabel={t("brand.home")} />
+      <SheetBar name={t("brand.name")} homeLabel={t("brand.home")} locale={locale} path={path} />
       <main>
         <section className="story__top">
           <div className="story__words">

@@ -58,7 +58,7 @@ export default async function HomePage() {
   );
   return (
     <div className="landing">
-      <Masthead t={t} checkHref={checkHref} />
+      <Masthead t={t} checkHref={checkHref} locale={locale} />
       <FoldOpener />
       <main>
         <section className="hero">

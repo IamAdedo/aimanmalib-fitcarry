@@ -21,7 +21,17 @@
 }
 
 .sheet__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 2);
   padding: calc(var(--space) * 1.5) calc(var(--space) * 3);
+}
+
+@media (max-width: 24.49rem) {
+  .sheet__bar {
+    padding-inline: calc(var(--space) * 2);
+  }
 }
 
 .sheet__paper {
