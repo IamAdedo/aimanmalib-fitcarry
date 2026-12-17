@@ -23,3 +23,4 @@ Short decision log. Architecture records with context and rollback live in `docs
 | D17 | 2026-12-16 | "How it works" shows a real screen for every step; landing text at least 16 px and 75 characters a line: ADR 0047. |
 | D18 | 2026-12-16 | "What you get" shows three large pieces of one result with numbered notes; month letters in the year chart readable on phones: ADR 0048. |
 | D19 | 2026-12-17 | The result answers first: verdict, reason, fix, installer questions, then the checks that need a look; passed checks and the year chart folded: ADR 0056. |
+| D20 | 2026-12-17 | The decision log lives at `docs/DECISIONS.md` with the ADRs, not at the repository root, so the root holds only what a reader or the build needs. Rollback: `git mv docs/DECISIONS.md` back to the root. |
