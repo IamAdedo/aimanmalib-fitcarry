@@ -140,6 +140,17 @@ describe("write-up claims match the repo", () => {
     expect(credits).toContain("Claude Code");
   });
 
+  it("says what to tap first, in the site's own button words, right after the opening paragraph", () => {
+    // The judges' description box is short plain text, so the second paragraph tells them where to start.
+    const second = text.split("\n\n")[1] ?? "";
+    expect(second).toBe(`Try it in two minutes: open the live link, tap ${en.landing.hero.check}, then "${en.check.reader.ours}".`);
+  });
+
+  it("names its sources without raw links, which the plain-text box does not make clickable", () => {
+    expect(text).not.toMatch(/https?:\/\//);
+    for (const source of ["(NBS)", "NASA POWER monthly data", "NBS petrol price data", "NASA POWER API"]) expect(text).toContain(source);
+  });
+
   it("pastes as plain text: no Markdown heading marks in the write-up", () => {
     // The submission form shows the write-up as typed, so a "## Credits" line reached the judges with its hashes.
     expect(text.split("\n").filter((l) => /^#/.test(l))).toEqual([]);
