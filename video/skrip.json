@@ -22,6 +22,16 @@
    "baca": "Then it shows what would make the quotation work, and what that adds to the price. And the questions to send the installer."
   },
   {
+   "id": "sebenar",
+   "sari": "I also tried five real quotations that people posted in public in Nigeria. Four came out don't pay yet, one check before you pay.",
+   "baca": "I also tried five real quotations that people posted in public in Nigeria. Four came out don't pay yet, one check before you pay."
+  },
+  {
+   "id": "banding",
+   "sari": "Two real packages from one installer, for the same home. The smaller one: don't pay yet. The bigger one: check before you pay. Its battery lasts the night.",
+   "baca": "Two real packages from one installer, for the same home. The smaller one: don't pay yet. The bigger one: check before you pay. Its battery lasts the night."
+  },
+  {
    "id": "tanya",
    "sari": "I can ask what changes. What if I add a 1 HP AC? FitCarry runs its checks again and answers from those numbers: still don't pay yet.",
    "baca": "I can ask what changes. What if I add a one horsepower A C? FitCarry runs its checks again and answers from those numbers: still don't pay yet."
@@ -30,11 +40,6 @@
    "id": "angka",
    "sari": "A fixed rules engine does every sum, with NASA sunlight data for the 36 state capitals and Abuja. Show the numbers opens each one. Same quotation, same answer.",
    "baca": "A fixed rules engine does every sum, with NASA sunlight data for the thirty-six state capitals and Abuja. Show the numbers opens each one. Same quotation, same answer."
-  },
-  {
-   "id": "sebenar",
-   "sari": "I also tried five real quotations that people posted in public in Nigeria. Four came out don't pay yet, one check before you pay.",
-   "baca": "I also tried five real quotations that people posted in public in Nigeria. Four came out don't pay yet, one check before you pay."
   },
   {
    "id": "kongsi",
@@ -53,7 +58,8 @@
   },
   {
    "id": "tutup",
-   "sari": "FitCarry. Check before you pay."
+   "sari": "FitCarry. Check before you pay.",
+   "baca": "FitCarry... Check before you pay."
   }
  ]
 }

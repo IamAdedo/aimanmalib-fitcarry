@@ -1,0 +1,29 @@
+{
+  "base": "https://fitcarry.sasateguh.com",
+  "commit": "1098501-202612171137",
+  "capturedUtc": "2026-12-17T12:22:13.365Z",
+  "tryStatus": "Read 4 lines from our made-up quote. Each line shows the words it came from, so you can hold it up to the photo. Parts we could not read:",
+  "tryLive": true,
+  "tryButton": {
+    "x": 189,
+    "y": 532
+  },
+  "tryLinesShown": 4,
+  "comparePair": "thrillhouse-5kw",
+  "compareHeading": "Quote 2 does best for this home",
+  "compareVerdicts": [
+    "Don't pay yet",
+    "Check before you pay"
+  ],
+  "comparePos": {
+    "bars": 748
+  },
+  "pageErrors": [],
+  "shots": [
+    "p-try-reader.png",
+    "p-try-read.png",
+    "p-try-lines.png",
+    "d-compare.png",
+    "d-compare-full.png"
+  ]
+}

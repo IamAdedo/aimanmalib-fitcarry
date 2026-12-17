@@ -19,7 +19,7 @@ describe("demo film numbers match the engine", () => {
   const catalog = loadCatalog();
   const sample = catalog.samples.find((s) => s.id === "a")!;
   const result = runCheck(toEngineInput(sampleDraft(sample), catalog));
-  const night = result.checks.nightBattery.values as Record<string, number> & { hours: number; nightHours: number };
+  const night = result.checks.nightBattery.values as Record<string, number> & { hours: number; nightHours: number; usableKwh: number; nightKwh: number };
   const pv = result.checks.panelsWorstMonth.values as Record<string, number> & { pvKwh: number; needKwh: number; worstMonth: number };
 
   it("opens on sample A's total and verdict", () => {
@@ -49,6 +49,12 @@ describe("demo film numbers match the engine", () => {
     expect(film).toContain(`${panels.add} more<small>about ₦${naira(panels.addedCost!)} more`);
   });
 
+  it("writes the night battery sum as one line with the engine's numbers, and the sum holds", () => {
+    const two = (n: number) => n.toFixed(2);
+    expect(film).toContain(`<span>${two(night.usableKwh)} kWh</span> ÷ <span>${two(night.nightKwh)} kWh</span> × <span>${night.nightHours} h</span> = <b>${one(night.hours)} h</b>`);
+    expect(one((night.usableKwh / night.nightKwh) * night.nightHours)).toBe(one(night.hours));
+  });
+
   it("counts places and golden cases from the repo", () => {
     const golden = readdirSync(join(root, "tests/golden")).filter((f) => f.endsWith(".json")).length;
     expect(film).toContain(`<b>${catalog.cities.length}</b><span>places with NASA POWER sunlight data`);
@@ -64,11 +70,16 @@ describe("demo film scenes added for the final cut match the live captures and t
   const readme = readFileSync(join(root, "README.md"), "utf8");
   const verdicts = JSON.parse(readFileSync(join(root, "messages/en.json"), "utf8")).verdict as { dont_pay_yet: string; check_before_you_pay: string };
 
-  it("the photo the film reads was read on the live site and gave sample A's answer", () => {
-    expect(shots.readStatus).toMatch(/^Read \d+ lines from your quote\./);
+  it("the photo the film reads is the one Try ours sends, read on the live site, and the count shown is the count read", () => {
+    const v4 = JSON.parse(readFileSync(join(root, "video/assets/tangkap-v4.json"), "utf8")) as { tryStatus: string; tryLive: boolean; tryLinesShown: number };
+    const tryOurs = (JSON.parse(readFileSync(join(root, "config/check.json"), "utf8")) as { tryOurs: { source: string } }).tryOurs;
+    const lines = Number(v4.tryStatus.match(/^Read (\d+) lines from our made-up quote\./)![1]);
+    expect(v4.tryLive).toBe(true);
+    expect(v4.tryLinesShown).toBe(lines);
+    expect(tryOurs.source).toBe("eval/extract/docs/a-photo.jpg");
+    expect(film).toContain(`Read ${lines} lines from the photo`);
+    for (const img of ["try-photo.jpg", "p-try-read.png", "p-try-lines.png"]) expect(film).toContain(`src="assets/${img}"`);
     expect(shots.readVerdict).toBe(verdicts.dont_pay_yet);
-    expect(film).toContain('src="assets/quote-photo.png"');
-    expect(film).toContain('src="assets/p-read-full.png"');
   });
 
   it("the Ask scene shows an answer the live site gave, and says what that answer says", () => {

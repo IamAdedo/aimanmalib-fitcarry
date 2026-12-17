@@ -1,6 +1,6 @@
 {
  "_nota": "Film values you can change without touching code: length, start second of each voice line, caption limits, {{key}} texts. After a change: the video kit `bina <repo> --semak-sahaja`, then bash video/render-jauh.sh",
- "tempoh": 112.5,
+ "tempoh": 103.0,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -14,43 +14,47 @@
   },
   {
    "id": "isi",
-   "mula": 7.4
+   "mula": 7.0
   },
   {
    "id": "jawab",
-   "mula": 21.0
+   "mula": 20.8
   },
   {
    "id": "baiki",
-   "mula": 37.5
-  },
-  {
-   "id": "tanya",
-   "mula": 49.5
-  },
-  {
-   "id": "angka",
-   "mula": 60.5
+   "mula": 33.0
   },
   {
    "id": "sebenar",
-   "mula": 73.5
+   "mula": 40.5
+  },
+  {
+   "id": "banding",
+   "mula": 48.7
+  },
+  {
+   "id": "tanya",
+   "mula": 58.5
+  },
+  {
+   "id": "angka",
+   "mula": 67.7
   },
   {
    "id": "kongsi",
-   "mula": 83.0
+   "mula": 78.3
   },
   {
    "id": "bahasa",
-   "mula": 90.0
+   "mula": 82.8
   },
   {
    "id": "seterusnya",
-   "mula": 98.6
+   "mula": 89.6
   },
   {
    "id": "tutup",
-   "mula": 107.4
+   "mula": 98.0
   }
  ],
  "teks": {

@@ -23,6 +23,16 @@
    "heard": "Then it shows what would make the quotation work and what that adds to the price and the questions to send the installer."
   },
   {
+   "id": "sebenar",
+   "sha256": "434881e44c747f4f3d7e800caa921f8a7fa12d01b64c7e0d4a6a81ffdb24537d",
+   "heard": "I also tried 5 real quotations that people posted in public in Nigeria. 4 came out don't pay yet. 1 check before you pay."
+  },
+  {
+   "id": "banding",
+   "sha256": "5feb30beff131aab1de72bd51ba6c3fc0826ba7c006768572abd33cdc6be360a",
+   "heard": "Two real packages from one installer for the same home. The smaller one, don't pay yet. The bigger one, check before you pay. Its battery lasts the night."
+  },
+  {
    "id": "tanya",
    "sha256": "15c3219172f926a2b0fa129cc0c79faa70f11587dd746f0169a38f8de23f9339",
    "heard": "I can ask, what changes? What if I add a 1hp AC? FitCarry runs its checks again and answers from those numbers. Still don't pay yet."
@@ -31,11 +41,6 @@
    "id": "angka",
    "sha256": "fe1c765038a643bc1885315bbed54a36fa4884e4d7373b4883bcd02dc0a361da",
    "heard": "A fixed rules engine does every sum with NASA sunlight data for the 36 state capitals and Abuja. Show the numbers opens each one. Same quotation, same answer."
-  },
-  {
-   "id": "sebenar",
-   "sha256": "434881e44c747f4f3d7e800caa921f8a7fa12d01b64c7e0d4a6a81ffdb24537d",
-   "heard": "I also tried 5 real quotations that people posted in public in Nigeria. 4 came out don't pay yet. 1 check before you pay."
   },
   {
    "id": "kongsi",
@@ -50,17 +55,17 @@
   {
    "id": "seterusnya",
    "sha256": "52f1c636fe342105ba157c3af95ee20c83004602b86a8e8fc9eb54e654491572",
-   "heard": "Next, real quote photos from installers in Lagos and Abuja, and native speakers checking the Pidgin, Hausa, Yoruba, and Ebotex."
+   "heard": "Next, real quote photos from installers in Lagos and Abuja, and native speakers checking the Pidgin, Hausa, Yoruba, and Igbo texts."
   },
   {
    "id": "tutup",
-   "sha256": "ec5e6d9b9c0352b745b1a00c50bb1cc63a634b6640a7e479c161e8244ac2541c",
-   "heard": "Fitcarry. Check before you pay."
+   "sha256": "403161cb56a88f494a961c2e078469acfa7afc26c0d263177085989dea5ccd44",
+   "heard": "Fitcarry, check before you pay."
   },
   {
    "id": "demo.mp4",
-   "sha256": "a05a42cd86dee6e28bd51f2c7af491cdbd35b27a1010a43e23697cd7523917e2",
-   "heard": "This solar quotation costs 1.8 million Naira. Will it carry this family house through the night? On a phone, I take a photo of the quotation. FitCarry reads every line and I check each one against the paper. This made-up quotation is a 5k VA inverter, two batteries and two panels for a family house in Lagos. The answer? Don't pay yet. The two batteries cover about 5 of the 12 night hours. In July, the dullest month, the panels make 3.2 kWh a day. The house needs 10.7. Then it shows what would make the quotation work and what that adds to the price and the questions to send the installer. I can ask, what changes? What if I add a 1hp AC? FitCarry runs its checks again and answers from those numbers. Still don't pay yet. A fixed rules engine does every sum with NASA sunlight data for the 36 state capitals and Abuja. Show the numbers opens each one. Same quotation, same answer. I also tried 5 real quotations that people posted in public in Nigeria. 4 came out don't pay yet. 1, check before you pay. I can send the result to family as a read-only link on whatsapp. A quotation that fits, says so. The verdict and the installer questions also come in Nigerian Pidgin. Next, real quote photos from installers in Lagos and Abuja and native speakers checking the Pidgin, Hausa, Yoruba and Igbo texts. FitCarry, check before you pay."
+   "sha256": "0b4dc585e3f200ad3dd4eb88724d6286185084602d0adf19cc0a7e8b1d8761b9",
+   "heard": "This solar quotation costs 1.8 million Naira. Will it carry this family house through the night? On a phone, I take a photo of the quotation. FitCarry reads every line and I check each one against the paper. This made-up quotation is a 5k VA inverter, two batteries and two panels for a family house in Lagos. The answer? Don't pay yet. The two batteries cover about 5 of the 12 night hours. In July, the dullest month, the panels make 3.2 kWh a day. The house needs 10.7. Then it shows what would make the quotation work and what that adds to the price and the questions to send the installer. I also tried 5 real quotations that people posted in public in Nigeria. 4 came out don't pay yet. 1. Check before you pay. 2 real packages from one installer for the same home. The smaller one? Don't pay yet. The bigger one? Check before you pay. 3. Its battery lasts the night. I can ask, what changes? What if I add a 1hp AC? FitCarry runs its checks again and answers from those numbers. Still don't pay yet. A fixed rules engine does every sum with NASA sunlight data for the 36 state capitals and Abuja. Show the numbers opens each one. Same quotation, same answer. I can send the result to family as a read-only link on WhatsApp. A quotation that fits says so. The verdict? And the installer questions also come in Nigerian Pidgin. Next, real quote photos from installers in Lagos and Abuja and native speakers checking the Pidgin, Hausa, Yoruba and Ebo text. FitCarry. Check before you pay."
   }
  ]
 }
