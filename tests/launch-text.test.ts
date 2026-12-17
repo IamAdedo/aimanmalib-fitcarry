@@ -133,11 +133,16 @@ describe("write-up claims match the repo", () => {
 
   it("credits the Claude API for the reader and Ask under one Credits heading", () => {
     const lines = text.split("\n");
-    const headings = lines.flatMap((l, i) => (/^#+ *Credits\s*$/.test(l) ? [i] : []));
+    const headings = lines.flatMap((l, i) => (/^(#+ *)?Credits\s*$/.test(l) ? [i] : []));
     expect(headings).toHaveLength(1);
     const credits = lines[headings[0]! + 1] ?? "";
     expect(credits).toContain("Anthropic Claude API (the quote reader and Ask FitCarry)");
     expect(credits).toContain("Claude Code");
+  });
+
+  it("pastes as plain text: no Markdown heading marks in the write-up", () => {
+    // The submission form shows the write-up as typed, so a "## Credits" line reached the judges with its hashes.
+    expect(text.split("\n").filter((l) => /^#/.test(l))).toEqual([]);
   });
 });
 

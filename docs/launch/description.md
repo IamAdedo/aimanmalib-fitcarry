@@ -28,5 +28,5 @@ What's next
 Read real quote photos from installers in Lagos and Abuja. Then have native speakers read the Pidgin, Hausa, Yoruba and Igbo text and Listen clips.
 
 Solo build by Aiman, from Malaysia, during Zura Hack (7 to 20 Dec 2026).
-## Credits
-Next.js, React, NASA POWER API, NBS petrol price data, Anthropic Claude API (the quote reader and Ask FitCarry), YarnGPT2 (the Hausa voice), Claude Code (coding help).
+Credits
+Next.js, React, NASA POWER API, NBS petrol price data, Anthropic Claude API (the quote reader and Ask FitCarry), YarnGPT2 and uroman (Hausa voice), Claude Code (coding help).
