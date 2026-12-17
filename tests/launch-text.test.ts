@@ -99,6 +99,19 @@ describe("write-up claims match the repo", () => {
     expect(post).toContain(`I checked ${word(quotes.length)} solar quotes people posted in public in Nigeria. ${cap(word(dontPay.length))} came back ${en.verdict.dont_pay_yet}.`);
   });
 
+  it("gives the same public-quote count and verdict in the Discord showcase message, in the organisers' format", () => {
+    const msg = section(launch("discord-showcase.md"), "## Discord showcase message").split("```text\n")[1]?.trim() ?? "";
+    const lines = msg.split("\n");
+    expect(lines).toHaveLength(3);
+    expect(lines[0]).toBe(`Project name: ${site.name}`);
+    expect(lines[1]).toMatch(/^What it does: /);
+    expect(lines[1]).toContain(`I tried it on ${word(quotes.length)} quotes posted in public in Nigeria and ${word(dontPay.length)} came back ${en.verdict.dont_pay_yet}.`);
+    expect(lines[2]).toMatch(new RegExp(`^Link: ${site.url.replace(/[.]/g, "\\.")} `));
+    expect(msg.length).toBeLessThanOrEqual(2000);
+    expect(msg).not.toMatch(/#\w|@\w|github\.com/i);
+    expect(msg.match(/https?:\/\/[^\s)]+/g)).toEqual([site.url]);
+  });
+
   it("says what is next, in the same words as the README, which has it right after the honest limits", () => {
     const next = text.split("\nWhat's next\n")[1]?.split("\n\n")[0] ?? "";
     expect(next).not.toBe("");
