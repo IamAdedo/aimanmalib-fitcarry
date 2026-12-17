@@ -139,7 +139,7 @@ describe("thrillhouse-5kw: two packages from one installer", () => {
         : null;
     const earth = (big.result.checks.safety.values.missingKey as string[]).includes("earthing") ? "or earthing" : null;
     expect([night, panels, earth]).not.toContain(null);
-    const line = `The same installer's bigger package is ${en.verdict[big.result.verdict]}: ${night} and ${panels} ${earth}.`;
+    const line = `For the website quote's home, the installer's bigger package is ${en.verdict[big.result.verdict]}: ${night} and ${panels} ${earth}.`;
     const at = text.indexOf(line);
     expect(at).toBeGreaterThan(text.indexOf("The fifth was"));
     expect(at).toBeLessThan(text.indexOf("\nThe problem\n"));
