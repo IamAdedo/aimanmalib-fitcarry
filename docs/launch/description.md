@@ -19,7 +19,7 @@ How I built it
 The model reads. It never does the sums. A language model turns the photo or text into quote lines, and a fixed rules engine does every sum after that, so the same quote always gets the same answer and "Show the numbers" opens each one. The engine is tested on 37 golden cases. On 8 made-up test quotes (pictures, two PDFs, a handwritten one and a WhatsApp message) the reader got every main field right. Ask FitCarry answers only through three engine tools, and a reply with a number the engine didn't give is replaced by the engine's own words.
 
 Languages
-English and Bahasa Melayu cover the whole site. Pidgin covers the whole result, but Ask answers in English. Hausa, Yoruba and Igbo cover the verdict, the installer questions and the main buttons. All four are beta: no native speaker has read them yet.
+English and Bahasa Melayu cover the whole site. Pidgin covers the whole result, and Ask answers in Pidgin. Hausa, Yoruba and Igbo cover the verdict, the installer questions and the main buttons. All four are beta: no native speaker has read them yet.
 
 Limits
 It doesn't replace an installer's site visit. If the reader hits its daily cap, you type the lines in and every check still works.

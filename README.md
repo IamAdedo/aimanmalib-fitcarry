@@ -70,7 +70,7 @@ In all five, the panels make less in a July day than the house uses. The quote r
 - The price check appears only where there are enough dated public prices to compare with. Without them it is hidden, not guessed.
 - Sunshine is a long-term monthly average on a one-degree grid, so a shaded roof or a bad year can do worse.
 - Appliance watts are typical figures from published charts. Your own fridge or pump may draw more.
-- The site is in English and Bahasa Melayu. Pidgin (beta) covers the whole result and the Ask buttons; Ask still answers in English. Hausa, Yoruba and Igbo (beta) cover only the verdict, the questions for the installer and the main buttons; the rest stays in English. No native speaker has read them yet. The Listen clip is in English, Pidgin and Hausa: the Hausa clip reads only the verdict and the first installer question, and a speech recogniser heard the verdict in it. No native speaker has checked it. The Yoruba and Igbo clips failed that check, so those pages play the English clip.
+- The site is in English and Bahasa Melayu. Pidgin (beta) covers the whole result, and Ask answers in Pidgin. Hausa, Yoruba and Igbo (beta) cover only the verdict, the questions for the installer and the main buttons; the rest stays in English. No native speaker has read them yet. The Listen clip is in English, Pidgin and Hausa: the Hausa clip reads only the verdict and the first installer question, and a speech recogniser heard the verdict in it. No native speaker has checked it. The Yoruba and Igbo clips failed that check, so those pages play the English clip.
 
 ## What's next
 

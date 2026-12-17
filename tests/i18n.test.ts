@@ -78,11 +78,11 @@ describe("Pidgin (pcm), a partial catalog", () => {
     expect(must.filter((k) => !pcmKeys.has(k))).toEqual([]);
   });
 
-  it("covers Ask FitCarry's chips, buttons and errors, and says the answer comes in English", () => {
+  it("covers Ask FitCarry's chips, buttons and errors, and Ask answers in Pidgin (ADR 0058)", () => {
     const pcmKeys = new Set(pcmEntries.map(([k]) => k));
     expect([...enMap.keys()].filter((k) => k.startsWith("ask.") && !pcmKeys.has(k))).toEqual([]);
-    expect(translate("pcm", "meta.languageName")).toBe(translate("en", "meta.languageName"));
-    expect(translate("pcm", "ask.lead")).toMatch(/English/);
+    expect(translate("pcm", "meta.languageName")).toBe("Nigerian Pidgin");
+    expect(translate("pcm", "ask.lead")).not.toMatch(/English/);
   });
 
   it("covers the verdict, the installer questions, the sample labels and the main buttons", () => {

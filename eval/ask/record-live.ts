@@ -1,7 +1,9 @@
 // Freezes Ask FitCarry answers taken from the live site (POST /api/ask) beside the engine figures they could use: the
 // case block the model saw, and the output of every tool for that case. tests/ask-live.test.ts then checks each number
 // in each answer against this frozen record, so the record stays true even if prices in data/ change later.
-//   npx tsx eval/ask/record-live.ts <date> <name>:<request.json>:<response.json>:<usd> …
+//   npx tsx eval/ask/record-live.ts <date> [--locale=pcm] <name>:<request.json>:<response.json>:<usd> …
+// --locale is the page language the questions were sent in (the site's locale cookie); the tools then run in it too and
+// the record is written to live-<date>-<locale>.json. Without it the language is English and the file is live-<date>.json.
 // request.json = the body the page sent ({ question, draft }); response.json = what /api/ask returned; usd = the cost of
 // that question's rounds in the site's usage table.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -11,13 +13,18 @@ import { CHECK_IDS, runTool } from "../../src/ai/ask-tools";
 import { stateBlock } from "../../src/ai/ask";
 import type { Draft } from "../../src/check/draft";
 import { loadCatalog } from "../../src/check/load-catalog";
+import { defaultLocale, isLocale } from "../../src/config/site";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const [date, ...specs] = process.argv.slice(2);
+const [date, ...rest] = process.argv.slice(2);
+const localeArg = rest.find((a) => a.startsWith("--locale="))?.slice("--locale=".length);
+const specs = rest.filter((a) => !a.startsWith("--locale="));
 if (!date || !specs.length)
   throw new Error(
-    "usage: record-live.ts <date> <name>:<request>:<response>:<usd> …",
+    "usage: record-live.ts <date> [--locale=pcm] <name>:<request>:<response>:<usd> …",
   );
+const locale: string = localeArg ?? defaultLocale;
+if (!isLocale(locale)) throw new Error(`unknown locale: ${localeArg}`);
 
 const catalog = loadCatalog();
 const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
@@ -33,7 +40,7 @@ const questions = specs.map((spec) => {
     guarded: boolean;
     change: unknown;
   };
-  const ctx = { draft: request.draft, catalog, locale: "en" as const };
+  const ctx = { draft: request.draft, catalog, locale };
   const change = response.change as {
     addLoads?: { applianceId: string; qty: number }[];
   } | null;
@@ -75,9 +82,10 @@ const questions = specs.map((spec) => {
   };
 });
 
-const out = join(root, "eval", "ask", `live-${date}.json`);
+const suffix = locale === defaultLocale ? "" : `-${locale}`;
+const out = join(root, "eval", "ask", `live-${date}${suffix}.json`);
 writeFileSync(
   out,
-  `${JSON.stringify({ site: "https://fitcarry.sasateguh.com", date, questions }, null, 2)}\n`,
+  `${JSON.stringify({ site: "https://fitcarry.sasateguh.com", date, ...(suffix ? { locale } : {}), questions }, null, 2)}\n`,
 );
 console.log(`wrote ${out}: ${questions.length} questions`);

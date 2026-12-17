@@ -1,4 +1,7 @@
 {
+  "meta": {
+    "languageName": "Nigerian Pidgin"
+  },
   "home": {
     "title": "Your solar quote fit carry your house?",
     "subtitle": "Check am before you pay.",
@@ -322,7 +325,7 @@
   },
   "ask": {
     "title": "Ask FitCarry",
-    "lead": "Ask wetin go change. FitCarry go run di checks again with your change and answer from those numbers. Di answer dey come for English.",
+    "lead": "Ask wetin go change. FitCarry go run di checks again with your change and answer from those numbers.",
     "chips": {
       "ac": "Wetin go happun if I add 1 HP AC?",
       "battery": "Wetin go fix di night battery?",

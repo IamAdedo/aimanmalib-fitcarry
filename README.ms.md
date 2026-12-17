@@ -70,7 +70,7 @@ Dalam kelima-limanya, panel menjana kurang pada satu hari Julai daripada yang ru
 - Semakan harga muncul hanya bila ada cukup harga awam bertarikh untuk dibandingkan. Tanpanya ia disembunyikan, bukan diteka.
 - Cahaya matahari ialah purata bulanan jangka panjang pada grid satu darjah, jadi bumbung teduh atau tahun buruk boleh jadi lebih teruk.
 - Watt perkakas ialah angka biasa dari carta yang diterbitkan. Peti sejuk atau pam anda mungkin menarik lebih.
-- Laman ini dalam bahasa Inggeris dan Bahasa Melayu. Pidgin (beta) meliputi seluruh keputusan dan butang Ask; Ask masih menjawab dalam bahasa Inggeris. Hausa, Yoruba dan Igbo (beta) hanya meliputi keputusan, soalan untuk pemasang dan butang utama; selebihnya kekal dalam bahasa Inggeris. Belum ada penutur asli yang membacanya. Klip Listen dalam bahasa Inggeris, Pidgin dan Hausa: klip Hausa hanya membaca keputusan dan soalan pertama untuk pemasang, dan pengecam pertuturan mendengar keputusan itu di dalamnya. Belum ada penutur asli yang menyemaknya. Klip Yoruba dan Igbo gagal semakan itu, jadi halaman bahasa itu memainkan klip bahasa Inggeris.
+- Laman ini dalam bahasa Inggeris dan Bahasa Melayu. Pidgin (beta) meliputi seluruh keputusan, dan Ask menjawab dalam Pidgin. Hausa, Yoruba dan Igbo (beta) hanya meliputi keputusan, soalan untuk pemasang dan butang utama; selebihnya kekal dalam bahasa Inggeris. Belum ada penutur asli yang membacanya. Klip Listen dalam bahasa Inggeris, Pidgin dan Hausa: klip Hausa hanya membaca keputusan dan soalan pertama untuk pemasang, dan pengecam pertuturan mendengar keputusan itu di dalamnya. Belum ada penutur asli yang menyemaknya. Klip Yoruba dan Igbo gagal semakan itu, jadi halaman bahasa itu memainkan klip bahasa Inggeris.
 
 ## Apa seterusnya
 
