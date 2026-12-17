@@ -6,12 +6,12 @@ import { Icon } from "@/components/Icon";
  *  anchors open it too (FoldOpener). */
 export function Fold({ titleId, title, children }: { titleId: string; title: string; children: ReactNode }) {
   return (
-    <details className="fold">
-      <summary className="fold__summary">
+    <details className="part-fold">
+      <summary className="part-fold__summary">
         <h2 className="chapter__title" id={titleId}>{title}</h2>
-        <Icon name="plus" className="fold__icon" />
+        <Icon name="plus" className="part-fold__icon" />
       </summary>
-      <div className="fold__body">{children}</div>
+      <div className="part-fold__body">{children}</div>
     </details>
   );
 }

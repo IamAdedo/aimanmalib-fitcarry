@@ -24,29 +24,29 @@ test("the three reference parts start folded with their headings in view, the re
   for (const fold of folds) {
     const part = page.locator(`#${fold.id}`);
     await expect(part.getByRole("heading", { level: 2, name: fold.title })).toBeVisible();
-    await expect(part.locator("details.fold")).not.toHaveAttribute("open", /.*/);
+    await expect(part.locator("details.part-fold")).not.toHaveAttribute("open", /.*/);
   }
   const quotes = page.locator("#quotes");
-  await expect(quotes.locator("details.fold")).toHaveCount(0);
+  await expect(quotes.locator("details.part-fold")).toHaveCount(0);
   for (const card of await quotes.locator(".realq__list > li").all()) await expect(card).toBeVisible();
 });
 
 test("a fold opens from its heading by keyboard", async ({ page }) => {
   await page.goto("/");
-  const summary = page.locator("#limits summary.fold__summary");
+  const summary = page.locator("#limits summary.part-fold__summary");
   await summary.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#limits details.fold")).toHaveAttribute("open", "");
+  await expect(page.locator("#limits details.part-fold")).toHaveAttribute("open", "");
   await expect(page.locator("#limits .plain-list li").first()).toBeVisible();
 });
 
 test("the header's Questions anchor and a #link both open the folded part they point at", async ({ page }) => {
   await page.goto("/");
   await page.locator(".masthead").getByRole("link", { name: en.landing.nav.faq }).click();
-  await expect(page.locator("#faq details.fold")).toHaveAttribute("open", "");
+  await expect(page.locator("#faq details.part-fold")).toHaveAttribute("open", "");
   await expect(page.locator("#faq .faq__item").first()).toBeInViewport();
   await page.goto("/#data");
-  await expect(page.locator("#data details.fold")).toHaveAttribute("open", "");
+  await expect(page.locator("#data details.part-fold")).toHaveAttribute("open", "");
 });
 
 test("on a phone the long parts slide sideways inside the page, and 320 px has no sideways scroll", async ({ page, browser }, info) => {

@@ -2,7 +2,7 @@
    own headings; on a phone the steps of How it works and the pieces of What you get sit side by side on a rail that
    slides under the thumb, the next one showing at the edge. The five real quotes stay open, one under another. */
 
-.fold__summary {
+.part-fold__summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -12,29 +12,29 @@
   list-style: none;
 }
 
-.fold__summary::-webkit-details-marker {
+.part-fold__summary::-webkit-details-marker {
   display: none;
 }
 
 /* The same plus as the questions, a size up: it belongs to a heading. */
-.fold__icon {
+.part-fold__icon {
   flex: none;
   width: 1.75rem;
   height: 1.75rem;
   transition: transform 200ms var(--ease-out);
 }
 
-.fold[open] .fold__icon {
+.part-fold[open] .part-fold__icon {
   transform: rotate(45deg);
 }
 
-.fold__body {
+.part-fold__body {
   padding-top: var(--space);
 }
 
-.fold__body > .chapter__lead:first-child,
-.fold__body > .faq:first-child,
-.fold__body > .plain-list:first-child {
+.part-fold__body > .chapter__lead:first-child,
+.part-fold__body > .faq:first-child,
+.part-fold__body > .plain-list:first-child {
   margin-top: 0;
 }
 
@@ -82,7 +82,7 @@
 
 @media (min-width: 48rem) {
   /* A wide screen has room to breathe between the opened heading and its part. */
-  .fold[open] > .fold__body {
+  .part-fold[open] > .part-fold__body {
     padding-top: calc(var(--space) * 3);
   }
 }
@@ -160,7 +160,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fold__icon,
+  .part-fold__icon,
   .listen__fold-icon {
     transition: none;
   }
