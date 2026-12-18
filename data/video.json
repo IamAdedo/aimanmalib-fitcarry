@@ -1,7 +1,8 @@
 {
-  "_doc": "The demo video and the X post the README links in its first lines (README.md and README.ms.md). url: where the video plays; seconds: its length, read from the page that hosts it; measured: when. xPost: the one public X post for the event, which carries the same video. tests/readme-head.test.ts checks that both READMEs link this url with this length and link this post. Change it here and in the two READMEs when a new cut goes up.",
-  "url": "https://youtu.be/Yr5tsvAmfhM",
-  "seconds": 105,
-  "measured": "2026-12-15",
+  "_doc": "The demo video and the X post the README links in its first lines (README.md and README.ms.md). url: where the video plays; seconds: its length; sha256: the hash of the file that was uploaded there, which must be the current film (video/JANA.json sha256_mp4); measured: when. xPost: the one public X post for the event. tests/readme-head.test.ts checks that both READMEs link this url with this length and link this post, and that the upload is the current film. Change it here and in the two READMEs when a new cut goes up.",
+  "url": "https://youtu.be/Etp1BokuvnE",
+  "seconds": 103,
+  "sha256": "0b4dc585e3f200ad3dd4eb88724d6286185084602d0adf19cc0a7e8b1d8761b9",
+  "measured": "2026-12-18",
   "xPost": "https://x.com/aimanmalib_/status/2132873056108646439"
 }
