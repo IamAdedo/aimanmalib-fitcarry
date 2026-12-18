@@ -35,6 +35,11 @@ cannot be judged by ear; a clip that says the wrong thing is worse than no clip.
 - Run 2026-12-17 (`docs/eval/voice-nigerian-2026-12-17.md`): Hausa passed; Yoruba and Igbo did not, because in both
   tries the verdict phrase came back too far from the words read (in Yoruba the "Má", the "don't", was lost). They
   stay text only.
+- Run 2026-12-18 (`docs/eval/voice-nigerian-2026-12-18.md`): every stock Yoruba and Igbo voice in the YarnGPT2 helper
+  was tried (five Yoruba, three Igbo), thresholds unchanged. None passed: the closest were Igbo `igbo_female1` (CER
+  0.264, verdict 0.222) and Yoruba `yoruba_male2` (CER 0.287, verdict 0.250). Yoruba and Igbo stay text only; Hausa
+  passed again with the same voice. The tests now read every run, and a shipped clip must be the chosen candidate of
+  a run that passed its language.
 - A recogniser hearing the words is not a native speaker hearing them. The clip stays "beta, no native speaker has
   checked this yet" until one does.
 - Undo: remove the clip's line from `config/audio.json` (the English fallback returns), or drop a language from

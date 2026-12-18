@@ -17,6 +17,7 @@ import { sampleDraft } from "@/check/samples";
 import { runCheck } from "@/engine";
 import type { Locale } from "@/config/site";
 import { formatMessage } from "@/i18n/format";
+import { shippedFrom, voiceReports } from "../eval/voice/reports";
 
 const catalog = loadCatalog();
 const clips = made.clips;
@@ -79,10 +80,7 @@ describe("listen clips", () => {
 // A clip from another engine (ADR 0051) is made off this machine and measured before it ships: it reads the short script,
 // names its voice, and its words are the ones the voice report measured, so a changed message cannot keep an old clip.
 describe("clips made by the voice eval", () => {
-  const report = JSON.parse(readFileSync(join(__dirname, "..", "docs/eval/voice-nigerian-2026-12-17.json"), "utf8")) as {
-    texts: Record<string, { text: string; spoken: string }>;
-    passed: string[];
-  };
+  const reports = voiceReports(join(__dirname, ".."));
   const others = audio.clips.filter((c) => "engine" in c && c.engine);
 
   it("are short-script clips with a named voice, in a beta language the report passed", () => {
@@ -91,13 +89,16 @@ describe("clips made by the voice eval", () => {
       expect(clip).toMatchObject({ script: "short", engine: "yarngpt2" });
       expect("voice" in clip && clip.voice).toBeTruthy();
       expect(isBeta(clip.locale)).toBe(true);
-      expect(report.passed).toContain(clip.locale);
+      const record = clips.find((c) => c.id === clip.id)!;
+      const voice = "voice" in clip ? String(clip.voice) : "";
+      expect(shippedFrom(reports, clip.locale, voice, record.bytes), clip.id).toBeDefined();
     }
   });
 
   it.each(others)("$id keeps the words the report measured", (clip) => {
     const record = clips.find((c) => c.id === clip.id)!;
     const said = shortText(catalog, clip.locale as Locale, clip.sample)!;
+    const report = shippedFrom(reports, clip.locale, "voice" in clip ? String(clip.voice) : "", record.bytes)!;
     expect(record.text).toBe(report.texts[clip.locale]!.text);
     expect(record.text).toBe(said.text);
     expect(record.spoken).toBe(said.spoken);

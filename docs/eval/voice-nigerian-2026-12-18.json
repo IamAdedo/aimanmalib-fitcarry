@@ -1,0 +1,298 @@
+{
+ "date": "2026-12-18",
+ "texts": {
+  "ha": {
+   "text": "Kada ka biya tukuna. Tambayoyi ga mai saka maka solar: Batiran suna riƙe kusan 2.2 kWh da za ka iya amfani da shi, kuma darenka na buƙatar 5 kWh. Awa nawa za su ɗore bayan duhu?",
+   "spoken": "Kada ka biya tukuna. Tambayoyi ga mai saka maka solar: Batiran suna riƙe kusan 2.2 kilowatt hours da za ka iya amfani da shi, kuma darenka na buƙatar 5 kilowatt hours. Awa nawa za su ɗore bayan duhu?",
+   "verdict": "Kada ka biya tukuna"
+  },
+  "yo": {
+   "text": "Má ṣe sanwó síbẹ̀. Ìbéèrè fún ẹni tí yóò ṣe iṣẹ́ sólà rẹ: Àwọn bátírì náà ní nǹkan bí 2.2 kWh tí o lè lò, alẹ́ rẹ sì nílò 5 kWh. Wákàtí mélòó ni wọ́n máa pẹ́ lẹ́yìn tí ilẹ̀ bá ṣú?",
+   "spoken": "Má ṣe sanwó síbẹ̀. Ìbéèrè fún ẹni tí yóò ṣe iṣẹ́ sólà rẹ: Àwọn bátírì náà ní nǹkan bí 2.2 kilowatt hours tí o lè lò, alẹ́ rẹ sì nílò 5 kilowatt hours. Wákàtí mélòó ni wọ́n máa pẹ́ lẹ́yìn tí ilẹ̀ bá ṣú?",
+   "verdict": "Má ṣe sanwó síbẹ̀"
+  },
+  "ig": {
+   "text": "Akwụla ụgwọ ugbu a. Ajụjụ ị ga-ajụ onye na-etinye gị solar: Batrị ndị ahụ na-ejide ihe dị ka 2.2 kWh ị nwere ike iji, abalị gị chọkwara 5 kWh. Awa ole ka ha ga-adịgide mgbe chi jiri?",
+   "spoken": "Akwụla ụgwọ ugbu a. Ajụjụ ị ga-ajụ onye na-etinye gị solar: Batrị ndị ahụ na-ejide ihe dị ka 2.2 kilowatt hours ị nwere ike iji, abalị gị chọkwara 5 kilowatt hours. Awa ole ka ha ga-adịgide mgbe chi jiri?",
+   "verdict": "Akwụla ụgwọ ugbu a"
+  }
+ },
+ "rows": [
+  {
+   "asr": "whisper",
+   "clip": "ha-1-hausa_female2",
+   "locale": "ha",
+   "cer": 0.251,
+   "verdict_err": 0.316,
+   "verdict_err_nospace": 0.25,
+   "pass": false,
+   "heard": "Uleda kebiya tuku latombo yu i do me saka moka sula oba tere sona rike kosan 2.2 kilowatt hours, de zaka i amfani de shi puma delen ka ane buka tere 5 kilowatt hours awa na za suguri ba endu."
+  },
+  {
+   "asr": "whisper",
+   "clip": "ha-2-hausa_male2",
+   "locale": "ha",
+   "cer": 0.198,
+   "verdict_err": 0.211,
+   "verdict_err_nospace": 0.125,
+   "pass": false,
+   "heard": "Hada kabyatukuna tombayoi gama isaka mwaka sula batira sunariki ukosantu pon 2 kilowatt hours dezaka iya amfani deshi kuma deranka nabu katar 5 kilowatt hours awa no zasubore bayendu."
+  },
+  {
+   "asr": "whisper",
+   "clip": "yo-1-yoruba_female2",
+   "locale": "yo",
+   "cer": 0.678,
+   "verdict_err": 0.438,
+   "verdict_err_nospace": 0.308,
+   "pass": false,
+   "heard": "Așe, s-o osi bebeni, fănițile, și iși așa la rea. O bati în nomi, că-n fițu, pe-n fițu, te roați. Tăi!"
+  },
+  {
+   "asr": "whisper",
+   "clip": "yo-2-yoruba_male2",
+   "locale": "yo",
+   "cer": 0.257,
+   "verdict_err": 0.312,
+   "verdict_err_nospace": 0.385,
+   "pass": false,
+   "heard": "Fwa shi so wo sibe ibe re, fwa eni ti yo shi ishe shola re a, wabati li no, nin kombi 2.2 kilowatt hours, ti yu li lua le re, si nyi lua 5 kilowatt hours, waka ti me lo nu wama ape le yi ti le bashi."
+  },
+  {
+   "asr": "whisper",
+   "clip": "yo-3-yoruba_female1",
+   "locale": "yo",
+   "cer": 0.431,
+   "verdict_err": 0.562,
+   "verdict_err_nospace": 0.615,
+   "pass": false,
+   "heard": "Awa batil ino ni pobi 2.2 kilowatt hours, ti o le lo a le re, si ni lo 5 kilowatt hours, ti o le lo a le re, si ni lo 5 kilowatt hours, waka ti ne lo ni woma apwele iti nye basu."
+  },
+  {
+   "asr": "whisper",
+   "clip": "yo-4-yoruba_male1",
+   "locale": "yo",
+   "cer": 1.0,
+   "verdict_err": 1.0,
+   "verdict_err_nospace": 1.0,
+   "pass": false,
+   "heard": "হা শে সো বো সে বে বে ফে নে চে শে আ মে"
+  },
+  {
+   "asr": "whisper",
+   "clip": "yo-5-yoruba_male3",
+   "locale": "yo",
+   "cer": 0.916,
+   "verdict_err": 0.812,
+   "verdict_err_nospace": 0.846,
+   "pass": false,
+   "heard": "Thank you for watching."
+  },
+  {
+   "asr": "omni",
+   "clip": "ha-1-hausa_female2",
+   "locale": "ha",
+   "cer": 0.145,
+   "verdict_err": 0.211,
+   "verdict_err_nospace": 0.188,
+   "pass": false,
+   "heard": "adaka biya tukulla tambayoyi gamai saka maka sola baturan suna rike kusan tw kilowart hours da zaka iya amfani da shi kuma daranka na bukatar i kilowart hours awnawa za su ɗori bayan du"
+  },
+  {
+   "asr": "omni",
+   "clip": "ha-2-hausa_male2",
+   "locale": "ha",
+   "cer": 0.174,
+   "verdict_err": 0.053,
+   "verdict_err_nospace": 0.062,
+   "pass": true,
+   "heard": "hada ka biya tukuna tambayoyi gamei saka maka so labarutara suna rike kusan twpntw kilowork hours da zaka iya amfani da shi kuma daranka na buka tarfa kilowork hours awano wa za su dora bayan duwo"
+  },
+  {
+   "asr": "omni",
+   "clip": "ig-1-igbo_female2",
+   "locale": "ig",
+   "cer": 0.396,
+   "verdict_err": 0.278,
+   "verdict_err_nospace": 0.333,
+   "pass": false,
+   "heard": "okwuro ugbo gbu ajiji ga doyeneetie disola batry ndi amun ejidehe di ka tu kiro ata wasikiji abalede chokpaara fie kiro ata asa wole kaha ga digigembe chijii"
+  },
+  {
+   "asr": "omni",
+   "clip": "ig-2-igbo_male2",
+   "locale": "ig",
+   "cer": 0.302,
+   "verdict_err": 0.333,
+   "verdict_err_nospace": 0.333,
+   "pass": false,
+   "heard": "akpụlo gwuugbo ajutu gaaju onyeneti eji solabatery ndi ahu ma ejidi ihe di ka t pt kilowat awas ewere ke iji abalidi chopara ie kilowat awas awuole ka ha gaadidi de n gbe chiji"
+  },
+  {
+   "asr": "omni",
+   "clip": "ig-3-igbo_female1",
+   "locale": "ig",
+   "cer": 0.264,
+   "verdict_err": 0.222,
+   "verdict_err_nospace": 0.267,
+   "pass": false,
+   "heard": "akwula ugbo ugwo ugwá ájuchi ja jonyi le tinyeji sola batter ndiahunijide iye di ka tw ponttw kilowat hours inuri kiji ábaleji chọkpaara five kilowat hours awole ka ha ga dijide ngbechiji"
+  },
+  {
+   "asr": "omni",
+   "clip": "yo-1-yoruba_female2",
+   "locale": "yo",
+   "cer": 0.748,
+   "verdict_err": 0.438,
+   "verdict_err_nospace": 0.308,
+   "pass": false,
+   "heard": "ashe sa wọsi gbeberi feni tieseshẹshalare aọ batinn kattu keewatt"
+  },
+  {
+   "asr": "omni",
+   "clip": "yo-2-yoruba_male2",
+   "locale": "yo",
+   "cer": 0.287,
+   "verdict_err": 0.25,
+   "verdict_err_nospace": 0.308,
+   "pass": false,
+   "heard": "wo ṣe sọwó síbẹ̀ ìgbéèrè fún ẹni tí yó ṣe iṣẹ ṣọlá rẹ̀ àwọn báterì náà ní nǹkan bí kl  tí ú lè lu alẹ̀ rẹ̀ sí yín lu kl  wákàtí mélò ni wọn má pé lẹ́yìn tí ilẹbá ṣ"
+  },
+  {
+   "asr": "omni",
+   "clip": "yo-3-yoruba_female1",
+   "locale": "yo",
+   "cer": 0.46,
+   "verdict_err": 0.5,
+   "verdict_err_nospace": 0.538,
+   "pass": false,
+   "heard": "ọsi o ṣe iṣẹ́ ṣọ́lá rẹ àwọn bátili naà ni po bi kilowat awas tí olè lò alẹ rẹ sí nilo  kilowat ws ti olè lo alẹ́ rẹ sí nilo  kilowat aws wákati nélò ni wọ́n ma pẹlẹ yi ti ye vasu"
+  },
+  {
+   "asr": "omni",
+   "clip": "yo-4-yoruba_male1",
+   "locale": "yo",
+   "cer": 0.926,
+   "verdict_err": 0.5,
+   "verdict_err_nospace": 0.462,
+   "pass": false,
+   "heard": "hasi sowosippfnicisi "
+  },
+  {
+   "asr": "omni",
+   "clip": "yo-5-yoruba_male3",
+   "locale": "yo",
+   "cer": 1.0,
+   "verdict_err": 1.0,
+   "verdict_err_nospace": 1.0,
+   "pass": false,
+   "heard": ""
+  }
+ ],
+ "passed": [
+  "ha"
+ ],
+ "chosen": {
+  "ha": "ha-2-hausa_male2"
+ },
+ "clips": [
+  {
+   "locale": "ha",
+   "attempt": 1,
+   "voice": "hausa_female2",
+   "file": "ha-1-hausa_female2",
+   "gen_s": 40.7,
+   "audio_s": 12.21,
+   "bytes": 98264
+  },
+  {
+   "locale": "ha",
+   "attempt": 2,
+   "voice": "hausa_male2",
+   "file": "ha-2-hausa_male2",
+   "gen_s": 37.2,
+   "audio_s": 11.71,
+   "bytes": 94293
+  },
+  {
+   "locale": "yo",
+   "attempt": 1,
+   "voice": "yoruba_female2",
+   "file": "yo-1-yoruba_female2",
+   "gen_s": 27.1,
+   "audio_s": 7.39,
+   "bytes": 59603
+  },
+  {
+   "locale": "yo",
+   "attempt": 2,
+   "voice": "yoruba_male2",
+   "file": "yo-2-yoruba_male2",
+   "gen_s": 40.4,
+   "audio_s": 11.85,
+   "bytes": 95338
+  },
+  {
+   "locale": "yo",
+   "attempt": 3,
+   "voice": "yoruba_female1",
+   "file": "yo-3-yoruba_female1",
+   "gen_s": 52.6,
+   "audio_s": 13.75,
+   "bytes": 110594
+  },
+  {
+   "locale": "yo",
+   "attempt": 4,
+   "voice": "yoruba_male1",
+   "file": "yo-4-yoruba_male1",
+   "gen_s": 21.6,
+   "audio_s": 4.91,
+   "bytes": 39750
+  },
+  {
+   "locale": "yo",
+   "attempt": 5,
+   "voice": "yoruba_male3",
+   "file": "yo-5-yoruba_male3",
+   "gen_s": 17.8,
+   "audio_s": 3.67,
+   "bytes": 29928
+  },
+  {
+   "locale": "ig",
+   "attempt": 1,
+   "voice": "igbo_female2",
+   "file": "ig-1-igbo_female2",
+   "gen_s": 37.0,
+   "audio_s": 11.41,
+   "bytes": 91786
+  },
+  {
+   "locale": "ig",
+   "attempt": 2,
+   "voice": "igbo_male2",
+   "file": "ig-2-igbo_male2",
+   "gen_s": 38.0,
+   "audio_s": 11.61,
+   "bytes": 93457
+  },
+  {
+   "locale": "ig",
+   "attempt": 3,
+   "voice": "igbo_female1",
+   "file": "ig-3-igbo_female1",
+   "gen_s": 54.6,
+   "audio_s": 15.65,
+   "bytes": 125849
+  }
+ ],
+ "versions": [
+  "yarngpt 8bb0eb27d307f4b5903149e24ecc1bd3caa4af2d",
+  "wavtokenizer 7450020c154f6aba033cb8651466cb79cb1b1cdd10ea64eaba68e7871cabcc5a",
+  "fairseq2 0.6",
+  "omnilingual-asr 0.1.0",
+  "torch 2.8.0",
+  "torchaudio 2.8.0"
+ ]
+}

@@ -56,6 +56,6 @@ L += ["", "## Tools and licences", "",
       "- WavTokenizer decoder (MIT), outetts 0.2.3 (Apache-2.0), uroman (asks to be acknowledged when used: it romanises",
       "  the text for the model), faster-whisper (MIT) with Whisper large-v3, Omnilingual ASR (Apache-2.0, code and models).",
       "- Versions: " + "; ".join(versions) + ".",
-      "- Cost: no paid API; about 10 minutes on a rented build machine."]
+      "- Cost: no paid API; one run on a rented build machine."]
 open(f"{base}.md", "w").write("\n".join(L) + "\n")
 print(base)

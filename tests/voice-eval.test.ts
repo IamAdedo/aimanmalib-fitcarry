@@ -9,13 +9,10 @@ import { loadCatalog } from "@/check/load-catalog";
 import type { Locale } from "@/config/site";
 import { formatMessage } from "@/i18n/format";
 import { voiceConfig, voiceText } from "../eval/voice/prepare";
-
-interface Row { asr: string; clip: string; locale: string; cer: number; verdict_err: number; pass: boolean; heard: string }
-interface Report { date: string; texts: Record<string, { text: string; spoken: string; verdict: string }>; rows: Row[]; passed: string[]; chosen: Record<string, string> }
+import { voiceReports } from "../eval/voice/reports";
 
 const catalog = loadCatalog();
-const reportPath = join(__dirname, "..", voiceConfig.reportDir, `${voiceConfig.reportPrefix}-2026-12-17.json`);
-const report = JSON.parse(readFileSync(reportPath, "utf8")) as Report;
+const reports = voiceReports(join(__dirname, ".."));
 const locales = Object.keys(voiceConfig.locales) as Locale[];
 
 describe("nigerian voice settings", () => {
@@ -37,14 +34,19 @@ describe("nigerian voice settings", () => {
   });
 });
 
-describe("recorded voice run", () => {
-  it.each(locales)("%s: the report measured the words the clip would read today", (locale) => {
-    expect(report.texts[locale]).toEqual(voiceText(catalog, locale, voiceConfig.sample));
+describe.each(reports.map((r) => ({ name: r.date, report: r })))("recorded voice run $name", ({ report }) => {
+  it.each(Object.keys(report.texts))("%s: the report measured the words the clip would read today", (locale) => {
+    expect(locales).toContain(locale);
+    expect(report.texts[locale]).toEqual(voiceText(catalog, locale as Locale, voiceConfig.sample));
   });
 
-  it("marks each reading against today's thresholds", () => {
+  it("measured only voices the settings list today, against today's thresholds", () => {
     expect(report.rows.length).toBeGreaterThan(0);
-    for (const r of report.rows) expect(r.pass).toBe(r.cer <= voiceConfig.maxCer && r.verdict_err <= voiceConfig.maxVerdictError);
+    for (const r of report.rows) {
+      expect(r.pass).toBe(r.cer <= voiceConfig.maxCer && r.verdict_err <= voiceConfig.maxVerdictError);
+      const voices: string[] = voiceConfig.locales[r.locale as keyof typeof voiceConfig.locales].voices;
+      expect(voices.some((v) => r.clip.endsWith(`-${v}`)), r.clip).toBe(true);
+    }
   });
 
   it("passes exactly the languages with a passing reading, and picks a passing clip for each", () => {
@@ -57,8 +59,15 @@ describe("recorded voice run", () => {
   });
 
   it("the written report names the same passing languages", () => {
-    const md = readFileSync(reportPath.replace(/\.json$/, ".md"), "utf8");
+    const md = readFileSync(report.file.replace(/\.json$/, ".md"), "utf8");
     const line = md.split("\n").find((l) => l.startsWith("Passed:"));
     expect(line).toBe(`Passed: ${report.passed.length ? report.passed.join(", ") : "none"}.`);
+  });
+});
+
+describe("recorded voice runs", () => {
+  it("cover every configured language at least once", () => {
+    expect(reports.length).toBeGreaterThan(0);
+    for (const locale of locales) expect(reports.some((r) => locale in r.texts), locale).toBe(true);
   });
 });

@@ -59,8 +59,8 @@
     "omniModel": "omniASR_CTC_1B",
     "locales": {
       "ha": { "language": "hausa", "voices": ["hausa_female2", "hausa_male2"], "whisper": "ha", "omni": "hau_Latn" },
-      "yo": { "language": "yoruba", "voices": ["yoruba_female2", "yoruba_male2"], "whisper": "yo", "omni": "yor_Latn" },
-      "ig": { "language": "igbo", "voices": ["igbo_female2", "igbo_male2"], "whisper": null, "omni": "ibo_Latn" }
+      "yo": { "language": "yoruba", "voices": ["yoruba_female2", "yoruba_male2", "yoruba_female1", "yoruba_male1", "yoruba_male3"], "whisper": "yo", "omni": "yor_Latn" },
+      "ig": { "language": "igbo", "voices": ["igbo_female2", "igbo_male2", "igbo_female1"], "whisper": null, "omni": "ibo_Latn" }
     }
   }
 }
