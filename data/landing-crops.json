@@ -3,10 +3,10 @@
   "crops": {
     "/landing/crop-verdict-en.png": {
       "width": 1170,
-      "height": 702,
+      "height": 699,
       "marks": {
         "answer": 47,
-        "reason": 67.5
+        "reason": 67.6
       }
     },
     "/landing/crop-checks-en.png": {
@@ -14,24 +14,24 @@
       "height": 1401,
       "marks": {
         "numbers": 14.3,
-        "formula": 37.6,
-        "source": 69
+        "formula": 37.5,
+        "source": 68.9
       }
     },
     "/landing/crop-year-en.png": {
       "width": 1170,
-      "height": 1266,
+      "height": 1263,
       "marks": {
         "need": 41.9,
-        "dull": 75.3
+        "dull": 75.4
       }
     },
     "/landing/crop-verdict-en-dark.png": {
       "width": 1170,
-      "height": 702,
+      "height": 699,
       "marks": {
         "answer": 47,
-        "reason": 67.5
+        "reason": 67.6
       }
     },
     "/landing/crop-checks-en-dark.png": {
@@ -39,31 +39,31 @@
       "height": 1401,
       "marks": {
         "numbers": 14.3,
-        "formula": 37.6,
-        "source": 69
+        "formula": 37.5,
+        "source": 68.9
       }
     },
     "/landing/crop-year-en-dark.png": {
       "width": 1170,
-      "height": 1266,
+      "height": 1263,
       "marks": {
         "need": 41.9,
-        "dull": 75.3
+        "dull": 75.4
       }
     },
     "/landing/crop-verdict-ms.png": {
       "width": 1170,
-      "height": 912,
+      "height": 909,
       "marks": {
-        "answer": 50.6,
-        "reason": 66.4
+        "answer": 50.7,
+        "reason": 66.5
       }
     },
     "/landing/crop-checks-ms.png": {
       "width": 1074,
-      "height": 1539,
+      "height": 1542,
       "marks": {
-        "numbers": 12.9,
+        "numbers": 13,
         "formula": 38.9,
         "source": 67.5
       }
@@ -72,23 +72,23 @@
       "width": 1170,
       "height": 1359,
       "marks": {
-        "need": 39,
-        "dull": 76.9
+        "need": 39.1,
+        "dull": 77.1
       }
     },
     "/landing/crop-verdict-ms-dark.png": {
       "width": 1170,
-      "height": 912,
+      "height": 909,
       "marks": {
-        "answer": 50.6,
-        "reason": 66.4
+        "answer": 50.7,
+        "reason": 66.5
       }
     },
     "/landing/crop-checks-ms-dark.png": {
       "width": 1074,
-      "height": 1539,
+      "height": 1542,
       "marks": {
-        "numbers": 12.9,
+        "numbers": 13,
         "formula": 38.9,
         "source": 67.5
       }
@@ -97,16 +97,16 @@
       "width": 1170,
       "height": 1359,
       "marks": {
-        "need": 39,
-        "dull": 76.9
+        "need": 39.1,
+        "dull": 77.1
       }
     },
     "/landing/crop-verdict-pcm.png": {
       "width": 1170,
-      "height": 702,
+      "height": 699,
       "marks": {
         "answer": 47,
-        "reason": 67.5
+        "reason": 67.6
       }
     },
     "/landing/crop-checks-pcm.png": {
@@ -114,13 +114,13 @@
       "height": 1401,
       "marks": {
         "numbers": 14.3,
-        "formula": 37.6,
-        "source": 69
+        "formula": 37.5,
+        "source": 68.9
       }
     },
     "/landing/crop-year-pcm.png": {
       "width": 1170,
-      "height": 1359,
+      "height": 1356,
       "marks": {
         "need": 39,
         "dull": 77
@@ -128,10 +128,10 @@
     },
     "/landing/crop-verdict-pcm-dark.png": {
       "width": 1170,
-      "height": 702,
+      "height": 699,
       "marks": {
         "answer": 47,
-        "reason": 67.5
+        "reason": 67.6
       }
     },
     "/landing/crop-checks-pcm-dark.png": {
@@ -139,13 +139,13 @@
       "height": 1401,
       "marks": {
         "numbers": 14.3,
-        "formula": 37.6,
-        "source": 69
+        "formula": 37.5,
+        "source": 68.9
       }
     },
     "/landing/crop-year-pcm-dark.png": {
       "width": 1170,
-      "height": 1359,
+      "height": 1356,
       "marks": {
         "need": 39,
         "dull": 77
