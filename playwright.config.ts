@@ -12,7 +12,8 @@ export default defineConfig({
   expect: { timeout: remote ? 15_000 : 5_000 },
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "dot" : "list",
-  use: { baseURL, trace: "off" },
+  // The service worker (ADR 0065) would answer requests before page.route sees them; e2e/offline.spec.ts turns it on.
+  use: { baseURL, trace: "off", serviceWorkers: "block" },
   projects: [
     { name: "webkit-iphone13", use: { ...devices["iPhone 13"] } },
     { name: "chromium-1440", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },

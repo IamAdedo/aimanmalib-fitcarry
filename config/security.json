@@ -24,6 +24,9 @@
     "connect-src": [
       "'self'"
     ],
+    "worker-src": [
+      "'self'"
+    ],
     "object-src": [
       "'none'"
     ],

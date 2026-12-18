@@ -1,0 +1,26 @@
+{
+  "_doc": "Offline use (ADR 0065). /sw.js is built from this file: pages open while online are kept and shown again without a connection; precache pages are fetched with their scripts when the worker installs; fallback is shown for a page never opened. never = paths the worker leaves to the network (answers that need the server, the worker itself). files = paths kept on first use besides /_next/static. Raise pagesMax/filesMax to keep more; set enabled false to stop registering (an installed worker stays until it is replaced).",
+  "enabled": true,
+  "cachePrefix": "fitcarry-",
+  "precache": [
+    "/",
+    "/check"
+  ],
+  "fallback": "/offline",
+  "never": [
+    "/api/",
+    "/sw.js"
+  ],
+  "files": [
+    "/_next/static/",
+    "/landing/",
+    "/icons/",
+    "/try/",
+    "/favicon.ico",
+    "/icon.svg",
+    "/apple-icon.png",
+    "/manifest.webmanifest"
+  ],
+  "pagesMax": 30,
+  "filesMax": 200
+}

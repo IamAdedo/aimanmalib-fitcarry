@@ -907,5 +907,12 @@
     "months": "Kira-kira {months} bulan",
     "needWhy": "Kenapa keperluan berbeza: penggunaan waktu malam masuk ke bateri dahulu, dan berapa banyak yang keluar semula bergantung pada jenis bateri ({list}).",
     "giveBack": "sebut harga {n} memulangkan kira-kira {pct}%"
+  },
+  "offline": {
+    "title": "Anda di luar talian",
+    "text": "Halaman ini belum pernah dibuka di telefon ini, jadi tiada salinannya di sini. Halaman yang pernah anda buka, serta semakan terakhir anda dan keputusannya, masih berfungsi tanpa sambungan.",
+    "needNet": "Membaca foto sebut harga, Tanya FitCarry dan pautan kongsi yang belum pernah anda buka memerlukan sambungan.",
+    "retry": "Cuba lagi",
+    "cta": "Buka semakan saya"
   }
 }

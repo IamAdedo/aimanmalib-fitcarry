@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { bodyFont, digitsFont, displayFont } from "./fonts";
 import { brandColors, brandStyle } from "@/config/brand";
 import { siteConfig } from "@/config/site";
+import { OfflineReady } from "@/components/OfflineReady";
 import { getLocale } from "@/i18n/locale";
+import { offlineEnabled } from "@/offline/settings";
 import { translate } from "@/i18n/translate";
 import "./globals.css";
 
@@ -27,7 +29,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const locale = await getLocale();
   return (
     <html lang={locale} className={`${displayFont.variable} ${bodyFont.variable} ${digitsFont.variable}`} style={brandStyle()}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <OfflineReady enabled={offlineEnabled} />
+      </body>
     </html>
   );
 }

@@ -907,5 +907,12 @@
     "months": "About {months} months",
     "needWhy": "Why the need differs: the night's use goes into the battery first, and how much comes back out depends on the battery type ({list}).",
     "giveBack": "quote {n} gives back about {pct}%"
+  },
+  "offline": {
+    "title": "You're offline",
+    "text": "This page hasn't been opened on this phone yet, so there is no copy of it here. Pages you have opened, and your last check with its result, still work without a connection.",
+    "needNet": "Reading a quote photo, Ask FitCarry and share links you haven't opened before need a connection.",
+    "retry": "Try again",
+    "cta": "Open my check"
   }
 }
