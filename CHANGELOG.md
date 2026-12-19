@@ -4,8 +4,19 @@ All notable changes to FitCarry are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
+The build the Zura Hack: Beta Edition judges see.
+
 ### Added
 
+- "We checked five real quotes" near the top of the landing page: one slip per public quote in `data/real-quotes/` with the engine's answer.
+- How it works shows a real screen for each step, and What you get shows three large pieces of one result with numbered notes.
+- Why it matters draws Lagos's twelve months of sunshine and one night on the generator, and quotes one household survey from Maiduguri.
+- A language picker in the header of every page; Pidgin covers the landing page, the home step and the quote step, and Ask FitCarry answers in Pidgin on the Pidgin page.
+- A Hausa Listen clip that passed the voice check. Yoruba and Igbo stay text only, because no voice tried so far passed it.
+- Pages opened once open again without a connection, and the site has app icons.
+- Hardening headers on every response and a red-team script for the reader and Ask FitCarry.
 - README screenshots of four steps on a phone, taken from the live site by `scripts/readme-flow-shots.ts`; contributing guide, code of conduct, security policy, issue and pull request templates, and Dependabot settings.
 - Compare quotes: two or three quotes for one home, with one line per quote on every check, what each costs once it is big enough at its own prices, and which does best. "Compare two made-up quotes for one house" opens an example.
 - `/how-it-works`: a made-up quote worked out sum by sum, every check in words, the sources and dated shop prices, and what is kept for how long, under a sky of 37 cities sized by their dullest month.
@@ -13,6 +24,7 @@ All notable changes to FitCarry are listed here. The format follows [Keep a Chan
 
 ### Changed
 
+- The result answers first: the verdict and its reason, then what to change and what to ask the installer, then only the checks that need a look.
 - The AI spend cap per day is $8 and a visitor can have 10 quotes read per day; the $40 total is unchanged.
 
 ## [0.1.0] - 2026-12-15
