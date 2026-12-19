@@ -12,7 +12,11 @@
     { "from": "2026-12-16T15:15:00Z", "to": "2026-12-16T15:20:00Z", "what": "README pictures taken by clicking through the live site, Ask's 1 HP AC chip included (scripts/readme-flow-shots.ts)" },
     { "from": "2026-12-16T16:40:00Z", "to": "2026-12-16T17:05:00Z", "what": "Landing pictures of each step, and one Ask question on the live site after a deploy" },
     { "from": "2026-12-16T17:15:00Z", "to": "2026-12-16T18:30:00Z", "what": "Reader and Ask checks on the live site after a deploy, and landing pictures of the result" },
+    { "from": "2026-12-16T23:30:00Z", "to": "2026-12-17T00:00:00Z", "what": "Judge-style review of the live site (house review round 5) with one Ask question" },
     { "from": "2026-12-17T07:40:00Z", "to": "2026-12-17T08:25:00Z", "what": "Reader and Ask checks on the live site after a deploy, and README and landing pictures of the result that answers first (scripts/readme-shots.ts, scripts/readme-flow-shots.ts)" },
-    { "from": "2026-12-17T09:40:00Z", "to": "2026-12-17T09:50:00Z", "what": "Ask FitCarry in Pidgin on the live site after a deploy (docs/eval/ask-live-pcm-2026-12-17.md)" }
+    { "from": "2026-12-17T09:40:00Z", "to": "2026-12-17T09:50:00Z", "what": "Ask FitCarry in Pidgin on the live site after a deploy (docs/eval/ask-live-pcm-2026-12-17.md)" },
+    { "from": "2026-12-17T11:10:00Z", "to": "2026-12-17T11:30:00Z", "what": "Judge-style review of the live site (house review round 6): the reader and one Ask question" },
+    { "from": "2026-12-18T06:10:00Z", "to": "2026-12-18T06:20:00Z", "what": "README How it works pictures taken again by clicking through the live site, Ask's 1 HP AC chip included (scripts/readme-flow-shots.ts, fa4448c)" },
+    { "from": "2026-12-18T16:10:00Z", "to": "2026-12-18T16:30:00Z", "what": "Judge-style review of the live site on an iPhone 13 (house review round 7): Try ours, Family house in Lagos and Ask's 1 HP AC chip" }
   ]
 }
