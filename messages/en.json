@@ -457,6 +457,18 @@
       "phoneAlt": "FitCarry on a phone: the result for made-up sample A, with the verdict band and the first check.",
       "phoneCaption": "Made-up sample A, checked on the live site."
     },
+    "try": {
+      "label": "Sample A, checked inside the phone",
+      "reading": "Reading the quote",
+      "adding": "Adding up the home",
+      "done": "The answer",
+      "qty": "{qty} ×",
+      "spec": { "kva": "{kva} kVA", "battery": "{volts} V, {ah} Ah", "watts": "{watts} W" },
+      "totals": { "peak": "Drawn at once", "night": "Used after dark", "day": "Needed each day" },
+      "unit": { "watts": "{n} W", "kwh": "{n} kWh" },
+      "open": "Open the full check",
+      "back": "Show the picture again"
+    },
     "quotes": {
       "title": "We checked {count} real quotes",
       "titleByCount": {

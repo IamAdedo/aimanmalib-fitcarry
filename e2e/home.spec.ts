@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import en from "../messages/en.json";
 import ms from "../messages/ms.json";
@@ -199,9 +199,44 @@ test("landing has no sideways scroll at 320 px and every control is a 44 px targ
   expect(small).toBe(0);
 });
 
-test("the hero sample button opens sample A on its result", async ({ page }) => {
+test("the hero sample button plays sample A inside the phone, then opens the full check", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
-  await page.getByRole("link", { name: en.landing.hero.trySample }).first().click();
+  const phone = page.locator(".stage .device--phone");
+  await expect(phone.locator(".try")).toHaveCount(0);
+  await page.locator('a[data-hero-try="ready"]').click();
+  // The lines, the totals, then the verdict band and the first check, all inside the phone; the address stays.
+  await expect(phone.locator(".try__line").first()).toBeVisible();
+  await expect(phone.locator(".try__verdict")).toBeVisible({ timeout: 10_000 });
+  const meant = JSON.parse(readFileSync(`data/samples/${landing.heroSample}.json`, "utf8")).verdict as keyof typeof en.verdict;
+  await expect(phone.locator(".try__title")).toHaveText(en.verdict[meant]);
+  await expect(phone.locator("article.card")).toHaveCount(1);
+  expect(new URL(page.url()).pathname).toBe("/");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  // "Show the picture again" puts the screenshot back; "Open the full check" opens sample A's result.
+  await phone.getByRole("button", { name: en.landing.try.back }).click();
+  await expect(phone.locator(".try")).toHaveCount(0);
+  await page.locator('a[data-hero-try="ready"]').click();
+  await phone.getByRole("link", { name: en.landing.try.open }).click({ timeout: 10_000 });
   await page.waitForURL(/\/check\?step=result$/);
   await expect(page.locator("article.card").first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("the closing call's sample button still opens the full check, and reduced motion goes straight to the answer", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  await page.locator('a[data-hero-try="ready"]').click();
+  await expect(page.locator(".stage .try__verdict")).toBeVisible();
+  await expect(page.locator(".stage .try__line")).toHaveCount(0);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  const wide = await page.locator(".stage .try").evaluate((el) => el.scrollWidth - el.clientWidth);
+  expect(wide).toBeLessThanOrEqual(0);
+  await page.locator(".end").getByRole("link", { name: en.landing.hero.trySample }).click();
+  await page.waitForURL(/\/check\?step=result$/);
 });

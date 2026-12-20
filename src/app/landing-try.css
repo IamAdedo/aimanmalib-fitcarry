@@ -1,0 +1,310 @@
+/* The hero's sample run (docs/DECISIONS.md D21): a screen laid over the phone's picture, the same size and corners,
+   on the check's paper so it reads as the product itself. The quote's lines, then the three totals, then the verdict
+   band and the first check, as the result page shows them. Motion is opacity and transform only. */
+.try {
+  --try-line: color-mix(in srgb, var(--color-night) 16%, var(--color-paper));
+  --try-soft: color-mix(in srgb, var(--color-night) 72%, var(--color-paper));
+  position: absolute;
+  inset: 30px 9px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 1.5);
+  padding: calc(var(--space) * 2) calc(var(--space) * 1.5) calc(var(--space) * 3);
+  overflow-y: auto;
+  border-radius: 0.6rem 0.6rem 2.2rem 2.2rem;
+  background: var(--color-paper);
+  color: var(--color-night);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: left;
+  animation: try-in 240ms var(--ease-out) both;
+}
+
+.try:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 3px;
+}
+
+.try__status {
+  margin: 0;
+  color: var(--try-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.try__lines,
+.try__totals {
+  display: grid;
+  gap: var(--space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.try__line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space);
+  padding: var(--space) 0;
+  border-bottom: 1px dashed var(--try-line);
+  animation: try-up 420ms var(--ease-out) both;
+}
+
+.try__qty {
+  grid-row: span 2;
+  font-family: var(--font-digits), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--try-soft);
+}
+
+.try__name {
+  font-weight: 700;
+}
+
+.try__spec {
+  color: var(--try-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.try__total {
+  padding: var(--space) 0;
+  border-bottom: 1px solid var(--try-line);
+  animation: try-up 420ms var(--ease-out) both;
+}
+
+.try__total dt {
+  color: var(--try-soft);
+  font-size: 0.875rem;
+}
+
+.try__total dd {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.try__result {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+}
+
+.try__verdict {
+  --tone: var(--color-night);
+  padding: calc(var(--space) * 2) calc(var(--space) * 1.75) calc(var(--space) * 2.25);
+  border-radius: 12px;
+  background: var(--tone);
+  color: var(--color-paper);
+  animation: try-up 520ms var(--ease-out) both;
+}
+
+.try__verdict--pass {
+  --tone: var(--color-pass);
+}
+
+.try__verdict--warn {
+  --tone: var(--color-warn);
+}
+
+.try__verdict--fail {
+  --tone: var(--color-fail);
+}
+
+.try__lead {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.try__title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space);
+  margin: var(--space) 0 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.try__icon {
+  width: 0.8em;
+  height: 0.8em;
+  stroke-width: 2.25;
+}
+
+.try__why {
+  margin: calc(var(--space) * 1.25) 0 0;
+  font-size: 0.9375rem;
+}
+
+/* The first check, drawn as the result page draws it (check/result.css), within the phone's narrower screen. */
+.try .card {
+  --tone: var(--try-soft);
+  padding: calc(var(--space) * 1.5);
+  border: 1.5px solid var(--try-line);
+  border-radius: 12px;
+  background: var(--color-paper);
+}
+
+.try .card--pass {
+  --tone: var(--color-pass);
+}
+
+.try .card--warn {
+  --tone: var(--color-warn);
+  border-color: color-mix(in srgb, var(--color-warn) 45%, var(--color-paper));
+}
+
+.try .card--fail {
+  --tone: var(--color-fail);
+  border-color: color-mix(in srgb, var(--color-fail) 55%, var(--color-paper));
+}
+
+.try .card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space);
+}
+
+.try .card__title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.try .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 0.5);
+  padding: calc(var(--space) * 0.25) var(--space);
+  border-radius: 999px;
+  border: 1.5px solid var(--tone);
+  color: var(--tone);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.try .badge--fail {
+  background: var(--color-fail);
+  color: var(--color-paper);
+}
+
+.try .badge svg {
+  width: 1em;
+  height: 1em;
+}
+
+.try .card__text,
+.try .card__note {
+  margin: var(--space) 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.try .card__note {
+  padding-top: var(--space);
+  border-top: 1px dashed var(--try-line);
+}
+
+.try .card__how {
+  margin-top: var(--space);
+  color: var(--try-soft);
+  font-size: 0.875rem;
+}
+
+.try .card__how summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--color-night);
+  cursor: pointer;
+}
+
+.try__acts {
+  display: grid;
+  gap: var(--space);
+}
+
+.try__open,
+.try__back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 calc(var(--space) * 2);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.try__open {
+  background: var(--color-sun);
+  color: var(--on-sun);
+}
+
+.try__back {
+  background: transparent;
+  border-color: var(--try-line);
+  color: var(--color-night);
+}
+
+.try__open:focus-visible,
+.try__back:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 2px;
+}
+
+@keyframes try-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes try-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .try,
+  .try__line,
+  .try__total,
+  .try__verdict {
+    animation: none;
+  }
+}
+
+/* The dark set the check's paper takes (globals.css, ADR 0033), so the phone matches its dark screenshot. */
+@media (prefers-color-scheme: dark) {
+  html .try {
+    --color-paper: var(--dark-paper);
+    --color-night: var(--dark-night);
+    --color-lift: var(--dark-lift);
+    --color-pass: var(--dark-pass);
+    --color-warn: var(--dark-warn);
+    --color-fail: var(--dark-fail);
+    color-scheme: dark;
+  }
+}

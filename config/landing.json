@@ -2,6 +2,11 @@
   "_doc": "Landing page settings. 'Why it matters' comes first (the problem), then 'How it works' (the product). The phones and the three large crops of 'What you get' show real screenshots of the live result (taken by scripts/readme-shots.ts into public/landing, one per language, a light and a dark one; the dark one shows when the visitor's device is set to dark). data/screenshots.json records which deploy they came from and the font and colour files it had; a test fails when those files change and the pictures were not retaken. 'Why it matters' figures are computed from data/ files; this file only picks which city, generator size and sample they use. Each list names the message keys under landing.* in messages/<locale>.json, in display order.",
   "version": 1,
   "heroSample": "a",
+  "heroTry": {
+    "_doc": "The hero's 'Try a sample' plays heroSample inside the phone: the quote's lines, then the three totals, then the verdict and the first check (docs/DECISIONS.md D21). stepMs = how long the lines and the totals each stay, in milliseconds; staggerMs = the gap between one line (or total) coming in and the next. A device set to reduce motion goes straight to the result.",
+    "stepMs": [1400, 1600],
+    "staggerMs": 140
+  },
   "nav": {
     "_doc": "The header's anchors, in order: key = the message under landing.nav.*, target = the id of the part of the page it jumps to. The header's button is the hero's 'Check my quote' (ADR 0053).",
     "links": [

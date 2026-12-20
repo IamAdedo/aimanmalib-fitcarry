@@ -3,6 +3,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ListenClip } from "@/components/ListenClip";
 import { SampleChoices } from "@/components/SampleChoices";
 import { DeviceFrame } from "@/components/landing/DeviceFrame";
+import { HeroTry } from "@/components/landing/HeroTry";
+import { heroTryView } from "@/components/landing/hero-try";
 import { Masthead } from "@/components/landing/Masthead";
 import { DataWeUse, HonestLimits, HowItWorks, Questions, WhatYouGet, WhyItMatters } from "@/components/landing/Sections";
 import { listenProps } from "@/audio/script";
@@ -27,6 +29,7 @@ import "./landing-quotes.css";
 import "./landing-night.css";
 import "./landing-sheet.css";
 import "./landing-fold.css";
+import "./landing-try.css";
 
 export default async function HomePage() {
   const locale = await getLocale();
@@ -46,9 +49,11 @@ export default async function HomePage() {
   const ownListen = listenProps(t, locale, landingConfig.heroSample);
   // On a Pidgin page the sample's own clip is the one "E fit carry?" plays, so it is not shown twice.
   const listen = ownListen && pidginClip && ownListen.file === pidginClip.file ? null : ownListen;
-  const actions = (
+  const heroTry = heroTryView(catalog, locale, landingConfig.heroSample);
+  // The hero's sample button plays the sample inside the phone (HeroTry); the closing call's one opens the full check.
+  const actionsFor = (hero: boolean) => (
     <div className="actions">
-      <Link className="button button--primary" href={sampleHref} prefetch={false}>
+      <Link className="button button--primary" href={sampleHref} prefetch={false} data-hero-try={hero && heroTry ? "" : undefined}>
         {t("landing.hero.trySample")}
       </Link>
       <Link className="button button--secondary" href={checkHref} prefetch={false}>
@@ -65,7 +70,7 @@ export default async function HomePage() {
           <h1 className="hero__title">{t("home.title")}</h1>
           <p className="hero__subtitle">{t("home.subtitle")}</p>
           <p className="hero__audience">{t("home.audience")}</p>
-          <div className="hero__actions">{actions}</div>
+          <div className="hero__actions">{actionsFor(true)}</div>
           <div className="hero__more">
             <p className="hero__lead">{t("home.lead")}</p>
             <p className="hero__status">{t("home.status")}</p>
@@ -74,7 +79,9 @@ export default async function HomePage() {
             <svg className="stage__sun" viewBox="0 0 200 200" aria-hidden="true">
               <circle cx="100" cy="100" r="100" />
             </svg>
-            <DeviceFrame {...shotProps("phone", locale)} alt={t("landing.hero.phoneAlt")} priority />
+            <DeviceFrame {...shotProps("phone", locale)} alt={t("landing.hero.phoneAlt")} priority>
+              {heroTry ? <HeroTry view={heroTry} locale={locale} href={sampleHref} stepMs={landingConfig.heroTry.stepMs} staggerMs={landingConfig.heroTry.staggerMs} /> : null}
+            </DeviceFrame>
             <figcaption className="stage__caption">{t("landing.hero.phoneCaption")}</figcaption>
           </figure>
         </section>
@@ -96,7 +103,7 @@ export default async function HomePage() {
         <section className="end" aria-labelledby="end-title">
           <h2 className="end__title" id="end-title">{t("landing.end.title")}</h2>
           <p className="end__text">{t("landing.end.text")}</p>
-          {actions}
+          {actionsFor(false)}
           <svg className="horizon" viewBox="0 0 240 120" aria-hidden="true">
             <path className="horizon__sun" d="M0 120a120 120 0 0 1 240 0Z" />
           </svg>

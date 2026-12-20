@@ -4,6 +4,10 @@ All notable changes to FitCarry are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+### Changed
+
+- "Try a sample" at the top of the landing page now runs made-up sample A inside the phone: the quote's lines, the three totals, then the verdict and the first check, worked out by the same engine as the full check. "Open the full check" opens the whole result; without JavaScript, or with a middle or Ctrl click, the button opens the full check as before.
+
 ## [0.2.0] - 2026-12-19
 
 The build the Zura Hack: Beta Edition judges see.

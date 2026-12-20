@@ -457,6 +457,18 @@
       "phoneAlt": "FitCarry pada telefon: keputusan untuk contoh rekaan A, dengan jalur keputusan dan semakan pertama.",
       "phoneCaption": "Contoh rekaan A, disemak di laman sebenar."
     },
+    "try": {
+      "label": "Contoh A, disemak di dalam telefon",
+      "reading": "Membaca sebut harga",
+      "adding": "Mengira keperluan rumah",
+      "done": "Jawapannya",
+      "qty": "{qty} ×",
+      "spec": { "kva": "{kva} kVA", "battery": "{volts} V, {ah} Ah", "watts": "{watts} W" },
+      "totals": { "peak": "Ditarik serentak", "night": "Digunakan selepas gelap", "day": "Diperlukan setiap hari" },
+      "unit": { "watts": "{n} W", "kwh": "{n} kWh" },
+      "open": "Buka semakan penuh",
+      "back": "Tunjuk gambar semula"
+    },
     "quotes": {
       "title": "Kami menyemak {count} sebut harga sebenar",
       "titleByCount": {
