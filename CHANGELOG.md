@@ -4,6 +4,10 @@ All notable changes to FitCarry are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+### Added
+
+- Live check of the hero sample run (docs/eval/live-check-2026-12-20.md): in WebKit on an iPhone 13 the sample plays inside the phone on the live site, with 0 page errors.
+
 ## [0.2.2] - 2026-12-20
 
 README wording and the usage count's own-run windows.

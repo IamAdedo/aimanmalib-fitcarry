@@ -33,3 +33,12 @@ since 12 December; the limit in `config/limits.json` is $40.
 Counted again with `npm run usage:count` after adding these minutes, the 0.2.1 picture retake (04:10 UTC) and the house
 review of 19 December (16:17 UTC) to `data/own-runs.json`: no quote reading, question or share link from outside our own
 runs and the made-up samples.
+
+## The hero sample run inside the phone (10:04 UTC)
+
+Against the live site (`/api/health` = `c1ff91a-202612200710`; the commits after it change no shipped code), in WebKit on an
+iPhone 13: `e2e/home.spec.ts` "the hero sample button plays sample A inside the phone" and "the closing call's sample
+button … reduced motion" with `E2E_BASE_URL` set to the live site: 2 passed. A second run in light and dark tapped
+Try a sample and waited for the verdict inside the phone: the address stayed `/`, sideways overflow 0, and 0 page or
+console errors in both. Link previews for the home page pass (og:image 49 KB). The run reads only made-up sample A, which the
+usage count already leaves out.
