@@ -4,6 +4,15 @@ All notable changes to FitCarry are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-20
+
+README wording and the usage count's own-run windows.
+
+### Changed
+
+- "Judges in 2 minutes" step 2 (README and README.ms) now says the quote reader marks a line "Check this" only when it is unsure of it, since the sample reading can come back with all 4 lines sure.
+- `data/own-runs.json` gains the windows of the 20 Dec live checks, so the usage count leaves them out.
+
 ## [0.2.1] - 2026-12-20
 
 The sample run in the hero phone, and pictures re-checked against the live site.

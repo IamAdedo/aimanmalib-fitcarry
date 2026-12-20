@@ -58,8 +58,8 @@ describe("one truth about the reader and the checks", () => {
 
 describe("Judges in 2 minutes", () => {
   const cases = [
-    { file: "README.md", heading: "Judges in 2 minutes", m: en, quote: (s: string) => `"${s}"`, days: "days" },
-    { file: "README.ms.md", heading: "Juri dalam 2 minit", m: ms, quote: (s: string) => `«${s}»`, days: "hari" },
+    { file: "README.md", heading: "Judges in 2 minutes", m: en, quote: (s: string) => `"${s}"`, days: "days", unsure: "If it is unsure of a line" },
+    { file: "README.ms.md", heading: "Juri dalam 2 minit", m: ms, quote: (s: string) => `«${s}»`, days: "hari", unsure: "Jika ia tidak pasti tentang satu baris" },
   ];
 
   it.each(cases)("$file has seven steps, with the Ask chip, the share button and the comparison link the site shows", ({ file, heading, m, quote, days }) => {
@@ -70,5 +70,13 @@ describe("Judges in 2 minutes", () => {
     expect(list[4]).toContain(quote(m.ask.chips.ac));
     expect(list[5]).toContain(quote(m.share.make));
     expect(list[5]).toContain(`${limits.retentionDays.share} ${days}`);
+  });
+
+  // The sample reading can come back with every line sure, so step 2 may not promise a "Check this" line.
+  it.each(cases)("$file step 2 marks a line \"Check this\" only when the reader is unsure", ({ file, heading, m, quote, unsure }) => {
+    const step = steps(read(file), heading)[1] ?? "";
+    expect(step).toContain(unsure);
+    expect(step).toContain(quote(m.check.reader.checkThis));
+    expect(step).toContain(quote(m.check.reader.confirm));
   });
 });

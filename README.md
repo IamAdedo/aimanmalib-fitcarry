@@ -18,7 +18,7 @@ Built for **Zura Hack: Beta Edition**, track AI and agents. Built solo by Aiman 
 ## Judges in 2 minutes
 
 1. Open [fitcarry.sasateguh.com](https://fitcarry.sasateguh.com) on a phone or a laptop. No account, no key.
-2. Tap "Check my quote", then "No quote to hand? Try ours". The quote reader reads a photo of a made-up quote of ₦1,800,000 and fills in 4 lines, each with the words it read; a line marked "Check this" waits for "This line is right". When the reader is resting, the lines come from its saved reading of the same made-up quote and the page says so.
+2. Tap "Check my quote", then "No quote to hand? Try ours". The quote reader reads a photo of a made-up quote of ₦1,800,000 and fills in 4 lines, each with the words it read. If it is unsure of a line, it marks that line "Check this" and waits for "This line is right". When the reader is resting, the lines come from its saved reading of the same made-up quote and the page says so.
 3. Tap "Continue to your home", pick "Family house" and Lagos, then "Check this quote". The answer is **Don't pay yet**. The two 12 V batteries hold 2.2 kWh, about 5.1 of 12 night hours, and cannot make the 48 V the inverter needs. In July, the dullest month, the panels make 3.2 kWh a day against 10.7 kWh needed.
 4. Tap "How we checked" or "Show the numbers" under any check to see the formula, the inputs and the source of each figure. Below the checks is the fix: 8 of the same batteries or 2 lithium 51.2 V 100 Ah batteries, and 7 panels, with what each adds to the price, then the questions to send the installer on WhatsApp.
 5. Under "Ask FitCarry", tap "What if I add a 1 HP AC?". It runs the checks again with that change and answers from those numbers.
