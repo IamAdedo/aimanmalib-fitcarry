@@ -20,6 +20,7 @@
     { "from": "2026-12-18T16:10:00Z", "to": "2026-12-18T16:30:00Z", "what": "Judge-style review of the live site on an iPhone 13 (house review round 7): Try ours, Family house in Lagos and Ask's 1 HP AC chip" },
     { "from": "2026-12-19T16:12:00Z", "to": "2026-12-19T16:58:00Z", "what": "Judge-style review of the live site (house review round 8): one Ask question and one share link at 16:17-16:18" },
     { "from": "2026-12-20T04:00:00Z", "to": "2026-12-20T04:12:00Z", "what": "README How it works pictures taken again from the live site for release 0.2.1, Ask's 1 HP AC chip included (scripts/readme-flow-shots.ts, 27af240)" },
-    { "from": "2026-12-20T07:13:00Z", "to": "2026-12-20T07:26:00Z", "what": "Browser tests and the judge's path on the live site after the c1ff91a deploy, Ask's 1 HP AC chip included (scripts/live-flow.ts, docs/eval/live-check-2026-12-20.md)" }
+    { "from": "2026-12-20T07:13:00Z", "to": "2026-12-20T07:26:00Z", "what": "Browser tests and the judge's path on the live site after the c1ff91a deploy, Ask's 1 HP AC chip included (scripts/live-flow.ts, docs/eval/live-check-2026-12-20.md)" },
+    { "from": "2026-12-20T07:26:01Z", "to": "2026-12-20T08:00:00Z", "what": "Judge-style review of the live site (house review round 9): Try ours, six Ask questions, one share link and one typed quote read at 07:57" }
   ]
 }
