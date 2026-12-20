@@ -142,8 +142,10 @@
   font-size: 0.9375rem;
 }
 
-/* The first check, drawn as the result page draws it (check/result.css), within the phone's narrower screen. */
-.try .card {
+/* The first check, drawn as the result page draws it (check/result.css), within the phone's narrower screen. The
+   card comes from the shared result component; it is styled through the try__card wrapper and element selectors so
+   this sheet names no check-page class (tests/css-scope.test.ts). */
+.try__card > article {
   --tone: var(--try-soft);
   padding: calc(var(--space) * 1.5);
   border: 1.5px solid var(--try-line);
@@ -151,21 +153,21 @@
   background: var(--color-paper);
 }
 
-.try .card--pass {
+.try__card--pass > article {
   --tone: var(--color-pass);
 }
 
-.try .card--warn {
+.try__card--warn > article {
   --tone: var(--color-warn);
   border-color: color-mix(in srgb, var(--color-warn) 45%, var(--color-paper));
 }
 
-.try .card--fail {
+.try__card--fail > article {
   --tone: var(--color-fail);
   border-color: color-mix(in srgb, var(--color-fail) 55%, var(--color-paper));
 }
 
-.try .card__head {
+.try__card header {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -173,7 +175,7 @@
   gap: var(--space);
 }
 
-.try .card__title {
+.try__card h3 {
   margin: 0;
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 1.125rem;
@@ -181,7 +183,7 @@
   line-height: 1.2;
 }
 
-.try .badge {
+.try__card header > span {
   display: inline-flex;
   align-items: center;
   gap: calc(var(--space) * 0.5);
@@ -193,34 +195,33 @@
   font-weight: 700;
 }
 
-.try .badge--fail {
+.try__card--fail header > span {
   background: var(--color-fail);
   color: var(--color-paper);
 }
 
-.try .badge svg {
+.try__card header > span svg {
   width: 1em;
   height: 1em;
 }
 
-.try .card__text,
-.try .card__note {
+.try__card article > p {
   margin: var(--space) 0 0;
   font-variant-numeric: tabular-nums;
 }
 
-.try .card__note {
+.try__card article > p ~ p {
   padding-top: var(--space);
   border-top: 1px dashed var(--try-line);
 }
 
-.try .card__how {
+.try__card details {
   margin-top: var(--space);
   color: var(--try-soft);
   font-size: 0.875rem;
 }
 
-.try .card__how summary {
+.try__card summary {
   display: flex;
   align-items: center;
   min-height: 44px;

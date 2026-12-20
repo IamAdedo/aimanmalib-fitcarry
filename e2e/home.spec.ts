@@ -213,6 +213,8 @@ test("the hero sample button plays sample A inside the phone, then opens the ful
   const meant = JSON.parse(readFileSync(`data/samples/${landing.heroSample}.json`, "utf8")).verdict as keyof typeof en.verdict;
   await expect(phone.locator(".try__title")).toHaveText(en.verdict[meant]);
   await expect(phone.locator("article.card")).toHaveCount(1);
+  // Styled through the try__card wrapper (landing-try.css names no check-page class, tests/css-scope.test.ts).
+  await expect(phone.locator(".try__card > article")).toHaveCSS("border-radius", "12px");
   expect(new URL(page.url()).pathname).toBe("/");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);

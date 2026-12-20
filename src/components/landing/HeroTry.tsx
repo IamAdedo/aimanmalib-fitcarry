@@ -113,7 +113,11 @@ export function HeroTry({ view, locale, href, stepMs, staggerMs }: { view: HeroT
               </p>
             ) : null}
           </section>
-          {view.card ? <Card card={view.card} t={t} sources={[]} /> : null}
+          {view.card ? (
+            <div className={`try__card try__card--${view.card.tone}`}>
+              <Card card={view.card} t={t} sources={[]} />
+            </div>
+          ) : null}
           <div className="try__acts">
             <Link className="try__open" href={href} prefetch={false}>
               {t("landing.try.open")}

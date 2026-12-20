@@ -562,6 +562,29 @@
     "end": {
       "title": "You get quote for hand?",
       "text": "Check am before you pay deposit."
+    },
+    "try": {
+      "label": "Sample A, we check am inside di phone",
+      "reading": "We dey read di quote",
+      "adding": "We dey add up di house",
+      "done": "Di answer",
+      "qty": "{qty} ×",
+      "spec": {
+        "kva": "{kva} kVA",
+        "battery": "{volts} V, {ah} Ah",
+        "watts": "{watts} W"
+      },
+      "totals": {
+        "peak": "Wetin e draw at once",
+        "night": "Wetin e use after dark",
+        "day": "Wetin e need every day"
+      },
+      "unit": {
+        "watts": "{n} W",
+        "kwh": "{n} kWh"
+      },
+      "open": "Open di full check",
+      "back": "Show di picture again"
     }
   },
   "ask": {
