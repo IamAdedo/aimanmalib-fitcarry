@@ -4,10 +4,16 @@ All notable changes to FitCarry are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-20
+
+The sample run in the hero phone, and pictures re-checked against the live site.
+
 ### Changed
 
 - "Try a sample" at the top of the landing page now runs made-up sample A inside the phone: the quote's lines, the three totals, then the verdict and the first check, worked out by the same engine as the full check. "Open the full check" opens the whole result; without JavaScript, or with a middle or Ctrl click, the button opens the full check as before.
 - The Pidgin landing page now carries the sample run's labels too, and the in-phone check card is styled without borrowing the result page's class names, so coming from the landing page never restyles the full check.
+- The README and landing-page pictures were taken again from the live site on 20 Dec; the result page and README pictures came out the same, byte for byte, and the How it works result step and the Ask picture were refreshed.
+- Dependabot opens no pull requests while the entry is being judged.
 
 ## [0.2.0] - 2026-12-19
 
